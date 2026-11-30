@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅遊英日雙語懶人包｜8 大必備出國情境總整理</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5e2dc;
+    --primary: #2b5b6c;
+    --primary-dark: #193b47;
+    --primary-soft: #eef5f7;
+    --jp-color: #1e3a8a;
+    --jp-bg: #eff6ff;
+    --vocab-bg: #f8fafc;
+    --shadow: 0 2px 12px rgba(25, 59, 71, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .ctrl-btn.active {
+    background: var(--primary-dark);
+    color: #ffffff;
+    border-color: var(--primary-dark);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1220px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 255px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 7px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    color: var(--primary-dark);
+    line-height: 1.35;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 48px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary-dark);
+    font-size: 1.34rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #475569;
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+  }
+
+  h3.sub-heading {
+    margin: 20px 0 10px 0;
+    font-size: 1.03rem;
+    color: var(--primary-dark);
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 5px;
+  }
+
+  /* Vocab Box */
+  .vocab-box {
+    background: var(--vocab-bg);
+    border: 1px solid #d9e4ec;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .vocab-title {
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.93rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .v-zh {
+    color: #475569;
+    font-size: 0.84rem;
+  }
+  .v-jp {
+    color: var(--jp-color);
+    font-size: 0.86rem;
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .v-kana {
+    font-size: 0.76rem;
+    color: #64748b;
+  }
+  .mini-speak {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #334155;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .mini-speak:hover { background: #334155; color: #fff; }
+  .mini-jp {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+  .mini-jp:hover { background: #1d4ed8; color: #fff; }
+
+  /* Sentence Cards */
+  .sentence-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 13px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .role-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #193b47;
+    background: #e1eef2;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child { margin-bottom: 0; }
+
+  .lang-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tag-en { background: #fef3c7; color: #92400e; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+
+  .en-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.02rem;
+    flex: 1;
+  }
+  .zh-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+  .jp-text {
+    color: var(--jp-color);
+    font-size: 1.01rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Reference Tables (Currency & Menu) */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+    font-size: 0.9rem;
+  }
+  .ref-table th, .ref-table td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .ref-table th {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .ref-table tr:nth-child(even) { background: #fafaf9; }
+
+  .tip-note {
+    margin-top: 8px;
+    padding: 7px 11px;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #92400e;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">✈️ 旅遊英日雙語懶人包（8 大必備情境）</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋情境 / 單字 / 例句..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>8 大旅遊情境目錄</h3>
+    <a href="#sec1">1. 機場篇 (Airport)</a>
+    <a href="#sec2">2. 海關篇 (Customs)</a>
+    <a href="#sec3">3. 換匯篇 (Currency Exchange)</a>
+    <a href="#sec4">4. 交通與問路篇 (Transport)</a>
+    <a href="#sec5">5. 住宿飯店篇 (Hotel)</a>
+    <a href="#sec6">6. 餐廳用餐篇 (Dining &amp; Menu)</a>
+    <a href="#sec7">7. 購物殺價篇 (Shopping)</a>
+    <a href="#sec8">8. 緊急求助篇 (Emergency)</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>旅遊英日雙語懶人包｜8 大必備情境總整理</h1>
+      <div class="hero-meta">整理自 AmazingTalker《旅遊英文懶人包》· 完整收錄機場、海關、換匯、交通、住宿、用餐、購物與緊急狀況之英／中／日三語對照、日文振假名與單次清晰雙語朗讀</div>
+    </div>
+
+    <!-- 1. 機場篇 -->
+    <section id="sec1" class="topic-section">
+      <h2 class="section-title">1. 機場篇 (Airport English &amp; Japanese)</h2>
+      <p class="section-intro">抵達機場報到劃位、確認機票號碼、選靠窗或靠走道座位，以及詢問登機門與轉機櫃檯的必備句型。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 機場必備單字 (Airport Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>check-in</span><button class="mini-speak" onclick="speakText('check-in', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">辦理登機手續</div>
+            <div class="v-jp"><span>チェックイン</span><button class="mini-speak mini-jp" onclick="speakText('チェックイン', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>boarding / departure gate</span><button class="mini-speak" onclick="speakText('boarding, departure gate', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">登機／登機門</div>
+            <div class="v-jp"><span>搭乗・搭乗口 <span class="v-kana">(とうじょうぐち)</span></span><button class="mini-speak mini-jp" onclick="speakText('とうじょう、とうじょうぐち', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>delayed</span><button class="mini-speak" onclick="speakText('delayed', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">延誤</div>
+            <div class="v-jp"><span>遅延 <span class="v-kana">(ちえん)</span></span><button class="mini-speak mini-jp" onclick="speakText('ちえん', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>airport terminal</span><button class="mini-speak" onclick="speakText('airport terminal', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">機場航廈／候機室</div>
+            <div class="v-jp"><span>空港ターミナル <span class="v-kana">(くうこうターミナル)</span></span><button class="mini-speak mini-jp" onclick="speakText('くうこう ターミナル', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>transfer desk / lounge</span><button class="mini-speak" onclick="speakText('transfer desk, lounge', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">轉機櫃檯／貴賓室</div>
+            <div class="v-jp"><span>乗り継ぎカウンター <span class="v-kana">(のりつぎカウンター)</span></span><button class="mini-speak mini-jp" onclick="speakText('のりつぎ カウンター', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>first / business / economy class</span><button class="mini-speak" onclick="speakText('first class, business class, economy class', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">頭等艙／商務艙／經濟艙</div>
+            <div class="v-jp"><span>ファースト・ビジネス・エコノミー</span><button class="mini-speak mini-jp" onclick="speakText('ファースト、ビジネス、エコノミー', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">劃位選座（地勤詢問 → 旅客回答）</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Would you like a window seat or an aisle seat? — I would like an aisle seat, please.</span><button class="speak-btn speak-en" onclick="speakText('Would you like a window seat or an aisle seat? I would like an aisle seat, please.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">您想要靠窗邊還是靠走道的位置？—— 我想要靠走道的位子，謝謝。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>窓側<rt>まどがわ</rt></ruby>と<ruby>通路側<rt>つうろがわ</rt></ruby>、どちらの<ruby>席<rt>せき</rt></ruby>がよろしいですか？—— <ruby>通路側<rt>つうろがわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</span><button class="speak-btn speak-jp" onclick="speakText('まどがわと つうろがわ、どちらの せきが よろしいですか？ つうろがわの せきを おねがいします。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問登機門與登機時間</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">What gate does the flight board at? / When does the flight begin boarding?</span><button class="speak-btn speak-en" onclick="speakText('What gate does the flight board at? When does the flight begin boarding?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">這班飛機要在哪一個登機門登機？／這班飛機幾點開始登機？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">この<ruby>便<rt>びん</rt></ruby>の<ruby>搭乗口<rt>とうじょうぐち</rt></ruby>は<ruby>何番<rt>なんばん</rt></ruby>ですか？／<ruby>搭乗<rt>とうじょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まりますか？</span><button class="speak-btn speak-jp" onclick="speakText('この びんの とうじょうぐちは なんばんですか？ とうじょうは なんじから はじまりますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問轉機櫃檯位置</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Excuse me, where is the transfer desk / lounge?</span><button class="speak-btn speak-en" onclick="speakText('Excuse me, where is the transfer desk or lounge?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">不好意思，請問轉機櫃檯／轉機貴賓室在哪裡？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">すみません、<ruby>乗<rt>の</rt></ruby>り<ruby>継<rt>つ</rt></ruby>ぎカウンター／ラウンジはどこですか？</span><button class="speak-btn speak-jp" onclick="speakText('すみません、のりつぎ カウンター、ラウンジは どこですか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">電話／臨櫃確認班機對話</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">I would like to confirm my flight. — Can I get your ticket number? — Yes, it is 45-6-43.</span><button class="speak-btn speak-en" onclick="speakText('I would like to confirm my flight. Can I get your ticket number? Yes, it is 45, 6, 43.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我想確認我的班機。—— 請告訴我您的機票號碼。—— 好的，號碼是 45-6-43。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>予約<rt>よやく</rt></ruby>した<ruby>便<rt>びん</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>をしたいのですが。—— <ruby>航空券番号<rt>こうくうけんばんごう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。—— はい、45-6-43です。</span><button class="speak-btn speak-jp" onclick="speakText('よやくした びんの かくにんを したいのですが。 こうくうけん ばんごうを おねがいします。 はい、よんご、ろく、よんさんです。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+
+    <!-- 2. 海關篇 -->
+    <section id="sec2" class="topic-section">
+      <h2 class="section-title">2. 海關篇 (Customs &amp; Immigration)</h2>
+      <p class="section-intro">入境審查與過海關時的經典六大提問與標準回答模板，只要聽懂關鍵字就能冷靜對答。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 海關必備單字 (Customs Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>customs / immigration</span><button class="mini-speak" onclick="speakText('customs, immigration', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">海關／入境審查</div>
+            <div class="v-jp"><span>税関・入国審査 <span class="v-kana">(ぜいかん・にゅうこくしんさ)</span></span><button class="mini-speak mini-jp" onclick="speakText('ぜいかん、にゅうこくしんさ', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>destination</span><button class="mini-speak" onclick="speakText('destination', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">目的地</div>
+            <div class="v-jp"><span>目的地 <span class="v-kana">(もくてきち)</span></span><button class="mini-speak mini-jp" onclick="speakText('もくてきち', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>accommodation</span><button class="mini-speak" onclick="speakText('accommodation', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">住宿地點</div>
+            <div class="v-jp"><span>宿泊先 <span class="v-kana">(しゅくはくさき)</span></span><button class="mini-speak mini-jp" onclick="speakText('しゅくはくさき', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>visa / visa waiver</span><button class="mini-speak" onclick="speakText('visa, visa waiver', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">簽證／免簽證</div>
+            <div class="v-jp"><span>ビザ・ビザ免除 <span class="v-kana">(ビザめんじょ)</span></span><button class="mini-speak mini-jp" onclick="speakText('ビザ、ビザめんじょ', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>declare</span><button class="mini-speak" onclick="speakText('declare', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">申報（海關物品）</div>
+            <div class="v-jp"><span>申告する <span class="v-kana">(しんこくする)</span></span><button class="mini-speak mini-jp" onclick="speakText('しんこくする', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>flight number / travel document</span><button class="mini-speak" onclick="speakText('flight number, travel document', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">班機號碼／旅行文件</div>
+            <div class="v-jp"><span>便名・渡航書類 <span class="v-kana">(びんめい・とこうしょるい)</span></span><button class="mini-speak mini-jp" onclick="speakText('びんめい、とこうしょるい', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">出示護照與最終目的地</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">May I see your passport, please? / What is your final destination? — I'm going to London.</span><button class="speak-btn speak-en" onclick="speakText('May I see your passport, please? What is your final destination? I am going to London.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請出示您的護照。／您的最終目的地是哪裡？—— 我要去倫敦。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">パスポートを<ruby>見<rt>み</rt></ruby>せてください。／<ruby>最終目的地<rt>さいしゅうもくてきち</rt></ruby>はどこですか？—— ロンドンに<ruby>行<rt>い</rt></ruby>きます。</span><button class="speak-btn speak-jp" onclick="speakText('パスポートを みせてください。 さいしゅう もくてきちは どこですか？ ロンドンに いきます。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">造訪目的與停留天數</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">What's the purpose of your visit? — I'm here on tour / for a vacation. I will stay here for 7 days.</span><button class="speak-btn speak-en" onclick="speakText('What is the purpose of your visit? I am here for a vacation. I will stay here for 7 days.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">您這次造訪的目的是什麼？—— 我是來觀光／度假的，我會在這裡停留 7 天。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>滞在<rt>たいざい</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？—— <ruby>観光<rt>かんこう</rt></ruby>です。7<ruby>日間<rt>なのかかん</rt></ruby><ruby>滞在<rt>たいざい</rt></ruby>します。</span><button class="speak-btn speak-jp" onclick="speakText('たいざいの もくてきは なんですか？ かんこうです。 なのかかん たいざいします。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">住宿飯店與回程機票確認</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Where will you stay? — I will stay at the Hilton Hotel. Yes, I have a return ticket leaving on June 20th.</span><button class="speak-btn speak-en" onclick="speakText('Where will you stay? I will stay at the Hilton Hotel. Yes, I have a return ticket leaving on June 20th.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">您會住在哪裡？—— 我會住在希爾頓飯店。是的，我已訂好 6 月 20 日離境的回程機票。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">どこに<ruby>泊<rt>と</rt></ruby>まりますか？—— ヒルトンホテルに<ruby>泊<rt>と</rt></ruby>まります。はい、6<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>にち</rt></ruby>の<ruby>帰<rt>かえ</rt></ruby>りのチケットがあります。</span><button class="speak-btn speak-jp" onclick="speakText('どこに とまりますか？ ヒルトンホテルに とまります。 はい、ろくがつ はつかの かえりの チケットが あります。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+
+    <!-- 3. 換匯篇 -->
+    <section id="sec3" class="topic-section">
+      <h2 class="section-title">3. 換匯篇 (Currency Exchange)</h2>
+      <p class="section-intro">在機場或銀行外幣兌換櫃檯詢問匯率、指定鈔票面額（大鈔換小鈔／零錢）與兌換旅行支票的實用說法。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 換匯常用單字 (Currency Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>currency / exchange rate</span><button class="mini-speak" onclick="speakText('currency, exchange rate', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">貨幣／匯率</div>
+            <div class="v-jp"><span>通貨・為替レート <span class="v-kana">(つうか・かわせレート)</span></span><button class="mini-speak mini-jp" onclick="speakText('つうか、かわせ レート', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>cash / coin / change</span><button class="mini-speak" onclick="speakText('cash, coin, change', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">現金／硬幣／零錢</div>
+            <div class="v-jp"><span>現金・硬貨・お釣り <span class="v-kana">(げんきん・こうか・おつり)</span></span><button class="mini-speak mini-jp" onclick="speakText('げんきん、こうか、おつり', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>note (UK) / bill (US)</span><button class="mini-speak" onclick="speakText('note, bill', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">紙鈔（英式 / 美式）</div>
+            <div class="v-jp"><span>紙幣・お札 <span class="v-kana">(しへい・おさつ)</span></span><button class="mini-speak mini-jp" onclick="speakText('しへい、おさつ', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>traveler's checks</span><button class="mini-speak" onclick="speakText('travelers checks', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">旅行支票</div>
+            <div class="v-jp"><span>トラベラーズチェック</span><button class="mini-speak mini-jp" onclick="speakText('トラベラーズチェック', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">🌍 各國貨幣名稱與代碼速查表</h3>
+      <table class="ref-table">
+        <thead>
+          <tr><th>國家／地區</th><th>中文名稱</th><th>英文名稱與代碼</th><th>日文名稱</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>美國</td><td>美元</td><td>Dollar (USD)</td><td>米ドル（べいドル）</td></tr>
+          <tr><td>英國</td><td>英鎊</td><td>Pound (GBP)</td><td>ポンド</td></tr>
+          <tr><td>歐元區</td><td>歐元</td><td>Euro (EUR)</td><td>ユーロ</td></tr>
+          <tr><td>日本</td><td>日圓</td><td>Yen (JPY)</td><td>円（えん）</td></tr>
+          <tr><td>澳洲 / 加拿大</td><td>澳幣 / 加幣</td><td>Dollar (AUD / CAD)</td><td>豪ドル / カナダドル</td></tr>
+          <tr><td>新加坡 / 香港</td><td>新幣 / 港幣</td><td>Dollar (SGD / HKD)</td><td>シンガポールドル / 香港ドル</td></tr>
+          <tr><td>韓國</td><td>韓圜</td><td>Won (KRW)</td><td>ウォン</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問匯率與兌換外幣</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Can you tell me what the exchange rate for the Euro is now? May I change this into Euro?</span><button class="speak-btn speak-en" onclick="speakText('Can you tell me what the exchange rate for the Euro is now? May I change this into Euro?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請問現在歐元的匯率是多少？我可以把這些換成歐元嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>今<rt>いま</rt></ruby>のユーロの<ruby>為替<rt>かわせ</rt></ruby>レートはいくらですか？これをユーロに<ruby>両替<rt>りょうがえ</rt></ruby>できますか？</span><button class="speak-btn speak-jp" onclick="speakText('いまの ユーロの かわせレートは いくらですか？ これを ユーロに りょうがえ できますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">大鈔換開與指定鈔票面額</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">I'd like to break this fifty-dollar note. Five twenties and ten singles, please.</span><button class="speak-btn speak-en" onclick="speakText('I would like to break this fifty-dollar note. Five twenties and ten singles, please.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我想把這張 50 元紙鈔換開。請給我 5 張 20 元和 10 張 1 元。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">この50ドル<ruby>札<rt>さつ</rt></ruby>を<ruby>崩<rt>くず</rt></ruby>したいのですが。20ドル<ruby>札<rt>さつ</rt></ruby>を5<ruby>枚<rt>まい</rt></ruby>と、1ドル<ruby>札<rt>さつ</rt></ruby>を10<ruby>枚<rt>まい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。</span><button class="speak-btn speak-jp" onclick="speakText('この ごじゅうドルさつを くずしたいのですが。 にじゅうドルさつを ごまいと、 いちドルさつを じゅうまい おねがいします。', 'ja-JP')">🔊 日語</button></div>
+        <div class="tip-note">💡 文法小提醒：指定張數時，面額後方要加複數 s（如 five twenties、ten singles）。</div>
+      </div>
+    </section>
+
+    <!-- 4. 交通與問路篇 -->
+    <section id="sec4" class="topic-section">
+      <h2 class="section-title">4. 交通與問路篇 (Directions &amp; Transportation)</h2>
+      <p class="section-intro">在街頭詢問方向、步行時間，以及搭乘公車與計程車報地址、付車資的實用表達。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 問路與交通單字 (Directions Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>go straight / keep going</span><button class="mini-speak" onclick="speakText('go straight, keep going', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">直走／一直往前</div>
+            <div class="v-jp"><span>まっすぐ行く <span class="v-kana">(まっすぐいく)</span></span><button class="mini-speak mini-jp" onclick="speakText('まっすぐ いく', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>turn right / turn left</span><button class="mini-speak" onclick="speakText('turn right, turn left', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">往右轉／往左轉</div>
+            <div class="v-jp"><span>右に曲がる・左に曲がる <span class="v-kana">(みぎ・ひだりにまがる)</span></span><button class="mini-speak mini-jp" onclick="speakText('みぎに まがる、ひだりに まがる', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>on the right / on the left</span><button class="mini-speak" onclick="speakText('on the right, on the left', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">在右邊／在左邊</div>
+            <div class="v-jp"><span>右側・左側 <span class="v-kana">(みぎがわ・ひだりがわ)</span></span><button class="mini-speak mini-jp" onclick="speakText('みぎがわ、ひだりがわ', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>crossroads / landmark</span><button class="mini-speak" onclick="speakText('crossroads, landmark', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">十字路口／地標</div>
+            <div class="v-jp"><span>交差点・目印 <span class="v-kana">(こうさてん・めじるし)</span></span><button class="mini-speak mini-jp" onclick="speakText('こうさてん、めじるし', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">問路與指路經典對話</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Excuse me, how do I get to the post office? — Go straight on, then turn left at the crossroads. It's on your left.</span><button class="speak-btn speak-en" onclick="speakText('Excuse me, how do I get to the post office? Go straight on, then turn left at the crossroads. It is on your left.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">不好意思，請問郵局怎麼走？—— 先直走，然後在十字路口左轉，就在你的左手邊。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">すみません、<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>きますか？—— まっすぐ<ruby>行<rt>い</rt></ruby>って、<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がると<ruby>左側<rt>ひだりがわ</rt></ruby>にあります。</span><button class="speak-btn speak-jp" onclick="speakText('すみません、ゆうびんきょくへは どう いきますか？ まっすぐ いって、こうさてんを ひだりに まがると ひだりがわに あります。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問所需時間與步行距離</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">How long does it take to go to the station? — It's about a ten-minute walk.</span><button class="speak-btn speak-en" onclick="speakText('How long does it take to go to the station? It is about a ten-minute walk.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">到車站需要多長時間？—— 走路大約需要十分鐘。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>駅<rt>えき</rt></ruby>までどのくらいかかりますか？—— <ruby>歩<rt>ある</rt></ruby>いて10<ruby>分<rt>ぷん</rt></ruby>ぐらいです。</span><button class="speak-btn speak-jp" onclick="speakText('えきまで どのくらい かかりますか？ あるいて じゅっぷん ぐらいです。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">搭乘計程車與刷卡付費</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Take me to this address, please. Please stop right here. Can I pay the fare by credit card?</span><button class="speak-btn speak-en" onclick="speakText('Take me to this address, please. Please stop right here. Can I pay the fare by credit card?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請載我到這個地址。請在這裡停車。我可以用信用卡付車資嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">この<ruby>住所<rt>じゅうしょ</rt></ruby>までお<ruby>願<rt>ねが</rt></ruby>いします。ここで<ruby>止<rt>と</rt></ruby>めてください。クレジットカードで<ruby>払<rt>はら</rt></ruby>えますか？</span><button class="speak-btn speak-jp" onclick="speakText('この じゅうしょまで おねがいします。 ここで とめてください。 クレジットカードで はらえますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+
+    <!-- 5. 住宿飯店篇 -->
+    <section id="sec5" class="topic-section">
+      <h2 class="section-title">5. 住宿飯店篇 (Hotel &amp; Accommodation)</h2>
+      <p class="section-intro">預訂房型、現場詢問空房、確認早餐與 Wi-Fi，以及退房結帳的完整飯店櫃檯句型。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 飯店房型必備單字 (Room Types)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>single room</span><button class="mini-speak" onclick="speakText('single room', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">單人房</div>
+            <div class="v-jp"><span>シングルルーム</span><button class="mini-speak mini-jp" onclick="speakText('シングルルーム', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>double room / twin room</span><button class="mini-speak" onclick="speakText('double room, twin room', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">雙人房（一大床）／雙床房（兩小床）</div>
+            <div class="v-jp"><span>ダブルルーム・ツインルーム</span><button class="mini-speak mini-jp" onclick="speakText('ダブルルーム、ツインルーム', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>triple room / family room</span><button class="mini-speak" onclick="speakText('triple room, family room', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">三人房／四人家庭房</div>
+            <div class="v-jp"><span>トリプルルーム・ファミリールーム</span><button class="mini-speak mini-jp" onclick="speakText('トリプルルーム、ファミリールーム', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">訂房與現場詢問空房</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">I'd like to make a reservation for a double room for 3 nights. Do you have any rooms available for tonight?</span><button class="speak-btn speak-en" onclick="speakText('I would like to make a reservation for a double room for 3 nights. Do you have any rooms available for tonight?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我想預訂一間雙人房住三個晚上。／請問今晚還有空房嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">ダブルルームを3<ruby>泊<rt>ぱく</rt></ruby><ruby>予約<rt>よやく</rt></ruby>したいのですが。／<ruby>今夜<rt>こんや</rt></ruby>、<ruby>空<rt>あ</rt></ruby>いている<ruby>部屋<rt>へや</rt></ruby>はありますか？</span><button class="speak-btn speak-jp" onclick="speakText('ダブルルームを さんぱく よやく したいのですが。 こんや、あいている へやは ありますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問早餐、網路與進退房時間</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Is breakfast included in the room price? When is check-out time? Does the room have Internet access?</span><button class="speak-btn speak-en" onclick="speakText('Is breakfast included in the room price? When is check-out time? Does the room have Internet access?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請問房價包含早餐嗎？退房時間是幾點？房間裡有網路嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>料金<rt>りょうきん</rt></ruby>に<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>含<rt>ふく</rt></ruby>まれていますか？チェックアウトは<ruby>何時<rt>なんじ</rt></ruby>ですか？<ruby>部屋<rt>へや</rt></ruby>でWi-Fiは<ruby>使<rt>つか</rt></ruby>えますか？</span><button class="speak-btn speak-jp" onclick="speakText('りょうきんに ちょうしょくは ふくまれて いますか？ チェックアウトは なんじですか？ へやで ワイファイは つかえますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">叫車與退房結帳</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Could you call a taxi for me? I'd like to check out and finalize my bill.</span><button class="speak-btn speak-en" onclick="speakText('Could you call a taxi for me? I would like to check out and finalize my bill.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">可以幫我叫一輛計程車嗎？我要辦理退房和結帳。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">タクシーを<ruby>呼<rt>よ</rt></ruby>んでいただけますか？チェックアウトと<ruby>精算<rt>せいさん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</span><button class="speak-btn speak-jp" onclick="speakText('タクシーを よんで いただけますか？ チェックアウトと せいさんを おねがいします。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+
+    <!-- 6. 餐廳用餐篇 -->
+    <section id="sec6" class="topic-section">
+      <h2 class="section-title">6. 餐廳用餐篇 (Dining &amp; Menu Guide)</h2>
+      <p class="section-intro">從餐廳訂位、索取菜單、詢問招牌推薦、催促餐點到買單與打包外帶，並附上完整西餐菜單對照表。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 餐廳點餐必備單字 (Dining Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>appetizer / main course / dessert</span><button class="mini-speak" onclick="speakText('appetizer, main course, dessert', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">開胃菜／主菜／甜點</div>
+            <div class="v-jp"><span>前菜・メインディッシュ・デザート <span class="v-kana">(ぜんさい)</span></span><button class="mini-speak mini-jp" onclick="speakText('ぜんさい、メインディッシュ、デザート', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>side / specialty / beverage</span><button class="mini-speak" onclick="speakText('side, specialty, beverage', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">副餐配菜／招牌特調／飲料</div>
+            <div class="v-jp"><span>付け合わせ・看板メニュー・飲み物 <span class="v-kana">(つけあわせ・のみもの)</span></span><button class="mini-speak mini-jp" onclick="speakText('つけあわせ、かんばんメニュー、のみもの', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>vegetarian dishes</span><button class="mini-speak" onclick="speakText('vegetarian dishes', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">素食餐點</div>
+            <div class="v-jp"><span>ベジタリアン料理 <span class="v-kana">(ベジタリアンりょうり)</span></span><button class="mini-speak mini-jp" onclick="speakText('ベジタリアン りょうり', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">訂位與選擇靠窗座位</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Do you have a table for two right now? May we have a table by the window, please?</span><button class="speak-btn speak-en" onclick="speakText('Do you have a table for two right now? May we have a table by the window, please?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請問現在有兩人的座位嗎？可以給我們靠窗的桌子嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>今<rt>いま</rt></ruby>、2<ruby>名<rt>めい</rt></ruby>で<ruby>席<rt>せき</rt></ruby>は<ruby>空<rt>あ</rt></ruby>いていますか？<ruby>窓際<rt>まどぎわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いできますか？</span><button class="speak-btn speak-jp" onclick="speakText('いま、にめいで せきは あいていますか？ まどぎわの せきを おねがい できますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">索取菜單與詢問推薦</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Can I have a menu, please? What kind of dish is most popular here? What would you recommend?</span><button class="speak-btn speak-en" onclick="speakText('Can I have a menu, please? What kind of dish is most popular here? What would you recommend?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請給我菜單。這裡最受歡迎的餐點是什麼？你推薦哪一道？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">メニューをいただけますか？ここで<ruby>一番人気<rt>いちばんにんき</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？おすすめは<ruby>何<rt>なん</rt></ruby>ですか？</span><button class="speak-btn speak-jp" onclick="speakText('メニューを いただけますか？ ここで いちばん にんきの りょうりは なんですか？ おすすめは なんですか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">決定點餐與索取餐具</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Excuse me, we're ready to order. Can I get a steak? May I have another spoon / fork, please?</span><button class="speak-btn speak-en" onclick="speakText('Excuse me, we are ready to order. Can I get a steak? May I have another spoon or fork, please?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">不好意思，我們可以點餐了。我要一份牛排。可以再給我一支湯匙／叉子嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。ステーキをひとつください。スプーン／フォークをもう1<ruby>本<rt>ぽん</rt></ruby>いただけますか？</span><button class="speak-btn speak-jp" onclick="speakText('すみません、ちゅうもんを おねがいします。 ステーキを ひとつ ください。 スプーン、フォークを もう いっぽん いただけますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">催促餐點、買單與打包外帶</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Excuse me, my order hasn't arrived yet. / We are ready for the bill now. Can I get this to go?</span><button class="speak-btn speak-en" onclick="speakText('Excuse me, my order has not arrived yet. We are ready for the bill now. Can I get this to go?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">不好意思，我的餐點還沒送到。／我們要買單。這可以打包外帶嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>料理<rt>りょうり</rt></ruby>がまだ<ruby>来<rt>き</rt></ruby>ていません。／お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。これを<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りにできますか？</span><button class="speak-btn speak-jp" onclick="speakText('すみません、ちゅうもんした りょうりが まだ きていません。 おかいけいを おねがいします。 これを もちかえりに できますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <h3 class="sub-heading">🍽️ 菜單分類三語速查表 (Menu Categories)</h3>
+      <table class="ref-table">
+        <thead>
+          <tr><th>分類</th><th>中文</th><th>英文 (English)</th><th>日文 (Japanese)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>餐點類</td><td>前菜 / 沙拉 / 湯</td><td>Appetizers / Salads / Soups</td><td>前菜（ぜんさい）/ サラダ / スープ</td></tr>
+          <tr><td>肉類主餐</td><td>家禽 / 牛肉 / 豬肉 / 羊肉</td><td>Poultry / Beef / Pork / Lamb</td><td>鶏肉 / 牛肉 / 豚肉 / ラム肉</td></tr>
+          <tr><td>海鮮主食</td><td>魚與海鮮 / 麵與配菜 / 麵包甜點</td><td>Fish &amp; Seafood / Noodles &amp; Sides / Pastries &amp; Desserts</td><td>魚介類 / 麺類・副菜 / パン・デザート</td></tr>
+          <tr><td>酒類飲料</td><td>啤酒 / 葡萄酒 / 威士忌 / 雞尾酒</td><td>Beer / Wines / Whisky / Cocktails</td><td>ビール / ワイン / ウイスキー / カクテル</td></tr>
+          <tr><td>無酒精</td><td>礦泉水 / 咖啡 / 茶 / 果汁 / 汽水</td><td>Spring Water / Coffee / Tea / Juice / Sodas</td><td>ミネラルウォーター / コーヒー / お茶 / ジュース / 炭酸飲料</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. 購物殺價篇 -->
+    <section id="sec7" class="topic-section">
+      <h2 class="section-title">7. 購物殺價篇 (Shopping &amp; Bargaining)</h2>
+      <p class="section-intro">在國外商店或市集詢問折扣、試穿尺寸、詢問退稅與售後退換貨規定的必備句型。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 購物必備單字 (Shopping Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>discount / on sale</span><button class="mini-speak" onclick="speakText('discount, on sale', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">折扣／特價中</div>
+            <div class="v-jp"><span>割引・セール中 <span class="v-kana">(わりびき・セールちゅう)</span></span><button class="mini-speak mini-jp" onclick="speakText('わりびき、セールちゅう', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>tax refund / tax-free</span><button class="mini-speak" onclick="speakText('tax refund, tax-free', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">退稅／免稅</div>
+            <div class="v-jp"><span>免税 <span class="v-kana">(めんぜい)</span></span><button class="mini-speak mini-jp" onclick="speakText('めんぜい', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>fitting room / try on</span><button class="mini-speak" onclick="speakText('fitting room, try on', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">試衣間／試穿</div>
+            <div class="v-jp"><span>試着室・試着する <span class="v-kana">(しちゃくしつ・しちゃくする)</span></span><button class="mini-speak mini-jp" onclick="speakText('しちゃくしつ、しちゃくする', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>receipt / refund / exchange</span><button class="mini-speak" onclick="speakText('receipt, refund, exchange', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">收據／退款／換貨</div>
+            <div class="v-jp"><span>レシート・返金・交換 <span class="v-kana">(へんきん・こうかん)</span></span><button class="mini-speak mini-jp" onclick="speakText('レシート、へんきん、こうかん', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">詢問折扣與議價</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">It's a little pricey. Is there any discount on this? Can you cut me a deal?</span><button class="speak-btn speak-en" onclick="speakText('It is a little pricey. Is there any discount on this? Can you cut me a deal?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">這有點貴耶。請問這個有打折嗎？可以算我便宜一點嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">ちょっと<ruby>高<rt>たか</rt></ruby>いですね。これは<ruby>割引<rt>わりびき</rt></ruby>がありますか？もう少し<ruby>安<rt>やす</rt></ruby>くなりますか？</span><button class="speak-btn speak-jp" onclick="speakText('ちょっと たかいですね。 これは わりびきが ありますか？ もうすこし やすくなりますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">試穿與詢問尺寸顏色</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Can I try this on? Do you have this in a larger / smaller size?</span><button class="speak-btn speak-en" onclick="speakText('Can I try this on? Do you have this in a larger or smaller size?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我可以試穿這件嗎？請問這件有大一點／小一點的尺寸嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">これを<ruby>試着<rt>しちゃく</rt></ruby>してもいいですか？これのもう少し<ruby>大<rt>おお</rt></ruby>きい／<ruby>小<rt>ちい</rt></ruby>さいサイズはありますか？</span><button class="speak-btn speak-jp" onclick="speakText('これを しちゃくしても いいですか？ これの もうすこし おおきい、ちいさい サイズは ありますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">退稅與退換貨詢問</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Can I get a tax refund on this? What is your return policy?</span><button class="speak-btn speak-en" onclick="speakText('Can I get a tax refund on this? What is your return policy?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">請問這個可以辦理退稅嗎？你們的退換貨規定是什麼？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">これは<ruby>免税<rt>めんぜい</rt></ruby>になりますか？<ruby>返品<rt>へんぴん</rt></ruby>や<ruby>交換<rt>こうかん</rt></ruby>はできますか？</span><button class="speak-btn speak-jp" onclick="speakText('これは めんぜいに なりますか？ へんぴんや こうかんは できますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+
+    <!-- 8. 緊急求助篇 -->
+    <section id="sec8" class="topic-section">
+      <h2 class="section-title">8. 緊急求助篇 (Emergency &amp; Medical Help)</h2>
+      <p class="section-intro">出國遇到身體不適、遺失護照或錢包、需要報警或尋找大使館時的關鍵救命句型。</p>
+
+      <div class="vocab-box">
+        <div class="vocab-title">📌 緊急狀況單字 (Emergency Vocabulary)</div>
+        <div class="vocab-grid">
+          <div class="vocab-chip">
+            <div class="v-en"><span>police station / embassy</span><button class="mini-speak" onclick="speakText('police station, embassy', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">警察局／大使館（辦事處）</div>
+            <div class="v-jp"><span>警察署・大使館 <span class="v-kana">(けいさつしょ・たいしかん)</span></span><button class="mini-speak mini-jp" onclick="speakText('けいさつしょ、たいしかん', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>hospital / pharmacy</span><button class="mini-speak" onclick="speakText('hospital, pharmacy', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">醫院／藥局</div>
+            <div class="v-jp"><span>病院・薬局 <span class="v-kana">(びょういん・やっきょく)</span></span><button class="mini-speak mini-jp" onclick="speakText('びょういん、やっきょく', 'ja-JP')">🔊 JP</button></div>
+          </div>
+          <div class="vocab-chip">
+            <div class="v-en"><span>ambulance / emergency</span><button class="mini-speak" onclick="speakText('ambulance, emergency', 'en-US')">🔊 EN</button></div>
+            <div class="v-zh">救護車／緊急事件</div>
+            <div class="v-jp"><span>救急車・緊急 <span class="v-kana">(きゅうきゅうしゃ・きんきゅう)</span></span><button class="mini-speak mini-jp" onclick="speakText('きゅうきゅうしゃ、きんきゅう', 'ja-JP')">🔊 JP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">呼救與報警叫救護車</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">Help! Call the police! / Please call an ambulance! I need a doctor.</span><button class="speak-btn speak-en" onclick="speakText('Help! Call the police! Please call an ambulance! I need a doctor.', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">救命！快報警！／請幫我叫救護車！我需要看醫生。</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>助<rt>たす</rt></ruby>けて！<ruby>警察<rt>けいさつ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んでください！／<ruby>救急車<rt>きゅうきゅうしゃ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んでください！<ruby>医者<rt>いしゃ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。</span><button class="speak-btn speak-jp" onclick="speakText('たすけて！ けいさつを よんでください！ きゅうきゅうしゃを よんでください！ いしゃが ひつようです。', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">遺失護照或隨身物品</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">I lost my passport / wallet. Where is the nearest police station?</span><button class="speak-btn speak-en" onclick="speakText('I lost my passport and wallet. Where is the nearest police station?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我的護照／錢包不見了。請問最近的警察局在哪裡？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text">パスポート／<ruby>財布<rt>さいふ</rt></ruby>をなくしました。<ruby>一番近<rt>いちばんちか</rt></ruby>い<ruby>警察署<rt>けいさつしょ</rt></ruby>はどこですか？</span><button class="speak-btn speak-jp" onclick="speakText('パスポート、さいふを なくしました。 いちばん ちかい けいさつしょは どこですか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+
+      <div class="sentence-card">
+        <div class="card-meta"><span class="role-badge">身體不適與尋求藥局</span></div>
+        <div class="lang-row"><span class="lang-tag tag-en">EN</span><span class="en-text">I don't feel well. I have a fever / stomachache. Is there a pharmacy nearby?</span><button class="speak-btn speak-en" onclick="speakText('I do not feel well. I have a fever and a stomachache. Is there a pharmacy nearby?', 'en-US')">🔊 英語</button></div>
+        <div class="lang-row"><span class="lang-tag tag-zh">中文</span><span class="zh-text">我覺得身體不舒服。我發燒／肚子痛。請問附近有藥局嗎？</span></div>
+        <div class="lang-row"><span class="lang-tag tag-jp">JP</span><span class="jp-text"><ruby>具合<rt>ぐあい</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いです。<ruby>熱<rt>ねつ</rt></ruby>があります／お<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。<ruby>近<rt>ちか</rt></ruby>くに<ruby>薬局<rt>やっきょく</rt></ruby>はありますか？</span><button class="speak-btn speak-jp" onclick="speakText('ぐあいが わるいです。 ねつが あります、おなかが いたいです。 ちかくに やっきょくは ありますか？', 'ja-JP')">🔊 日語</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日語音已就緒（無重疊發音）";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = 0.90;
+    utter.volume = 1.0;
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+    }
+
+    currentUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".sentence-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
