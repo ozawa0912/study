@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小王子（池澤夏樹譯）全章節英日雙語文學教材 | The Little Prince / 星の王子さま</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --accent: #b45309;
+    --primary-soft: #eff6ff;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --vocab-bg: #fefce8;
+    --vocab-border: #fde68a;
+    --vocab-text: #92400e;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  .layout {
+    max-width: 1260px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 5px 10px;
+    margin-bottom: 2px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.8rem;
+    color: var(--primary);
+    line-height: 1.35;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .chapter-section {
+    margin-bottom: 44px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 12px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.28rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .summary-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 0.95rem;
+  }
+
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #92400e;
+    font-weight: 600;
+  }
+  .mini-speak:hover {
+    background: #92400e;
+    color: #fff;
+  }
+
+  .passage-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .passage-note {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+
+  .phrase-text {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 1.02rem;
+    flex: 1;
+  }
+
+  .zh-text {
+    color: #475569;
+    font-size: 0.95rem;
+    flex: 1;
+  }
+
+  .jp-text {
+    color: var(--jp-color);
+    font-size: 1.03rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">⭐ 小王子（池澤夏樹譯）全章節英日雙語文學教材</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋章節、單字或名言..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>全書章節目錄 (獻辭＋I–XXVII＋後記)</h3>
+    <a href="#dedication">獻辭：給レオン・ウェルト</a><a href="#ch1">第 I 章：一號與二號作品</a><a href="#ch2">第 II 章：畫一隻綿羊</a><a href="#ch3">第 III 章：他從哪裡來</a><a href="#ch4">第 IV 章：小行星 B612</a><a href="#ch5">第 V 章：猴麵包樹的威脅</a><a href="#ch6">第 VI 章：四十四次日落</a><a href="#ch7">第 VII 章：花刺的秘密</a><a href="#ch8">第 VIII 章：驕傲的玫瑰</a><a href="#ch9">第 IX 章：告別小星球</a><a href="#ch10">第 X 章：國王的星球</a><a href="#ch11">第 XI 章：愛慕虛榮的人</a><a href="#ch12">第 XII 章：酒鬼的星球</a><a href="#ch13">第 XIII 章：實業家的星球</a><a href="#ch14">第 XIV 章：點燈人的星球</a><a href="#ch15">第 XV 章：地理學家的星球</a><a href="#ch16">第 XVI 章：來到地球</a><a href="#ch17">第 XVII 章：沙漠裡的蛇</a><a href="#ch18">第 XVIII 章：沙漠三瓣花</a><a href="#ch19">第 XIX 章：高山與回音</a><a href="#ch20">第 XX 章：五千朵玫瑰</a><a href="#ch21">第 XXI 章：狐狸與馴養</a><a href="#ch22">第 XXII 章：鐵道扳道工</a><a href="#ch23">第 XXIII 章：止渴藥商人</a><a href="#ch24">第 XXIV 章：沙漠尋井</a><a href="#ch25">第 XXV 章：歌唱的水井</a><a href="#ch26">第 XXVI 章：五億個笑鈴</a><a href="#ch27">第 XXVII 章：六年後的星空</a><a href="#afterword">譯者後記：池澤夏樹</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>The Little Prince / 星の王子さま（池澤夏樹訳）｜全章節英日雙語精讀教材</h1>
+      <div class="hero-meta">依據集英社文庫《星の王子さま》（池澤夏樹譯）全書 27 章＋獻辭與譯者後記編製 · 收錄各章導讀、核心詞彙卡、經典原文英日對照及單次清晰語音朗讀</div>
+    </div>
+
+    
+    <section id="dedication" class="chapter-section">
+      <h2 class="section-title">獻辭：給小時候的萊昂・維爾特 (To Léon Werth)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>作者向孩子們請求原諒，將這本書獻給一位大人——他最好的朋友，也是曾經當過小男孩的萊昂・維爾特。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">dedicate <button class="mini-speak" onclick="speakText('dedicate', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">獻給</div><div class="v-jp">捧げる <span class="v-kana">(ささげる)</span><button class="mini-speak" onclick="speakText('ささげる', 'ja-JP', 'ささげる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">forgive <button class="mini-speak" onclick="speakText('forgive', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">原諒</div><div class="v-jp">許す <span class="v-kana">(ゆるす)</span><button class="mini-speak" onclick="speakText('ゆるす', 'ja-JP', 'ゆるす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">grown-up <button class="mini-speak" onclick="speakText('grown-up', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">大人</div><div class="v-jp">大人 <span class="v-kana">(おとな)</span><button class="mini-speak" onclick="speakText('おとな', 'ja-JP', 'おとな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">comfort / consolation <button class="mini-speak" onclick="speakText('comfort / consolation', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">安慰</div><div class="v-jp">慰め <span class="v-kana">(なぐさめ)</span><button class="mini-speak" onclick="speakText('なぐさめ', 'ja-JP', 'なぐさめ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">remember <button class="mini-speak" onclick="speakText('remember', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">記得</div><div class="v-jp">覚えている <span class="v-kana">(おぼえている)</span><button class="mini-speak" onclick="speakText('おぼえている', 'ja-JP', 'おぼえている')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 獻辭名句（大人都曾經是孩子）</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">All grown-ups were once children — although few of them remember it.</span>
+            <button class="speak-btn speak-en" onclick="speakText('All grown-ups were once children — although few of them remember it.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">所有的大人都曾經是孩子——雖然很少有人記得這一點。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text"><ruby>大人<rt>おとな</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>でも<ruby>元<rt>もと</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>だった（そのことを<ruby>覚<rt>おぼ</rt></ruby>えている<ruby>人<rt>ひと</rt></ruby>は<ruby>少<rt>すく</rt></ruby>ないのだけれど）。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おとなは だれでも もとは こどもだった（そのことを おぼえている ひとは すくないのだけれど）。', 'ja-JP', 'おとなは だれでも もとは こどもだった（そのことを おぼえている ひとは すくないのだけれど）。')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 重新改寫的獻辭</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">And so I correct my dedication: To Léon Werth when he was a little boy.</span>
+            <button class="speak-btn speak-en" onclick="speakText('And so I correct my dedication: To Léon Werth when he was a little boy.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">因此，我把這篇獻辭改寫為：獻給還是小男孩時的萊昂・維爾特。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">だから、ぼくはこの<ruby>献辞<rt>けんじ</rt></ruby>をこう<ruby>書<rt>か</rt></ruby>き<ruby>換<rt>か</rt></ruby>えよう――<ruby>小<rt>ちい</rt></ruby>さな<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>だった<ruby>時<rt>とき</rt></ruby>のレオン・ウェルトに。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('だから、ぼくは この けんじを こう かきかえよう―― ちいさな おとこのこだった ときの レオン・ウェルトに。', 'ja-JP', 'だから、ぼくは この けんじを こう かきかえよう―― ちいさな おとこのこだった ときの レオン・ウェルトに。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch1" class="chapter-section">
+      <h2 class="section-title">第 I 章：吞下大象的蟒蛇與帽子 (Chapter I)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>六歲的「我」畫了蟒蛇吞大象的「一號作品」，大人卻以為是帽子，並勸他放棄畫畫去學地理、歷史、算術與文法。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">boa constrictor <button class="mini-speak" onclick="speakText('boa constrictor', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">蟒蛇</div><div class="v-jp">ボア（大きなヘビ） <span class="v-kana">(ボア)</span><button class="mini-speak" onclick="speakText('ボア', 'ja-JP', 'ボア')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">swallow <button class="mini-speak" onclick="speakText('swallow', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">吞下</div><div class="v-jp">呑み込む <span class="v-kana">(のみこむ)</span><button class="mini-speak" onclick="speakText('のみこむ', 'ja-JP', 'のみこむ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">masterpiece <button class="mini-speak" onclick="speakText('masterpiece', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">傑作</div><div class="v-jp">傑作 <span class="v-kana">(けっさく)</span><button class="mini-speak" onclick="speakText('けっさく', 'ja-JP', 'けっさく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">digest <button class="mini-speak" onclick="speakText('digest', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">消化</div><div class="v-jp">消化する <span class="v-kana">(しょうかする)</span><button class="mini-speak" onclick="speakText('しょうかする', 'ja-JP', 'しょうかする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pilot <button class="mini-speak" onclick="speakText('pilot', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">飛行員</div><div class="v-jp">飛行機のパイロット <span class="v-kana">(ひこうきのパイロット)</span><button class="mini-speak" onclick="speakText('ひこうきのパイロット', 'ja-JP', 'ひこうきのパイロット')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 大人把蟒蛇看成帽子</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">I showed my masterpiece to the grown-ups, and asked them whether the drawing frightened them. But they answered: &#x27;Frighten? Why should any one be frightened by a hat?&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('I showed my masterpiece to the grown-ups, and asked them whether the drawing frightened them. But they answered: \'Frighten? Why should any one be frightened by a hat?\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">我把我的傑作拿給大人看，問他們這幅畫是不是很可怕。但他們回答：「可怕？一頂帽子有什麼好怕的？」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">ぼくはこの<ruby>傑作<rt>けっさく</rt></ruby>を<ruby>大人<rt>おとな</rt></ruby>たちに<ruby>見<rt>み</rt></ruby>せて、この<ruby>絵<rt>え</rt></ruby>、<ruby>恐<rt>こわ</rt></ruby>くない？と<ruby>聞<rt>き</rt></ruby>いた。<ruby>相手<rt>あいて</rt></ruby>は、「どうして<ruby>帽子<rt>ぼうし</rt></ruby>が<ruby>恐<rt>こわ</rt></ruby>いんだい？」と<ruby>言<rt>い</rt></ruby>う。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('ぼくは この けっさくを おとなたちに みせて、この え、こわくない？と きいた。あいては、「どうして ぼうしが こわいんだい？」と いう。', 'ja-JP', 'ぼくは この けっさくを おとなたちに みせて、この え、こわくない？と きいた。あいては、「どうして ぼうしが こわいんだい？」と いう。')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 大人總是需要解釋</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">Grown-ups never understand anything by themselves, and it is tiresome for children to be always and forever explaining things to them.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Grown-ups never understand anything by themselves, and it is tiresome for children to be always and forever explaining things to them.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">大人靠自己永遠什麼也弄不懂，而孩子總是要一再向他們解釋，實在令人厭煩。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text"><ruby>大人<rt>おとな</rt></ruby>というのは<ruby>何<rt>なに</rt></ruby>もわかっていないから、<ruby>子供<rt>こども</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>はいつも<ruby>説明<rt>せつめい</rt></ruby>しなければならなくてうんざりしてしまう。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おとなと いうのは なにも わかって いないから、こどもの ほうは いつも せつめい しなければ ならなくて うんざり してしまう。', 'ja-JP', 'おとなと いうのは なにも わかって いないから、こどもの ほうは いつも せつめい しなければ ならなくて うんざり してしまう。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch2" class="chapter-section">
+      <h2 class="section-title">第 II 章：撒哈拉沙漠的相遇與盒子裡的羊 (Chapter II)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>「我」因飛機引擎故障迫降撒哈拉沙漠，黎明時被一個奇異金髮小男孩喚醒，要求他「畫一隻綿羊」。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">Sahara Desert <button class="mini-speak" onclick="speakText('Sahara Desert', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">撒哈拉沙漠</div><div class="v-jp">サハラ沙漠 <span class="v-kana">(サハラさばく)</span><button class="mini-speak" onclick="speakText('サハラさばく', 'ja-JP', 'サハラさばく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">engine <button class="mini-speak" onclick="speakText('engine', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">引擎</div><div class="v-jp">エンジン <span class="v-kana">(エンジン)</span><button class="mini-speak" onclick="speakText('エンジン', 'ja-JP', 'エンジン')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sheep <button class="mini-speak" onclick="speakText('sheep', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">綿羊</div><div class="v-jp">ヒツジ <span class="v-kana">(ヒツジ)</span><button class="mini-speak" onclick="speakText('ヒツジ', 'ja-JP', 'ヒツジ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ram <button class="mini-speak" onclick="speakText('ram', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">公羊</div><div class="v-jp">雄ヒツジ <span class="v-kana">(おすヒツジ)</span><button class="mini-speak" onclick="speakText('おすヒツジ', 'ja-JP', 'おすヒツジ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">box <button class="mini-speak" onclick="speakText('box', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">箱子</div><div class="v-jp">箱 <span class="v-kana">(はこ)</span><button class="mini-speak" onclick="speakText('はこ', 'ja-JP', 'はこ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 小王子的第一句話</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">Imagine my surprise, at sunrise, when I was awakened by an odd little voice. It said: &#x27;If you please — draw me a sheep!&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('Imagine my surprise, at sunrise, when I was awakened by an odd little voice. It said: \'If you please — draw me a sheep!\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">想像一下，日出時分當我被一個奇特的小聲音叫醒時有多驚訝。那個聲音說：「拜託——幫我畫一隻綿羊！」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">だから、<ruby>夜明<rt>よあ</rt></ruby>けにおかしな<ruby>声<rt>こえ</rt></ruby>がして<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めたとき、ぼくがどんなにびっくりしたか<ruby>想像<rt>そうぞう</rt></ruby>してもらいたい。その<ruby>声<rt>こえ</rt></ruby>は<ruby>言<rt>い</rt></ruby>った――「すみません、ヒツジの<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>いて」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('だから、よあけに おかしな こえが して めが さめたとき、ぼくが どんなに びっくりしたか そうぞう して もらいたい。その こえは いった――「すみません、ヒツジの えを かいて」', 'ja-JP', 'だから、よあけに おかしな こえが して めが さめたとき、ぼくが どんなに びっくりしたか そうぞう して もらいたい。その こえは いった――「すみません、ヒツジの えを かいて」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 盒子裡的綿羊</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;This is only his box. The sheep you asked for is inside.&#x27; ... &#x27;Look! He has gone to sleep...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'This is only his box. The sheep you asked for is inside.\' ... \'Look! He has gone to sleep...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「這只是他的箱子，你要的綿羊就在裡面。」……「啊，你看，他睡著了。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「これはヒツジの<ruby>箱<rt>はこ</rt></ruby>。きみのヒツジはこの<ruby>中<rt>なか</rt></ruby>にいるよ」……「そんなには<ruby>小<rt>ちい</rt></ruby>さくないよ。あ、<ruby>見<rt>み</rt></ruby>て、<ruby>寝<rt>ね</rt></ruby>ちゃった」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「これは ヒツジの はこ。きみの ヒツジは この なかに いるよ」……「そんなには ちいさくないよ。あ、みて、ねちゃった」', 'ja-JP', '「これは ヒツジの はこ。きみの ヒツジは この なかに いるよ」……「そんなには ちいさくないよ。あ、みて、ねちゃった」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch3" class="chapter-section">
+      <h2 class="section-title">第 III 章：小王子的故鄉有多小 (Chapter III)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子總是只顧著發問卻很少回答，透過他零星的話語，「我」逐漸拼湊出他來自另一個非常小的星球。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">planet <button class="mini-speak" onclick="speakText('planet', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">星球／行星</div><div class="v-jp">惑星・星 <span class="v-kana">(わくせい・ほし)</span><button class="mini-speak" onclick="speakText('わくせい・ほし', 'ja-JP', 'わくせい・ほし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">string <button class="mini-speak" onclick="speakText('string', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">繩子</div><div class="v-jp">紐 <span class="v-kana">(ひも)</span><button class="mini-speak" onclick="speakText('ひも', 'ja-JP', 'ひも')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">post / stake <button class="mini-speak" onclick="speakText('post / stake', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">木樁</div><div class="v-jp">杭 <span class="v-kana">(くい)</span><button class="mini-speak" onclick="speakText('くい', 'ja-JP', 'くい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">straight ahead <button class="mini-speak" onclick="speakText('straight ahead', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">筆直往前</div><div class="v-jp">まっすぐ <span class="v-kana">(まっすぐ)</span><button class="mini-speak" onclick="speakText('まっすぐ', 'ja-JP', 'まっすぐ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sadly <button class="mini-speak" onclick="speakText('sadly', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">悲傷地</div><div class="v-jp">悲しげに <span class="v-kana">(かなしげに)</span><button class="mini-speak" onclick="speakText('かなしげに', 'ja-JP', 'かなしげに')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 筆直往前也走不了多遠</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;It doesn&#x27;t matter. Where I live, everything is so small!&#x27; And, with perhaps a hint of sadness, he added: &#x27;Straight ahead of him, nobody can go very far...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'It doesn\'t matter. Where I live, everything is so small!\' And, with perhaps a hint of sadness, he added: \'Straight ahead of him, nobody can go very far...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「沒關係啦，因為我住的地方非常小！」接著他帶點悲傷地補充：「一直往前走，也走不了多遠的……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>別<rt>べつ</rt></ruby>にかまわないよ。ぼくのところはとっても<ruby>小<rt>ちい</rt></ruby>さいんだから」それから、<ruby>少<rt>すこ</rt></ruby>しだけ<ruby>悲<rt>かな</rt></ruby>しげに、<ruby>言<rt>い</rt></ruby>い<ruby>足<rt>た</rt></ruby>した――「まっすぐ<ruby>行<rt>い</rt></ruby>ったって、そんなに<ruby>遠<rt>とお</rt></ruby>くへは<ruby>行<rt>い</rt></ruby>けないんだ」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「べつに かまわないよ。ぼくの ところは とっても ちいさいんだから」それから、すこしだけ かなしげに、いいたした――「まっすぐ いったって、そんなに とおくへは いけないんだ」', 'ja-JP', '「べつに かまわないよ。ぼくの ところは とっても ちいさいんだから」それから、すこしだけ かなしげに、いいたした――「まっすぐ いったって、そんなに とおくへは いけないんだ」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch4" class="chapter-section">
+      <h2 class="section-title">第 IV 章：B612 小行星與大人的數字執著 (Chapter IV)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>作者推測小王子的星球是土耳其天文學家發現的 B612 小行星，並諷刺大人只看數字與外表，卻不關心真正重要的靈魂特質。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">asteroid <button class="mini-speak" onclick="speakText('asteroid', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">小行星</div><div class="v-jp">小惑星 <span class="v-kana">(しょうわくせい)</span><button class="mini-speak" onclick="speakText('しょうわくせい', 'ja-JP', 'しょうわくせい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">astronomer <button class="mini-speak" onclick="speakText('astronomer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">天文學家</div><div class="v-jp">天文学者 <span class="v-kana">(てんもんがくしゃ)</span><button class="mini-speak" onclick="speakText('てんもんがくしゃ', 'ja-JP', 'てんもんがくしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">telescope <button class="mini-speak" onclick="speakText('telescope', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">望遠鏡</div><div class="v-jp">望遠鏡 <span class="v-kana">(ぼうえんきょう)</span><button class="mini-speak" onclick="speakText('ぼうえんきょう', 'ja-JP', 'ぼうえんきょう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">figures / numbers <button class="mini-speak" onclick="speakText('figures / numbers', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">數字</div><div class="v-jp">数字 <span class="v-kana">(すうじ)</span><button class="mini-speak" onclick="speakText('すうじ', 'ja-JP', 'すうじ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tolerant / indulgent <button class="mini-speak" onclick="speakText('tolerant / indulgent', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">寬容的</div><div class="v-jp">寛大な <span class="v-kana">(かんだいな)</span><button class="mini-speak" onclick="speakText('かんだいな', 'ja-JP', 'かんだいな')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 大人喜歡數字</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">Grown-ups love figures. When you tell them that you have made a new friend, they never ask you any questions about essential matters.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Grown-ups love figures. When you tell them that you have made a new friend, they never ask you any questions about essential matters.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">大人喜歡數字。當你告訴他們你交了一位新朋友時，他們從來不會問任何真正重要的事。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text"><ruby>大人<rt>おとな</rt></ruby>は<ruby>数字<rt>すうじ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きだ。<ruby>新<rt>あたら</rt></ruby>しい<ruby>友<rt>とも</rt></ruby>だちができたよと<ruby>言<rt>い</rt></ruby>っても、<ruby>大人<rt>おとな</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>なことは<ruby>何<rt>なに</rt></ruby>も<ruby>聞<rt>き</rt></ruby>かない。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おとなは すうじが すきだ。あたらしい ともだちが できたよと いっても、おとなは だいじな ことは なにも きかない。', 'ja-JP', 'おとなは すうじが すきだ。あたらしい ともだちが できたよと いっても、おとなは だいじな ことは なにも きかない。')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 十萬法郎的房子</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">If you were to say to the grown-ups: &#x27;I saw a beautiful house made of rosy brick, with geraniums in the windows and doves on the roof,&#x27; they would not be able to get any idea of that house at all. You would have to say to them: &#x27;I saw a house that cost $20,000.&#x27; Then they would exclaim: &#x27;Oh, what a pretty house that is!&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('If you were to say to the grown-ups: \'I saw a beautiful house made of rosy brick, with geraniums in the windows and doves on the roof,\' they would not be able to get any idea of that house at all. You would have to say to them: \'I saw a house that cost $20,000.\' Then they would exclaim: \'Oh, what a pretty house that is!\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">如果你對大人說：「我看到一棟玫瑰色磚塊砌成的漂亮房子，窗台上有天竺葵，屋頂上有鴿子」，他們完全無法想像。你必須說：「我看到一棟價值十萬法郎的房子」，他們才會驚嘆：「那真是棟了不起的房子！」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">だから「バラ<ruby>色<rt>いろ</rt></ruby>の<ruby>煉瓦<rt>れんが</rt></ruby>でできていて、<ruby>窓<rt>まど</rt></ruby>にジェラニウムの<ruby>花<rt>はな</rt></ruby>があって、<ruby>屋根<rt>やね</rt></ruby>にハトがいるきれいな<ruby>家<rt>いえ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たよ」と<ruby>言<rt>い</rt></ruby>っても、<ruby>大人<rt>おとな</rt></ruby>にはそれがどんな<ruby>家<rt>いえ</rt></ruby>か<ruby>想像<rt>そうぞう</rt></ruby>できない。「10<ruby>万<rt>まん</rt></ruby>フランの<ruby>家<rt>いえ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たよ」と<ruby>言<rt>い</rt></ruby>うとようやく、「そりゃすごい<ruby>家<rt>いえ</rt></ruby>だね」と<ruby>感心<rt>かんしん</rt></ruby>するのだ。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('だから「バラいろの れんがで できていて、まどに ジェラニウムの はなが あって、やねに ハトが いる きれいな いえを みたよ」と いっても、おとなには それが どんな いえか そうぞう できない。「じゅうまんフランの いえを みたよ」と いうと ようやく、「そりゃ すごい いえだね」と かんしん するのだ。', 'ja-JP', 'だから「バラいろの れんがで できていて、まどに ジェラニウムの はなが あって、やねに ハトが いる きれいな いえを みたよ」と いっても、おとなには それが どんな いえか そうぞう できない。「じゅうまんフランの いえを みたよ」と いうと ようやく、「そりゃ すごい いえだね」と かんしん するのだ。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch5" class="chapter-section">
+      <h2 class="section-title">第 V 章：猴麵包樹與每天的紀律 (Chapter V)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子希望綿羊吃掉剛發芽的猴麵包樹，因為若不趁小拔除，猴麵包樹的根會撐破整顆小星球。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">baobab <button class="mini-speak" onclick="speakText('baobab', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">猴麵包樹</div><div class="v-jp">バオバブの木 <span class="v-kana">(バオバブのき)</span><button class="mini-speak" onclick="speakText('バオバブのき', 'ja-JP', 'バオバブのき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">seed <button class="mini-speak" onclick="speakText('seed', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">種子</div><div class="v-jp">種 <span class="v-kana">(たね)</span><button class="mini-speak" onclick="speakText('たね', 'ja-JP', 'たね')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">discipline / routine <button class="mini-speak" onclick="speakText('discipline / routine', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">紀律／日常功課</div><div class="v-jp">日課 <span class="v-kana">(にっか)</span><button class="mini-speak" onclick="speakText('にっか', 'ja-JP', 'にっか')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">put off / procrastinate <button class="mini-speak" onclick="speakText('put off / procrastinate', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">拖延</div><div class="v-jp">先延ばし <span class="v-kana">(さきのばし)</span><button class="mini-speak" onclick="speakText('さきのばし', 'ja-JP', 'さきのばし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">catastrophe <button class="mini-speak" onclick="speakText('catastrophe', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">毀滅／災難</div><div class="v-jp">破滅 <span class="v-kana">(はめつ)</span><button class="mini-speak" onclick="speakText('はめつ', 'ja-JP', 'はめつ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 星球梳洗的日常功課</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;It is a question of discipline,&#x27; the little prince said to me later on. &#x27;When you&#x27;ve finished your own toilet in the morning, then it is time to attend to the toilet of your planet, just so, with the greatest care.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'It is a question of discipline,\' the little prince said to me later on. \'When you\'ve finished your own toilet in the morning, then it is time to attend to the toilet of your planet, just so, with the greatest care.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「這是一個紀律的問題，」小王子後來對我說，「早上你自己洗臉穿衣打扮好之後，就要立刻細心地替你的星球梳洗整理。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>日課<rt>にっか</rt></ruby>にすればいいんだ」と<ruby>王子<rt>おうじ</rt></ruby>さまは<ruby>後<rt>あと</rt></ruby>になってぼくに<ruby>言<rt>い</rt></ruby>った。「<ruby>朝<rt>あさ</rt></ruby>、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>って<ruby>着替<rt>きが</rt></ruby>えを<ruby>済<rt>す</rt></ruby>ませたら、すぐに、<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>惑星<rt>わくせい</rt></ruby>ぜんたいの<ruby>手入<rt>てい</rt></ruby>れをする。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「にっかに すれば いいんだ」と おうじさまは あとに なって ぼくに いった。「あさ、じぶんの かおを あらって きがえを すませたら、すぐに、ていねいに わくせい ぜんたいの ていれを する。」', 'ja-JP', '「にっかに すれば いいんだ」と おうじさまは あとに なって ぼくに いった。「あさ、じぶんの かおを あらって きがえを すませたら、すぐに、ていねいに わくせい ぜんたいの ていれを する。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 當心猴麵包樹！</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">I say: &#x27;Children! Watch out for the baobabs!&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('I say: \'Children! Watch out for the baobabs!\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">我要大聲說：「孩子們！當心猴麵包樹！」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>子供<rt>こども</rt></ruby>たちよ！バオバブにご<ruby>用心<rt>ようじん</rt></ruby>！」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「こどもたちよ！ バオバブに ごようじん！」', 'ja-JP', '「こどもたちよ！ バオバブに ごようじん！」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch6" class="chapter-section">
+      <h2 class="section-title">第 VI 章：悲傷時的日落 (Chapter VI)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子的星球小到只要把椅子挪動幾步就能看到日落；他曾一天看了四十四次日落，因為越悲傷的時候越想看日落。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">sunset <button class="mini-speak" onclick="speakText('sunset', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">日落／夕陽</div><div class="v-jp">夕日・日が沈むこと <span class="v-kana">(ゆうひ・ひがしずむこと)</span><button class="mini-speak" onclick="speakText('ゆうひ・ひがしずむこと', 'ja-JP', 'ゆうひ・ひがしずむこと')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">chair <button class="mini-speak" onclick="speakText('chair', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">椅子</div><div class="v-jp">椅子 <span class="v-kana">(いす)</span><button class="mini-speak" onclick="speakText('いす', 'ja-JP', 'いす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">consolation <button class="mini-speak" onclick="speakText('consolation', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">慰藉</div><div class="v-jp">心の慰め <span class="v-kana">(こころのなぐさめ)</span><button class="mini-speak" onclick="speakText('こころのなぐさめ', 'ja-JP', 'こころのなぐさめ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sad / lonely <button class="mini-speak" onclick="speakText('sad / lonely', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">悲傷／寂寞</div><div class="v-jp">淋しい・悲しい <span class="v-kana">(さびしい・かなしい)</span><button class="mini-speak" onclick="speakText('さびしい・かなしい', 'ja-JP', 'さびしい・かなしい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 一天看四十四次日落</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;One day,&#x27; you said to me, &#x27;I saw the sunset forty-four times!&#x27; And a little later you added: &#x27;You know — one loves the sunset, when one is so sad...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'One day,\' you said to me, \'I saw the sunset forty-four times!\' And a little later you added: \'You know — one loves the sunset, when one is so sad...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「有一天，」你對我說，「我看了四十四次日落！」過了一會兒你又補充：「你知道的……人越悲傷的時候，就越喜歡看日落……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「1<ruby>度<rt>ど</rt></ruby>なんかね、ぼくは44<ruby>回<rt>かい</rt></ruby>、<ruby>日<rt>ひ</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>むのを<ruby>見<rt>み</rt></ruby>たよ！」そう<ruby>言<rt>い</rt></ruby>ってからきみは<ruby>付<rt>つ</rt></ruby>け<ruby>加<rt>くわ</rt></ruby>えた――「ほら、<ruby>淋<rt>さび</rt></ruby>しいときほど<ruby>夕日<rt>ゆうひ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たいって<ruby>思<rt>おも</rt></ruby>うものだから」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「いちど なんかね、ぼくは よんじゅうよんかい、ひが しずむのを みたよ！」 そう いってから きみは つけくわえた――「ほら、さびしい ときほど ゆうひを みたいって おもう ものだから」', 'ja-JP', '「いちど なんかね、ぼくは よんじゅうよんかい、ひが しずむのを みたよ！」 そう いってから きみは つけくわえた――「ほら、さびしい ときほど ゆうひを みたいって おもう ものだから」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch7" class="chapter-section">
+      <h2 class="section-title">第 VII 章：綿羊、花刺與「正經事」 (Chapter VII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子擔心綿羊會吃掉他星球上獨一無二的花，並生氣地指責只顧著修螺栓、忽略花朵與星星重要性的「我」簡直像大人。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">thorn <button class="mini-speak" onclick="speakText('thorn', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">刺</div><div class="v-jp">トゲ <span class="v-kana">(トゲ)</span><button class="mini-speak" onclick="speakText('トゲ', 'ja-JP', 'トゲ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bolt <button class="mini-speak" onclick="speakText('bolt', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">螺栓</div><div class="v-jp">ボルト <span class="v-kana">(ボルト)</span><button class="mini-speak" onclick="speakText('ボルト', 'ja-JP', 'ボルト')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">mushroom <button class="mini-speak" onclick="speakText('mushroom', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">蘑菇</div><div class="v-jp">キノコ <span class="v-kana">(キノコ)</span><button class="mini-speak" onclick="speakText('キノコ', 'ja-JP', 'キノコ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">unique <button class="mini-speak" onclick="speakText('unique', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">獨一無二的</div><div class="v-jp">世界でたった一輪の <span class="v-kana">(せかいでたったいちりんの)</span><button class="mini-speak" onclick="speakText('せかいでたったいちりんの', 'ja-JP', 'せかいでたったいちりんの')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">muzzle <button class="mini-speak" onclick="speakText('muzzle', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">嘴套／口輪</div><div class="v-jp">口輪 <span class="v-kana">(くちわ)</span><button class="mini-speak" onclick="speakText('くちわ', 'ja-JP', 'くちわ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 愛上某顆星星上的一朵花</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;If some one loves a flower, of which just one single blossom grows in all the millions and millions of stars, it is enough to make him happy just to look at the stars. He can say to himself, &quot;Somewhere, my flower is there...&quot;&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'If some one loves a flower, of which just one single blossom grows in all the millions and millions of stars, it is enough to make him happy just to look at the stars. He can say to himself, "Somewhere, my flower is there..."\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「如果有人愛上一朵花，在億萬顆星星中只有那一顆星上長著這朵花，那麼他只要望著星空就會感到幸福。他可以對自己說：『我的花就在那裡的某處……』」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「もしも<ruby>誰<rt>だれ</rt></ruby>かが、<ruby>何百万<rt>なんびゃくまん</rt></ruby>もの<ruby>星<rt>ほし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>のたった1つの<ruby>星<rt>ほし</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>く<ruby>花<rt>はな</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>していたら、その<ruby>人<rt>ひと</rt></ruby>は<ruby>星空<rt>ほしぞら</rt></ruby>を<ruby>見<rt>み</rt></ruby>るだけで<ruby>幸<rt>しあわ</rt></ruby>せになれる。<ruby>自分<rt>じぶん</rt></ruby>に<ruby>向<rt>む</rt></ruby>かってこう<ruby>言<rt>い</rt></ruby>える――『ぼくの<ruby>花<rt>はな</rt></ruby>がどこかにある…』。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「もしも だれかが、なんびゃくまんもの ほしの なかの たった ひとつの ほしに さく はなを あいして いたら、その ひとは ほしぞらを みるだけで しあわせに なれる。じぶんに むかって こう いえる――『ぼくの はなが どこかに ある…』。」', 'ja-JP', '「もしも だれかが、なんびゃくまんもの ほしの なかの たった ひとつの ほしに さく はなを あいして いたら、その ひとは ほしぞらを みるだけで しあわせに なれる。じぶんに むかって こう いえる――『ぼくの はなが どこかに ある…』。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch8" class="chapter-section">
+      <h2 class="section-title">第 VIII 章：愛美又愛虛榮的玫瑰花 (Chapter VIII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>回憶起星球上那朵與太陽同時誕生、愛美又愛撒謊的玫瑰花；小王子後悔當初沒看穿她小花招背後的溫柔。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">petal <button class="mini-speak" onclick="speakText('petal', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">花瓣</div><div class="v-jp">花びら <span class="v-kana">(はなびら)</span><button class="mini-speak" onclick="speakText('はなびら', 'ja-JP', 'はなびら')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bud <button class="mini-speak" onclick="speakText('bud', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">花蕾／花苞</div><div class="v-jp">つぼみ <span class="v-kana">(つぼみ)</span><button class="mini-speak" onclick="speakText('つぼみ', 'ja-JP', 'つぼみ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">vain / coquettish <button class="mini-speak" onclick="speakText('vain / coquettish', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">愛慕虛榮的／愛漂亮的</div><div class="v-jp">おしゃれな・虚栄心の強い <span class="v-kana">(おしゃれな)</span><button class="mini-speak" onclick="speakText('おしゃれな', 'ja-JP', 'おしゃれな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">screen <button class="mini-speak" onclick="speakText('screen', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">屏風／擋風板</div><div class="v-jp">ついたて <span class="v-kana">(ついたて)</span><button class="mini-speak" onclick="speakText('ついたて', 'ja-JP', 'ついたて')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">glass globe <button class="mini-speak" onclick="speakText('glass globe', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">玻璃罩</div><div class="v-jp">ガラスの鉢 <span class="v-kana">(ガラスのはち)</span><button class="mini-speak" onclick="speakText('ガラスのはち', 'ja-JP', 'ガラスのはち')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 不該聽花說什麼，而該看她的行動</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;I ought never to have listened to her,&#x27; he confided to me one day. &#x27;One never ought to listen to the flowers. One should simply look at them and breathe their fragrance. Mine perfumed all my planet. But I did not know how to take pleasure in all her grace.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'I ought never to have listened to her,\' he confided to me one day. \'One never ought to listen to the flowers. One should simply look at them and breathe their fragrance. Mine perfumed all my planet. But I did not know how to take pleasure in all her grace.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「我當初真不該聽她的話，」有一天小王子向我傾訴，「永遠不該去聽花說什麼，只要靜靜看著她、聞她的芬芳就夠了。我的花讓整顆星球都充滿香氣，可我當時卻不懂得享受。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>言<rt>い</rt></ruby>うことを<ruby>聞<rt>き</rt></ruby>いてやらない<ruby>方<rt>ほう</rt></ruby>がよかったんだ」とある<ruby>日<rt>ひ</rt></ruby>、<ruby>王子<rt>おうじ</rt></ruby>さまはぼくに<ruby>打<rt>う</rt></ruby>ち<ruby>明<rt>あ</rt></ruby>けた。「<ruby>花<rt>はな</rt></ruby>の<ruby>言<rt>い</rt></ruby>うことは<ruby>聞<rt>き</rt></ruby>いてはいけないんだよ。ただ<ruby>眺<rt>なが</rt></ruby>めて、<ruby>香<rt>かお</rt></ruby>りを<ruby>楽<rt>たの</rt></ruby>しんでいればいいんだ。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「いう ことを きいて やらない ほうが よかったんだ」と ある ひ、おうじさまは ぼくに うちあけた。「はなの いう ことは きいては いけないんだよ。ただ ながめて、かおりを たのしんで いれば いいんだ。」', 'ja-JP', '「いう ことを きいて やらない ほうが よかったんだ」と ある ひ、おうじさまは ぼくに うちあけた。「はなの いう ことは きいては いけないんだよ。ただ ながめて、かおりを たのしんで いれば いいんだ。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch9" class="chapter-section">
+      <h2 class="section-title">第 IX 章：打掃火山與含淚告別 (Chapter IX)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子趁著候鳥遷徙離開星球。臨行前他仔細清通三座火山並拔除猴麵包樹芽，花兒則收起驕傲向他道愛與祝福。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">migration of wild birds <button class="mini-speak" onclick="speakText('migration of wild birds', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">野鳥遷徙</div><div class="v-jp">野生の鳥の渡り <span class="v-kana">(やせいのとりのわたり)</span><button class="mini-speak" onclick="speakText('やせいのとりのわたり', 'ja-JP', 'やせいのとりのわたり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">volcano <button class="mini-speak" onclick="speakText('volcano', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">火山</div><div class="v-jp">火山 <span class="v-kana">(かざん)</span><button class="mini-speak" onclick="speakText('かざん', 'ja-JP', 'かざん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">soot <button class="mini-speak" onclick="speakText('soot', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">煤灰</div><div class="v-jp">煤 <span class="v-kana">(すす)</span><button class="mini-speak" onclick="speakText('すす', 'ja-JP', 'すす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">caterpillar <button class="mini-speak" onclick="speakText('caterpillar', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">毛毛蟲</div><div class="v-jp">毛虫 <span class="v-kana">(けむし)</span><button class="mini-speak" onclick="speakText('けむし', 'ja-JP', 'けむし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pride <button class="mini-speak" onclick="speakText('pride', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">自尊心</div><div class="v-jp">自尊心 <span class="v-kana">(じそんしん)</span><button class="mini-speak" onclick="speakText('じそんしん', 'ja-JP', 'じそんしん')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 想認識蝴蝶，就得忍受兩三隻毛毛蟲</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Well, I must endure the presence of two or three caterpillars if I wish to become acquainted with the butterflies.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Well, I must endure the presence of two or three caterpillars if I wish to become acquainted with the butterflies.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「如果我想和蝴蝶做朋友，我就得忍受兩三隻毛毛蟲。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「チョウチョと<ruby>友<rt>とも</rt></ruby>だちになるんだったら、<ruby>毛虫<rt>けむし</rt></ruby>の2、3<ruby>匹<rt>びき</rt></ruby>はがまんしなければいけないでしょ。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「チョウチョと ともだちに なるんだったら、けむしの に、さんびきは がまん しなければ いけないでしょ。」', 'ja-JP', '「チョウチョと ともだちに なるんだったら、けむしの に、さんびきは がまん しなければ いけないでしょ。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch10" class="chapter-section">
+      <h2 class="section-title">第 X 章：第一顆星——只有臣民概念的國王 (Chapter X)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子造訪小行星 325，遇見身穿白鼬皮披風的國王。國王自稱統治全宇宙，卻懂得「只下達合乎理性的命令」。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">subject <button class="mini-speak" onclick="speakText('subject', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">臣民</div><div class="v-jp">臣民・臣下 <span class="v-kana">(しんみん・しんか)</span><button class="mini-speak" onclick="speakText('しんみん・しんか', 'ja-JP', 'しんみん・しんか')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">authority <button class="mini-speak" onclick="speakText('authority', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">權威</div><div class="v-jp">権威 <span class="v-kana">(けんい)</span><button class="mini-speak" onclick="speakText('けんい', 'ja-JP', 'けんい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reason <button class="mini-speak" onclick="speakText('reason', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">理性</div><div class="v-jp">理性 <span class="v-kana">(りせい)</span><button class="mini-speak" onclick="speakText('りせい', 'ja-JP', 'りせい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Minister of Justice <button class="mini-speak" onclick="speakText('Minister of Justice', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">法務大臣</div><div class="v-jp">法務大臣 <span class="v-kana">(ほうむだいじん)</span><button class="mini-speak" onclick="speakText('ほうむだいじん', 'ja-JP', 'ほうむだいじん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">judge <button class="mini-speak" onclick="speakText('judge', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">審判</div><div class="v-jp">裁く <span class="v-kana">(さばく)</span><button class="mini-speak" onclick="speakText('さばく', 'ja-JP', 'さばく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 審判自己比審判別人更難</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Then you shall judge yourself,&#x27; the king answered. &#x27;That is the most difficult thing of all. It is much more difficult to judge oneself than to judge others.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Then you shall judge yourself,\' the king answered. \'That is the most difficult thing of all. It is much more difficult to judge oneself than to judge others.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「那麼你就審判你自己吧，」國王回答，「這是最困難的事。審判自己比審判別人難得多。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「ではおまえはおまえ<ruby>自身<rt>じしん</rt></ruby>を<ruby>裁<rt>さば</rt></ruby>けばよい」と<ruby>王様<rt>おうさま</rt></ruby>は<ruby>答<rt>こた</rt></ruby>えた。「<ruby>最<rt>もっと</rt></ruby>もむずかしいことだ。<ruby>自分<rt>じぶん</rt></ruby>を<ruby>裁<rt>さば</rt></ruby>くのは<ruby>他人<rt>たにん</rt></ruby>を<ruby>裁<rt>さば</rt></ruby>くよりむずかしい。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「では おまえは おまえ じしんを さばけば よい」と おうさまは こたえた。「もっとも むずかしい ことだ。じぶんを さばくのは たにんを さばくより むずかしい。」', 'ja-JP', '「では おまえは おまえ じしんを さばけば よい」と おうさまは こたえた。「もっとも むずかしい ことだ。じぶんを さばくのは たにんを さばくより むずかしい。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch11" class="chapter-section">
+      <h2 class="section-title">第 XI 章：第二顆星——只聽得見讚美的愛虛榮者 (Chapter XI)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>第二顆星上住著愛慕虛榮的人，他把所有人都當成自己的崇拜者，只要有人拍手他就脫帽致意。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">conceited man <button class="mini-speak" onclick="speakText('conceited man', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">愛慕虛榮的人</div><div class="v-jp">うぬぼれ男 <span class="v-kana">(うぬぼれおとこ)</span><button class="mini-speak" onclick="speakText('うぬぼれおとこ', 'ja-JP', 'うぬぼれおとこ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">admirer <button class="mini-speak" onclick="speakText('admirer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">崇拜者</div><div class="v-jp">崇拝者 <span class="v-kana">(すうはいしゃ)</span><button class="mini-speak" onclick="speakText('すうはいしゃ', 'ja-JP', 'すうはいしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">clap <button class="mini-speak" onclick="speakText('clap', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">拍手</div><div class="v-jp">拍手する <span class="v-kana">(はくしゅする)</span><button class="mini-speak" onclick="speakText('はくしゅする', 'ja-JP', 'はくしゅする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">salute / bow <button class="mini-speak" onclick="speakText('salute / bow', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">行禮／鞠躬</div><div class="v-jp">お辞儀する <span class="v-kana">(おじぎする)</span><button class="mini-speak" onclick="speakText('おじぎする', 'ja-JP', 'おじぎする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">praise <button class="mini-speak" onclick="speakText('praise', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">讚美</div><div class="v-jp">賛辞 <span class="v-kana">(さんじ)</span><button class="mini-speak" onclick="speakText('さんじ', 'ja-JP', 'さんじ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 愛慕虛榮的人只聽得見讚美</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">Conceited people never hear anything but praise.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Conceited people never hear anything but praise.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">愛慕虛榮的人只聽得見讚美。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">うぬぼれた<ruby>者<rt>もの</rt></ruby>の<ruby>耳<rt>みみ</rt></ruby>には<ruby>賛辞<rt>さんじ</rt></ruby>しか<ruby>聞<rt>き</rt></ruby>こえない。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('うぬぼれた ものの みみには さんじしか きこえない。', 'ja-JP', 'うぬぼれた ものの みみには さんじしか きこえない。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch12" class="chapter-section">
+      <h2 class="section-title">第 XII 章：第三顆星——為了忘記羞愧而喝酒的酒鬼 (Chapter XII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>第三顆星上住著酒鬼，他喝酒是為了忘記羞愧，而讓他感到羞愧的正是「喝酒這件事」。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">tippler / drunkard <button class="mini-speak" onclick="speakText('tippler / drunkard', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">酒鬼</div><div class="v-jp">酒飲み <span class="v-kana">(さけのみ)</span><button class="mini-speak" onclick="speakText('さけのみ', 'ja-JP', 'さけのみ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">melancholy <button class="mini-speak" onclick="speakText('melancholy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">憂鬱</div><div class="v-jp">憂鬱 <span class="v-kana">(ゆううつ)</span><button class="mini-speak" onclick="speakText('ゆううつ', 'ja-JP', 'ゆううつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ashamed <button class="mini-speak" onclick="speakText('ashamed', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">羞愧的</div><div class="v-jp">恥ずかしい <span class="v-kana">(はずかしい)</span><button class="mini-speak" onclick="speakText('はずかしい', 'ja-JP', 'はずかしい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">silence <button class="mini-speak" onclick="speakText('silence', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">沉默</div><div class="v-jp">沈黙 <span class="v-kana">(ちんもく)</span><button class="mini-speak" onclick="speakText('ちんもく', 'ja-JP', 'ちんもく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 酒鬼的惡性循環對話</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Why are you drinking?&#x27; demanded the little prince. &#x27;So that I may forget,&#x27; replied the tippler. &#x27;Forget what?&#x27; ... &#x27;Forget that I am ashamed,&#x27; the tippler confessed, hanging his head. &#x27;Ashamed of what?&#x27; ... &#x27;Ashamed of drinking!&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Why are you drinking?\' demanded the little prince. \'So that I may forget,\' replied the tippler. \'Forget what?\' ... \'Forget that I am ashamed,\' the tippler confessed, hanging his head. \'Ashamed of what?\' ... \'Ashamed of drinking!\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「你為什麼喝酒？」小王子問。「為了忘記。」酒鬼回答。「忘記什麼？」……「忘記我的羞愧。」酒鬼低著頭坦白。「羞愧什麼？」……「羞愧我喝酒！」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「なぜ<ruby>飲<rt>の</rt></ruby>むの？」と<ruby>王子<rt>おうじ</rt></ruby>さまは<ruby>聞<rt>き</rt></ruby>いた。「<ruby>忘<rt>わす</rt></ruby>れるため」と<ruby>酒飲<rt>さけの</rt></ruby>みは<ruby>答<rt>こた</rt></ruby>える。「<ruby>何<rt>なに</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れるため？」……「<ruby>恥<rt>は</rt></ruby>ずかしいことを<ruby>忘<rt>わす</rt></ruby>れるんだ」……「<ruby>何<rt>なに</rt></ruby>が<ruby>恥<rt>は</rt></ruby>ずかしいの？」……「<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことが！」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「なぜ のむの？」と おうじさまは きいた。「わすれる ため」と さけのみは こたえる。「なにを わすれる ため？」……「はずかしい ことを わすれるんだ」……「なにが はずかしいの？」……「さけを のむ ことが！」', 'ja-JP', '「なぜ のむの？」と おうじさまは きいた。「わすれる ため」と さけのみは こたえる。「なにを わすれる ため？」……「はずかしい ことを わすれるんだ」……「なにが はずかしいの？」……「さけを のむ ことが！」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch13" class="chapter-section">
+      <h2 class="section-title">第 XIII 章：第四顆星——忙著計算星星數量的實業家 (Chapter XIII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>實業家不停計算著五億多顆星星並宣稱「擁有」它們，小王子指出他對星星毫無用處，不像自己每天替花澆水、替火山清煤灰。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">businessman <button class="mini-speak" onclick="speakText('businessman', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">實業家／商人</div><div class="v-jp">ビジネスマン <span class="v-kana">(ビジネスマン)</span><button class="mini-speak" onclick="speakText('ビジネスマン', 'ja-JP', 'ビジネスマン')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">own / possess <button class="mini-speak" onclick="speakText('own / possess', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">擁有</div><div class="v-jp">所有する <span class="v-kana">(しょゆうする)</span><button class="mini-speak" onclick="speakText('しょゆうする', 'ja-JP', 'しょゆうする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">administer / manage <button class="mini-speak" onclick="speakText('administer / manage', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">管理／運用</div><div class="v-jp">運用する <span class="v-kana">(うんようする)</span><button class="mini-speak" onclick="speakText('うんようする', 'ja-JP', 'うんようする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">useful <button class="mini-speak" onclick="speakText('useful', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">有用的／幫得上忙的</div><div class="v-jp">役に立つ <span class="v-kana">(やくにたつ)</span><button class="mini-speak" onclick="speakText('やくにたつ', 'ja-JP', 'やくにたつ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 對花與火山有用處</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;I myself own a flower, which I water every day. I own three volcanoes, which I clean out every week... It is of some use to my volcanoes, and it is of some use to my flower, that I own them. But you are of no use to the stars...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'I myself own a flower, which I water every day. I own three volcanoes, which I clean out every week... It is of some use to my volcanoes, and it is of some use to my flower, that I own them. But you are of no use to the stars...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「我自己擁有一朵花，我每天替她澆水。我擁有三座火山，我每週替它們清煤灰……我擁有它們，對我的火山和我的花都有用處。但你對星星卻毫無用處……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「ぼくは<ruby>花<rt>はな</rt></ruby>を<ruby>一輪<rt>いちりん</rt></ruby><ruby>持<rt>も</rt></ruby>っていて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>水<rt>みず</rt></ruby>をやります。……こうして、ぼくは<ruby>花<rt>はな</rt></ruby>や<ruby>火山<rt>かざん</rt></ruby>の<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>っている。でもあなたがしているのが<ruby>星<rt>ほし</rt></ruby>の<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>っているとは……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「ぼくは はなを いちりん もっていて、まいにち みずを やります。……こうして、ぼくは はなや かざんの やくに たっている。でも あなたが して いるのが ほしの やくに たって いるとは……」', 'ja-JP', '「ぼくは はなを いちりん もっていて、まいにち みずを やります。……こうして、ぼくは はなや かざんの やくに たっている。でも あなたが して いるのが ほしの やくに たって いるとは……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch14" class="chapter-section">
+      <h2 class="section-title">第 XIV 章：第五顆星——忠於職守的點燈人 (Chapter XIV)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>最小的星球每分鐘自轉一圈，點燈人每分鐘都得點燈又熄燈。小王子覺得只有他不荒唐，因為他關心的是自己以外的事物。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">lamplighter <button class="mini-speak" onclick="speakText('lamplighter', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">點燈人</div><div class="v-jp">点灯夫 <span class="v-kana">(てんとうふ)</span><button class="mini-speak" onclick="speakText('てんとうふ', 'ja-JP', 'てんとうふ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">street lamp <button class="mini-speak" onclick="speakText('street lamp', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">街燈</div><div class="v-jp">街灯 <span class="v-kana">(がいとう)</span><button class="mini-speak" onclick="speakText('がいとう', 'ja-JP', 'がいとう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">orders / rule <button class="mini-speak" onclick="speakText('orders / rule', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">命令／規定</div><div class="v-jp">規則 <span class="v-kana">(きそく)</span><button class="mini-speak" onclick="speakText('きそく', 'ja-JP', 'きそく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">faithful <button class="mini-speak" onclick="speakText('faithful', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">忠實的</div><div class="v-jp">忠実な <span class="v-kana">(ちゅうじつな)</span><button class="mini-speak" onclick="speakText('ちゅうじつな', 'ja-JP', 'ちゅうじつな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ridiculous <button class="mini-speak" onclick="speakText('ridiculous', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">荒唐滑稽的</div><div class="v-jp">滑稽な <span class="v-kana">(こっけいな)</span><button class="mini-speak" onclick="speakText('こっけいな', 'ja-JP', 'こっけいな')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 唯一不顯得荒唐的大人</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Nevertheless he is the only one of them all who does not seem to me ridiculous. Perhaps that is because he is thinking of something else besides himself.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Nevertheless he is the only one of them all who does not seem to me ridiculous. Perhaps that is because he is thinking of something else besides himself.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「即便如此，在所有大人當中，只有他不讓我覺得荒唐。也許是因為他關心的不只是他自己。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「それでも、ぼくにはあの<ruby>人<rt>ひと</rt></ruby>だけが<ruby>滑稽<rt>こっけい</rt></ruby>でないみたいに<ruby>思<rt>おも</rt></ruby>える。たぶんそれはあの<ruby>人<rt>ひと</rt></ruby>だけが<ruby>自分以外<rt>じぶんいがい</rt></ruby>のものの<ruby>世話<rt>せわ</rt></ruby>をしているからだ。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「それでも、ぼくには あの ひとだけが こっけいで ない みたいに おもえる。たぶん それは あの ひとだけが じぶん いがいの ものの せわを して いるからだ。」', 'ja-JP', '「それでも、ぼくには あの ひとだけが こっけいで ない みたいに おもえる。たぶん それは あの ひとだけが じぶん いがいの ものの せわを して いるからだ。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch15" class="chapter-section">
+      <h2 class="section-title">第 XV 章：第六顆星——從不出門的地理學家與「短暫」 (Chapter XV)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>地理學家只記錄永恆的山川，不記錄「短暫（ephemeral）」的花朵。小王子第一次意識到自己的花面臨隨時消逝的危險，並聽從建議前往地球。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">geographer <button class="mini-speak" onclick="speakText('geographer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地理學家</div><div class="v-jp">地理学者 <span class="v-kana">(ちりがくしゃ)</span><button class="mini-speak" onclick="speakText('ちりがくしゃ', 'ja-JP', 'ちりがくしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">explorer <button class="mini-speak" onclick="speakText('explorer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">探險家</div><div class="v-jp">探検家 <span class="v-kana">(たんけんか)</span><button class="mini-speak" onclick="speakText('たんけんか', 'ja-JP', 'たんけんか')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ephemeral <button class="mini-speak" onclick="speakText('ephemeral', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">短暫的／朝生暮死的</div><div class="v-jp">はかない <span class="v-kana">(はかない)</span><button class="mini-speak" onclick="speakText('はかない', 'ja-JP', 'はかない')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">eternal <button class="mini-speak" onclick="speakText('eternal', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">永恆的</div><div class="v-jp">永久的な <span class="v-kana">(えいきゅうてきな)</span><button class="mini-speak" onclick="speakText('えいきゅうてきな', 'ja-JP', 'えいきゅうてきな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">regret <button class="mini-speak" onclick="speakText('regret', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">後悔</div><div class="v-jp">後悔する <span class="v-kana">(こうかいする)</span><button class="mini-speak" onclick="speakText('こうかいする', 'ja-JP', 'こうかいする')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 「短暫」的意思</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;What does that mean — &quot;ephemeral&quot;?&#x27; ... &#x27;It means, &quot;which is in danger of speedy disappearance.&quot;&#x27; &#x27;Is my flower in danger of speedy disappearance?&#x27; &#x27;Certainly it is.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'What does that mean — "ephemeral"?\' ... \'It means, "which is in danger of speedy disappearance."\' \'Is my flower in danger of speedy disappearance?\' \'Certainly it is.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「『短暫』是什麼意思？」……「意思是『面臨很快消失的危險』。」「我的花也面臨很快消失的危險嗎？」「當然。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「はかない、ってどういう<ruby>意味<rt>いみ</rt></ruby>？」……「それは、すぐにも<ruby>失<rt>うしな</rt></ruby>われるかもしれない、という<ruby>意味<rt>いみ</rt></ruby>だよ」「ぼくの<ruby>花<rt>はな</rt></ruby>はすぐにも<ruby>失<rt>うしな</rt></ruby>われるかもしれないの？」「そのとおり」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「はかない、って どういう いみ？」……「それは、すぐにも うしなわれる かもしれない、と いう いみだよ」「ぼくの はなは すぐにも うしなわれる かもしれないの？」「その とおり」', 'ja-JP', '「はかない、って どういう いみ？」……「それは、すぐにも うしなわれる かもしれない、と いう いみだよ」「ぼくの はなは すぐにも うしなわれる かもしれないの？」「その とおり」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch16" class="chapter-section">
+      <h2 class="section-title">第 XVI 章：第七顆星——擁有二十億大人的地球 (Chapter XVI)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>地球並不是一顆普通的星球，電燈發明前，六大洲有超過四十六萬名點燈人像芭蕾舞劇般輪流點亮世界。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">Earth <button class="mini-speak" onclick="speakText('Earth', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地球</div><div class="v-jp">地球 <span class="v-kana">(ちきゅう)</span><button class="mini-speak" onclick="speakText('ちきゅう', 'ja-JP', 'ちきゅう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">continent <button class="mini-speak" onclick="speakText('continent', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">大陸／洲</div><div class="v-jp">大陸 <span class="v-kana">(たいりく)</span><button class="mini-speak" onclick="speakText('たいりく', 'ja-JP', 'たいりく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ballet <button class="mini-speak" onclick="speakText('ballet', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">芭蕾舞</div><div class="v-jp">バレエ <span class="v-kana">(バレエ)</span><button class="mini-speak" onclick="speakText('バレエ', 'ja-JP', 'バレエ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">North Pole / South Pole <button class="mini-speak" onclick="speakText('North Pole / South Pole', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">北極／南極</div><div class="v-jp">北極・南極 <span class="v-kana">(ほっきょく・なんきょく)</span><button class="mini-speak" onclick="speakText('ほっきょく・なんきょく', 'ja-JP', 'ほっきょく・なんきょく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 全球點燈人的芭蕾舞</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">The movements of this army would be regulated like those of the ballet in an opera.</span>
+            <button class="speak-btn speak-en" onclick="speakText('The movements of this army would be regulated like those of the ballet in an opera.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">這支點燈人大軍的動作整齊劃一，就像歌劇裡的芭蕾舞場面一樣。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">この<ruby>軍隊<rt>ぐんたい</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きはオペラのバレエ<ruby>場面<rt>ばめん</rt></ruby>のように<ruby>統制<rt>とうせい</rt></ruby>が<ruby>取<rt>と</rt></ruby>れていた。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('この ぐんたいの うごきは オペラの バレエ ばめんのように とうせいが とれていた。', 'ja-JP', 'この ぐんたいの うごきは オペラの バレエ ばめんのように とうせいが とれていた。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch17" class="chapter-section">
+      <h2 class="section-title">第 XVII 章：降落非洲沙漠與神祕的蛇 (Chapter XVII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子降落在無人的非洲沙漠，遇見一條如金色手環般的蛇。蛇說即使在人群之中也一樣寂寞，並暗示能送他回到來處。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">snake <button class="mini-speak" onclick="speakText('snake', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">蛇</div><div class="v-jp">ヘビ <span class="v-kana">(ヘビ)</span><button class="mini-speak" onclick="speakText('ヘビ', 'ja-JP', 'ヘビ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bracelet <button class="mini-speak" onclick="speakText('bracelet', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">手環／手鐲</div><div class="v-jp">ブレスレット <span class="v-kana">(ブレスレット)</span><button class="mini-speak" onclick="speakText('ブレスレット', 'ja-JP', 'ブレスレット')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ankle <button class="mini-speak" onclick="speakText('ankle', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">腳踝</div><div class="v-jp">足首 <span class="v-kana">(あしくび)</span><button class="mini-speak" onclick="speakText('あしくび', 'ja-JP', 'あしくび')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">riddle <button class="mini-speak" onclick="speakText('riddle', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">謎語</div><div class="v-jp">謎 <span class="v-kana">(なぞ)</span><button class="mini-speak" onclick="speakText('なぞ', 'ja-JP', 'なぞ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 在人群中也很寂寞</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Where are the men?&#x27; the little prince at last took up the conversation again. &#x27;It is a little lonely in the desert...&#x27; &#x27;It is also lonely among men,&#x27; the snake said.</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Where are the men?\' the little prince at last took up the conversation again. \'It is a little lonely in the desert...\' \'It is also lonely among men,\' the snake said.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「人類在哪裡呢？」過了一會兒小王子問道，「沙漠裡有點寂寞……」蛇說：「在人群之中也一樣寂寞。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「それで、<ruby>人間<rt>にんげん</rt></ruby>はどこにいるの？」としばらくして<ruby>王子<rt>おうじ</rt></ruby>さまが<ruby>聞<rt>き</rt></ruby>いた。「<ruby>沙漠<rt>さばく</rt></ruby>はちょっと<ruby>淋<rt>さび</rt></ruby>しいから」「<ruby>人間<rt>にんげん</rt></ruby>たちの<ruby>間<rt>あいだ</rt></ruby>にいたって<ruby>淋<rt>さび</rt></ruby>しいさ」とヘビは<ruby>言<rt>い</rt></ruby>った。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「それで、にんげんは どこに いるの？」と しばらくして おうじさまが きいた。「さばくは ちょっと さびしいから」「にんげんたちの あいだに いたって さびしいさ」と ヘビは いった。', 'ja-JP', '「それで、にんげんは どこに いるの？」と しばらくして おうじさまが きいた。「さばくは ちょっと さびしいから」「にんげんたちの あいだに いたって さびしいさ」と ヘビは いった。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch18" class="chapter-section">
+      <h2 class="section-title">第 XVIII 章：沒有根的人類 (Chapter XVIII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>橫越沙漠時，小王子遇見一朵只有三片花瓣的小花，小花說人類沒有根，總是被風吹得到處跑。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">cross (the desert) <button class="mini-speak" onclick="speakText('cross (the desert)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">橫越（沙漠）</div><div class="v-jp">縦断する <span class="v-kana">(じゅうだんする)</span><button class="mini-speak" onclick="speakText('じゅうだんする', 'ja-JP', 'じゅうだんする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">caravan <button class="mini-speak" onclick="speakText('caravan', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">商隊</div><div class="v-jp">キャラバン <span class="v-kana">(キャラバン)</span><button class="mini-speak" onclick="speakText('キャラバン', 'ja-JP', 'キャラバン')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">root <button class="mini-speak" onclick="speakText('root', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">根</div><div class="v-jp">根 <span class="v-kana">(ね)</span><button class="mini-speak" onclick="speakText('ね', 'ja-JP', 'ね')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 人類沒有根，生活很辛苦</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Men? I think there are six or seven of them in existence... The wind blows them away. They have no roots, and that makes their life very difficult.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Men? I think there are six or seven of them in existence... The wind blows them away. They have no roots, and that makes their life very difficult.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「人類嗎？應該有六、七個人吧……他們總是被風吹走，沒有根地活著可真辛苦呢。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>人間<rt>にんげん</rt></ruby>？6<ruby>人<rt>にん</rt></ruby>か7<ruby>人<rt>にん</rt></ruby>はいるはずよ。……あれは<ruby>風<rt>かぜ</rt></ruby>に<ruby>飛<rt>と</rt></ruby>ばされるでしょ。<ruby>根<rt>ね</rt></ruby>がなくて<ruby>生<rt>い</rt></ruby>きるのって<ruby>大変<rt>たいへん</rt></ruby>よね」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「にんげん？ ろくにんか ななにんは いるはずよ。……あれは かぜに とばされるでしょ。ねが なくて いきるのって たいへんよね」', 'ja-JP', '「にんげん？ ろくにんか ななにんは いるはずよ。……あれは かぜに とばされるでしょ。ねが なくて いきるのって たいへんよね」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch19" class="chapter-section">
+      <h2 class="section-title">第 XIX 章：只有回音的尖銳山峰 (Chapter XIX)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子登上高山，原本以為能俯瞰全地球與所有人類，卻只聽見山谷傳來重複自己話語的回音。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">mountain <button class="mini-speak" onclick="speakText('mountain', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">高山</div><div class="v-jp">高い山 <span class="v-kana">(たかいやま)</span><button class="mini-speak" onclick="speakText('たかいやま', 'ja-JP', 'たかいやま')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">echo <button class="mini-speak" onclick="speakText('echo', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">回音</div><div class="v-jp">こだま <span class="v-kana">(こだま)</span><button class="mini-speak" onclick="speakText('こだま', 'ja-JP', 'こだま')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">imagination <button class="mini-speak" onclick="speakText('imagination', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">想像力</div><div class="v-jp">想像力 <span class="v-kana">(そうぞうりょく)</span><button class="mini-speak" onclick="speakText('そうぞうりょく', 'ja-JP', 'そうぞうりょく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 缺乏想像力的回音</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Be my friends. I am all alone,&#x27; he said. &#x27;I am all alone — I am all alone — I am all alone,&#x27; answered the echo.</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Be my friends. I am all alone,\' he said. \'I am all alone — I am all alone — I am all alone,\' answered the echo.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「做我的朋友吧，我好孤單。」他說。「我好孤單……我好孤單……我好孤單……」回音回答。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>友<rt>とも</rt></ruby>だちになって。ぼくは<ruby>一人<rt>ひとり</rt></ruby>だから」「ぼくは<ruby>一人<rt>ひとり</rt></ruby>だから……ぼくは<ruby>一人<rt>ひとり</rt></ruby>だから……ぼくは<ruby>一人<rt>ひとり</rt></ruby>だから……」とこだまが<ruby>言<rt>い</rt></ruby>った。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「ともだちに なって。ぼくは ひとりだから」「ぼくは ひとりだから……ぼくは ひとりだから……ぼくは ひとりだから……」と こだまが いった。', 'ja-JP', '「ともだちに なって。ぼくは ひとりだから」「ぼくは ひとりだから……ぼくは ひとりだから……ぼくは ひとりだから……」と こだまが いった。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch20" class="chapter-section">
+      <h2 class="section-title">第 XX 章：玫瑰花園的幻滅與哭泣 (Chapter XX)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>小王子走進一座盛開著五千朵玫瑰的花園，發現自己心愛的花並非宇宙唯一，頓時覺得自己並不富有而躺在草地上哭泣。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">garden <button class="mini-speak" onclick="speakText('garden', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">庭園／花園</div><div class="v-jp">庭園 <span class="v-kana">(ていえん)</span><button class="mini-speak" onclick="speakText('ていえん', 'ja-JP', 'ていえん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ordinary <button class="mini-speak" onclick="speakText('ordinary', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">普通的</div><div class="v-jp">普通の <span class="v-kana">(ふつうの)</span><button class="mini-speak" onclick="speakText('ふつうの', 'ja-JP', 'ふつうの')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">rich / wealthy <button class="mini-speak" onclick="speakText('rich / wealthy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">富有的</div><div class="v-jp">豊かな <span class="v-kana">(ゆたかな)</span><button class="mini-speak" onclick="speakText('ゆたかな', 'ja-JP', 'ゆたかな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">weep / cry <button class="mini-speak" onclick="speakText('weep / cry', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">哭泣</div><div class="v-jp">泣く <span class="v-kana">(なく)</span><button class="mini-speak" onclick="speakText('なく', 'ja-JP', 'なく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 以為自己很富有，卻發現只是一朵普通的花</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;I thought that I was rich, with a flower that was unique in all the world; and all I had was a common rose.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'I thought that I was rich, with a flower that was unique in all the world; and all I had was a common rose.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「我原本以為自己擁有宇宙中獨一無二的花而很富有，結果我擁有的只是一朵普通的玫瑰。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>花<rt>はな</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby><ruby>持<rt>も</rt></ruby>っているから<ruby>自分<rt>じぶん</rt></ruby>は<ruby>豊<rt>ゆた</rt></ruby>かだと<ruby>信<rt>しん</rt></ruby>じていたけれど、ぼくが<ruby>持<rt>も</rt></ruby>っていたのは<ruby>普通<rt>ふつう</rt></ruby>の<ruby>花<rt>はな</rt></ruby>だった。」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「とくべつな はなを いっぽん もっているから じぶんは ゆたかだと しんじて いたけれど、ぼくが もっていたのは ふつうの はなだった。」', 'ja-JP', '「とくべつな はなを いっぽん もっているから じぶんは ゆたかだと しんじて いたけれど、ぼくが もっていたのは ふつうの はなだった。」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch21" class="chapter-section">
+      <h2 class="section-title">第 XXI 章：狐狸的秘密——「馴養」與「用心去看」 (Chapter XXI)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>全書靈魂核心章節：狐狸教會小王子什麼是「馴養（建立羈絆）」與「儀式感」，並在離別時送給他人生最重要的秘密。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">fox <button class="mini-speak" onclick="speakText('fox', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">狐狸</div><div class="v-jp">キツネ <span class="v-kana">(キツネ)</span><button class="mini-speak" onclick="speakText('キツネ', 'ja-JP', 'キツネ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tame <button class="mini-speak" onclick="speakText('tame', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">馴養／建立羈絆</div><div class="v-jp">飼い慣らす・絆を作る <span class="v-kana">(かいならす・きずなをつくる)</span><button class="mini-speak" onclick="speakText('かいならす・きずなをつくる', 'ja-JP', 'かいならす・きずなをつくる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">patience <button class="mini-speak" onclick="speakText('patience', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">耐心</div><div class="v-jp">忍耐 <span class="v-kana">(にんたい)</span><button class="mini-speak" onclick="speakText('にんたい', 'ja-JP', 'にんたい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">rite / ritual <button class="mini-speak" onclick="speakText('rite / ritual', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">儀式／習慣</div><div class="v-jp">習慣 <span class="v-kana">(しゅうかん)</span><button class="mini-speak" onclick="speakText('しゅうかん', 'ja-JP', 'しゅうかん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">wheat field <button class="mini-speak" onclick="speakText('wheat field', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">麥田</div><div class="v-jp">小麦畑 <span class="v-kana">(こむぎばたけ)</span><button class="mini-speak" onclick="speakText('こむぎばたけ', 'ja-JP', 'こむぎばたけ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">secret <button class="mini-speak" onclick="speakText('secret', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">秘密</div><div class="v-jp">秘密 <span class="v-kana">(ひみつ)</span><button class="mini-speak" onclick="speakText('ひみつ', 'ja-JP', 'ひみつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">essential <button class="mini-speak" onclick="speakText('essential', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">重要的／肝心的</div><div class="v-jp">肝心な <span class="v-kana">(かんじんな)</span><button class="mini-speak" onclick="speakText('かんじんな', 'ja-JP', 'かんじんな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">responsible <button class="mini-speak" onclick="speakText('responsible', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">有責任的</div><div class="v-jp">責任がある <span class="v-kana">(せきにんがある)</span><button class="mini-speak" onclick="speakText('せきにんがある', 'ja-JP', 'せきにんがある')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 馴養就是建立羈絆</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;To me, you are still nothing more than a little boy who is just like a hundred thousand other little boys... But if you tame me, then we shall need each other. To me, you will be unique in all the world. To you, I shall be unique in all the world...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'To me, you are still nothing more than a little boy who is just like a hundred thousand other little boys... But if you tame me, then we shall need each other. To me, you will be unique in all the world. To you, I shall be unique in all the world...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「對我來說，你還只是一個小男孩，跟十萬個其他小男孩沒有兩樣……但如果你馴養了我，我們就會彼此需要。對我來說，你將是世界上獨一無二的人；對你來說，我也將是世界上獨一無二的狐狸……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「でも、きみがおれを<ruby>飼<rt>か</rt></ruby>い<ruby>慣<rt>な</rt></ruby>らしたら、おれときみは<ruby>互<rt>たが</rt></ruby>いになくてはならない<ruby>仲<rt>なか</rt></ruby>になる。きみはおれにとって<ruby>世界<rt>せかい</rt></ruby>でたった<ruby>一人<rt>ひとり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>になるんだ。おれもきみにとって<ruby>世界<rt>せかい</rt></ruby>でたった1<ruby>匹<rt>ぴき</rt></ruby>の……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「でも、きみが おれを かいならしたら、おれと きみは たがいに なくては ならない なかに なる。きみは おれにとって せかいで たった ひとりの ひとに なるんだ。おれも きみにとって せかいで たった いっぴきの……」', 'ja-JP', '「でも、きみが おれを かいならしたら、おれと きみは たがいに なくては ならない なかに なる。きみは おれにとって せかいで たった ひとりの ひとに なるんだ。おれも きみにとって せかいで たった いっぴきの……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 金色的麥田</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;The wheat fields have nothing to say to me. And that is sad. But you have hair that is the colour of gold... The grain, which is also golden, will bring me back the thought of you. And I shall love to listen to the wind in the wheat...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'The wheat fields have nothing to say to me. And that is sad. But you have hair that is the colour of gold... The grain, which is also golden, will bring me back the thought of you. And I shall love to listen to the wind in the wheat...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「麥田對我來說毫無意義，這真令人難過。但你有著金色的頭髮……麥子也是金色的，會讓我想起你，我也會愛上風吹過麥田的聲音……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>小麦<rt>こむぎ</rt></ruby>は<ruby>金色<rt>きんいろ</rt></ruby>だから、おれは<ruby>小麦<rt>こむぎ</rt></ruby>を<ruby>見<rt>み</rt></ruby>るときみを<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>すようになる。<ruby>小麦畑<rt>こむぎばたけ</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>る<ruby>風<rt>かぜ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くのが<ruby>好<rt>す</rt></ruby>きになる……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「こむぎは きんいろだから、おれは こむぎを みると きみを おもいだす ように なる。こむぎばたけを わたる かぜを きくのが すきに なる……」', 'ja-JP', '「こむぎは きんいろだから、おれは こむぎを みると きみを おもいだす ように なる。こむぎばたけを わたる かぜを きくのが すきに なる……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 全書最經典名言：真正重要的東西用眼睛是看不見的</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;And now here is my secret, a very simple secret: It is only with the heart that one can see rightly; what is essential is invisible to the eye.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'And now here is my secret, a very simple secret: It is only with the heart that one can see rightly; what is essential is invisible to the eye.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「這就是我的秘密，非常簡單：只有用心才能看清楚；真正重要的東西，用眼睛是看不見的。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「じゃ<ruby>秘密<rt>ひみつ</rt></ruby>を<ruby>言<rt>い</rt></ruby>うよ。<ruby>簡単<rt>かんたん</rt></ruby>なことなんだ――ものは<ruby>心<rt>こころ</rt></ruby>で<ruby>見<rt>み</rt></ruby>る。<ruby>肝心<rt>かんじん</rt></ruby>なことは<ruby>目<rt>め</rt></ruby>では<ruby>見<rt>み</rt></ruby>えない」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「じゃ ひみつを いうよ。かんたんな ことなんだ―― ものは こころで みる。かんじんな ことは めでは みえない」', 'ja-JP', '「じゃ ひみつを いうよ。かんたんな ことなんだ―― ものは こころで みる。かんじんな ことは めでは みえない」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 時間與責任</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;It is the time you have wasted for your rose that makes your rose so important.&#x27; ... &#x27;You become responsible, forever, for what you have tamed. You are responsible for your rose...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'It is the time you have wasted for your rose that makes your rose so important.\' ... \'You become responsible, forever, for what you have tamed. You are responsible for your rose...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「正是你為你的玫瑰花費的時間，才使你的玫瑰變得如此重要。」……「你對你所馴養的一切永遠負有責任。你對你的玫瑰負有責任……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「きみがバラのために<ruby>費<rt>つい</rt></ruby>やした<ruby>時間<rt>じかん</rt></ruby>の<ruby>分<rt>ぶん</rt></ruby>だけ、バラはきみにとって<ruby>大事<rt>だいじ</rt></ruby>なんだ」……「<ruby>飼<rt>か</rt></ruby>い<ruby>慣<rt>な</rt></ruby>らしたものには、いつだってきみは<ruby>責任<rt>せきにん</rt></ruby>がある。きみは、きみのバラに<ruby>責任<rt>せきにん</rt></ruby>がある……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「きみが バラの ために ついやした じかんの ぶんだけ、バラは きみにとって だいじなんだ」……「かいならした ものには、いつだって きみは せきにんが ある。きみは、きみの バラに せきにんが ある……」', 'ja-JP', '「きみが バラの ために ついやした じかんの ぶんだけ、バラは きみにとって だいじなんだ」……「かいならした ものには、いつだって きみは せきにんが ある。きみは、きみの バラに せきにんが ある……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch22" class="chapter-section">
+      <h2 class="section-title">第 XXII 章：飛馳的特快列車與扳道工 (Chapter XXII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>一列列特快列車載著大人呼嘯而過，大人在車廂裡睡覺或打哈欠，只有孩子把鼻子貼在玻璃窗上看風景。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">railway switchman <button class="mini-speak" onclick="speakText('railway switchman', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鐵道扳道工</div><div class="v-jp">転轍手 <span class="v-kana">(てんてつしゅ)</span><button class="mini-speak" onclick="speakText('てんてつしゅ', 'ja-JP', 'てんてつしゅ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">express train <button class="mini-speak" onclick="speakText('express train', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">特快列車</div><div class="v-jp">急行列車 <span class="v-kana">(きゅうこうれっしゃ)</span><button class="mini-speak" onclick="speakText('きゅうこうれっしゃ', 'ja-JP', 'きゅうこうれっしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">satisfied <button class="mini-speak" onclick="speakText('satisfied', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">滿足的</div><div class="v-jp">満足する <span class="v-kana">(まんぞくする)</span><button class="mini-speak" onclick="speakText('まんぞくする', 'ja-JP', 'まんぞくする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">rag doll <button class="mini-speak" onclick="speakText('rag doll', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">破布娃娃</div><div class="v-jp">ぼろきれの人形 <span class="v-kana">(ぼろきれのにんぎょう)</span><button class="mini-speak" onclick="speakText('ぼろきれのにんぎょう', 'ja-JP', 'ぼろきれのにんぎょう')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 只有孩子知道自己在尋找什麼</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;Only the children know what they are looking for,&#x27; said the little prince. &#x27;They waste their time over a rag doll and it becomes very important to them; and if anybody takes it away from them, they cry...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'Only the children know what they are looking for,\' said the little prince. \'They waste their time over a rag doll and it becomes very important to them; and if anybody takes it away from them, they cry...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「只有孩子知道自己在尋找什麼，」小王子說，「他們把時間花在一個破布娃娃上，娃娃就變得無比重要；如果被人拿走了，他們就會哭……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>子供<rt>こども</rt></ruby>だけが<ruby>自分<rt>じぶん</rt></ruby>が<ruby>何<rt>なに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しているか、<ruby>知<rt>し</rt></ruby>っているんだ」と<ruby>王子<rt>おうじ</rt></ruby>さまは<ruby>言<rt>い</rt></ruby>った。「ぼろきれの<ruby>人形<rt>にんぎょう</rt></ruby>と<ruby>時間<rt>じかん</rt></ruby>をかけて<ruby>遊<rt>あそ</rt></ruby>ぶから、だから<ruby>人形<rt>にんぎょう</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>なものになる。なくしたら、<ruby>子供<rt>こども</rt></ruby>は<ruby>泣<rt>な</rt></ruby>くんだ……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「こどもだけが じぶんが なにを さがして いるか、しっているんだ」と おうじさまは いった。「ぼろきれの にんぎょうと じかんを かけて あそぶから、だから にんぎょうは だいじな ものに なる。なくしたら、こどもは なくんだ……」', 'ja-JP', '「こどもだけが じぶんが なにを さがして いるか、しっているんだ」と おうじさまは いった。「ぼろきれの にんぎょうと じかんを かけて あそぶから、だから にんぎょうは だいじな ものに なる。なくしたら、こどもは なくんだ……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch23" class="chapter-section">
+      <h2 class="section-title">第 XXIII 章：每週省下五十三分鐘的止渴藥 (Chapter XXIII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>商人販售一週吃一顆就不用喝水的止渴藥，號稱每週能省下五十三分鐘；小王子心想，有這五十三分鐘他寧可慢慢散步去泉水邊。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">merchant <button class="mini-speak" onclick="speakText('merchant', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">商人</div><div class="v-jp">商人 <span class="v-kana">(しょうにん)</span><button class="mini-speak" onclick="speakText('しょうにん', 'ja-JP', 'しょうにん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">thirst <button class="mini-speak" onclick="speakText('thirst', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">口渴</div><div class="v-jp">渇き <span class="v-kana">(かわき)</span><button class="mini-speak" onclick="speakText('かわき', 'ja-JP', 'かわき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pill <button class="mini-speak" onclick="speakText('pill', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">藥丸</div><div class="v-jp">薬 <span class="v-kana">(くすり)</span><button class="mini-speak" onclick="speakText('くすり', 'ja-JP', 'くすり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">spring of fresh water <button class="mini-speak" onclick="speakText('spring of fresh water', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">清泉</div><div class="v-jp">泉 <span class="v-kana">(いずみ)</span><button class="mini-speak" onclick="speakText('いずみ', 'ja-JP', 'いずみ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 慢慢散步走向泉水</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;As for me,&#x27; said the little prince to himself, &#x27;if I had fifty-three minutes to spend as I liked, I should walk at my leisure toward a spring of fresh water.&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'As for me,\' said the little prince to himself, \'if I had fifty-three minutes to spend as I liked, I should walk at my leisure toward a spring of fresh water.\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「如果是我，」小王子心想，「如果我有五十三分鐘可以自由支配，我會悠閒地朝著泉水慢慢散步過去。」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">ぼくだったらその53<ruby>分<rt>ふん</rt></ruby>を、<ruby>泉<rt>いずみ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>にゆっくりぶらぶら<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>くのに<ruby>使<rt>つか</rt></ruby>うな、と<ruby>王子<rt>おうじ</rt></ruby>さまは<ruby>思<rt>おも</rt></ruby>った。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('ぼくだったら その ごじゅうさんぷんを、いずみの ほうに ゆっくり ぶらぶら あるいて いくのに つかうな、と おうじさまは おもった。', 'ja-JP', 'ぼくだったら その ごじゅうさんぷんを、いずみの ほうに ゆっくり ぶらぶら あるいて いくのに つかうな、と おうじさまは おもった。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch24" class="chapter-section">
+      <h2 class="section-title">第 XXIV 章：月光下尋找沙漠水井 (Chapter XXIV)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>第八天飲水耗盡，兩人走進夜色中尋找水井。「我」抱著熟睡的小王子走在月光下，領悟到沙漠之所以美麗是因為藏著一口井。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">well <button class="mini-speak" onclick="speakText('well', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">水井</div><div class="v-jp">井戸 <span class="v-kana">(いど)</span><button class="mini-speak" onclick="speakText('いど', 'ja-JP', 'いど')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">silence <button class="mini-speak" onclick="speakText('silence', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">寂靜</div><div class="v-jp">静寂 <span class="v-kana">(せいじゃく)</span><button class="mini-speak" onclick="speakText('せいじゃく', 'ja-JP', 'せいじゃく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">treasure <button class="mini-speak" onclick="speakText('treasure', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">寶藏</div><div class="v-jp">宝物 <span class="v-kana">(たからもの)</span><button class="mini-speak" onclick="speakText('たからもの', 'ja-JP', 'たからもの')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">shell <button class="mini-speak" onclick="speakText('shell', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">外殼</div><div class="v-jp">殻 <span class="v-kana">(から)</span><button class="mini-speak" onclick="speakText('から', 'ja-JP', 'から')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">lamp <button class="mini-speak" onclick="speakText('lamp', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">燈火</div><div class="v-jp">ランプ <span class="v-kana">(ランプ)</span><button class="mini-speak" onclick="speakText('ランプ', 'ja-JP', 'ランプ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 沙漠之所以美麗，是因為藏著一口井</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;What makes the desert beautiful,&#x27; said the little prince, &#x27;is that somewhere it hides a well...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'What makes the desert beautiful,\' said the little prince, \'is that somewhere it hides a well...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「沙漠之所以美麗，」小王子說，「是因為它在某處藏著一口井……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>沙漠<rt>さばく</rt></ruby>がきれいなのは」と<ruby>王子<rt>おうじ</rt></ruby>さまは<ruby>言<rt>言</rt></ruby>った、「どこかに<ruby>井戸<rt>いど</rt></ruby>を1つ<ruby>隠<rt>かく</rt></ruby>しているからだよ」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「さばくが きれいなのは」と おうじさまは いった、「どこかに いどを ひとつ かくして いるからだよ」', 'ja-JP', '「さばくが きれいなのは」と おうじさまは いった、「どこかに いどを ひとつ かくして いるからだよ」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 所見的只是外殼</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;What I see here is nothing but a shell. What is most important is invisible...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'What I see here is nothing but a shell. What is most important is invisible...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「我眼前所見的不過是一個外殼，最重要的東西是看不見的……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">ここに見えているのは<ruby>殻<rt>から</rt></ruby>なんだ。いちばん<ruby>大事<rt>だいじ</rt></ruby>なものは<ruby>目<rt>め</rt></ruby>に<ruby>見<rt>み</rt></ruby>えない……</span>
+            <button class="speak-btn speak-jp" onclick="speakText('ここに みえて いるのは からなんだ。いちばん だいじな ものは めに みえない……', 'ja-JP', 'ここに みえて いるのは からなんだ。いちばん だいじな ものは めに みえない……')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch25" class="chapter-section">
+      <h2 class="section-title">第 XXV 章：黎明的水井與降落地球一週年 (Chapter XXV)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>黎明時兩人找到一座備有滑輪與水桶的村莊水井，喝下如禮物般甘甜的井水；小王子同時透露明天正是他降落地球一週年。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">pulley <button class="mini-speak" onclick="speakText('pulley', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">滑輪</div><div class="v-jp">滑車 <span class="v-kana">(かっしゃ)</span><button class="mini-speak" onclick="speakText('かっしゃ', 'ja-JP', 'かっしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bucket <button class="mini-speak" onclick="speakText('bucket', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">水桶</div><div class="v-jp">桶 <span class="v-kana">(おけ)</span><button class="mini-speak" onclick="speakText('おけ', 'ja-JP', 'おけ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">rope <button class="mini-speak" onclick="speakText('rope', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">繩索</div><div class="v-jp">綱 <span class="v-kana">(つな)</span><button class="mini-speak" onclick="speakText('つな', 'ja-JP', 'つな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">anniversary <button class="mini-speak" onclick="speakText('anniversary', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">紀念日／週年</div><div class="v-jp">記念日 <span class="v-kana">(きねんび)</span><button class="mini-speak" onclick="speakText('きねんび', 'ja-JP', 'きねんび')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 這水就像一份禮物</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">This water was indeed a different thing from ordinary nourishment. Its sweetness was born of the walk under the stars, the song of the pulley, the effort of my arms. It was good for the heart, like a present.</span>
+            <button class="speak-btn speak-en" onclick="speakText('This water was indeed a different thing from ordinary nourishment. Its sweetness was born of the walk under the stars, the song of the pulley, the effort of my arms. It was good for the heart, like a present.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">這水與一般解渴的飲料截然不同。它誕生於星空下的步行、滑輪的歌聲與我雙臂的勞動。它滋潤心靈，就像一份禮物。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">この<ruby>水<rt>みず</rt></ruby>は<ruby>身体<rt>からだ</rt></ruby>を<ruby>養<rt>やしな</rt></ruby>うだけのただの<ruby>水<rt>みず</rt></ruby>とは<ruby>違<rt>ちが</rt></ruby>う。<ruby>星空<rt>ほしぞら</rt></ruby>の<ruby>下<rt>した</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くことと、<ruby>滑車<rt>かっしゃ</rt></ruby>のきしみと、ぼくの<ruby>腕<rt>うで</rt></ruby>の<ruby>力仕事<rt>ちからしごと</rt></ruby>から<ruby>生<rt>う</rt></ruby>まれたものだ。だから<ruby>何<rt>なに</rt></ruby>か<ruby>贈<rt>おく</rt></ruby>り<ruby>物<rt>もの</rt></ruby>のように<ruby>心<rt>こころ</rt></ruby>に<ruby>利<rt>き</rt></ruby>くのだ。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('この みずは からだを やしなう だけの ただの みずとは ちがう。ほしぞらの したを あるくことと、かっしゃの きしみと、ぼくの うでの ちからしごとから うまれた ものだ。だから なにか おくりもののように こころに きくのだ。', 'ja-JP', 'この みずは からだを やしなう だけの ただの みずとは ちがう。ほしぞらの したを あるくことと、かっしゃの きしみと、ぼくの うでの ちからしごとから うまれた ものだ。だから なにか おくりもののように こころに きくのだ。')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 必須用心去尋找</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;The eyes are blind. One must look with the heart...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'The eyes are blind. One must look with the heart...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「眼睛是盲目的，必須用心去尋找……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>目<rt>め</rt></ruby>には<ruby>見<rt>み</rt></ruby>えないんだ。<ruby>心<rt>こころ</rt></ruby>で<ruby>探<rt>さが</rt></ruby>さないとだめなのさ」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「めには みえないんだ。こころで さがさないと だめなのさ」', 'ja-JP', '「めには みえないんだ。こころで さがさないと だめなのさ」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch26" class="chapter-section">
+      <h2 class="section-title">第 XXVI 章：石牆上的約定與五億個笑鈴 (Chapter XXVI)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>「我」修好了飛機，卻發現小王子與黃蛇約定在今晚回到自己的星球。小王子把「會笑的星星」當作離別禮物送給飛行員，隨後在黃色閃光中靜靜倒下。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">stone wall <button class="mini-speak" onclick="speakText('stone wall', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">石牆</div><div class="v-jp">石の壁 <span class="v-kana">(いしのかべ)</span><button class="mini-speak" onclick="speakText('いしのかべ', 'ja-JP', 'いしのかべ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">poison <button class="mini-speak" onclick="speakText('poison', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">毒液</div><div class="v-jp">毒 <span class="v-kana">(どく)</span><button class="mini-speak" onclick="speakText('どく', 'ja-JP', 'どく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bells <button class="mini-speak" onclick="speakText('bells', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鈴鐺</div><div class="v-jp">鈴 <span class="v-kana">(すず)</span><button class="mini-speak" onclick="speakText('すず', 'ja-JP', 'すず')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">hesitate <button class="mini-speak" onclick="speakText('hesitate', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">猶豫</div><div class="v-jp">ためらう <span class="v-kana">(ためらう)</span><button class="mini-speak" onclick="speakText('ためらう', 'ja-JP', 'ためらう')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 只屬於你的會笑的星星</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;In one of the stars I shall be living. In one of them I shall be laughing. And so it will be as if all the stars were laughing, when you look at the sky at night... You — only you — will have stars that can laugh!&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'In one of the stars I shall be living. In one of them I shall be laughing. And so it will be as if all the stars were laughing, when you look at the sky at night... You — only you — will have stars that can laugh!\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「我將住在其中一顆星星上，在其中一顆星星上笑著。所以當你夜晚仰望天空時，就會覺得所有的星星都在笑……你——只有你——將擁有會笑的星星！」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「<ruby>夜<rt>よる</rt></ruby>の<ruby>空<rt>そら</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、あの<ruby>星<rt>ほし</rt></ruby>の1つにぼくが<ruby>住<rt>す</rt></ruby>んでいて、そこでぼくが<ruby>笑<rt>わら</rt></ruby>っている、ときみは<ruby>考<rt>かんが</rt></ruby>えるだろう。だからぜんぶの<ruby>星<rt>ほし</rt></ruby>が<ruby>笑<rt>わら</rt></ruby>っているように<ruby>思<rt>おも</rt></ruby>える。きみにとって<ruby>星<rt>ほし</rt></ruby>は<ruby>笑<rt>わら</rt></ruby>うものだ！」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「よるの そらを みて、あの ほしの ひとつに ぼくが すんでいて、そこで ぼくが わらっている、と きみは かんがえる だろう。だから ぜんぶの ほしが わらっている ように おもえる。きみにとって ほしは わらう ものだ！」', 'ja-JP', '「よるの そらを みて、あの ほしの ひとつに ぼくが すんでいて、そこで ぼくが わらっている、と きみは かんがえる だろう。だから ぜんぶの ほしが わらっている ように おもえる。きみにとって ほしは わらう ものだ！」')">🔊 日語</button>
+          </div>
+        </div>
+        
+        <div class="passage-card">
+          <div class="passage-note">✨ 五億個鈴鐺與五億口水井</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">&#x27;It will be very nice, you know. I, too, shall look at the stars. All the stars will be wells with a rusty pulley. All the stars will pour out fresh water for me to drink... You will have five hundred million little bells, and I shall have five hundred million springs of fresh water...&#x27;</span>
+            <button class="speak-btn speak-en" onclick="speakText('\'It will be very nice, you know. I, too, shall look at the stars. All the stars will be wells with a rusty pulley. All the stars will pour out fresh water for me to drink... You will have five hundred million little bells, and I shall have five hundred million springs of fresh water...\'', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">「那會很棒的，我也会仰望星空，所有的星星都會變成生鏽滑輪的水井，倒出清涼的水給我喝……你會有五億個小鈴鐺，而我會有五億口清泉……」</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">「すばらしいことだよ！きみには5<ruby>億<rt>おく</rt></ruby>の<ruby>鈴<rt>すず</rt></ruby>があって、ぼくには5<ruby>億<rt>おく</rt></ruby>の<ruby>井戸<rt>いど</rt></ruby>がある……」</span>
+            <button class="speak-btn speak-jp" onclick="speakText('「すばらしい ことだよ！ きみには ごおくの すずが あって、ぼくには ごおくの いどが ある……」', 'ja-JP', '「すばらしい ことだよ！ きみには ごおくの すずが あって、ぼくには ごおくの いどが ある……」')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="ch27" class="chapter-section">
+      <h2 class="section-title">第 XXVII 章：六年後的思念與最後的風景 (Chapter XXVII)</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>六年過去了，天明時小王子的身體並不在沙地上，證明他已順利回到星球。飛行員畫下沙漠與一顆星，請旅人若遇見他務必寫信通知。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">landscape <button class="mini-speak" onclick="speakText('landscape', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">風景</div><div class="v-jp">風景 <span class="v-kana">(ふうけい)</span><button class="mini-speak" onclick="speakText('ふうけい', 'ja-JP', 'ふうけい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">leather strap <button class="mini-speak" onclick="speakText('leather strap', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">皮帶（嘴套的帶子）</div><div class="v-jp">革ひも <span class="v-kana">(かわひも)</span><button class="mini-speak" onclick="speakText('かわひも', 'ja-JP', 'かわひも')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">universe <button class="mini-speak" onclick="speakText('universe', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">宇宙</div><div class="v-jp">宇宙 <span class="v-kana">(うちゅう)</span><button class="mini-speak" onclick="speakText('うちゅう', 'ja-JP', 'うちゅう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">write to me <button class="mini-speak" onclick="speakText('write to me', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">寫信給我</div><div class="v-jp">手紙で伝える <span class="v-kana">(てがみでつたえる)</span><button class="mini-speak" onclick="speakText('てがみでつたえる', 'ja-JP', 'てがみでつたえる')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 世界上最美也最悲傷的風景</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">This is, to me, the loveliest and saddest landscape in the world... If you travel through Africa, do not hurry on, I beg of you. Wait for a time, exactly under the star. Then, if a little man appears who laughs, who has golden hair and who refuses to answer questions, you will know who he is. If this should happen, please comfort me. Send me word that he has come back.</span>
+            <button class="speak-btn speak-en" onclick="speakText('This is, to me, the loveliest and saddest landscape in the world... If you travel through Africa, do not hurry on, I beg of you. Wait for a time, exactly under the star. Then, if a little man appears who laughs, who has golden hair and who refuses to answer questions, you will know who he is. If this should happen, please comfort me. Send me word that he has come back.', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">對我而言，這是世界上最美麗也最悲傷的風景……如果你有一天在非洲沙漠旅行，請不要匆忙趕路，在這顆星星下稍作停留。如果出現一個愛笑、金髮、不回答問題的孩子，你就知道他是誰了。請立刻寫信告訴我，他回來了……</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text">これはぼくにとって<ruby>世界<rt>せかい</rt></ruby>でいちばん<ruby>美<rt>うつく</rt></ruby>しくて、いちばん<ruby>悲<rt>かな</rt></ruby>しい<ruby>風景<rt>ふうけい</rt></ruby>だ。……<ruby>髪<rt>かみ</rt></ruby>が<ruby>金色<rt>きんいろ</rt></ruby>で、よく<ruby>笑<rt>わら</rt></ruby>って、あなたが<ruby>聞<rt>き</rt></ruby>くことには<ruby>返事<rt>へんじ</rt></ruby>をしない<ruby>子供<rt>こども</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れたら、それが<ruby>誰<rt>だれ</rt></ruby>かあなたにもわかるだろう。そのときはどうかぼくを<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>してほしい。ぼくの<ruby>悲<rt>かな</rt></ruby>しみを<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>して、すぐに<ruby>手紙<rt>てがみ</rt></ruby>で<ruby>伝<rt>つた</rt></ruby>えてほしい、<ruby>彼<rt>かれ</rt></ruby>が<ruby>戻<rt>もど</rt></ruby>った、と……</span>
+            <button class="speak-btn speak-jp" onclick="speakText('これは ぼくにとって せかいで いちばん うつくしくて、いちばん かなしい ふうけいだ。……かみが きんいろで、よく わらって、あなたが きく ことには へんじを しない こどもが あらわれたら、それが だれか あなたにも わかるだろう。その ときは どうか ぼくを おもいだして ほしい。ぼくの かなしみを おもいだして、すぐに てがみで つたえて ほしい、かれが もどった、と……', 'ja-JP', 'これは ぼくにとって せかいで いちばん うつくしくて、いちばん かなしい ふうけいだ。……かみが きんいろで、よく わらって、あなたが きく ことには へんじを しない こどもが あらわれたら、それが だれか あなたにも わかるだろう。その ときは どうか ぼくを おもいだして ほしい。ぼくの かなしみを おもいだして、すぐに てがみで つたえて ほしい、かれが もどった、と……')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="afterword" class="chapter-section">
+      <h2 class="section-title">譯者後記：池澤夏樹談《小王子》的詩意與日文譯名</h2>
+      <div class="summary-box"><strong>📖 章節導讀：</strong>譯者池澤夏樹剖析聖修伯里筆下如詩與《箴言》般的精煉文體，並解釋為何沿用內藤濯創譯的經典日文書名《星の王子さま》。</div>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心詞彙 (Key Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">translator <button class="mini-speak" onclick="speakText('translator', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">譯者</div><div class="v-jp">訳者 <span class="v-kana">(やくしゃ)</span><button class="mini-speak" onclick="speakText('やくしゃ', 'ja-JP', 'やくしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">poetry <button class="mini-speak" onclick="speakText('poetry', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">詩歌／詩意</div><div class="v-jp">詩 <span class="v-kana">(し)</span><button class="mini-speak" onclick="speakText('し', 'ja-JP', 'し')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">proverb / maxim <button class="mini-speak" onclick="speakText('proverb / maxim', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">箴言／格言</div><div class="v-jp">箴言・格言 <span class="v-kana">(しんげん・かくげん)</span><button class="mini-speak" onclick="speakText('しんげん・かくげん', 'ja-JP', 'しんげん・かくげん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">established translation <button class="mini-speak" onclick="speakText('established translation', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">定譯／經典譯名</div><div class="v-jp">定訳 <span class="v-kana">(ていやく)</span><button class="mini-speak" onclick="speakText('ていやく', 'ja-JP', 'ていやく')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      
+        <div class="passage-card">
+          <div class="passage-note">✨ 關於日文書名《星の王子さま》的由來</div>
+          <div class="lang-row en-row">
+            <span class="tag tag-en">EN 英文</span>
+            <span class="phrase-text">A literal translation of &#x27;Le Petit Prince&#x27; would be &#x27;The Little Prince&#x27;, which lacks a specific modifier. In classical Japanese tradition, people were named after where they lived — hence &#x27;The Prince of the Star&#x27; (Hoshi no Ojisama).</span>
+            <button class="speak-btn speak-en" onclick="speakText('A literal translation of \'Le Petit Prince\' would be \'The Little Prince\', which lacks a specific modifier. In classical Japanese tradition, people were named after where they lived — hence \'The Prince of the Star\' (Hoshi no Ojisama).', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="tag tag-zh">中文</span>
+            <span class="zh-text">若將法文原題直譯會變成「小王子」，缺少特定主角的修飾語。日本自古習慣以居住地冠名（如桐壺更衣、清水次郎長），因此內藤濯創譯的《星の王子さま》成為無可取代的定譯。</span>
+          </div>
+          <div class="lang-row jp-row" data-type="jp">
+            <span class="tag tag-jp">JP 池澤夏樹譯</span>
+            <span class="jp-text"><ruby>原題<rt>げんだい</rt></ruby>を<ruby>直訳<rt>ちょくやく</rt></ruby>すれば、『<ruby>小<rt>ちい</rt></ruby>さな<ruby>王子<rt>おうじ</rt></ruby>さま』ということになるだろうけれど、元のpetitに<ruby>込<rt>こ</rt></ruby>められた<ruby>親愛<rt>しんあい</rt></ruby>の<ruby>感<rt>かん</rt></ruby>じはそのままでは<ruby>伝<rt>つた</rt></ruby>わらない。……「<ruby>星<rt>ほし</rt></ruby>の<ruby>王子<rt>おうじ</rt></ruby>さま」もこの<ruby>原理<rt>げんり</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>った<ruby>命名<rt>めいめい</rt></ruby>だからこそ、<ruby>定訳<rt>ていやく</rt></ruby>となったのだ。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('げんだいを ちょくやく すれば、『ちいさな おうじさま』と いう ことに なるだろうけれど、もとの プチに こめられた しんあいの かんじは そのままでは つたわらない。……「ほしの おうじさま」も この げんりに そった めいめい だからこそ、ていやくと なったのだ。', 'ja-JP', 'げんだいを ちょくやく すれば、『ちいさな おうじさま』と いう ことに なるだろうけれど、もとの プチに こめられた しんあいの かんじは そのままでは つたわらない。……「ほしの おうじさま」も この げんりに そった めいめい だからこそ、ていやくと なったのだ。')">🔊 日語</button>
+          </div>
+        </div>
+        
+    </section>
+    
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.88;
+    utter.volume = 1.0;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    currentUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".passage-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
