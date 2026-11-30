@@ -1,21 +1,281 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的學習筆記目錄</title>
+  <title>英日雙語旅遊與實用學習指南 | ozawa0912</title>
   <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.8; }
-    h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
-    a { text-decoration: none; color: #0969da; font-size: 18px; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-hover: #0a355c;
+      --primary-soft: #eff6ff;
+      --accent: #0284c7;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .header p {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 1.02rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: -28px auto 48px auto;
+      padding: 0 20px;
+    }
+
+    .search-bar {
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.12);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .badge.new {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.22rem;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .card p {
+      margin: 0 0 18px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .card:hover .card-footer {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 36px;
+    }
   </style>
 </head>
 <body>
-  <h1>學習筆記目錄</h1>
-  <ul>
-    <li><a href="旅遊英文_50_Essential_英日對照版.html">旅遊英文 50 Essential 英日對照版</a></li>
-    <!-- 未來新增其他檔案時，只需複製上方這一行並修改檔名與顯示文字即可 -->
-  </ul>
+
+  <header class="header">
+    <h1>🌏 英日雙語旅遊與實用學習指南</h1>
+    <p>整合旅遊情境會話、實戰 Podcast 音檔、核心單字與振假名語音朗讀，支援手機與電腦隨時離線複習</p>
+  </header>
+
+  <main class="container">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="filterInput" placeholder="搜尋主題或關鍵字（例如：租車、機場、飯店、單字...）" oninput="filterCards()">
+    </div>
+
+    <div class="grid" id="cardGrid">
+      <!-- 新增：美國租車與加油英日雙語完全指南 -->
+      <a class="card" href="./美國租車與加油英日雙語完全指南.html">
+        <div>
+          <div class="card-top">
+            <span class="card-icon">🚗</span>
+            <span class="badge new">NEW · 附 Podcast 音檔</span>
+          </div>
+          <h2>美國租車與加油英日雙語完全指南</h2>
+          <p>破解「加油別說 add oil」等三大常見地雷！收錄機場租車櫃檯實戰對話、保險與油量規則、10 大核心單字、5 大句型與完整 9 分鐘 Podcast 逐字稿。</p>
+          <div class="card-tags">
+            <span class="tag">租車櫃檯對話</span>
+            <span class="tag">full-to-full</span>
+            <span class="tag">rent-a-car.mp3</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>開始學習</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 旅遊英日雙語完全指南 -->
+      <a class="card" href="./旅遊英日雙語完全指南.html">
+        <div>
+          <div class="card-top">
+            <span class="card-icon">🧳</span>
+            <span class="badge">9 大情境完整篇</span>
+          </div>
+          <h2>旅遊英日雙語完全指南</h2>
+          <p>涵蓋機場、機上、火車、問路、飯店青旅、美食餐廳、購物、觀光與當地交流 9 大主題，提供旅客發問與服務人員回覆雙向對照。</p>
+          <div class="card-tags">
+            <span class="tag">雙向問答對照</span>
+            <span class="tag">核心單字卡</span>
+            <span class="tag">雙語發音</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>開始學習</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 旅遊英文 50 Essential 英日對照版 -->
+      <a class="card" href="./旅遊英文_50_Essential_英日對照版.html">
+        <div>
+          <div class="card-top">
+            <span class="card-icon">✈️</span>
+            <span class="badge">50+ 必備核心句</span>
+          </div>
+          <h2>旅遊英文 50 Essential（英日對照版）</h2>
+          <p>精選 50 句出國必備高頻會話，包含 Trip/Travel 詞彙辨析、機場報到、飯店入住、緊急狀況應對與台灣旅客常見誤區修正。</p>
+          <div class="card-tags">
+            <span class="tag">50 句精華</span>
+            <span class="tag">台灣常見錯誤</span>
+            <span class="tag">振假名標註</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>開始學習</span>
+          <span>→</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 英日雙語學習庫 · Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    function filterCards() {
+      const q = document.getElementById('filterInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = !q || text.includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
 </body>
 </html>
