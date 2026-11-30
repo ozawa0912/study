@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>英日雙語旅遊與實用學習指南 | ozawa0912</title>
+  <title>英日雙語學習手札 | ozawa0912</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #faf9f6;
       --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f4c81;
-      --primary-hover: #0a355c;
-      --primary-soft: #eff6ff;
-      --accent: #0284c7;
-      --badge-bg: #dcfce7;
-      --badge-text: #166534;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --text: #2c302e;
+      --muted: #787d7a;
+      --border: #eceae4;
+      --accent: #52796f;
+      --accent-soft: #f0f4f2;
+      --tag-bg: #f5f4f0;
+      --shadow: 0 4px 20px rgba(44, 48, 46, 0.04);
     }
 
     * {
@@ -29,253 +26,310 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .header {
-      background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 48px 20px;
+    header {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 64px 24px 36px;
       text-align: center;
     }
 
-    .header h1 {
-      margin: 0 0 10px 0;
-      font-size: 2rem;
-      letter-spacing: 0.02em;
+    header h1 {
+      margin: 0 0 12px 0;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
     }
 
-    .header p {
-      margin: 0 auto;
-      max-width: 620px;
-      font-size: 1.02rem;
-      opacity: 0.9;
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
 
-    .container {
-      max-width: 960px;
-      margin: -28px auto 48px auto;
-      padding: 0 20px;
+    .divider {
+      width: 40px;
+      height: 2px;
+      background-color: var(--accent);
+      margin: 24px auto 0;
+      opacity: 0.6;
     }
 
-    .search-bar {
-      background: var(--surface);
-      padding: 14px 18px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
+    main {
+      max-width: 860px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+
+    .category {
+      margin-top: 44px;
+    }
+
+    .category-title {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .search-bar input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 1rem;
-      color: var(--text);
-      background: transparent;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 18px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 12px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: inherit;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      text-decoration: none;
-      color: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.12);
-      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(82, 121, 111, 0.09);
+      border-color: #cad2c5;
     }
 
-    .card-top {
+    .card-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 8px;
     }
 
-    .card-icon {
-      font-size: 2rem;
-      line-height: 1;
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
     }
 
-    .badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-
-    .badge.new {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-    }
-
-    .card h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.22rem;
-      color: var(--primary);
-      line-height: 1.4;
-    }
-
-    .card p {
-      margin: 0 0 18px 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .tag {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.76rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.9rem;
+    .card:hover .card-title {
       color: var(--accent);
     }
 
-    .card:hover .card-footer {
-      color: var(--primary);
+    .pill {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .card-desc {
+      margin: 0 0 14px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #969b98;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .arrow {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(4px);
     }
 
     footer {
       text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding-bottom: 36px;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #a3a8a5;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 48px 20px 24px;
+      }
+      header h1 {
+        font-size: 1.55rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <h1>🌏 英日雙語旅遊與實用學習指南</h1>
-    <p>整合旅遊情境會話、實戰 Podcast 音檔、核心單字與振假名語音朗讀，支援手機與電腦隨時離線複習</p>
+  <header>
+    <h1>英日雙語學習手札</h1>
+    <p>情境會話 ・ 旅遊文化 ・ 生活美學 ・ 振假名與語音朗讀</p>
+    <div class="divider"></div>
   </header>
 
-  <main class="container">
-    <div class="search-bar">
-      <span>🔍</span>
-      <input type="text" id="filterInput" placeholder="搜尋主題或關鍵字（例如：租車、機場、飯店、單字...）" oninput="filterCards()">
-    </div>
+  <main>
+    <!-- 分類一：旅遊情境與交通 -->
+    <section class="category">
+      <h2 class="category-title">✈️ 旅遊情境與交通</h2>
+      <div class="grid">
+        <a class="card" href="./旅遊英日雙語完全指南.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">旅遊英日雙語完全指南</h3>
+              <span class="pill">9 大情境</span>
+            </div>
+            <p class="card-desc">涵蓋機場、機上、鐵路、問路、飯店、餐廳與購物的旅客與服務人員雙向對話。</p>
+          </div>
+          <div class="card-meta">
+            <span>核心單字卡・雙向對照</span>
+            <span class="arrow">閱讀 →</span>
+          </div>
+        </a>
 
-    <div class="grid" id="cardGrid">
-      <!-- 新增：美國租車與加油英日雙語完全指南 -->
-      <a class="card" href="./美國租車與加油英日雙語完全指南.html">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🚗</span>
-            <span class="badge new">NEW · 附 Podcast 音檔</span>
+        <a class="card" href="./旅遊英文_50_Essential_英日對照版.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">旅遊英文 50 Essential 英日對照版</h3>
+              <span class="pill">50 核心句</span>
+            </div>
+            <p class="card-desc">精選 50 句出國高頻會話、詞彙辨析與台灣旅客常見語法誤區修正。</p>
           </div>
-          <h2>美國租車與加油英日雙語完全指南</h2>
-          <p>破解「加油別說 add oil」等三大常見地雷！收錄機場租車櫃檯實戰對話、保險與油量規則、10 大核心單字、5 大句型與完整 9 分鐘 Podcast 逐字稿。</p>
-          <div class="card-tags">
-            <span class="tag">租車櫃檯對話</span>
-            <span class="tag">full-to-full</span>
-            <span class="tag">rent-a-car.mp3</span>
+          <div class="card-meta">
+            <span>隨身速查・誤區提醒</span>
+            <span class="arrow">閱讀 →</span>
           </div>
-        </div>
-        <div class="card-footer">
-          <span>開始學習</span>
-          <span>→</span>
-        </div>
-      </a>
+        </a>
 
-      <!-- 旅遊英日雙語完全指南 -->
-      <a class="card" href="./旅遊英日雙語完全指南.html">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🧳</span>
-            <span class="badge">9 大情境完整篇</span>
+        <a class="card" href="./美國租車與加油英日雙語完全指南.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">美國租車與加油英日雙語完全指南</h3>
+              <span class="pill">附 Podcast</span>
+            </div>
+            <p class="card-desc">機場取車櫃檯、保險與滿油規則、自助加油對話，內建 9 分鐘音檔與逐字稿。</p>
           </div>
-          <h2>旅遊英日雙語完全指南</h2>
-          <p>涵蓋機場、機上、火車、問路、飯店青旅、美食餐廳、購物、觀光與當地交流 9 大主題，提供旅客發問與服務人員回覆雙向對照。</p>
-          <div class="card-tags">
-            <span class="tag">雙向問答對照</span>
-            <span class="tag">核心單字卡</span>
-            <span class="tag">雙語發音</span>
+          <div class="card-meta">
+            <span>rent-a-car.mp3・自駕必備</span>
+            <span class="arrow">閱讀 →</span>
           </div>
-        </div>
-        <div class="card-footer">
-          <span>開始學習</span>
-          <span>→</span>
-        </div>
-      </a>
+        </a>
+      </div>
+    </section>
 
-      <!-- 旅遊英文 50 Essential 英日對照版 -->
-      <a class="card" href="./旅遊英文_50_Essential_英日對照版.html">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">✈️</span>
-            <span class="badge">50+ 必備核心句</span>
+    <!-- 分類二：日本深度旅遊景點 -->
+    <section class="category">
+      <h2 class="category-title">⛩️ 日本深度旅遊景點</h2>
+      <div class="grid">
+        <a class="card" href="./京都宇治旅遊英日雙語學習指南.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">京都宇治旅遊英日雙語學習指南</h3>
+              <span class="pill">茶鄉散策</span>
+            </div>
+            <p class="card-desc">平等院、宇治川中之島、源氏物語博物館與百年抹茶老舖（中村藤吉・伊藤久右衛門）。</p>
           </div>
-          <h2>旅遊英文 50 Essential（英日對照版）</h2>
-          <p>精選 50 句出國必備高頻會話，包含 Trip/Travel 詞彙辨析、機場報到、飯店入住、緊急狀況應對與台灣旅客常見誤區修正。</p>
-          <div class="card-tags">
-            <span class="tag">50 句精華</span>
-            <span class="tag">台灣常見錯誤</span>
-            <span class="tag">振假名標註</span>
+          <div class="card-meta">
+            <span>一日遊路線・名店會話</span>
+            <span class="arrow">閱讀 →</span>
           </div>
-        </div>
-        <div class="card-footer">
-          <span>開始學習</span>
-          <span>→</span>
-        </div>
-      </a>
-    </div>
+        </a>
+
+        <a class="card" href="./神戶旅遊英日雙語指南.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">神戶旅遊英日雙語指南</h3>
+              <span class="pill">港町風情</span>
+            </div>
+            <p class="card-desc">走訪神戶港灣、北野異人館、有馬溫泉與神戶牛美食的實用觀光字彙與對話。</p>
+          </div>
+          <div class="card-meta">
+            <span>景點導覽・旅遊會話</span>
+            <span class="arrow">閱讀 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 分類三：生活基礎與設計美學 -->
+    <section class="category">
+      <h2 class="category-title">🌿 生活基礎與設計美學</h2>
+      <div class="grid">
+        <a class="card" href="./一週七天英日雙語完全指南.html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">一週七天英日雙語完全指南</h3>
+              <span class="pill">基礎時間</span>
+            </div>
+            <p class="card-desc">Monday 至 Sunday 七曜星象語源、時間表達單字與日常預約改期會話。</p>
+          </div>
+          <div class="card-meta">
+            <span>字源故事・生活片語</span>
+            <span class="arrow">閱讀 →</span>
+          </div>
+        </a>
+
+        <a class="card" href="./三宅一生設計理念與購衣雙語指南(A1-A2).html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">三宅一生設計理念與購衣雙語指南 (A1–A2)</h3>
+              <span class="pill">入門易讀</span>
+            </div>
+            <p class="card-desc">以簡明基礎句型認識「一塊布」理念、縐褶保養與日本專櫃試穿退稅對話。</p>
+          </div>
+          <div class="card-meta">
+            <span>EN A1–A2・JP N5–N4</span>
+            <span class="arrow">閱讀 →</span>
+          </div>
+        </a>
+
+        <a class="card" href="./三宅一生設計理念與購衣雙語指南(A2-B1).html">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">三宅一生設計理念與購衣雙語指南 (A2–B1)</h3>
+              <span class="pill">進階完整版</span>
+            </div>
+            <p class="card-desc">深入探討三宅設計事務所工藝、十大品牌、跨界香水腕錶與完整專櫃溝通。</p>
+          </div>
+          <div class="card-meta">
+            <span>完整美學・進階對話</span>
+            <span class="arrow">閱讀 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © 2026 英日雙語學習庫 · Hosted on GitHub Pages
+    Bilingual Study Collection · Hosted on GitHub Pages
   </footer>
-
-  <script>
-    function filterCards() {
-      const q = document.getElementById('filterInput').value.trim().toLowerCase();
-      const cards = document.querySelectorAll('.card');
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = !q || text.includes(q) ? 'flex' : 'none';
-      });
-    }
-  </script>
 
 </body>
 </html>
