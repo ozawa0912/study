@@ -185,6 +185,28 @@
   @media (max-width: 560px) {
     .grid-3 { grid-template-columns: 1fr; }
   }
+
+  .back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 999;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.2s, transform 0.2s, background 0.15s;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .back-top:hover { background: #0f172a; transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -324,7 +346,15 @@
   </section>
 </div>
 
+<button id="backTopBtn" class="back-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="回到頁面頂端">⬆ 頂端</button>
+
 <script>
+  const backTopBtn = document.getElementById("backTopBtn");
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    backTopBtn.classList.toggle("visible", y > 240);
+  }, { passive: true });
+
   function filterLevel(lv, btn) {
     document.querySelectorAll(".lv-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
