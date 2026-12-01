@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪道頓堀與心齋橋周邊旅遊英日雙語學習指南 (CEFR A2–B1 / JLPT N5–N4)</title>
+<style>
+  :root {
+    --bg: #fdf8f6;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #c2410c;
+    --primary-soft: #fff7ed;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --guide-bg: #fffbeb;
+    --guide-border: #fde68a;
+    --guide-text: #92400e;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .level-badge-top {
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 200px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  .layout {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.78rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hero-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .ht-jp { background: #dbeafe; color: #1e40af; }
+  .ht-en { background: #ffedd5; color: #9a3412; }
+  .ht-area { background: #dcfce7; color: #166534; }
+
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 76px;
+  }
+
+  .sec-head-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    padding: 8px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+  }
+
+  h2.section-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.32rem;
+  }
+
+  .level-pill {
+    background: #ffffff;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .section-intro {
+    color: #334155;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #78350f;
+    font-size: 0.9rem;
+  }
+  .guide-list li {
+    margin-bottom: 4px;
+  }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.06rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #166534;
+    font-weight: 600;
+  }
+  .mini-speak:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #ffedd5; color: #9a3412; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #9a3412; border-color: #fdba74; }
+  .speak-en:hover { background: #c2410c; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  .ref-links {
+    padding-left: 20px;
+    font-size: 0.92rem;
+  }
+  .ref-links li {
+    margin-bottom: 6px;
+  }
+  .ref-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ref-links a:hover {
+    text-decoration: underline;
+  }
+  .url-hint {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">
+    <span>🐙 大阪道頓堀與心齋橋周邊英日雙語學習指南</span>
+    <span class="level-badge-top">日文 JLPT N5–N4 ｜ 英文 CEFR A2–B1</span>
+  </div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋景點 / 單字 / 會話..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>道頓堀・心齋橋周邊導覽 (7大單元)</h3>
+    <a href="#overview_access">1. 中心概覽與交通 (Overview &amp; Access)</a><a href="#shinsaibashi">2. 心齋橋筋商店街 (Shinsaibashi Shopping)</a><a href="#dotonbori_canal">3. 道頓堀運河與固力果 (Dotonbori &amp; Glico)</a><a href="#kuidaore_hozenji">4. 吃到翻美食與法善寺橫丁 (Food &amp; Hozenji)</a><a href="#amerikamura_horie">5. 美國村與立花通・堀江 (Amerikamura &amp; Horie)</a><a href="#namba_denden">6. 南側延伸：難波與日本橋電電城 (Namba &amp; Den-den)</a><a href="#wider_osaka">7. 大阪全區串聯：大阪城・天王寺・海遊館 (Wider Osaka)</a><a href="#source-links">🔗 原站與周邊連結總覽</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Dotonbori &amp; Shinsaibashi Area Bilingual Guide｜大阪道頓堀與心齋橋周邊英日雙語學習指南</h1>
+      <div class="hero-tags">
+        <span class="hero-tag ht-jp">🇯🇵 日語程度：JLPT N5–N4（初級至初中級實用旅遊會話）</span>
+        <span class="hero-tag ht-en">🇺🇸 英語程度：CEFR A2–B1（基礎至進階旅遊溝通）</span>
+        <span class="hero-tag ht-area">📍 涵蓋範圍：心齋橋筋・道頓堀運河・法善寺・美國村・堀江立花通・難波・日本橋電電城・大阪城與海遊館</span>
+      </div>
+      <div class="hero-meta">內容取材自日本觀光局（JNTO）官方指南並向周邊商圈景點延伸整理 · 內建離線雙語語音朗讀與自我測驗遮罩功能</div>
+    </div>
+
+    
+    <section id="overview_access" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">1. 大阪娛樂中心概覽與交通 (Overview &amp; Getting There)</h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">早在江戶時代（1600年商人岡田心齋建橋連接新町與道頓堀劇場區），心齋橋與道頓堀便是大阪商業與娛樂的心臟。搭乘大阪地鐵御堂筋線（Midosuji Line）至「心齋橋站」或「難波站」即可輕鬆抵達，感受大阪最熱鬧、最多彩的活力。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>核心交通方式 (Access)：</strong>Take the Osaka Metro Midosuji Line from Osaka/Umeda Station to Shinsaibashi Station (心齋橋站) or Namba Station (難波站).</li><li><strong>歷史淵源 (400-Year History)：</strong>In 1600, merchant Okada Shinsai built a bridge connecting Shinmachi and Dotonbori&#x27;s theater district, starting 400 years of entertainment.</li><li><strong>三大必看亮點 (Don&#x27;t Miss)：</strong>1. Dotonbori&#x27;s vibrant nightlife (道頓堀夜生活); 2. Eight-block Shinsaibashi-suji Shopping Street (心齋橋筋商店街); 3. Street fashion in Amerikamura (美國村).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">shopping arcade / street <button class="mini-speak" onclick="speakText('shopping arcade / street', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">商店街（有遮雨棚）</div><div class="v-jp">商店街 <span class="v-kana">(しょうてんがい)</span><button class="mini-speak" onclick="speakText('しょうてんがい', 'ja-JP', 'しょうてんがい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">subway / metro line <button class="mini-speak" onclick="speakText('subway / metro line', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地鐵線</div><div class="v-jp">地下鉄線 <span class="v-kana">(ちかてつせん)</span><button class="mini-speak" onclick="speakText('ちかてつせん', 'ja-JP', 'ちかてつせん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">exit (station exit) <button class="mini-speak" onclick="speakText('exit (station exit)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">出口</div><div class="v-jp">出口 <span class="v-kana">(でぐち)</span><button class="mini-speak" onclick="speakText('でぐち', 'ja-JP', 'でぐち')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">merchant <button class="mini-speak" onclick="speakText('merchant', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">商人</div><div class="v-jp">商人 <span class="v-kana">(しょうにん)</span><button class="mini-speak" onclick="speakText('しょうにん', 'ja-JP', 'しょうにん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">lively / bustling <button class="mini-speak" onclick="speakText('lively / bustling', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">熱鬧的、充滿活力的</div><div class="v-jp">にぎやかな <span class="v-kana">(にぎやかな)</span><button class="mini-speak" onclick="speakText('にぎやかな', 'ja-JP', 'にぎやかな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">nightlife <button class="mini-speak" onclick="speakText('nightlife', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">夜生活</div><div class="v-jp">ナイトライフ・夜の街 <span class="v-kana">(よるのまち)</span><button class="mini-speak" onclick="speakText('よるのまち', 'ja-JP', 'よるのまち')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：從梅田搭地鐵前往心齋橋與道頓堀 (Subway to Shinsaibashi &amp; Dotonbori) [N5]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Excuse me, how do I get to Shinsaibashi and Dotonbori from Osaka Station?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, how do I get to Shinsaibashi and Dotonbori from Osaka Station?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，請問從大阪站怎麼去心齋橋和道頓堀？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、<ruby>大阪駅<rt>おおさかえき</rt></ruby>から<ruby>心斎橋<rt>しんさいばし</rt></ruby>と<ruby>道頓堀<rt>どうとんぼり</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>きますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、おおさかえきから しんさいばしと どうとんぼりへは どう いきますか？', 'ja-JP', 'すみません、おおさかえきから しんさいばしと どうとんぼりへは どう いきますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Take the Midosuji Subway Line to Shinsaibashi Station. Walk south through the shopping arcade and you will reach Dotonbori.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Take the Midosuji Subway Line to Shinsaibashi Station. Walk south through the shopping arcade and you will reach Dotonbori.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">請搭地鐵御堂筋線到心齋橋站。沿著商店街往南走，就會到達道頓堀了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>地下鉄<rt>ちかてつ</rt></ruby>の<ruby>御堂筋線<rt>みどうすじせん</rt></ruby>で<ruby>心斎橋駅<rt>しんさいばしえき</rt></ruby>まで<ruby>行<rt>い</rt></ruby>ってください。<ruby>商店街<rt>しょうてんがい</rt></ruby>を<ruby>南<rt>みなみ</rt></ruby>へ<ruby>歩<rt>ある</rt></ruby>くと<ruby>道頓堀<rt>どうとんぼり</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ちかてつのみどうすじせんでしんさいばしえきまでいってください。しょうてんがいをみなみへあるくとどうとんぼりにつきます。', 'ja-JP', 'ちかてつのみどうすじせんでしんさいばしえきまでいってください。しょうてんがいをみなみへあるくとどうとんぼりにつきます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Which exit at Namba Station is closest to Dotonbori?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Which exit at Namba Station is closest to Dotonbori?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問難波站哪一個出口離道頓堀最近？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>難波駅<rt>なんばえき</rt></ruby>のどの<ruby>出口<rt>でぐち</rt></ruby>が<ruby>道頓堀<rt>どうとんぼり</rt></ruby>に一番<ruby>近<rt>ちか</rt></ruby>いですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なんばえきの どの でぐちが どうとんぼりに いちばん ちかいですか？', 'ja-JP', 'なんばえきの どの でぐちが どうとんぼりに いちばん ちかいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Exit 14 is very close. You can see the bright neon signs in just two minutes on foot.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Exit 14 is very close. You can see the bright neon signs in just two minutes on foot.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">14號出口非常近。走路只要兩分鐘就能看到明亮的霓虹燈招牌了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">14<ruby>番出口<rt>ばんでぐち</rt></ruby>がとても<ruby>近<rt>ちか</rt></ruby>いです。<ruby>歩<rt>ある</rt></ruby>いて2<ruby>分<rt>ふん</rt></ruby>で<ruby>明<rt>あか</rt></ruby>るいネオンの<ruby>看板<rt>かんばん</rt></ruby>が<ruby>見<rt>み</rt></ruby>えますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('14ばんでぐちがとてもちかいです。あるいて2ふんであかるいネオンのかんばんがみえますよ。', 'ja-JP', '14ばんでぐちがとてもちかいです。あるいて2ふんであかるいネオンのかんばんがみえますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="shinsaibashi" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">2. 購物天堂：心齋橋筋商店街 (Shinsaibashi-suji Shopping Street)</h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">從心齋橋站一路延伸至道頓堀的「心齋橋筋商店街」全長近一英里、橫跨八個街區，是日本歷史最悠久、最繁忙的商店街之一。從高級百貨、時尚服飾到藥妝店與傳統工藝品應有盡有，且有屋頂遮蔽，雨天也能輕鬆逛街。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>八個街區零售天堂 (8-Block Retail Paradise)：</strong>Stretches nearly one mile (about 600m main arcade) from Shinsaibashi Station to Dotonbori, connecting directly to Ebisubashi Bridge.</li><li><strong>多元購物與咖啡廳 (Shops &amp; Cafes)：</strong>Offers everything from high-end fashion and drugstores to traditional crafts at reasonable prices, plus many cafes and restaurants.</li><li><strong>退稅與營業時間提示 (Shopping Tips)：</strong>Most shops open around 10:00–11:00 and close at 20:00–21:00. Bring your passport for tax-free shopping (免稅購物).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">traditional crafts <button class="mini-speak" onclick="speakText('traditional crafts', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">傳統工藝品</div><div class="v-jp">伝統工芸品 <span class="v-kana">(でんとうこうげいひん)</span><button class="mini-speak" onclick="speakText('でんとうこうげいひん', 'ja-JP', 'でんとうこうげいひん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reasonable price <button class="mini-speak" onclick="speakText('reasonable price', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">價格實惠、合理</div><div class="v-jp">手頃な値段 <span class="v-kana">(てごろなねだん)</span><button class="mini-speak" onclick="speakText('てごろなねだん', 'ja-JP', 'てごろなねだん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tax-free shopping <button class="mini-speak" onclick="speakText('tax-free shopping', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">免稅購物</div><div class="v-jp">免税ショッピング <span class="v-kana">(めんぜいショッピング)</span><button class="mini-speak" onclick="speakText('めんぜいショッピング', 'ja-JP', 'めんぜいショッピング')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">drugstore / pharmacy <button class="mini-speak" onclick="speakText('drugstore / pharmacy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">藥妝店</div><div class="v-jp">ドラッグストア <span class="v-kana">(ドラッグストア)</span><button class="mini-speak" onclick="speakText('ドラッグストア', 'ja-JP', 'ドラッグストア')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">department store <button class="mini-speak" onclick="speakText('department store', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">百貨公司</div><div class="v-jp">デパート・百貨店 <span class="v-kana">(デパート)</span><button class="mini-speak" onclick="speakText('デパート', 'ja-JP', 'デパート')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">passport <button class="mini-speak" onclick="speakText('passport', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">護照</div><div class="v-jp">パスポート <span class="v-kana">(パスポート)</span><button class="mini-speak" onclick="speakText('パスポート', 'ja-JP', 'パスポート')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：心齋橋逛街詢價與辦理退稅 (Shopping &amp; Tax-Free) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Excuse me, do you offer tax-free shopping here? I have my passport with me.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, do you offer tax-free shopping here? I have my passport with me.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，請問這裡有提供免稅購物嗎？我有帶護照。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、ここは<ruby>免税<rt>めんぜい</rt></ruby>ができますか？パスポートを<ruby>持<rt>も</rt></ruby>っています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、ここは めんぜいが できますか？ パスポートを もっています。', 'ja-JP', 'すみません、ここは めんぜいが できますか？ パスポートを もっています。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, we do! Purchases over 5,000 yen before tax are eligible. Please show your passport at the tax-free counter.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, we do! Purchases over 5,000 yen before tax are eligible. Please show your passport at the tax-free counter.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的！未稅滿 5,000 日圓即可辦理退稅。請在免稅櫃檯出示您的護照。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、できます！<ruby>税抜<rt>ぜいぬ</rt></ruby>き5,000<ruby>円以上<rt>えんいじょう</rt></ruby>で<ruby>免税<rt>めんぜい</rt></ruby>になります。<ruby>免税<rt>めんぜい</rt></ruby>カウンターでパスポートを<ruby>見<rt>み</rt></ruby>せてください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、できます！ぜいぬき5,000えんいじょうでめんぜいになります。めんぜいカウンターでパスポートをみせてください。', 'ja-JP', 'はい、できます！ぜいぬき5,000えんいじょうでめんぜいになります。めんぜいカウンターでパスポートをみせてください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where can I find traditional Japanese crafts along Shinsaibashi-suji?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where can I find traditional Japanese crafts along Shinsaibashi-suji?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問在心齋橋筋商店街哪裡可以買到日本傳統工藝品？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>心斎橋筋商店街<rt>しんさいばしすじしょうてんがい</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統工芸品<rt>でんとうこうげいひん</rt></ruby>はどこで<ruby>買<rt>か</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('しんさいばしすじ しょうてんがいで にほんの でんとうこうげいひんは どこで かえますか？', 'ja-JP', 'しんさいばしすじ しょうてんがいで にほんの でんとうこうげいひんは どこで かえますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Walk two blocks south toward Dotonbori. There are several long-established shops selling fans, chopsticks, and kimono goods.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Walk two blocks south toward Dotonbori. There are several long-established shops selling fans, chopsticks, and kimono goods.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">往南朝道頓堀方向走兩個街區，有好幾家老字號商店販售扇子、筷子和和服小物。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>道頓堀<rt>どうとんぼり</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>へ2ブロック<ruby>南<rt>みなみ</rt></ruby>へ<ruby>歩<rt>ある</rt></ruby>くと、<ruby>扇子<rt>せんす</rt></ruby>やお<ruby>箸<rt>はし</rt></ruby>、<ruby>着物<rt>きもの</rt></ruby><ruby>雑貨<rt>ざっか</rt></ruby>を<ruby>売<rt>う</rt></ruby>る<ruby>老舗<rt>しにせ</rt></ruby>がいくつかありますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('どうとんぼりのほうへ2ブロックみなみへあるくと、せんすやおはし、きものざっかをうるしにせがいくつかありますよ。', 'ja-JP', 'どうとんぼりのほうへ2ブロックみなみへあるくと、せんすやおはし、きものざっかをうるしにせがいくつかありますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="dotonbori_canal" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">3. 大阪心臟：道頓堀運河、戎橋與固力果看板 (Dotonbori &amp; Ebisubashi)</h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">擁有 400 年歷史的道頓堀運河是大阪最著名的地標核心。站在橫跨運河的「戎橋（Ebisubashi Bridge）」上，可以與舉起雙手的運動員「固力果先生（Glico Man）」巨大看板合影；四周林立著巨大螃蟹、章魚等立體機械招牌與炫目霓虹燈。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>固力果先生與戎橋 (Glico Man &amp; Ebisubashi)：</strong>Ebisubashi Bridge over the 400-year-old Dotonbori Canal is the #1 photo spot for the iconic Glico Man running sign.</li><li><strong>巨型立體招牌 (Giant 3D Signs)：</strong>Look up for giant mechanical crabs (Kani Doraku), octopuses, pufferfish, and the Kuidaore Taro clown.</li><li><strong>運河河濱步道 (Tombori River Walk)：</strong>Stroll along the canal promenade at night to see colorful neon lights reflecting on the water or take a 20-minute river cruise.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">canal <button class="mini-speak" onclick="speakText('canal', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">運河</div><div class="v-jp">運河 <span class="v-kana">(うんが)</span><button class="mini-speak" onclick="speakText('うんが', 'ja-JP', 'うんが')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">neon sign / billboard <button class="mini-speak" onclick="speakText('neon sign / billboard', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">霓虹燈招牌／廣告看板</div><div class="v-jp">ネオン看板 <span class="v-kana">(ネオンかんばん)</span><button class="mini-speak" onclick="speakText('ネオンかんばん', 'ja-JP', 'ネオンかんばん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">landmark <button class="mini-speak" onclick="speakText('landmark', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地標</div><div class="v-jp">ランドマーク・名所 <span class="v-kana">(めいしょ)</span><button class="mini-speak" onclick="speakText('めいしょ', 'ja-JP', 'めいしょ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">river cruise <button class="mini-speak" onclick="speakText('river cruise', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">運河觀光遊船</div><div class="v-jp">リバークルーズ <span class="v-kana">(リバークルーズ)</span><button class="mini-speak" onclick="speakText('リバークルーズ', 'ja-JP', 'リバークルーズ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">take a photo <button class="mini-speak" onclick="speakText('take a photo', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">拍照</div><div class="v-jp">写真を撮る <span class="v-kana">(しゃしんをとる)</span><button class="mini-speak" onclick="speakText('しゃしんをとる', 'ja-JP', 'しゃしんをとる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reflection (on water) <button class="mini-speak" onclick="speakText('reflection (on water)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">（水面）倒影</div><div class="v-jp">水面の反射 <span class="v-kana">(みなものはんしゃ)</span><button class="mini-speak" onclick="speakText('みなものはんしゃ', 'ja-JP', 'みなものはんしゃ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：戎橋固力果看板前拍照與運河遊船 (Photo at Glico Sign &amp; River Cruise) [N5]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Excuse me, could you take a photo of us with the Glico Man sign in the background?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, could you take a photo of us with the Glico Man sign in the background?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，可以幫我們以固力果先生招牌為背景拍張照嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、グリコの<ruby>看板<rt>かんばん</rt></ruby>を<ruby>背景<rt>はいけい</rt></ruby>に<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、グリコの かんばんを はいけいに しゃしんを とって いただけますか？', 'ja-JP', 'すみません、グリコの かんばんを はいけいに しゃしんを とって いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Sure! Stand right here on Ebisubashi Bridge and raise your arms like the runner. One, two, three!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Sure! Stand right here on Ebisubashi Bridge and raise your arms like the runner. One, two, three!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然可以！請站在戎橋這裡，像跑者一樣舉起雙手。一、二、三！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">いいですよ！ここ<ruby>戎橋<rt>えびすばし</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>立<rt>た</rt></ruby>って、ランナーのように<ruby>両手<rt>りょうて</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げてください。はい、チーズ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいですよ！ここえびすばしのうえにたって、ランナーのようにりょうてをあげてください。はい、チーズ！', 'ja-JP', 'いいですよ！ここえびすばしのうえにたって、ランナーのようにりょうてをあげてください。はい、チーズ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where can we buy tickets for the Dotonbori canal boat cruise?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where can we buy tickets for the Dotonbori canal boat cruise?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問在哪裡可以買道頓堀運河遊船的船票？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>道頓堀<rt>どうとんぼり</rt></ruby>クルーズのチケットはどこで<ruby>買<rt>か</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('どうとんぼり クルーズの チケットは どこで かえますか？', 'ja-JP', 'どうとんぼり クルーズの チケットは どこで かえますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Right down the stairs by the river walk in front of Don Quijote. Boats depart every 30 minutes.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Right down the stairs by the river walk in front of Don Quijote. Boats depart every 30 minutes.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">就在唐吉訶德前面河濱步道樓梯下去的地方。船隻每 30 分鐘發一班。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">ドン・キホーテの<ruby>前<rt>まえ</rt></ruby>の<ruby>川沿<rt>かわぞ</rt></ruby>いの<ruby>階段<rt>かいだん</rt></ruby>を<ruby>下<rt>お</rt></ruby>りたところです。30<ruby>分<rt>ぷん</rt></ruby>ごとに<ruby>出発<rt>しゅっぱつ</rt></ruby>します。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ドン・キホーテのまえのかわぞいのかいだんをおりたところです。30ぷんごとにしゅっぱつします。', 'ja-JP', 'ドン・キホーテのまえのかわぞいのかいだんをおりたところです。30ぷんごとにしゅっぱつします。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="kuidaore_hozenji" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">4. 吃到翻飲食文化與法善寺小巷 (Kuidaore Food &amp; Hozenji Yokocho)</h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5–N4</span>
+      </div>
+      <p class="section-intro">大阪以「吃到翻（食い倒れ / Kuidaore）」聞名，意指在美食上盡情花錢吃到飽足。道頓堀沿街有熱騰騰的章魚燒、大阪燒（御好燒）、拉麵與螃蟹料理；若想避開喧囂人潮，只要轉進一旁的石板小巷「法善寺橫丁」，就能在燈籠微光下體驗懷舊老店氛圍。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>大阪靈魂街頭美食 (Street Food)：</strong>Must-try local dishes: Takoyaki (章魚燒), Okonomiyaki (御好燒/大阪燒), Kushikatsu (炸串), Ramen (拉麵), and Crab (螃蟹料理).</li><li><strong>法善寺橫丁 (Hozenji Yokocho Alley)：</strong>A quiet, lantern-lit stone-paved alley steps away from Dotonbori, home to traditional restaurants and moss-covered Mizukake Fudo statue.</li><li><strong>外語菜單友善 (English Menus)：</strong>Many larger restaurants in Dotonbori offer English or multilingual menus and ticket vending machines (食券機).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">eat until you drop <button class="mini-speak" onclick="speakText('eat until you drop', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">吃到翻（大阪飲食文化名言）</div><div class="v-jp">食い倒れ <span class="v-kana">(くいだおれ)</span><button class="mini-speak" onclick="speakText('くいだおれ', 'ja-JP', 'くいだおれ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">octopus balls <button class="mini-speak" onclick="speakText('octopus balls', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">章魚燒</div><div class="v-jp">たこ焼き <span class="v-kana">(たこやき)</span><button class="mini-speak" onclick="speakText('たこやき', 'ja-JP', 'たこやき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">savory Japanese pancake <button class="mini-speak" onclick="speakText('savory Japanese pancake', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">御好燒（大阪燒）</div><div class="v-jp">お好み焼き <span class="v-kana">(おこのみやき)</span><button class="mini-speak" onclick="speakText('おこのみやき', 'ja-JP', 'おこのみやき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">lantern-lit alley <button class="mini-speak" onclick="speakText('lantern-lit alley', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">掛滿燈籠的小巷</div><div class="v-jp">提灯の灯る横丁 <span class="v-kana">(ちょうちんのともるよこちょう)</span><button class="mini-speak" onclick="speakText('ちょうちんのともるよこちょう', 'ja-JP', 'ちょうちんのともるよこちょう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">izakaya (Japanese pub) <button class="mini-speak" onclick="speakText('izakaya (Japanese pub)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">居酒屋</div><div class="v-jp">居酒屋 <span class="v-kana">(いざかや)</span><button class="mini-speak" onclick="speakText('いざかや', 'ja-JP', 'いざかや')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">English menu <button class="mini-speak" onclick="speakText('English menu', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">英文菜單</div><div class="v-jp">英語のメニュー <span class="v-kana">(えいごのメニュー)</span><button class="mini-speak" onclick="speakText('えいごのメニュー', 'ja-JP', 'えいごのメニュー')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：點章魚燒與尋找法善寺橫丁老店 (Ordering Takoyaki &amp; Finding Hozenji) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">One box of eight takoyaki with sauce and mayonnaise, please. Can we eat here?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('One box of eight takoyaki with sauce and mayonnaise, please. Can we eat here?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請給我一盒八顆裝的章魚燒，加醬汁和美乃滋。請問可以在這裡內用嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">たこ<ruby>焼<rt>や</rt></ruby>きを8<ruby>個<rt>こ</rt></ruby>、ソースとマヨネーズでください。ここで<ruby>食<rt>た</rt></ruby>べられますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('たこやきを はっこ、ソースと マヨネーズで ください。ここで たべられますか？', 'ja-JP', 'たこやきを はっこ、ソースと マヨネーズで ください。ここで たべられますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Sure! Be careful, the inside is piping hot. There is an eat-in space right next to the counter.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Sure! Be careful, the inside is piping hot. There is an eat-in space right next to the counter.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以喔！裡面非常燙口請小心。櫃檯旁邊就有內用區。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！<ruby>中<rt>なか</rt></ruby>がとても<ruby>熱<rt>あつ</rt></ruby>いので<ruby>気<rt>き</rt></ruby>をつけてください。カウンターのすぐ<ruby>隣<rt>となり</rt></ruby>にイートインスペースがあります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい！なかがとてもあついのできをつけてください。カウンターのすぐとなりにイートインスペースがあります。', 'ja-JP', 'はい！なかがとてもあついのできをつけてください。カウンターのすぐとなりにイートインスペースがあります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">It&#x27;s quite crowded here. Where is the quiet lantern-lit alley called Hozenji Yokocho?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It\'s quite crowded here. Where is the quiet lantern-lit alley called Hozenji Yokocho?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">這裡人好多喔。請問掛著燈籠、比較安靜的「法善寺橫丁」在哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ここは<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いですね。<ruby>提灯<rt>ちょうちん</rt></ruby>がある<ruby>静<rt>しず</rt></ruby>かな「<ruby>法善寺横丁<rt>ほうぜんじよこちょう</rt></ruby>」はどこですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ここは ひとが おおいですね。ちょうちんが ある しずかな ほうぜんじ よこちょうは どこですか？', 'ja-JP', 'ここは ひとが おおいですね。ちょうちんが ある しずかな ほうぜんじ よこちょうは どこですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Turn south at this corner and walk one block. You&#x27;ll find a narrow stone alley with traditional okonomiyaki and kushikatsu shops.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Turn south at this corner and walk one block. You\'ll find a narrow stone alley with traditional okonomiyaki and kushikatsu shops.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">在這個轉角往南轉走一個街區，就會看到一條鋪著石板路的小巷，裡面有傳統的大阪燒和炸串老店。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">この<ruby>角<rt>かど</rt></ruby>を<ruby>南<rt>みなみ</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がって1ブロック<ruby>歩<rt>ある</rt></ruby>くと、<ruby>伝統的<rt>でんとうてき</rt></ruby>なお<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きや<ruby>串<rt>くし</rt></ruby>カツの<ruby>店<rt>みせ</rt></ruby>がある<ruby>石畳<rt>いしだたみ</rt></ruby>の<ruby>小道<rt>こみち</rt></ruby>に<ruby>出<rt>で</rt></ruby>ますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('このかどをみなみへまがって1ブロックあるくと、でんとうてきなおこのみやきやくしカツのみせがあるいしだたみのこみちにでますよ。', 'ja-JP', 'このかどをみなみへまがって1ブロックあるくと、でんとうてきなおこのみやきやくしカツのみせがあるいしだたみのこみちにでますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="amerikamura_horie" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">5. 西側潮流延伸：美國村與立花通・堀江 (Amerikamura &amp; Tachibana-dori)</h2>
+        <span class="level-pill">EN: A2–B1 | JP: JLPT N4</span>
+      </div>
+      <p class="section-intro">從心齋橋往西走，氛圍立刻轉變為前衛潮流與文青設計感。「美國村（Amerikamura）」因二戰後販售美式商品而得名，以三角公園為中心聚集古著店、唱片行與街頭潮牌；再往西走到「立花通（Orange Street）」與堀江町，則從昔日家具街蛻變為設計師服飾與風格咖啡館聚落。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>美國村 (Amerikamura / Amemura)：</strong>West of Shinsaibashi. Gather at Sankaku Park (三角公園) to see youth street fashion, then browse vintage clothing (古著) and record shops.</li><li><strong>美國村營業時間 (Opening Hours)：</strong>Most boutiques and vintage shops open after 11:00 AM; weekends feature flea markets and street performances.</li><li><strong>立花通與堀江 (Tachibana-dori / Orange Street)：</strong>Former furniture-making district in Horie, now lined with designer fashion boutiques, lifestyle stores, and trendy cafes.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">vintage / secondhand clothes <button class="mini-speak" onclick="speakText('vintage / secondhand clothes', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">古著、二手潮流服飾</div><div class="v-jp">古着 <span class="v-kana">(ふるぎ)</span><button class="mini-speak" onclick="speakText('ふるぎ', 'ja-JP', 'ふるぎ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">street fashion <button class="mini-speak" onclick="speakText('street fashion', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">街頭時尚</div><div class="v-jp">ストリートファッション <span class="v-kana">(ストリートファッション)</span><button class="mini-speak" onclick="speakText('ストリートファッション', 'ja-JP', 'ストリートファッション')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">record shop <button class="mini-speak" onclick="speakText('record shop', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">唱片行</div><div class="v-jp">レコードショップ <span class="v-kana">(レコードショップ)</span><button class="mini-speak" onclick="speakText('レコードショップ', 'ja-JP', 'レコードショップ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">flea market <button class="mini-speak" onclick="speakText('flea market', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">跳蚤市場</div><div class="v-jp">フリーマーケット <span class="v-kana">(フリーマーケット)</span><button class="mini-speak" onclick="speakText('フリーマーケット', 'ja-JP', 'フリーマーケット')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">lifestyle store <button class="mini-speak" onclick="speakText('lifestyle store', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">質感生活選物店</div><div class="v-jp">ライフスタイルショップ <span class="v-kana">(ライフスタイルショップ)</span><button class="mini-speak" onclick="speakText('ライフスタイルショップ', 'ja-JP', 'ライフスタイルショップ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">furniture district <button class="mini-speak" onclick="speakText('furniture district', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">家具街區</div><div class="v-jp">家具街 <span class="v-kana">(かぐがい)</span><button class="mini-speak" onclick="speakText('かぐがい', 'ja-JP', 'かぐがい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：美國村逛古著與前往堀江立花通咖啡館 (Vintage Shopping &amp; Horie Cafes) [N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What time do the vintage shops in Amerikamura usually open? We arrived at 10 AM and many are still closed.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What time do the vintage shops in Amerikamura usually open? We arrived at 10 AM and many are still closed.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問美國村的古著店通常幾點開門？我們早上 10 點到，很多店都還沒開。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>アメリカ村<rt>アメリカむら</rt></ruby>の<ruby>古着屋<rt>ふるぎや</rt></ruby>さんはたいてい<ruby>何時<rt>なんじ</rt></ruby>に<ruby>開<rt>あ</rt></ruby>きますか？10<ruby>時<rt>じ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたらまだ<ruby>閉<rt>し</rt></ruby>まっている<ruby>店<rt>みせ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('アメリカむらの ふるぎやさんは たいてい なんじに あきますか？ じゅうじに ついたら まだ しまっている みせが おおくて。', 'ja-JP', 'アメリカむらの ふるぎやさんは たいてい なんじに あきますか？ じゅうじに ついたら まだ しまっている みせが おおくて。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Most shops here open after 11:00 AM. Why not grab a coffee near Sankaku Park first and come back later?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Most shops here open after 11:00 AM. Why not grab a coffee near Sankaku Park first and come back later?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這裡大部分的店 11 點以後才開門。要不要先在三角公園附近喝杯咖啡，晚點再來逛？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">このあたりの<ruby>店<rt>みせ</rt></ruby>は11<ruby>時過<rt>じす</rt></ruby>ぎに<ruby>開<rt>あ</rt></ruby>くところが<ruby>多<rt>おお</rt></ruby>いです。まず<ruby>三角公園<rt>さんかくこうえん</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでコーヒーを<ruby>飲<rt>の</rt></ruby>んでから<ruby>戻<rt>もど</rt></ruby>ってはいかがですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('このあたりのみせは11じすぎにあくところがおおいです。まずさんかくこうえんのちかくでコーヒーをのんでからもどってはいかがですか？', 'ja-JP', 'このあたりのみせは11じすぎにあくところがおおいです。まずさんかくこうえんのちかくでコーヒーをのんでからもどってはいかがですか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How do we walk from Amerikamura to Tachibana-dori (Orange Street) in Horie?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How do we walk from Amerikamura to Tachibana-dori (Orange Street) in Horie?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從美國村要怎麼走到堀江的立花通（Orange Street）？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>アメリカ村<rt>アメリカむら</rt></ruby>から<ruby>堀江<rt>ほりえ</rt></ruby>の<ruby>立花通<rt>たちばなどおり</rt></ruby>（オレンジストリート）へはどう<ruby>歩<rt>ある</rt></ruby>きますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('アメリカむらから ほりえの たちばなどおりへは どう あるきますか？', 'ja-JP', 'アメリカむらから ほりえの たちばなどおりへは どう あるきますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Cross Yotsubashi-suji Avenue to the west and walk about five minutes. You&#x27;ll see stylish cafes and designer shops.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Cross Yotsubashi-suji Avenue to the west and walk about five minutes. You\'ll see stylish cafes and designer shops.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">往西穿過四橋筋大道走大約五分鐘就到了，您會看到許多時尚咖啡館和設計師品牌店。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>四ツ橋筋<rt>よつばしすじ</rt></ruby>を<ruby>西<rt>にし</rt></ruby>へ<ruby>渡<rt>わた</rt></ruby>って5<ruby>分<rt>ふん</rt></ruby>ほど<ruby>歩<rt>ある</rt></ruby>くと、おしゃれなカフェやデザイナーズショップが<ruby>並<rt>なら</rt></ruby>んでいますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('よつばしすじをにしへわたって5ふんほどあるくと、おしゃれなカフェやデザイナーズショップがならんでいますよ。', 'ja-JP', 'よつばしすじをにしへわたって5ふんほどあるくと、おしゃれなカフェやデザイナーズショップがならんでいますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="namba_denden" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">6. 南側周邊延伸：難波商圈與日本橋電電城 (Namba &amp; Den-den Town)</h2>
+        <span class="level-pill">EN: A2–B1 | JP: JLPT N4</span>
+      </div>
+      <p class="section-intro">從道頓堀繼續往南步行，便進入交通四通八達的「難波（Namba）」核心區，不僅有大型百貨與地下街，往東走更可抵達關西動漫與電器聖地「日本橋電電城（Den-den Town）」以及大阪人的廚房「黑門市場（Kuromon Market）」。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>難波樞紐 (Namba Area)：</strong>Just south of Dotonbori. Major rail hub (Nankai Line to Kansai Airport, Kintetsu to Nara, Metro lines) surrounded by Namba Parks &amp; department stores.</li><li><strong>日本橋電電城 (Den-den Town Electric Town)：</strong>10-minute walk southeast of Dotonbori/Namba. Osaka&#x27;s equivalent of Tokyo&#x27;s Akihabara—famous for electronics, anime, manga, and retro games.</li><li><strong>關西機場直達優勢 (Airport Connection)：</strong>From Nankai Namba Station, take the Rapi:t express train directly to Kansai International Airport (KIX) in about 35–40 minutes.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">electric town <button class="mini-speak" onclick="speakText('electric town', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">電器街</div><div class="v-jp">電気街 <span class="v-kana">(でんきがい)</span><button class="mini-speak" onclick="speakText('でんきがい', 'ja-JP', 'でんきがい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">anime and manga <button class="mini-speak" onclick="speakText('anime and manga', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">動畫與漫畫</div><div class="v-jp">アニメと漫画 <span class="v-kana">(アニメとまんが)</span><button class="mini-speak" onclick="speakText('アニメとまんが', 'ja-JP', 'アニメとまんが')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">express train <button class="mini-speak" onclick="speakText('express train', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">特急列車</div><div class="v-jp">特急電車 <span class="v-kana">(とっきゅうでんしゃ)</span><button class="mini-speak" onclick="speakText('とっきゅうでんしゃ', 'ja-JP', 'とっきゅうでんしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">airport access <button class="mini-speak" onclick="speakText('airport access', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">前往機場的交通</div><div class="v-jp">空港へのアクセス <span class="v-kana">(くうこうへのアクセス)</span><button class="mini-speak" onclick="speakText('くうこうへのアクセス', 'ja-JP', 'くうこうへのアクセス')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">underground mall <button class="mini-speak" onclick="speakText('underground mall', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地下街</div><div class="v-jp">地下街 <span class="v-kana">(ちかがい)</span><button class="mini-speak" onclick="speakText('ちかがい', 'ja-JP', 'ちかがい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">figurine / collectibles <button class="mini-speak" onclick="speakText('figurine / collectibles', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">公仔模型／收藏品</div><div class="v-jp">フィギュア・グッズ <span class="v-kana">(フィギュア)</span><button class="mini-speak" onclick="speakText('フィギュア', 'ja-JP', 'フィギュア')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：步行前往日本橋電電城與搭南海電鐵去關西機場 (Den-den Town &amp; KIX Airport) [N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Is Den-den Town within walking distance from Dotonbori? We&#x27;re looking for anime figures and electronics.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is Den-den Town within walking distance from Dotonbori? We\'re looking for anime figures and electronics.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從道頓堀走路可以到日本橋電電城嗎？我們想找動漫公仔和電器。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>道頓堀<rt>どうとんぼり</rt></ruby>から<ruby>でんでんタウン<rt>でんでんタウン</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>けますか？アニメのフィギュアや<ruby>家電<rt>かでん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('どうとんぼりから でんでんタウンまで あるいて いけますか？ アニメの フィギュアや かでんを さがしています。', 'ja-JP', 'どうとんぼりから でんでんタウンまで あるいて いけますか？ アニメの フィギュアや かでんを さがしています。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, it&#x27;s about a 10-minute walk southeast along Sakaisuji Avenue. Many shops also offer duty-free shopping.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, it\'s about a 10-minute walk southeast along Sakaisuji Avenue. Many shops also offer duty-free shopping.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以，沿著堺筋大道往東南走大約 10 分鐘就到了。很多店家也提供免稅服務。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、<ruby>堺筋<rt>さかいすじ</rt></ruby>を<ruby>南東<rt>なんとう</rt></ruby>へ<ruby>歩<rt>ある</rt></ruby>いて10<ruby>分<rt>ふん</rt></ruby>ほどです。<ruby>免税<rt>めんぜい</rt></ruby>ができるお<ruby>店<rt>みせ</rt></ruby>もたくさんありますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、さかいすじをなんとうへあるいて10ふんほどです。めんぜいができるおみせもたくさんありますよ。', 'ja-JP', 'はい、さかいすじをなんとうへあるいて10ふんほどです。めんぜいができるおみせもたくさんありますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where do we catch the direct train from Namba to Kansai Airport?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where do we catch the direct train from Namba to Kansai Airport?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從難波搭直達電車去關西機場要在哪裡搭？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>難波<rt>なんば</rt></ruby>から<ruby>関西空港<rt>かんさいくうこう</rt></ruby>への<ruby>直通電車<rt>ちょくつうでんしゃ</rt></ruby>はどこから<ruby>乗<rt>の</rt></ruby>りますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なんばから かんさいくうこうへの ちょくつうでんしゃは どこから のりますか？', 'ja-JP', 'なんばから かんさいくうこうへの ちょくつうでんしゃは どこから のりますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Go to Nankai Namba Station. The Nankai Rapi:t limited express gets you to the airport in about 38 minutes.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Go to Nankai Namba Station. The Nankai Rapi:t limited express gets you to the airport in about 38 minutes.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">請前往南海難波站。搭乘南海電鐵 Rapi:t 特急列車，大約 38 分鐘就能抵達機場。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>南海難波駅<rt>なんかいなんばえき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ってください。<ruby>特急<rt>とっきゅう</rt></ruby>ラピートに<ruby>乗<rt>の</rt></ruby>ると<ruby>約<rt>やく</rt></ruby>38<ruby>分<rt>ふん</rt></ruby>で<ruby>空港<rt>くうこう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なんかいなんばえきへいってください。とっきゅうラピートにのるとやく38ふんでくうこうにつきます。', 'ja-JP', 'なんかいなんばえきへいってください。とっきゅうラピートにのるとやく38ふんでくうこうにつきます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="wider_osaka" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">7. 延伸一日遊：大阪城、天王寺阿倍野與海遊館 (Wider Osaka Highlights)</h2>
+        <span class="level-pill">EN: A2–B1 | JP: JLPT N4</span>
+      </div>
+      <p class="section-intro">依據 JNTO 頁面「特別推薦與鄰近區域」，以心齋橋與難波為基地，搭乘地鐵 15 至 30 分鐘內即可輕鬆串聯三大經典大阪景點：歷史名城「大阪城公園」、懷舊新世界與摩天大樓並存的「天王寺・阿倍野區」，以及大阪灣區的「海遊館」。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ JNTO 官方旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>大阪城與周邊區域 (Osaka Castle Area)：</strong>Take Nagahori Tsurumi-ryokuchi Line directly from Shinsaibashi to Morinomiya/Osaka Business Park (~15 mins).</li><li><strong>天王寺與阿倍野區 (Tennoji &amp; Abeno Area)：</strong>6 mins south of Namba on the Midosuji Line. Visit Abeno Harukas skyscraper, Tennoji Park, and retro Shinsekai (新世界).</li><li><strong>大阪海遊館 (Osaka Aquarium Kaiyukan)：</strong>Located in Osaka Bay Area (Osakako Station on Chuo Line, ~25 mins from Shinsaibashi via Hommachi). World-famous whale shark aquarium.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">castle tower / keep <button class="mini-speak" onclick="speakText('castle tower / keep', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">天守閣</div><div class="v-jp">天守閣 <span class="v-kana">(てんしゅかく)</span><button class="mini-speak" onclick="speakText('てんしゅかく', 'ja-JP', 'てんしゅかく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">aquarium <button class="mini-speak" onclick="speakText('aquarium', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">水族館</div><div class="v-jp">水族館 <span class="v-kana">(すいぞくかん)</span><button class="mini-speak" onclick="speakText('すいぞくかん', 'ja-JP', 'すいぞくかん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">whale shark <button class="mini-speak" onclick="speakText('whale shark', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鯨鯊（海遊館明星）</div><div class="v-jp">ジンベエザメ <span class="v-kana">(ジンベエザメ)</span><button class="mini-speak" onclick="speakText('ジンベエザメ', 'ja-JP', 'ジンベエザメ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">skyscraper / observation deck <button class="mini-speak" onclick="speakText('skyscraper / observation deck', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">摩天大樓／觀景台</div><div class="v-jp">超高層ビル・展望台 <span class="v-kana">(ちょうこうそうビル・てんぼうだい)</span><button class="mini-speak" onclick="speakText('ちょうこうそうビル・てんぼうだい', 'ja-JP', 'ちょうこうそうビル・てんぼうだい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bay area <button class="mini-speak" onclick="speakText('bay area', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">海灣區</div><div class="v-jp">ベイエリア・湾岸エリア <span class="v-kana">(ベイエリア)</span><button class="mini-speak" onclick="speakText('ベイエリア', 'ja-JP', 'ベイエリア')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">transfer (trains) <button class="mini-speak" onclick="speakText('transfer (trains)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">轉車、換乘</div><div class="v-jp">乗り換え <span class="v-kana">(のりかえ)</span><button class="mini-speak" onclick="speakText('のりかえ', 'ja-JP', 'のりかえ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：從心齋橋出發前往大阪城與海遊館 (Day Trips to Osaka Castle &amp; Kaiyukan) [N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Can we take a direct subway from Shinsaibashi to Osaka Castle without transferring?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can we take a direct subway from Shinsaibashi to Osaka Castle without transferring?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從心齋橋搭地鐵去大阪城可以不用轉車直達嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>心斎橋<rt>しんさいばし</rt></ruby>から<ruby>大阪城<rt>おおさかじょう</rt></ruby>まで<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えなしで<ruby>行<rt>い</rt></ruby>けますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('しんさいばしから おおさかじょうまで のりかえなしで いけますか？', 'ja-JP', 'しんさいばしから おおさかじょうまで のりかえなしで いけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes! Take the green Nagahori Tsurumi-ryokuchi Line directly to Morinomiya Station. It takes about 12 minutes.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes! Take the green Nagahori Tsurumi-ryokuchi Line directly to Morinomiya Station. It takes about 12 minutes.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以！搭乘綠色的長堀鶴見綠地線直達森之宮站，大約只要 12 分鐘。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！<ruby>緑色<rt>みどりいろ</rt></ruby>の<ruby>長堀鶴見緑地線<rt>ながほりつるみりょくちせん</rt></ruby>で<ruby>森ノ宮駅<rt>もりのみやえき</rt></ruby>まで<ruby>直通<rt>ちょくつう</rt></ruby>です。12<ruby>分<rt>ふん</rt></ruby>ほどで<ruby>着<rt>つ</rt></ruby>きます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい！みどりいろのながほりつるみりょくちせんでもりのみやえきまでちょくつうです。12ふんほどでつきます。', 'ja-JP', 'はい！みどりいろのながほりつるみりょくちせんでもりのみやえきまでちょくつうです。12ふんほどでつきます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How do we get to Osaka Aquarium Kaiyukan from Shinsaibashi?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How do we get to Osaka Aquarium Kaiyukan from Shinsaibashi?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從心齋橋怎麼去大阪海遊館？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>心斎橋<rt>しんさいばし</rt></ruby>から<ruby>海遊館<rt>かいゆうかん</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>けばいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('しんさいばしから かいゆうかんへは どう いけば いいですか？', 'ja-JP', 'しんさいばしから かいゆうかんへは どう いけば いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Take the Midosuji Line one stop north to Hommachi, then transfer to the Chuo Line to Osakako Station.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Take the Midosuji Line one stop north to Hommachi, then transfer to the Chuo Line to Osakako Station.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">先搭御堂筋線往北坐一站到本町，然後轉乘中央線到大阪港站即可。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>御堂筋線<rt>みどうすじせん</rt></ruby>で<ruby>北<rt>きた</rt></ruby>へ1<ruby>駅<rt>えき</rt></ruby>の<ruby>本町<rt>ほんまち</rt></ruby>まで<ruby>行<rt>い</rt></ruby>き、<ruby>中央線<rt>ちゅうおうせん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えて<ruby>大阪港駅<rt>おおさかこうえき</rt></ruby>で<ruby>降<rt>お</rt></ruby>りてください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('みどうすじせんできたへ1えきのほんまちまでいき、ちゅうおうせんにのりかえておおさかこうえきでおりてください。', 'ja-JP', 'みどうすじせんできたへ1えきのほんまちまでいき、ちゅうおうせんにのりかえておおさかこうえきでおりてください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="source-links" class="topic-section">
+  <h2 class="section-title">🔗 JNTO 大阪道頓堀・心齋橋與周邊延伸連結總覽</h2>
+  <p class="section-intro">本教材彙整自日本國家旅遊局（JNTO）官方頁面及其推薦之周邊延伸景點，點擊下方連結可開啟原始頁面參考：</p>
+  <ul class="ref-links"><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/" target="_blank" rel="noopener">JNTO 道頓堀與心齋橋官方指南 (主頁面)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/shinsaibashi-area/" target="_blank" rel="noopener">Shinsaibashi Area (心齋橋周邊區域)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/shinsaibashi-area/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/namba/" target="_blank" rel="noopener">Namba (難波商圈與交通樞紐)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/namba/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/den-den-town-electric-town/" target="_blank" rel="noopener">Den-den Town Electric Town (日本橋電電城)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/den-den-town-electric-town/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/tennoji-and-abeno-area/" target="_blank" rel="noopener">Tennoji &amp; Abeno Area (天王寺與阿倍野區)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/tennoji-and-abeno-area/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/osaka-castle-and-surrounding-area/" target="_blank" rel="noopener">Osaka Castle &amp; Surrounding Area (大阪城與周邊)</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/osaka-castle-and-surrounding-area/)</span></li><li><a href="https://www.japan.travel/tw/spot/1096/" target="_blank" rel="noopener">Osaka Aquarium Kaiyukan (大阪海遊館)</a> <span class="url-hint">(https://www.japan.travel/tw/spot/1096/)</span></li></ul>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.90;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
