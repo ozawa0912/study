@@ -193,20 +193,18 @@
     z-index: 999;
     padding: 10px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.15);
-    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    background: rgba(15, 23, 42, 0.82);
     color: #ffffff;
     font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(10px);
+    opacity: 0.78;
     transition: opacity 0.2s, transform 0.2s, background 0.15s;
   }
-  .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  .back-top:hover { background: #0f172a; transform: translateY(-2px); }
+  .back-top.scrolled { opacity: 1; background: rgba(15, 23, 42, 0.94); }
+  .back-top:hover { opacity: 1; background: #0f172a; transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -351,8 +349,8 @@
 <script>
   const backTopBtn = document.getElementById("backTopBtn");
   window.addEventListener("scroll", () => {
-    const y = window.scrollY || document.documentElement.scrollTop || 0;
-    backTopBtn.classList.toggle("visible", y > 240);
+    const y = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || 0;
+    backTopBtn.classList.toggle("scrolled", y > 120);
   }, { passive: true });
 
   function filterLevel(lv, btn) {

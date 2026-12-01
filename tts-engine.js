@@ -1,4 +1,4 @@
-/*!
+﻿/*!
  * 雙語學習手札 — 全站共用外掛式高音質語音引擎 (tts-engine.js v1.1)
  * 三層智慧備援：
  *   1. Google 雲端語音（標準英／日語，支援長句自動分段與失敗自動熔斷）
@@ -564,9 +564,9 @@
       ".tts-stop-btn:hover{background:#fef2f2;border-color:#dc2626;}" +
       ".tts-speaking{box-shadow:0 0 0 2px rgba(21,128,61,0.35);}" +
       ".tts-floating-bar{position:fixed;right:16px;bottom:16px;z-index:9999;background:rgba(255,255,255,0.96);border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(15,23,42,0.14);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}" +
-      ".tts-top-btn{position:fixed;right:22px;bottom:24px;z-index:9998;display:inline-flex;align-items:center;gap:4px;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,23,42,0.15);background:rgba(15,23,42,0.88);color:#ffffff;font-size:0.84rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.22);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,background .15s;backdrop-filter:blur(6px);}" +
-      ".tts-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}" +
-      ".tts-top-btn:hover{background:#0f172a;transform:translateY(-2px);}" +
+      ".tts-top-btn{position:fixed;right:22px;bottom:24px;z-index:9998;display:inline-flex;align-items:center;gap:4px;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,23,42,0.18);background:rgba(15,23,42,0.82);color:#ffffff;font-size:0.84rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.22);opacity:0.78;transition:opacity .2s,transform .2s,background .15s;}" +
+      ".tts-top-btn.scrolled{opacity:1;background:rgba(15,23,42,0.94);}" +
+      ".tts-top-btn:hover{opacity:1;background:#0f172a;transform:translateY(-2px);}" +
       "@media print{.tts-home-link,.tts-ctrl-group,.tts-floating-bar,.tts-top-btn{display:none!important;}}";
     document.head.appendChild(style);
   }
@@ -586,15 +586,18 @@
         global.scrollTo({ top: 0, behavior: "smooth" });
       } catch (_) {
         global.scrollTo(0, 0);
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
       }
     });
 
     function toggleVisibility() {
-      const y = global.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      btn.classList.toggle("visible", y > 240);
+      const y = global.pageYOffset || global.scrollY || (document.documentElement && document.documentElement.scrollTop) || (document.body && document.body.scrollTop) || 0;
+      btn.classList.toggle("scrolled", y > 120);
     }
 
     global.addEventListener("scroll", toggleVisibility, { passive: true });
+    document.addEventListener("scroll", toggleVisibility, { passive: true });
     document.body.appendChild(btn);
     toggleVisibility();
   }
