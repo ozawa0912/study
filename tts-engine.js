@@ -1,13 +1,11 @@
 /*!
- * 雙語學習手札 — 全站共用外掛式高音質語音引擎 (tts-engine.js)
+ * 雙語學習手札 — 全站共用外掛式高音質語音引擎 (tts-engine.js v1.1)
  * 三層智慧備援：
- *   1. Google 雲端語音（標準英／日語，支援長句自動分段與無延遲中斷）
- *   2. Chrome / Edge Natural 神經網路語音（Web Speech API 高品質排序）
+ *   1. Google 雲端語音（標準英／日語，支援長句自動分段與失敗自動熔斷）
+ *   2. Chrome / Edge Natural 神經網路語音（Web Speech API 高品質排序＋防吞音機制）
  *   3. 離線純假名本機備援（無網路亦可穩定發音，避免漢字誤讀）
  *
- * 使用方式：於 HTML 檔案 </body> 前引入：
- *   根目錄 HTML：<script src="./tts-engine.js"></script>
- *   子資料夾 HTML：<script src="../tts-engine.js"></script>
+ * 內建功能：自動注入「🏠 回首頁」連結、語音引擎切換、語速（0.8x / 1.0x）與停止鍵。
  */
 (function (global) {
   "use strict";
@@ -21,9 +19,9 @@
 
   let cachedVoices = [];
   let activeAudio = null;
-  let activeUtterance = null;
   let activeBtn = null;
   let playSessionId = 0;
+  let googleBlockedInAuto = false;
 
   function loadStorage(key, fallback) {
     try {
@@ -56,13 +54,10 @@
     if (!vLang.startsWith(langPrefix)) return -1;
 
     if (preferLocalOnly && voice.localService === false) {
-      // 離線模式仍保留低分，但遠低於本機語音
       return 10;
     }
 
     let score = 50;
-
-    // 精確地區加分
     if (langPrefix === "en" && (vLang === "en-us" || vLang === "en-gb")) score += 20;
     if (langPrefix === "ja" && vLang === "ja-jp") score += 20;
 
@@ -73,7 +68,6 @@
       return score;
     }
 
-    // 神經網路 / 雲端高品質語音優先排序
     if (vName.includes("natural") && vName.includes("online")) score += 150;
     else if (vName.includes("natural")) score += 130;
     else if (vName.includes("neural")) score += 125;
@@ -126,6 +120,14 @@
     return (lang && String(lang).toLowerCase().startsWith("en-gb")) ? "en-GB" : "en-US";
   }
 
+  function cleanSpokenText(text, langPrefix) {
+    let s = String(text || "").trim();
+    if (!s) return "";
+    // 讓「A / B」或「A・B」朗讀時有自然停頓
+    s = s.replace(/\s*\/\s*/g, langPrefix === "ja" ? "、" : ", ");
+    return s;
+  }
+
   /* ---------------------------------------------------------
    * 2. 長句分段工具（Google 雲端 TTS 單段上限約 200 字元）
    * --------------------------------------------------------- */
@@ -149,7 +151,6 @@
         if (p.length <= limit) {
           buf = p;
         } else {
-          // 單句過長時依空白或固定長度切分
           let remain = p;
           while (remain.length > limit) {
             let cut = remain.lastIndexOf(" ", limit);
@@ -166,7 +167,7 @@
   }
 
   /* ---------------------------------------------------------
-   * 3. 播放控制與按鈕高亮
+   * 3. 播放控制與按鈕高亮（修正 Chromium cancel() 防吞音）
    * --------------------------------------------------------- */
   function clearHighlight() {
     if (activeBtn) {
@@ -185,25 +186,34 @@
 
   function stopAllPlayback() {
     playSessionId++;
+    let cancelledSpeech = false;
+
     if (activeAudio) {
       try {
         activeAudio.onended = null;
         activeAudio.onerror = null;
-        activeAudio.oncanplaythrough = null;
+        activeAudio.onplaying = null;
+        activeAudio.onloadedmetadata = null;
         activeAudio.pause();
         activeAudio.removeAttribute("src");
         activeAudio.load();
       } catch (_) {}
       activeAudio = null;
     }
+
     if ("speechSynthesis" in global) {
       try {
-        global.speechSynthesis.cancel();
+        if (global.speechSynthesis.speaking || global.speechSynthesis.pending) {
+          global.speechSynthesis.cancel();
+          cancelledSpeech = true;
+        }
       } catch (_) {}
     }
-    activeUtterance = null;
+
+    global.__ttsKeepAliveUtterance = null;
     clearHighlight();
     updateStatusBadge("ready");
+    return cancelledSpeech;
   }
 
   /* ---------------------------------------------------------
@@ -238,8 +248,8 @@
         const audio = new Audio();
         audio.referrerPolicy = "no-referrer";
         audio.preload = "auto";
-        audio.playbackRate = speechRate;
         audio.src = url;
+        audio.playbackRate = speechRate;
         activeAudio = audio;
 
         let settled = false;
@@ -247,12 +257,18 @@
           if (!settled) {
             settled = true;
             try { audio.pause(); } catch (_) {}
+            activeAudio = null;
             reject(new Error("google-timeout"));
           }
-        }, 3000);
+        }, 2200);
+
+        audio.onloadedmetadata = function () {
+          try { audio.playbackRate = speechRate; } catch (_) {}
+        };
 
         audio.onplaying = function () {
           global.clearTimeout(timer);
+          try { audio.playbackRate = speechRate; } catch (_) {}
           if (sessionId === playSessionId) {
             updateStatusBadge("playing", "☁️ Google 雲端朗讀中");
           }
@@ -301,9 +317,9 @@
   }
 
   /* ---------------------------------------------------------
-   * 5. Tier 2 & 3：Web Speech API（神經網路 / 離線純假名備援）
+   * 5. Tier 2 & 3：Web Speech API（防吞音延遲＋看門狗自動重試）
    * --------------------------------------------------------- */
-  function playWebSpeech(text, lang, kanaFallback, preferLocalOnly, sessionId) {
+  function playWebSpeech(text, lang, kanaFallback, preferLocalOnly, sessionId, waitAfterCancel) {
     return new Promise(function (resolve, reject) {
       if (!("speechSynthesis" in global)) {
         reject(new Error("no-speech-synthesis"));
@@ -314,87 +330,141 @@
         return;
       }
 
-      try {
-        global.speechSynthesis.cancel();
-        if (global.speechSynthesis.paused) {
-          global.speechSynthesis.resume();
-        }
-      } catch (_) {}
-
       const prefix = normalizeLangPrefix(lang);
       const fullLang = normalizeFullLang(lang);
-      const voice = pickBestVoice(fullLang, preferLocalOnly);
+      const rawSpoken = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
+      const spokenText = cleanSpokenText(rawSpoken, prefix);
 
-      const utter = new SpeechSynthesisUtterance();
-      utter.lang = fullLang;
-      utter.rate = speechRate;
-      utter.volume = 1.0;
-
-      // 日語優先採用純假名發音字串，徹底避免漢字誤讀
-      const spokenText = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
-      utter.text = spokenText;
-      if (voice) utter.voice = voice;
-
-      utter.onstart = function () {
-        if (sessionId !== playSessionId) return;
-        const vName = voice ? voice.name : "";
-        const isHigh = /natural|neural|^google /i.test(vName);
-        if (preferLocalOnly) {
-          updateStatusBadge("playing", "💻 離線本機朗讀中");
-        } else if (isHigh) {
-          updateStatusBadge("playing", "🧠 神經網路朗讀中");
-        } else {
-          updateStatusBadge("playing", "🔊 系統語音朗讀中");
-        }
-      };
-
-      utter.onend = function () {
-        activeUtterance = null;
-        resolve("done");
-      };
-
-      utter.onerror = function (ev) {
-        activeUtterance = null;
-        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) {
+      function attemptSpeak(useExplicitVoice) {
+        if (sessionId !== playSessionId) {
           resolve("cancelled");
-        } else {
-          reject(new Error((ev && ev.error) || "speech-error"));
+          return;
         }
-      };
 
-      activeUtterance = utter;
-      global.speechSynthesis.speak(utter);
+        try {
+          if (global.speechSynthesis.paused) {
+            global.speechSynthesis.resume();
+          }
+        } catch (_) {}
+
+        const voice = useExplicitVoice ? pickBestVoice(fullLang, preferLocalOnly) : null;
+        const utter = new SpeechSynthesisUtterance();
+        utter.lang = fullLang;
+        utter.rate = speechRate;
+        utter.volume = 1.0;
+        utter.text = spokenText;
+        if (voice) utter.voice = voice;
+
+        let started = false;
+        let finished = false;
+
+        // 看門狗：若 Chromium/Edge 超過 1.4 秒仍未觸發 onstart，自動 resume 或改用預設語音重試
+        const watchdog = global.setTimeout(function () {
+          if (started || finished || sessionId !== playSessionId) return;
+          if (!global.speechSynthesis.speaking) {
+            if (useExplicitVoice) {
+              try { global.speechSynthesis.cancel(); } catch (_) {}
+              global.setTimeout(function () {
+                attemptSpeak(false);
+              }, 60);
+            } else {
+              finished = true;
+              reject(new Error("speech-watchdog-timeout"));
+            }
+          }
+        }, 1400);
+
+        utter.onstart = function () {
+          started = true;
+          global.clearTimeout(watchdog);
+          if (sessionId !== playSessionId) return;
+          const vName = voice ? voice.name : "";
+          const isHigh = /natural|neural|^google /i.test(vName);
+          if (preferLocalOnly) {
+            updateStatusBadge("playing", "💻 離線本機朗讀中");
+          } else if (isHigh) {
+            updateStatusBadge("playing", "🧠 神經網路朗讀中");
+          } else {
+            updateStatusBadge("playing", "🔊 系統語音朗讀中");
+          }
+        };
+
+        utter.onend = function () {
+          finished = true;
+          global.clearTimeout(watchdog);
+          global.__ttsKeepAliveUtterance = null;
+          resolve("done");
+        };
+
+        utter.onerror = function (ev) {
+          finished = true;
+          global.clearTimeout(watchdog);
+          global.__ttsKeepAliveUtterance = null;
+          const errCode = ev && ev.error;
+          if (errCode === "canceled" || errCode === "interrupted") {
+            resolve("cancelled");
+          } else if (useExplicitVoice) {
+            // 若指定雲端/特定語音失敗，自動改由系統預設語音重試一次
+            attemptSpeak(false);
+          } else {
+            reject(new Error(errCode || "speech-error"));
+          }
+        };
+
+        // 防止 Chromium 提前 GC 回收 SpeechSynthesisUtterance
+        global.__ttsKeepAliveUtterance = utter;
+        global.speechSynthesis.speak(utter);
+      }
+
+      if (waitAfterCancel) {
+        global.setTimeout(function () {
+          attemptSpeak(true);
+        }, 55);
+      } else {
+        attemptSpeak(true);
+      }
     });
   }
 
   /* ---------------------------------------------------------
-   * 6. 統一三層調度邏輯
+   * 6. 統一三層調度邏輯（含自動熔斷，兼顧即時手勢與高音質）
    * --------------------------------------------------------- */
-  function speakSingleItem(text, lang, kanaFallback, sessionId) {
+  function speakSingleItem(text, lang, kanaFallback, sessionId, cancelledPrevSpeech) {
     const prefix = normalizeLangPrefix(lang);
     const tl = prefix === "ja" ? "ja" : (prefix === "zh" ? "zh-TW" : "en");
-    const cloudText = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
+    const rawCloudText = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
+    const cloudText = cleanSpokenText(rawCloudText, prefix);
 
     if (engineMode === "local") {
-      return playWebSpeech(text, lang, kanaFallback, true, sessionId);
+      return playWebSpeech(text, lang, kanaFallback, true, sessionId, cancelledPrevSpeech);
     }
 
     if (engineMode === "neural") {
-      return playWebSpeech(text, lang, kanaFallback, false, sessionId).catch(function () {
+      return playWebSpeech(text, lang, kanaFallback, false, sessionId, cancelledPrevSpeech).catch(function () {
         if (sessionId !== playSessionId) return "cancelled";
-        return playWebSpeech(text, lang, kanaFallback, true, sessionId);
+        return playWebSpeech(text, lang, kanaFallback, true, sessionId, false);
       });
     }
 
-    // "auto" 或 "google"：優先嘗試 Google 雲端語音 → 失敗自動切換神經網路 → 再失敗切換本機離線
+    // auto 模式若本頁已偵測 Google 雲端受阻（離線／瀏覽器 ORB 阻擋），直接同步走神經網路語音，零延遲！
+    if (engineMode === "auto" && googleBlockedInAuto) {
+      return playWebSpeech(text, lang, kanaFallback, false, sessionId, cancelledPrevSpeech).catch(function () {
+        if (sessionId !== playSessionId) return "cancelled";
+        return playWebSpeech(text, lang, kanaFallback, true, sessionId, false);
+      });
+    }
+
     const chunks = splitTextForGoogle(cloudText, 160);
     if (chunks.length === 0) return Promise.resolve("empty");
 
     return playGoogleCloudChunks(chunks, tl, sessionId).catch(function () {
       if (sessionId !== playSessionId) return "cancelled";
-      return playWebSpeech(text, lang, kanaFallback, false, sessionId).catch(function () {
+      if (engineMode === "auto") {
+        googleBlockedInAuto = true;
+      }
+      return playWebSpeech(text, lang, kanaFallback, false, sessionId, false).catch(function () {
         if (sessionId !== playSessionId) return "cancelled";
-        return playWebSpeech(text, lang, kanaFallback, true, sessionId);
+        return playWebSpeech(text, lang, kanaFallback, true, sessionId, false);
       });
     });
   }
@@ -420,11 +490,11 @@
     if (!cleanText) return;
 
     const targetBtn = resolveButtonEl(btnEl);
-    stopAllPlayback();
+    const cancelledPrev = stopAllPlayback();
     const mySession = playSessionId;
     setHighlight(targetBtn);
 
-    speakSingleItem(cleanText, lang || "en-US", kanaFallback, mySession)
+    speakSingleItem(cleanText, lang || "en-US", kanaFallback, mySession, cancelledPrev)
       .then(function () {
         if (mySession === playSessionId) {
           clearHighlight();
@@ -441,14 +511,14 @@
 
   function enhancedSpeakBoth(enText, jpKana, btnEl) {
     const targetBtn = resolveButtonEl(btnEl);
-    stopAllPlayback();
+    const cancelledPrev = stopAllPlayback();
     const mySession = playSessionId;
     setHighlight(targetBtn);
 
-    speakSingleItem(String(enText || "").trim(), "en-US", null, mySession)
+    speakSingleItem(String(enText || "").trim(), "en-US", null, mySession, cancelledPrev)
       .then(function (status) {
         if (mySession !== playSessionId || status === "cancelled") return "cancelled";
-        return speakSingleItem(String(jpKana || "").trim(), "ja-JP", String(jpKana || "").trim(), mySession);
+        return speakSingleItem(String(jpKana || "").trim(), "ja-JP", String(jpKana || "").trim(), mySession, false);
       })
       .then(function () {
         if (mySession === playSessionId) {
@@ -545,7 +615,9 @@
     const modeLabels = {
       auto: (global.navigator && global.navigator.onLine === false)
         ? "💻 離線純假名備援"
-        : (hasNeuralVoice() ? "☁️ 雲端＋神經網路就緒" : "☁️ Google 雲端優先"),
+        : (googleBlockedInAuto
+            ? (hasNeuralVoice() ? "🧠 神經網路語音就緒" : "🔊 瀏覽器語音就緒")
+            : (hasNeuralVoice() ? "☁️ 雲端＋神經網路就緒" : "☁️ Google 雲端優先")),
       google: "☁️ Google 雲端模式",
       neural: hasNeuralVoice() ? "🧠 神經網路語音就緒" : "🔊 瀏覽器標準語音",
       local: "💻 離線純假名模式"
@@ -563,7 +635,6 @@
       document.querySelector(".toolbar-controls") ||
       document.querySelector(".toolbar");
 
-    // 移除或隱藏舊檔原本的單獨語速選單與停止鍵，避免重複顯示
     const oldRate = document.getElementById("speechRate");
     if (oldRate) oldRate.style.display = "none";
 
@@ -571,7 +642,6 @@
     group.className = "tts-ctrl-group";
     group.id = "ttsEngineGroup";
 
-    // 1. 語音引擎切換選單
     const engineSel = document.createElement("select");
     engineSel.id = "ttsEngineSelect";
     engineSel.className = "tts-select";
@@ -584,12 +654,12 @@
     engineSel.value = engineMode;
     engineSel.addEventListener("change", function () {
       engineMode = engineSel.value;
+      googleBlockedInAuto = false;
       saveStorage(STORAGE_ENGINE_KEY, engineMode);
       stopAllPlayback();
       updateStatusBadge("ready");
     });
 
-    // 2. 語速調整選單（內建 0.8x / 1.0x 與常用微調）
     const rateSel = document.createElement("select");
     rateSel.id = "ttsRateSelect";
     rateSel.className = "tts-select";
@@ -601,7 +671,6 @@
       '<option value="1.0">▶ 1.0x 標準</option>' +
       '<option value="1.15">⚡ 1.15x 偏快</option>';
 
-    // 若舊頁面有預設值且使用者尚未儲存偏好，尊重預設 0.8x / 1.0x
     const rateValStr = String(speechRate);
     if (!["0.7", "0.8", "0.9", "1", "1.0", "1.15"].includes(rateValStr)) {
       speechRate = 1.0;
@@ -618,7 +687,6 @@
     group.appendChild(engineSel);
     group.appendChild(rateSel);
 
-    // 若頁面原本沒有停止鍵，補上一顆精簡停止鍵
     const hasExistingStop = !!document.querySelector('button[onclick*="stopSpeech"]');
     if (!hasExistingStop) {
       const stopBtn = document.createElement("button");
@@ -661,13 +729,14 @@
     global.stopSpeech = stopAllPlayback;
     global.speakBoth = enhancedSpeakBoth;
     global.BilingualTTS = {
-      version: "1.0.0",
+      version: "1.1.0",
       speak: enhancedSpeakText,
       speakBoth: enhancedSpeakBoth,
       stop: stopAllPlayback,
       getMode: function () { return engineMode; },
       setMode: function (m) {
         engineMode = m;
+        googleBlockedInAuto = false;
         saveStorage(STORAGE_ENGINE_KEY, m);
         const sel = document.getElementById("ttsEngineSelect");
         if (sel) sel.value = m;
@@ -690,7 +759,10 @@
     global.speechSynthesis.onvoiceschanged = refreshVoices;
   }
 
-  global.addEventListener("online", function () { updateStatusBadge("ready"); });
+  global.addEventListener("online", function () {
+    googleBlockedInAuto = false;
+    updateStatusBadge("ready");
+  });
   global.addEventListener("offline", function () { updateStatusBadge("ready"); });
   global.addEventListener("beforeunload", stopAllPlayback);
 
