@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手沖咖啡英日雙語完全教學指南｜V60 步驟・粉水比・萃取微調 (Batch Coffee UK)</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #2c2520;
+    --muted: #6b5e54;
+    --border: #e6dfd5;
+    --primary: #6f4e37;
+    --primary-dark: #4a3222;
+    --primary-soft: #f5efe8;
+    --sage: #52796f;
+    --sage-soft: #eef4f1;
+    --jp-color: #1e3a8a;
+    --jp-bg: #eff6ff;
+    --reply-bg: #faf8f5;
+    --guide-bg: #fdf8ee;
+    --guide-border: #ead7b7;
+    --guide-text: #7c4a1e;
+    --shadow: 0 2px 12px rgba(74, 50, 34, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #d6ccc2;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 220px;
+    outline: none;
+    background: #fff;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #d6ccc2;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #5c4d42;
+    background: #f3ede6;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 7px 10px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.78rem;
+    color: var(--primary-dark);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .hero-meta a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary-dark);
+    font-size: 1.34rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #4a4038;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  /* Guide Notes Box */
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #5c3a1a;
+    font-size: 0.9rem;
+  }
+  .guide-list li {
+    margin-bottom: 4px;
+  }
+
+  h3.sub-title {
+    margin: 24px 0 12px 0;
+    font-size: 1.08rem;
+    color: var(--primary-dark);
+    border-bottom: 1px dashed #d6ccc2;
+    padding-bottom: 6px;
+  }
+
+  /* Vocabulary Grid */
+  .vocab-section {
+    background: var(--sage-soft);
+    border: 1px solid #cde0d8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: #2d4f46;
+    font-size: 0.94rem;
+    margin-bottom: 12px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dce8e2;
+    border-radius: 8px;
+    padding: 9px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #1f1a17;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #5c5047;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .v-jp {
+    color: var(--jp-color);
+    font-size: 0.88rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f5efe8;
+    border: 1px solid #d6bfa9;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #5c3a1e;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .mini-speak:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .mini-jp {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+  .mini-jp:hover {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #d6ccc2;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #efe3d5; color: #5c3a1e; }
+  .tag-zh { background: #f1ede8; color: #5c5047; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #dceae4; color: #2d4f46; }
+  .tag-zh-sub { background: #e8e2da; color: #5c5047; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #1f1a17;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #3a3028;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #5c5047;
+    font-size: 0.93rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #d6ccc2;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #5c3a1e; border-color: #d6bfa9; }
+  .speak-en:hover { background: var(--primary); color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 18px;
+  }
+  .roaster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  .roaster-table th, .roaster-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .roaster-table th {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .roaster-table tr:nth-child(even) {
+    background: #fcfaf7;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">☕ 手沖咖啡英日雙語教學｜V60 步驟・粉水比・萃取微調</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋手沖 / 悶蒸 / 研磨..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>手沖咖啡課程目錄</h3>
+    <a href="#gear-ratios">1. 手沖器材與黃金粉水比 (Gear &amp; Ratios)</a><a href="#brewing-steps">2. V60 手沖九大步驟詳解 (9-Step Method)</a><a href="#troubleshooting-faq">3. 萃取調整與常見問題 (Troubleshooting)</a><a href="#brew-tables">⏱️ 3分鐘注水時間軸與粉量表</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>How To Make Pour-Over Coffee｜手沖咖啡英日雙語完全教學</h1>
+      <div class="hero-meta">整理自英國精品咖啡指南 <a href="https://batchcoffee.co.uk/coffeeguides/pour-over/" target="_blank" rel="noopener">Batch Coffee UK: How To Make Pour Over Coffee Like a Pro</a> · 完整收錄手沖器材、1:16 粉水比、V60 九大步驟（悶蒸 Bloom／分段畫圈注水）與萃取微調雙語會話，點擊 🔊 按鈕即可聆聽道地英／日發音</div>
+    </div>
+
+    
+    <section id="gear-ratios" class="topic-section">
+      <h2 class="section-title">1. 手沖咖啡必備器材與黃金粉水比 (Equipment &amp; Golden Ratios)</h2>
+      <p class="section-intro">Batch Coffee 手沖完全指南指出，手沖（Pour-Over，包含 Hario V60、Chemex、Kalita Wave、Melitta 等濾杯）能透過濾紙過濾多餘油脂，完美呈現淺焙豆清亮的花果香氣。開始沖煮前，先認識手沖桌上的核心器材與 1:16 黃金粉水比。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">☕ Batch Coffee 手沖參數與重點速覽 (Pour-Over Key Specs)</div>
+      <ul class="guide-list"><li><strong>核心手沖六寶 (Essential Gear)：</strong>18g coffee beans (咖啡豆), coffee scales with timer (電子秤／計時器), gooseneck pour-over kettle (細口手沖壺), burr coffee grinder (磨豆機), V60 dripper &amp; server (濾杯與下壺), cone filter paper (錐形濾紙).</li><li><strong>黃金粉水比與水溫 (1:16 Ratio &amp; 90–94°C)：</strong>Standard ratio is 1:16 (e.g., 18g coffee to 300g water). Water temperature should be 90–94°C (沸騰後靜置約 30 秒).</li><li><strong>細口手沖壺的優勢 (Gooseneck Kettle)：</strong>The long, curved spout (細長彎曲壺嘴) gives precise control over flow rate and placement for even saturation (均勻浸潤).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心手沖單字卡 (英／中／日三語有聲對照)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">pour-over coffee <button class="mini-speak" onclick="speakText('pour-over coffee', 'en-US', 'pour-over coffee')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">手沖咖啡</div><div class="v-jp">ハンドドリップコーヒー <span class="v-kana">(ハンドドリップコーヒー)</span><button class="mini-speak mini-jp" onclick="speakText('ハンドドリップコーヒー', 'ja-JP', 'ハンドドリップコーヒー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">gooseneck kettle <button class="mini-speak" onclick="speakText('gooseneck kettle', 'en-US', 'gooseneck kettle')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">細口手沖壺（鵝頸壺）</div><div class="v-jp">細口ドリップポット・ケトル <span class="v-kana">(ほそくちドリップポット)</span><button class="mini-speak mini-jp" onclick="speakText('ほそくちドリップポット', 'ja-JP', 'ほそくちドリップポット')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">dripper / cone (V60) <button class="mini-speak" onclick="speakText('dripper', 'en-US', 'dripper')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">手沖濾杯（如錐形 V60）</div><div class="v-jp">コーヒードリッパー <span class="v-kana">(コーヒードリッパー)</span><button class="mini-speak mini-jp" onclick="speakText('コーヒードリッパー', 'ja-JP', 'コーヒードリッパー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">filter paper <button class="mini-speak" onclick="speakText('filter paper', 'en-US', 'filter paper')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">咖啡濾紙</div><div class="v-jp">ペーパーフィルター <span class="v-kana">(ペーパーフィルター)</span><button class="mini-speak mini-jp" onclick="speakText('ペーパーフィルター', 'ja-JP', 'ペーパーフィルター')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">coffee server <button class="mini-speak" onclick="speakText('coffee server', 'en-US', 'coffee server')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">咖啡下壺／分享壺</div><div class="v-jp">コーヒーサーバー <span class="v-kana">(コーヒーサーバー)</span><button class="mini-speak mini-jp" onclick="speakText('コーヒーサーバー', 'ja-JP', 'コーヒーサーバー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">coffee scales &amp; timer <button class="mini-speak" onclick="speakText('coffee scales &amp; timer', 'en-US', 'coffee scales &amp; timer')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">電子秤與計時器</div><div class="v-jp">コーヒースケール・タイマー <span class="v-kana">(コーヒースケール)</span><button class="mini-speak mini-jp" onclick="speakText('コーヒースケール', 'ja-JP', 'コーヒースケール')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tare (the scales) <button class="mini-speak" onclick="speakText('tare', 'en-US', 'tare')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">電子秤歸零（扣重）</div><div class="v-jp">ゼロ表示にする・風袋引き <span class="v-kana">(ふうたいびき)</span><button class="mini-speak mini-jp" onclick="speakText('ふうたいびき', 'ja-JP', 'ふうたいびき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">brew ratio (1:16) <button class="mini-speak" onclick="speakText('brew ratio', 'en-US', 'brew ratio')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">粉水比（1比16）</div><div class="v-jp">抽出比率（1対16） <span class="v-kana">(ちゅうしゅつひりつ)</span><button class="mini-speak mini-jp" onclick="speakText('ちゅうしゅつひりつ', 'ja-JP', 'ちゅうしゅつひりつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">medium grind <button class="mini-speak" onclick="speakText('medium grind', 'en-US', 'medium grind')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">中度研磨（如現磨黑胡椒粗細）</div><div class="v-jp">中挽き <span class="v-kana">(なかびき)</span><button class="mini-speak mini-jp" onclick="speakText('なかびき', 'ja-JP', 'なかびき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">flatbed (of coffee grounds) <button class="mini-speak" onclick="speakText('flatbed', 'en-US', 'flatbed')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">沖煮結束後的平整粉床</div><div class="v-jp">平らなコーヒー粉の層 <span class="v-kana">(たいらな コーヒーこなの そう)</span><button class="mini-speak mini-jp" onclick="speakText('たいらな コーヒーこなの そう', 'ja-JP', 'たいらな コーヒーこなの そう')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：準備手沖器材、測量粉水比與水溫 (Setting Up Gear, Ratio &amp; Water Temp)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What coffee-to-water ratio and water temperature do you recommend for a standard V60 pour-over?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What coffee-to-water ratio and water temperature do you recommend for a standard V60 pour-over?', 'en-US', 'What coffee-to-water ratio and water temperature do you recommend for a standard V60 pour-over?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問標準的 V60 手沖咖啡，你建議使用多少粉水比和水溫？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>標準的<rt>ひょうじゅんてき</rt></ruby>なV60のハンドドリップでは、どのくらいの<ruby>粉<rt>こな</rt></ruby>と<ruby>湯<rt>ゆ</rt></ruby>の<ruby>比率<rt>ひりつ</rt></ruby>と<ruby>湯温<rt>ゆおん</rt></ruby>がおすすめですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ひょうじゅんてきな ブイろくじゅうの ハンドドリップでは、 どのくらいの こなと ゆの ひりつと ゆおんが おすすめですか？', 'ja-JP', 'ひょうじゅんてきな ブイろくじゅうの ハンドドリップでは、 どのくらいの こなと ゆの ひりつと ゆおんが おすすめですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Start with a 1:16 ratio—18 grams of medium-ground coffee to 300 grams of water—at around 90 to 94°C.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Start with a 1:16 ratio—18 grams of medium-ground coffee to 300 grams of water—at around 90 to 94°C.', 'en-US', 'Start with a 1:16 ratio—18 grams of medium-ground coffee to 300 grams of water—at around 90 to 94°C.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">建議從 1:16 的比例開始——18 克中度研磨咖啡粉配 300 克熱水——水溫大約在攝氏 90 到 94 度之間。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">1<ruby>対<rt>たい</rt></ruby>16の<ruby>比率<rt>ひりつ</rt></ruby>、<ruby>中挽<rt>なかび</rt></ruby>きの<ruby>豆<rt>まめ</rt></ruby>18グラムに<ruby>対<rt>たい</rt></ruby>してお<ruby>湯<rt>ゆ</rt></ruby>300グラム、<ruby>温度<rt>おんど</rt></ruby>は90〜94<ruby>度<rt>ど</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めるのがおすすめです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いちたい じゅうろくの ひりつ、 なかびきの まめ じゅうはちグラムに たいして おゆ さんびゃくグラム、 おんどは きゅうじゅうから きゅうじゅうよんどから はじめるのが おすすめです。', 'ja-JP', 'いちたい じゅうろくの ひりつ、 なかびきの まめ じゅうはちグラムに たいして おゆ さんびゃくグラム、 おんどは きゅうじゅうから きゅうじゅうよんどから はじめるのが おすすめです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Do I really need a gooseneck kettle for pour-over, or can I just use a regular electric kettle?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do I really need a gooseneck kettle for pour-over, or can I just use a regular electric kettle?', 'en-US', 'Do I really need a gooseneck kettle for pour-over, or can I just use a regular electric kettle?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">手沖真的需要細口手沖壺嗎？還是用一般的電熱水壺就可以了？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ハンドドリップにはやはり<ruby>細口<rt>ほそくち</rt></ruby>ケトルが<ruby>必要<rt>ひつよう</rt></ruby>ですか？それとも<ruby>普通<rt>ふつう</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>ケトルでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ハンドドリップには やはり ほそくち ケトルが ひつようですか？ それとも ふつうの でんき ケトルでも だいじょうぶですか？', 'ja-JP', 'ハンドドリップには やはり ほそくち ケトルが ひつようですか？ それとも ふつうの でんき ケトルでも だいじょうぶですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">You can use a regular kettle, but a gooseneck spout gives you precise control over water flow and placement for a much more even extraction.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('You can use a regular kettle, but a gooseneck spout gives you precise control over water flow and placement for a much more even extraction.', 'en-US', 'You can use a regular kettle, but a gooseneck spout gives you precise control over water flow and placement for a much more even extraction.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">一般水壺也可以沖，但細口壺嘴能讓你精準控制水流速度與注水位置，讓萃取均勻許多。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>普通<rt>ふつう</rt></ruby>のケトルでも<ruby>淹<rt>い</rt></ruby>れられますが、<ruby>細口<rt>ほそくち</rt></ruby>ケトルのほうが<ruby>湯量<rt>ゆりょう</rt></ruby>や<ruby>注<rt>そそ</rt></ruby>ぐ<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>にコントロールでき、ムラなく<ruby>抽出<rt>ちゅうしゅつ</rt></ruby>できますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ふつうの ケトルでも いれられますが、 ほそくち ケトルの ほうが ゆりょうや そそぐ ばしょを せいかくに コントロール でき、 ムラなく ちゅうしゅつ できますよ。', 'ja-JP', 'ふつうの ケトルでも いれられますが、 ほそくち ケトルの ほうが ゆりょうや そそぐ ばしょを せいかくに コントロール でき、 ムラなく ちゅうしゅつ できますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="brewing-steps" class="topic-section">
+      <h2 class="section-title">2. V60 手沖咖啡九大步驟與分段注水法 (9-Step Pour-Over Method)</h2>
+      <p class="section-intro">原文將專業咖啡師的手沖流程拆解為 9 個清晰步驟（總時間約 3 分鐘、總注水量 300g）。從摺濾紙、溫壺去紙味、挖小火山口（Crater）、30 秒悶蒸（Bloom）到中心繞圈分段注水，一步步學會道地的手沖口語。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">☕ Batch Coffee 手沖參數與重點速覽 (Pour-Over Key Specs)</div>
+      <ul class="guide-list"><li><strong>步驟 1–5：沖煮前準備 (Prep Steps 1–5)：</strong>1. Fold paper along the sealed edge (沿壓線摺濾紙) → 2. Rinse/wet filter &amp; preheat server (潤濕濾紙去除紙味並溫壺) → 3. Medium grind (中度研磨) → 4. Weigh 18g &amp; tare (秤重18g歸零) → 5. Create a crater in the center (中央挖小凹槽).</li><li><strong>步驟 6：30 秒關鍵悶蒸 (Step 6: 30-Second Bloom)：</strong>Pour 30g of water and gently agitate (輕輕攪拌) for 30 seconds so trapped CO2 (二氧化碳) escapes in bubbles, preventing sour or bitter uneven extraction.</li><li><strong>步驟 7–9：分段繞圈注水與收尾 (Steps 7–9: Pulse Pouring)：</strong>At 0:30, pour 70g in a circular motion (畫圈注水至 100g). From 1:00 to 2:30, pour 50g every 30 seconds until reaching 300g. Swirl gently (輕輕搖晃濾杯) so it finishes draining at 3:00 with a flat coffee bed.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心手沖單字卡 (英／中／日三語有聲對照)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">fold along the sealed edge <button class="mini-speak" onclick="speakText('fold along the sealed edge', 'en-US', 'fold along the sealed edge')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">沿著濾紙壓線摺疊</div><div class="v-jp">圧着部分に沿って折る <span class="v-kana">(あっちゃくぶぶんに そって おる)</span><button class="mini-speak mini-jp" onclick="speakText('あっちゃくぶぶんに そって おる', 'ja-JP', 'あっちゃくぶぶんに そって おる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">wet / rinse the filter <button class="mini-speak" onclick="speakText('wet', 'en-US', 'wet')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">潤濕濾紙（去除紙味並溫杯）</div><div class="v-jp">ペーパーを湯通しする・リンスする <span class="v-kana">(リンスする)</span><button class="mini-speak mini-jp" onclick="speakText('リンスする', 'ja-JP', 'リンスする')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">papery taste <button class="mini-speak" onclick="speakText('papery taste', 'en-US', 'papery taste')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">紙味（未溫潤濾紙的雜味）</div><div class="v-jp">紙臭さ <span class="v-kana">(かみくささ)</span><button class="mini-speak mini-jp" onclick="speakText('かみくささ', 'ja-JP', 'かみくささ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">create a crater <button class="mini-speak" onclick="speakText('create a crater', 'en-US', 'create a crater')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">在粉層中央挖一個小凹槽</div><div class="v-jp">粉の中央にくぼみを作る <span class="v-kana">(こなの ちゅうおうに くぼみを つくる)</span><button class="mini-speak mini-jp" onclick="speakText('こなの ちゅうおうに くぼみを つくる', 'ja-JP', 'こなの ちゅうおうに くぼみを つくる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bloom / blooming <button class="mini-speak" onclick="speakText('bloom', 'en-US', 'bloom')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">悶蒸（讓二氧化碳排氣）</div><div class="v-jp">蒸らし <span class="v-kana">(むらし)</span><button class="mini-speak mini-jp" onclick="speakText('むらし', 'ja-JP', 'むらし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">carbon dioxide (CO2) <button class="mini-speak" onclick="speakText('carbon dioxide', 'en-US', 'carbon dioxide')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">二氧化碳（烘焙後豆內殘留氣體）</div><div class="v-jp">二酸化炭素・炭酸ガス <span class="v-kana">(にさんかたんそ)</span><button class="mini-speak mini-jp" onclick="speakText('にさんかたんそ', 'ja-JP', 'にさんかたんそ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">gently agitate / stir <button class="mini-speak" onclick="speakText('gently agitate', 'en-US', 'gently agitate')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">輕輕攪拌（使咖啡粉均勻吸水）</div><div class="v-jp">軽くかき混ぜる・撹拌する <span class="v-kana">(かるく かきまぜる)</span><button class="mini-speak mini-jp" onclick="speakText('かるく かきまぜる', 'ja-JP', 'かるく かきまぜる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">circular motion <button class="mini-speak" onclick="speakText('circular motion', 'en-US', 'circular motion')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">畫圈注水動作</div><div class="v-jp">円を描くように注ぐ <span class="v-kana">(えんを えがく ように そそぐ)</span><button class="mini-speak mini-jp" onclick="speakText('えんを えがく ように そそぐ', 'ja-JP', 'えんを えがく ように そそぐ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">swirl the dripper <button class="mini-speak" onclick="speakText('swirl the dripper', 'en-US', 'swirl the dripper')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">輕輕旋轉搖晃濾杯</div><div class="v-jp">ドリッパーを軽く回す <span class="v-kana">(ドリッパーを かるく まわす)</span><button class="mini-speak mini-jp" onclick="speakText('ドリッパーを かるく まわす', 'ja-JP', 'ドリッパーを かるく まわす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">drain / draw down <button class="mini-speak" onclick="speakText('drain', 'en-US', 'drain')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">濾水滴落完成</div><div class="v-jp">お湯が落ち切る <span class="v-kana">(おゆが おちきる)</span><button class="mini-speak mini-jp" onclick="speakText('おゆが おちきる', 'ja-JP', 'おゆが おちきる')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：講解潤濕濾紙與「悶蒸 (Bloom)」的重要性 (Rinsing Filter &amp; Blooming)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Why do we rinse the paper filter with hot water first, and can I skip the 30-second bloom to save time?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Why do we rinse the paper filter with hot water first, and can I skip the 30-second bloom to save time?', 'en-US', 'Why do we rinse the paper filter with hot water first, and can I skip the 30-second bloom to save time?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">為什麼要先用熱水潤濕濾紙？另外，為了省時間我可以跳過 30 秒的悶蒸嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">なぜ<ruby>最初<rt>さいしょ</rt></ruby>にお<ruby>湯<rt>ゆ</rt></ruby>でペーパーフィルターを<ruby>濡<rt>ぬ</rt></ruby>らすのですか？それと、<ruby>時間短縮<rt>じかんたんしゅく</rt></ruby>のために30<ruby>秒<rt>びょう</rt></ruby>の<ruby>蒸<rt>む</rt></ruby>らしは<ruby>省<rt>はぶ</rt></ruby>いてもいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なぜ さいしょに おゆで ペーパーフィルターを ぬらすのですか？ それと、 じかんたんしゅくの ために さんじゅうびょうの むらしは はぶいても いいですか？', 'ja-JP', 'なぜ さいしょに おゆで ペーパーフィルターを ぬらすのですか？ それと、 じかんたんしゅくの ために さんじゅうびょうの むらしは はぶいても いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Rinsing removes any papery taste and preheats your server. Never skip the bloom—releasing trapped CO2 lets water extract flavours evenly instead of tasting sour or bitter!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Rinsing removes any papery taste and preheats your server. Never skip the bloom—releasing trapped CO2 lets water extract flavours evenly instead of tasting sour or bitter!', 'en-US', 'Rinsing removes any papery taste and preheats your server. Never skip the bloom—releasing trapped CO2 lets water extract flavours evenly instead of tasting sour or bitter!')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">潤濕濾紙可以去除紙味並同時溫壺。千萬別跳過悶蒸——讓豆子裡的二氧化碳排出來，熱水才能均勻萃取風味，避免又酸又苦！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>湯通<rt>ゆどお</rt></ruby>しすると<ruby>紙臭<rt>かみくさ</rt></ruby>さが消えてサーバーも<ruby>温<rt>あたた</rt></ruby>まります。<ruby>蒸<rt>む</rt></ruby>らしは<ruby>省<rt>はぶ</rt></ruby>かないでください！ガスを<ruby>抜<rt>ぬ</rt></ruby>くことで<ruby>雑味<rt>ざつみ</rt></ruby>のないバランスの良い<ruby>味<rt>あじ</rt></ruby>になります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ゆどおし すると かみくささが きえて サーバーも あたたまります。 むらしは はぶかないで ください！ ガスを ぬくことで ざつみの ない バランスの よい あじに なります。', 'ja-JP', 'ゆどおし すると かみくささが きえて サーバーも あたたまります。 むらしは はぶかないで ください！ ガスを ぬくことで ざつみの ない バランスの よい あじに なります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How should I pour the water after the 30-second bloom finishes?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How should I pour the water after the 30-second bloom finishes?', 'en-US', 'How should I pour the water after the 30-second bloom finishes?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問 30 秒悶蒸結束後，接下來應該怎麼注水？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">30<ruby>秒<rt>びょう</rt></ruby>の<ruby>蒸<rt>む</rt></ruby>らしが<ruby>終<rt>お</rt></ruby>わった<ruby>後<rt>あと</rt></ruby>は、どのようにお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>げばいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('さんじゅうびょうの むらしが おわった あとは、 どのように おゆを そそげば いいですか？', 'ja-JP', 'さんじゅうびょうの むらしが おわった あとは、 どのように おゆを そそげば いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Pour 70g in a smooth circular motion at 30 seconds, then add 50g every 30 seconds until you reach 300g at 2 minutes 30 seconds.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Pour 70g in a smooth circular motion at 30 seconds, then add 50g every 30 seconds until you reach 300g at 2 minutes 30 seconds.', 'en-US', 'Pour 70g in a smooth circular motion at 30 seconds, then add 50g every 30 seconds until you reach 300g at 2 minutes 30 seconds.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">在 30 秒時以平穩畫圈方式注入 70 克熱水，之後每隔 30 秒再注入 50 克，直到 2 分 30 秒注滿 300 克。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">30<ruby>秒後<rt>びょうご</rt></ruby>に<ruby>円<rt>えん</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くように70グラム<ruby>注<rt>そそ</rt></ruby>ぎ、その後は30<ruby>秒<rt>びょう</rt></ruby>ごとに50グラムずつ<ruby>注<rt>そそ</rt></ruby>いで、2<ruby>分<rt>ふん</rt></ruby>30<ruby>秒<rt>びょう</rt></ruby>で<ruby>合計<rt>ごうけい</rt></ruby>300グラムにします。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('さんじゅうびょうごに えんを えがく ように ななじゅうグラム そそぎ、 そのあとは さんじゅうびょう ごとに ごじゅうグラムずつ そそいで、 にふん さんじゅっぷんで ごうけい さんびゃくグラムに します。', 'ja-JP', 'さんじゅうびょうごに えんを えがく ように ななじゅうグラム そそぎ、 そのあとは さんじゅうびょう ごとに ごじゅうグラムずつ そそいで、 にふん さんじゅっぷんで ごうけい さんびゃくグラムに します。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="troubleshooting-faq" class="topic-section">
+      <h2 class="section-title">3. 手沖風味微調、研磨度修正與常見問答 (Troubleshooting &amp; FAQs)</h2>
+      <p class="section-intro">如果手沖喝起來太苦或太酸怎麼辦？Batch Coffee 傳授「一次只調整一個變數」的黃金法則：透過調整研磨粗細（Grind Size）控制水流速度，並對照手沖與美式滴濾機（Drip Coffee）、不同人數粉量表的差異。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">☕ Batch Coffee 手沖參數與重點速覽 (Pour-Over Key Specs)</div>
+      <ul class="guide-list"><li><strong>太苦 vs. 太酸的調整法則 (Bitter vs. Sour Fix)：</strong>Too bitter = over-extracted (萃取過度，水流太慢) → grind slightly coarser (調粗一點). Too sour or weak = under-extracted (萃取不足，水流太快) → grind slightly finer (調細一點).</li><li><strong>不同杯量粉量對照 (Serving Size Chart)：</strong>8oz (230ml): 14g coffee ｜ 10oz (290ml): 18g coffee ｜ 12oz (350ml): 22g coffee ｜ 20oz (580ml): 36g coffee.</li><li><strong>手沖 vs. 美式滴濾機 (Pour-Over vs. Drip Coffee)：</strong>Pour-over is manual with precise control over water temperature, flow rate, and intervals; drip coffee machines spray water automatically with less precision.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心手沖單字卡 (英／中／日三語有聲對照)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">over-extracted (bitter) <button class="mini-speak" onclick="speakText('over-extracted', 'en-US', 'over-extracted')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">萃取過度（喝起來苦澀）</div><div class="v-jp">過抽出（苦すぎる） <span class="v-kana">(かちゅうしゅつ)</span><button class="mini-speak mini-jp" onclick="speakText('かちゅうしゅつ', 'ja-JP', 'かちゅうしゅつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">under-extracted (sour) <button class="mini-speak" onclick="speakText('under-extracted', 'en-US', 'under-extracted')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">萃取不足（喝起來尖酸單薄）</div><div class="v-jp">未抽出（酸っぱすぎる） <span class="v-kana">(みちゅうしゅつ)</span><button class="mini-speak mini-jp" onclick="speakText('みちゅうしゅつ', 'ja-JP', 'みちゅうしゅつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">grind finer / grind coarser <button class="mini-speak" onclick="speakText('grind finer', 'en-US', 'grind finer')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">磨細一點／磨粗一點</div><div class="v-jp">細かく挽く・粗く挽く <span class="v-kana">(こまかく ひく・あらく ひく)</span><button class="mini-speak mini-jp" onclick="speakText('こまかく ひく・あらく ひく', 'ja-JP', 'こまかく ひく・あらく ひく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">variables (change one at a time) <button class="mini-speak" onclick="speakText('variables', 'en-US', 'variables')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">變數（每次只微調一個變數）</div><div class="v-jp">変数（1つずつ調整する） <span class="v-kana">(へんすう)</span><button class="mini-speak mini-jp" onclick="speakText('へんすう', 'ja-JP', 'へんすう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">drip coffee maker <button class="mini-speak" onclick="speakText('drip coffee maker', 'en-US', 'drip coffee maker')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">美式滴濾咖啡機</div><div class="v-jp">ドリップコーヒーメーカー <span class="v-kana">(ドリップコーヒーメーカー)</span><button class="mini-speak mini-jp" onclick="speakText('ドリップコーヒーメーカー', 'ja-JP', 'ドリップコーヒーメーカー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">manual brew method <button class="mini-speak" onclick="speakText('manual brew method', 'en-US', 'manual brew method')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">手動沖煮方式</div><div class="v-jp">ハンドブリュー・手動抽出 <span class="v-kana">(しゅどうちゅうしゅつ)</span><button class="mini-speak mini-jp" onclick="speakText('しゅどうちゅうしゅつ', 'ja-JP', 'しゅどうちゅうしゅつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">resting period (after roasting) <button class="mini-speak" onclick="speakText('resting period', 'en-US', 'resting period')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">養豆期（烘焙後的排氣靜置期）</div><div class="v-jp">エイジング期間（焙煎後の寝かせ期間） <span class="v-kana">(エイジングきかん)</span><button class="mini-speak mini-jp" onclick="speakText('エイジングきかん', 'ja-JP', 'エイジングきかん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">clarity &amp; balance <button class="mini-speak" onclick="speakText('clarity &amp; balance', 'en-US', 'clarity &amp; balance')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">風味澄澈度與平衡感</div><div class="v-jp">透明感とバランス <span class="v-kana">(とうめいかんと バランス)</span><button class="mini-speak mini-jp" onclick="speakText('とうめいかんと バランス', 'ja-JP', 'とうめいかんと バランス')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：解決手沖太苦或太酸的問題 (Fixing Bitter or Sour Pour-Over)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">My pour-over took almost four minutes to drain and tastes quite bitter—what should I adjust next time?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('My pour-over took almost four minutes to drain and tastes quite bitter—what should I adjust next time?', 'en-US', 'My pour-over took almost four minutes to drain and tastes quite bitter—what should I adjust next time?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我的手沖花了快四分鐘才滴完，喝起來有點苦——下次沖煮我應該調整哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ドリップが<ruby>落<rt>お</rt></ruby>ち<ruby>切<rt>き</rt></ruby>るのに4<ruby>分<rt>ふん</rt></ruby>近くかかり、<ruby>味<rt>あじ</rt></ruby>もかなり<ruby>苦<rt>にが</rt></ruby>くなりました。<ruby>次回<rt>じかい</rt></ruby>はどこを<ruby>調整<rt>ちょうせい</rt></ruby>すればいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ドリップが おちきるのに よんふん ちかく かかり、 あじも かなり にがく なりました。 じかいは どこを ちょうせい すれば いいですか？', 'ja-JP', 'ドリップが おちきるのに よんふん ちかく かかり、 あじも かなり にがく なりました。 じかいは どこを ちょうせい すれば いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">That means it was over-extracted because the water stayed in contact with the grounds too long. Try grinding your coffee slightly coarser next time!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('That means it was over-extracted because the water stayed in contact with the grounds too long. Try grinding your coffee slightly coarser next time!', 'en-US', 'That means it was over-extracted because the water stayed in contact with the grounds too long. Try grinding your coffee slightly coarser next time!')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這代表熱水與咖啡粉接觸太久、造成「萃取過度」了。下次試著把研磨度調粗一點吧！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">お<ruby>湯<rt>ゆ</rt></ruby>と<ruby>粉<rt>こな</rt></ruby>の<ruby>接触時間<rt>せっしょくじかん</rt></ruby>が<ruby>長<rt>なが</rt></ruby>すぎて「<ruby>過抽出<rt>かちゅうしゅつ</rt></ruby>」になっています。<ruby>次回<rt>じかい</rt></ruby>は<ruby>挽<rt>ひ</rt></ruby>き<ruby>目<rt>め</rt></ruby>を少し<ruby>粗<rt>あら</rt></ruby>くしてみてください！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('おゆと こなの せっしょくじかんが ながすぎて かちゅうしゅつに なっています。 じかいは ひきめを すこし あらく してみて ください！', 'ja-JP', 'おゆと こなの せっしょくじかんが ながすぎて かちゅうしゅつに なっています。 じかいは ひきめを すこし あらく してみて ください！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What is the main difference between manual pour-over coffee and using an automatic drip coffee maker?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What is the main difference between manual pour-over coffee and using an automatic drip coffee maker?', 'en-US', 'What is the main difference between manual pour-over coffee and using an automatic drip coffee maker?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問手動「手沖咖啡」和使用自動「美式滴濾咖啡機」最主要的差別是什麼？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>手動<rt>しゅどう</rt></ruby>のハンドドリップと、<ruby>自動<rt>じどう</rt></ruby>のドリップコーヒーメーカーの<ruby>一番<rt>いちばん</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いは何ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('しゅどうの ハンドドリップと、 じどうの ドリップコーヒーメーカーの いちばんの ちがいは なんですか？', 'ja-JP', 'しゅどうの ハンドドリップと、 じどうの ドリップコーヒーメーカーの いちばんの ちがいは なんですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Both make filter coffee, but pour-over gives you full control over water temperature, pouring speed, and intervals—resulting in much cleaner, sweeter extraction.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Both make filter coffee, but pour-over gives you full control over water temperature, pouring speed, and intervals—resulting in much cleaner, sweeter extraction.', 'en-US', 'Both make filter coffee, but pour-over gives you full control over water temperature, pouring speed, and intervals—resulting in much cleaner, sweeter extraction.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">兩者做出來的都是濾泡黑咖啡，但手沖能讓你完全掌控水溫、注水速度與分段間隔——因此萃取出來的風味會乾淨、香甜許多。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">どちらもフィルターコーヒーですが、ハンドドリップは<ruby>湯温<rt>ゆおん</rt></ruby>や<ruby>注<rt>そそ</rt></ruby>ぐスピード、タイミングを<ruby>自分<rt>じぶん</rt></ruby>でコントロールできるため、よりクリアで<ruby>甘<rt>あま</rt></ruby>みのある<ruby>味<rt>あじ</rt></ruby>に<ruby>仕上<rt>しあ</rt></ruby>がります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('どちらも フィルターコーヒー ですが、 ハンドドリップは ゆおんや そそぐ スピード、 タイミングを じぶんで コントロール できるため、 より クリアで あまみの ある あじに しあがります。', 'ja-JP', 'どちらも フィルターコーヒー ですが、 ハンドドリップは ゆおんや そそぐ スピード、 タイミングを じぶんで コントロール できるため、 より クリアで あまみの ある あじに しあがります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="brew-tables" class="topic-section">
+  <h2 class="section-title">⏱️ V60 手沖 3 分鐘分段注水時間軸 &amp; 杯量粉水對照表</h2>
+  <p class="section-intro">整理自 <a href="https://batchcoffee.co.uk/coffeeguides/pour-over/" target="_blank" rel="noopener">Batch Coffee UK — How To Make Pour Over Coffee Like a Pro</a> 原文教學參數（18g 咖啡粉、水溫 90–94°C、中度研磨）：</p>
+
+  <h3 class="sub-title">1. V60 分段注水時間軸 (3-Minute Pour-Over Timeline)</h3>
+  <div class="table-wrap">
+    <table class="roaster-table">
+      <thead>
+        <tr>
+          <th>時間 (Timer)</th>
+          <th>動作階段 (Stage)</th>
+          <th>單次注水量 (Pour)</th>
+          <th>累計總水量 (Total)</th>
+          <th>操作要領 (Technique)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0:00 – 0:30</strong></td><td>悶蒸 (Bloom)</td><td>+ 30g</td><td>30g</td><td>中央挖小凹槽，注水後用湯匙輕拌（agitate）讓氣泡排出</td></tr>
+        <tr><td><strong>0:30 – 1:00</strong></td><td>第一段主注水 (1st Pour)</td><td>+ 70g</td><td>100g</td><td>由中心向外平穩畫圈（circular motion）產生微漩渦</td></tr>
+        <tr><td><strong>1:00 – 1:30</strong></td><td>第二段注水 (2nd Pour)</td><td>+ 50g</td><td>150g</td><td>維持穩定水流畫圈注水，避免直接沖刷濾紙邊緣</td></tr>
+        <tr><td><strong>1:30 – 2:00</strong></td><td>第三段注水 (3rd Pour)</td><td>+ 50g</td><td>200g</td><td>每隔 30 秒注水 50g，保持粉層溫度穩定</td></tr>
+        <tr><td><strong>2:00 – 2:30</strong></td><td>第四／五段注水 (Final Pours)</td><td>+ 50g × 2</td><td>300g</td><td>2:30 注滿 300g 後輕輕旋轉濾杯（swirl）使粉床平整</td></tr>
+        <tr><td><strong>3:00 完成</strong></td><td>滴濾完成 (Draw Down)</td><td>—</td><td>300g</td><td>約 3 分鐘完全滴乾，留下平整粉床（flatbed）即可享用</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">2. 不同杯量咖啡粉用量對照表 (1:16 Coffee Dose Chart)</h3>
+  <div class="table-wrap">
+    <table class="roaster-table">
+      <thead>
+        <tr>
+          <th>杯量規格 (Serving Size)</th>
+          <th>容量 (ml)</th>
+          <th>建議咖啡粉量 (Coffee Dose)</th>
+          <th>建議總注水量 (1:16 Water)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>8 oz（單人小杯）</strong></td><td>230 ml</td><td>14 g</td><td>約 225 – 230 g</td></tr>
+        <tr><td><strong>10 oz（標準單人杯／原文基準）</strong></td><td>290 – 300 ml</td><td>18 g</td><td>約 290 – 300 g</td></tr>
+        <tr><td><strong>12 oz（大杯馬克杯）</strong></td><td>350 ml</td><td>22 g</td><td>約 350 g</td></tr>
+        <tr><td><strong>20 oz（雙人分享壺）</strong></td><td>580 ml</td><td>36 g</td><td>約 575 – 580 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日雙語語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip, .roaster-table tbody tr").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+<script src="../tts-engine.js"></script>
+</body>
+</html>
