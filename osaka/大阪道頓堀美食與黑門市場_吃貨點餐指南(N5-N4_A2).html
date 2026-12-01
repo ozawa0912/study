@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪道頓堀美食與黑門市場｜吃貨點餐指南（JP N5–N4 &#215; EN A2）</title>
+<style>
+  :root {
+    --bg: #fff8f1;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #fed7aa;
+    --primary: #c2410c;
+    --accent: #9a3412;
+    --primary-soft: #ffedd5;
+    --jp-color: #7c2d12;
+    --jp-bg: #fff7ed;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --guide-bg: #fefce8;
+    --guide-border: #fde047;
+    --guide-text: #854d0e;
+    --pill-bg: #ffedd5;
+    --pill-text: #c2410c;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .level-pill {
+    display: inline-block;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    width: 195px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .rate-select {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .ctrl-btn.stop-btn {
+    border-color: #fca5a5;
+    color: #b91c1c;
+  }
+  .ctrl-btn.stop-btn:hover {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+
+  .voice-badge {
+    font-size: 0.76rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  .layout {
+    max-width: 1260px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 275px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .series-box {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .series-link {
+    display: flex !important;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    margin-bottom: 6px !important;
+    padding: 7px 9px !important;
+    border-radius: 8px !important;
+    background: #fafafa;
+  }
+  .series-link.current {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary) !important;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .s-name { font-size: 0.83rem; line-height: 1.35; }
+  .s-lvl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .series-link.current .s-lvl { color: var(--primary); }
+
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    color: var(--primary);
+    line-height: 1.35;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.91rem;
+    margin-bottom: 10px;
+  }
+  .area-map-pill {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 80px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #334155;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #334155;
+    font-size: 0.91rem;
+  }
+  .guide-list li { margin-bottom: 5px; }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.06rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.93rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid var(--vocab-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f8fafc;
+    border: 1px solid var(--vocab-border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    color: var(--vocab-text);
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .mini-speak:hover, .mini-speak.speaking {
+    background: var(--vocab-text);
+    color: #ffffff;
+  }
+
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .tip-bar {
+    padding: 8px 16px;
+    background: #fffbeb;
+    border-top: 1px solid #fef3c7;
+    font-size: 0.84rem;
+    color: #92400e;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child { margin-bottom: 0; }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: var(--pill-bg); color: var(--pill-text); }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.02rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 10px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover, .speak-en.speaking { background: #334155; color: #ffffff; border-color: #334155; }
+  .speak-jp { border-color: var(--primary); color: var(--primary); }
+  .speak-jp:hover, .speak-jp.speaking { background: var(--primary); color: #ffffff; }
+
+  .ref-links {
+    padding-left: 20px;
+    font-size: 0.91rem;
+  }
+  .ref-links li { margin-bottom: 6px; }
+  .ref-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ref-links a:hover { text-decoration: underline; }
+  .url-hint {
+    color: var(--muted);
+    font-size: 0.81rem;
+    word-break: break-all;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">
+    道頓堀美食與黑門市場：吃貨點餐指南
+    <span class="level-pill">JP N5–N4 &#215; EN A2</span>
+  </div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋單字 / 句型..." oninput="filterContent()">
+    <select id="speechRate" class="rate-select" title="調整朗讀語速">
+      <option value="0.72">🐢 慢速 0.72x</option>
+      <option value="0.88" selected>▶ 標準 0.88x</option>
+      <option value="1.05">⚡ 偏快 1.05x</option>
+    </select>
+    <button class="ctrl-btn stop-btn" onclick="stopSpeech()" title="停止朗讀">⏹ 停止</button>
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>本冊單元目錄 (5大主題)</h3>
+    <a href="#street_food">1. 道頓堀小吃：章魚燒與大阪燒</a><a href="#ramen_izakaya">2. 拉麵、螃蟹道樂與運河居酒屋</a><a href="#kuromon">3. 向東步行：黑門市場生鮮現吃</a><a href="#shinsekai_kushikatsu">4. 向南延伸：新世界通天閣串炸</a><a href="#dietary_checkout">5. 飲食過敏、外帶與結帳實用句</a><a href="#source-links">🔗 官方來源與延伸閱讀</a>
+    <div class="series-box">
+      <h3>🗺️ 道頓堀・心齋橋周邊系列 (4冊)</h3>
+      <a class="series-link" href="大阪道頓堀與心齋橋_核心交通與地標巡禮(N5_A1-A2).html"><span class="s-name">① 核心交通與地標巡禮</span><span class="s-lvl">JP N5 &#215; EN A1–A2</span></a><a class="series-link current" href="#"><span class="s-name">② 美食與黑門市場點餐</span><span class="s-lvl">JP N5–N4 &#215; EN A2</span></a><a class="series-link" href="大阪心齋橋筋與美國村堀江_購物潮流指南(N4_A2-B1).html"><span class="s-name">③ 心齋橋・美國村・堀江購物</span><span class="s-lvl">JP N4 &#215; EN A2–B1</span></a><a class="series-link" href="大阪法善寺橫丁與周邊藝文懷舊_深度漫遊指南(N4-N3_B1).html"><span class="s-name">④ 法善寺與周邊藝文懷舊</span><span class="s-lvl">JP N4–N3 &#215; EN B1</span></a>
+    </div>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>大阪道頓堀美食與黑門市場｜吃貨點餐英日雙語指南</h1>
+      <div class="hero-meta">專為「日文 JLPT N5–N4 &#215; 英文 CEFR A2」基礎旅遊程度設計 &#183; 以道頓堀「吃到撐（食い倒れ）」為核心，向東延伸至黑門市場、向南延伸至新世界通天閣串炸名店</div>
+      <div class="area-map-pill">🍜 探索範圍：道頓堀美食街 → 運河旁居酒屋／拉麵 → 東側黑門市場 → 南側新世界・通天閣串炸</div>
+    </div>
+
+        <section id="street_food" class="topic-section">
+      <h2 class="section-title">1. 道頓堀街頭小吃：章魚燒與大阪燒點餐 (Takoyaki &amp; Okonomiyaki)</h2>
+      <p class="section-intro">來到被譽為「天下廚房」的大阪，道頓堀是最能體驗「食い倒れ（吃到撐）」文化的舞台。現烤外酥內軟的章魚燒（たこ焼き）與鐵板滋滋作響的大阪燒（お好み焼き），絕對是必吃雙寶！</p>
+      <div class="guide-box">
+        <div class="guide-header">🐙 本章重點速覽（CEFR A2 美食重點）</div>
+        <ul class="guide-list"><li><strong>章魚燒小心燙口：</strong>Freshly cooked takoyaki is very hot inside! Wait a minute or blow on it before you take a bite.</li><li><strong>經典醬料與配料：</strong>Both takoyaki and okonomiyaki are topped with sweet brown sauce, mayonnaise, green seaweed (aonori), and dancing bonito flakes.</li><li><strong>大阪燒口味挑選：</strong>Popular okonomiyaki choices are Buta-tama (pork), Ika-tama (squid), and Mix (pork, shrimp, and squid together).</li></ul>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-header">📌 實用單字卡（JP N5–N4 &#215; EN A2）</div>
+        <div class="vocab-grid"><div class="vocab-chip"><div class="v-en">takoyaki (octopus balls) <button class="mini-speak" onclick="speakText(&quot;takoyaki (octopus balls)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">章魚燒</div><div class="v-jp">たこ焼き <span class="v-kana">(たこやき)</span><button class="mini-speak" onclick="speakText(&quot;たこやき&quot;, 'ja-JP', &quot;たこやき&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">okonomiyaki (savory pancake) <button class="mini-speak" onclick="speakText(&quot;okonomiyaki (savory pancake)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">大阪燒／什錦燒</div><div class="v-jp">お好み焼き <span class="v-kana">(おこのみやき)</span><button class="mini-speak" onclick="speakText(&quot;おこのみやき&quot;, 'ja-JP', &quot;おこのみやき&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sauce / mayonnaise <button class="mini-speak" onclick="speakText(&quot;sauce / mayonnaise&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">醬汁／美乃滋</div><div class="v-jp">ソース・マヨネーズ <span class="v-kana">(ソース・マヨネーズ)</span><button class="mini-speak" onclick="speakText(&quot;ソース・マヨネーズ&quot;, 'ja-JP', &quot;ソース・マヨネーズ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bonito flakes <button class="mini-speak" onclick="speakText(&quot;bonito flakes&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">柴魚片</div><div class="v-jp">かつお節 <span class="v-kana">(かつおぶし)</span><button class="mini-speak" onclick="speakText(&quot;かつおぶし&quot;, 'ja-JP', &quot;かつおぶし&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">green onion <button class="mini-speak" onclick="speakText(&quot;green onion&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">青蔥</div><div class="v-jp">ネギ <span class="v-kana">(ネギ)</span><button class="mini-speak" onclick="speakText(&quot;ネギ&quot;, 'ja-JP', &quot;ネギ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">hot (temperature) <button class="mini-speak" onclick="speakText(&quot;hot (temperature)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">燙的／熱騰騰的</div><div class="v-jp">熱い <span class="v-kana">(あつい)</span><button class="mini-speak" onclick="speakText(&quot;あつい&quot;, 'ja-JP', &quot;あつい&quot;, this)" title="聽日文發音">🔊 JP</button></div></div></div>
+      </div>
+      <h3 class="sub-title">情境對話：點章魚燒與大阪燒並挑選醬料 (Ordering Takoyaki &amp; Okonomiyaki)</h3>
+                  <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">I would like one order of 8-piece takoyaki with sauce and mayonnaise, please.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;I would like one order of 8-piece takoyaki with sauce and mayonnaise, please.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請給我一份 8 顆裝的章魚燒，要加醬汁和美乃滋。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">たこ<ruby>焼<rt>や</rt></ruby>きを8<ruby>個入<rt>こい</rt></ruby>りで<ruby>一<rt>ひと</rt></ruby>つください。ソースとマヨネーズをお<ruby>願<rt>ねが</rt></ruby>いします。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;たこやきを はっこいりで ひとつ ください。ソースと マヨネーズを おねがいします。&quot;, 'ja-JP', &quot;たこやきを はっこいりで ひとつ ください。ソースと マヨネーズを おねがいします。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Coming right up! Be careful, it is very hot inside.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Coming right up! Be careful, it is very hot inside.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">馬上好！請小心，裡面非常燙喔。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、すぐにお<ruby>用意<rt>ようい</rt></ruby>します！<ruby>中<rt>なか</rt></ruby>がとても<ruby>熱<rt>あつ</rt></ruby>いので<ruby>気<rt>き</rt></ruby>をつけてくださいね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい、すぐに およういします！なかが とても あついので きをつけて くださいね。&quot;, 'ja-JP', &quot;はい、すぐに およういします！なかが とても あついので きをつけて くださいね。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>點圓形顆粒食物常用「〜個入り（こいり）」表示幾顆裝，如「6個入り（ろっこいり）」、「8個入り（はっこいり）」。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Which okonomiyaki is the most popular here?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Which okonomiyaki is the most popular here?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問這裡最受歡迎的大阪燒是哪一種？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">こちらで<ruby>一番人気<rt>いちばんにんき</rt></ruby>のお<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きはどれですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;こちらで いちばん にんきの おこのみやきは どれですか？&quot;, 'ja-JP', &quot;こちらで いちばん にんきの おこのみやきは どれですか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Our Mix Okonomiyaki with pork, shrimp, and squid is the most popular. Would you like to try it?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Our Mix Okonomiyaki with pork, shrimp, and squid is the most popular. Would you like to try it?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">包含豬肉、蝦子和花枝的綜合大阪燒最受歡迎。您想試試看嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>豚肉<rt>ぶたにく</rt></ruby>とエビとイカが<ruby>入<rt>はい</rt></ruby>ったミックス<ruby>玉<rt>だま</rt></ruby>が<ruby>一番人気<rt>いちばんにんき</rt></ruby>ですよ。いかがですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;ぶたにくと エビと イカが はいった ミックスだまが いちばん にんきですよ。いかがですか？&quot;, 'ja-JP', &quot;ぶたにくと エビと イカが はいった ミックスだまが いちばん にんきですよ。いかがですか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>大阪燒菜單常看到「豚玉（ぶただま）」、「ミックス玉（ミックスだま）」，這裡的「玉」代表加了雞蛋的經典基底。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Could you make it without green onions, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Could you make it without green onions, please?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以幫我不要加青蔥嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">すみません、ネギ<ruby>抜<rt>ぬ</rt></ruby>きにできますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;すみません、ネギぬきに できますか？&quot;, 'ja-JP', &quot;すみません、ネギぬきに できますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">No problem! I will leave out the green onions for you.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;No problem! I will leave out the green onions for you.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒問題！我幫您做成不加蔥的。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">かしこまりました！ネギなしで<ruby>作<rt>つく</rt></ruby>りますね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;かしこまりました！ネギなしで つくりますね。&quot;, 'ja-JP', &quot;かしこまりました！ネギなしで つくりますね。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>「〜抜き（ぬき）」超萬用：ネギ抜き（去蔥）、マヨネーズ抜き（去美乃滋）、氷抜き（去冰）。</div>
+            </div>
+    </section>
+    <section id="ramen_izakaya" class="topic-section">
+      <h2 class="section-title">2. 運河旁的拉麵、螃蟹道樂與居酒屋 (Ramen, Kani Doraku &amp; Izakaya)</h2>
+      <p class="section-intro">除了路邊小吃，道頓堀也聚集了神座、金龍、一蘭等熱門拉麵店，以及知名螃蟹料理名店「螃蟹道樂」和營業到深夜的道地居酒屋。學會在排隊、候位與點飲料時自然溝通！</p>
+      <div class="guide-box">
+        <div class="guide-header">🏮 本章重點速覽（CEFR A2 美食重點）</div>
+        <ul class="guide-list"><li><strong>拉麵食券機：</strong>Many ramen shops in Dotonbori use a ticket vending machine near the entrance. Buy your meal ticket first and hand it to the staff.</li><li><strong>居酒屋開胃菜文化：</strong>Most traditional izakayas serve a small starter dish called &#39;otoshi&#39; for a small seating fee (about 300–500 yen).</li><li><strong>螃蟹道樂預約建議：</strong>Kani Doraku is very popular for dinner. If you cannot reserve a table, you can buy grilled crab legs from their street stall outside!</li></ul>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-header">📌 實用單字卡（JP N5–N4 &#215; EN A2）</div>
+        <div class="vocab-grid"><div class="vocab-chip"><div class="v-en">waiting time <button class="mini-speak" onclick="speakText(&quot;waiting time&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">候位時間</div><div class="v-jp">待ち時間 <span class="v-kana">(まちじかん)</span><button class="mini-speak" onclick="speakText(&quot;まちじかん&quot;, 'ja-JP', &quot;まちじかん&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ticket machine <button class="mini-speak" onclick="speakText(&quot;ticket machine&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">食券機</div><div class="v-jp">券売機 <span class="v-kana">(けんばいき)</span><button class="mini-speak" onclick="speakText(&quot;けんばいき&quot;, 'ja-JP', &quot;けんばいき&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reservation <button class="mini-speak" onclick="speakText(&quot;reservation&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">預約／訂位</div><div class="v-jp">予約 <span class="v-kana">(よやく)</span><button class="mini-speak" onclick="speakText(&quot;よやく&quot;, 'ja-JP', &quot;よやく&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">draft beer <button class="mini-speak" onclick="speakText(&quot;draft beer&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">生啤酒</div><div class="v-jp">生ビール <span class="v-kana">(なまビール)</span><button class="mini-speak" onclick="speakText(&quot;なまビール&quot;, 'ja-JP', &quot;なまビール&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">grilled crab <button class="mini-speak" onclick="speakText(&quot;grilled crab&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">烤螃蟹</div><div class="v-jp">焼きガニ <span class="v-kana">(やきガニ)</span><button class="mini-speak" onclick="speakText(&quot;やきガニ&quot;, 'ja-JP', &quot;やきガニ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">recommendation <button class="mini-speak" onclick="speakText(&quot;recommendation&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">推薦（菜色）</div><div class="v-jp">おすすめ <span class="v-kana">(おすすめ)</span><button class="mini-speak" onclick="speakText(&quot;おすすめ&quot;, 'ja-JP', &quot;おすすめ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div></div>
+      </div>
+      <h3 class="sub-title">情境對話：餐廳候位與居酒屋點餐 (Waiting for a Table &amp; Ordering at an Izakaya)</h3>
+                  <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Hello, do you have a table for two? We don&#39;t have a reservation.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Hello, do you have a table for two? We don\u0027t have a reservation.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你好，請問有兩位的位置嗎？我們沒有預約。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">こんにちは。<ruby>予約<rt>よやく</rt></ruby>していないんですが、2<ruby>名<rt>めい</rt></ruby>で<ruby>入<rt>はい</rt></ruby>れますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;こんにちは。よやく していないんですが、にめいで はいれますか？&quot;, 'ja-JP', &quot;こんにちは。よやく していないんですが、にめいで はいれますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">We are full right now, so the wait is about 20 minutes. Please write your name here.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;We are full right now, so the wait is about 20 minutes. Please write your name here.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">現在客滿，大概要等 20 分鐘。請在這裡寫下您的名字。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>今<rt>いま</rt></ruby>は<ruby>満席<rt>まんせき</rt></ruby>で、20<ruby>分<rt>ぷん</rt></ruby>ほどお<ruby>待<rt>ま</rt></ruby>ちいただきます。こちらにお<ruby>名前<rt>なまえ</rt></ruby>をご<ruby>記入<rt>きにゅう</rt></ruby>ください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;いまは まんせきで、にじゅっぷん ほど おまち いただきます。こちらに おなまえを ごきにゅう ください。&quot;, 'ja-JP', &quot;いまは まんせきで、にじゅっぷん ほど おまち いただきます。こちらに おなまえを ごきにゅう ください。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>「〜んですが、…できますか？」是 N4 非常自然禮貌的鋪陳句型，語氣柔和不生硬。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Excuse me, how do I use this ramen ticket machine?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Excuse me, how do I use this ramen ticket machine?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，請問這台拉麵食券機怎麼使用？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">すみません、この<ruby>券売機<rt>けんばいき</rt></ruby>はどうやって<ruby>使<rt>つか</rt></ruby>いますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;すみません、この けんばいきは どうやって つかいますか？&quot;, 'ja-JP', &quot;すみません、この けんばいきは どうやって つかいますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">First, put in your cash or tap your card, then press the button for your ramen.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;First, put in your cash or tap your card, then press the button for your ramen.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">先投入現金或感應卡片，再按下您想吃的拉麵按鈕就可以了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">まずお<ruby>金<rt>かね</rt></ruby>を<ruby>入<rt>い</rt></ruby>れてから、お<ruby>好<rt>す</rt></ruby>きなラーメンのボタンを<ruby>押<rt>お</rt></ruby>してください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;まず おかねを いれてから、おすきな ラーメンの ボタンを おして ください。&quot;, 'ja-JP', &quot;まず おかねを いれてから、おすきな ラーメンの ボタンを おして ください。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>N4 句型「〜てから」表示「做完 A 之後再做 B」，如「お金を入れてからボタンを押す」。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Could we start with two draft beers and one oolong tea, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Could we start with two draft beers and one oolong tea, please?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們先來兩杯生啤酒和一杯烏龍茶好嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">とりあえず、<ruby>生<rt>なま</rt></ruby>ビール2つとウーロン<ruby>茶<rt>ちゃ</rt></ruby>を1つお<ruby>願<rt>ねが</rt></ruby>いします。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;とりあえず、なまビール ふたつと ウーロンちゃを ひとつ おねがいします。&quot;, 'ja-JP', &quot;とりあえず、なまビール ふたつと ウーロンちゃを ひとつ おねがいします。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Certainly! I will bring your drinks right away. Please take your time looking at the food menu.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Certainly! I will bring your drinks right away. Please take your time looking at the food menu.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">好的！我馬上送飲料過來，餐點菜單請慢慢看。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">かしこまりました！お<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>はすぐにお<ruby>持<rt>も</rt></ruby>ちします。お<ruby>料理<rt>りょうり</rt></ruby>はごゆっくりお<ruby>選<rt>えら</rt></ruby>びください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;かしこまりました！おのみものは すぐに おもちします。おりょうりは ごゆっくり おえらび ください。&quot;, 'ja-JP', &quot;かしこまりました！おのみものは すぐに おもちします。おりょうりは ごゆっくり おえらび ください。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>日本居酒屋點第一輪飲料最地道的開場白就是「とりあえず生！（先來杯生啤！）」。</div>
+            </div>
+    </section>
+    <section id="kuromon" class="topic-section">
+      <h2 class="section-title">3. 向東步行：黑門市場「大阪的廚房」生鮮現吃 (Kuromon Ichiba Market)</h2>
+      <p class="section-intro">從道頓堀往東走約 10 分鐘，就會抵達擁有超過 170 年歷史的「黑門市場」。約 600 公尺的拱廊裡聚集上百攤商，從現剖海膽、烤干貝、生魚片到現煎和牛串、草莓大福應有盡有，最適合早午餐時段來逛！</p>
+      <div class="guide-box">
+        <div class="guide-header">🦐 本章重點速覽（CEFR A2 美食重點）</div>
+        <ul class="guide-list"><li><strong>最佳造訪時間：</strong>Kuromon Market is liveliest from 9:30 a.m. to 3:00 p.m. Many seafood shops close by late afternoon.</li><li><strong>原地吃完最禮貌：</strong>In Japan, walking while eating is discouraged. Eat your grilled scallops or wagyu skewers at the shop&#39;s standing table or rest area.</li><li><strong>垃圾交給原攤位：</strong>Return wooden skewers and trays to the shop where you bought them, or use the market&#39;s rest area trash bins.</li></ul>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-header">📌 實用單字卡（JP N5–N4 &#215; EN A2）</div>
+        <div class="vocab-grid"><div class="vocab-chip"><div class="v-en">fresh seafood <button class="mini-speak" onclick="speakText(&quot;fresh seafood&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">新鮮海鮮</div><div class="v-jp">新鮮な海鮮 <span class="v-kana">(しんせんなかいせん)</span><button class="mini-speak" onclick="speakText(&quot;しんせんなかいせん&quot;, 'ja-JP', &quot;しんせんなかいせん&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">grilled scallop <button class="mini-speak" onclick="speakText(&quot;grilled scallop&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">烤干貝</div><div class="v-jp">焼きホタテ <span class="v-kana">(やきホタテ)</span><button class="mini-speak" onclick="speakText(&quot;やきホタテ&quot;, 'ja-JP', &quot;やきホタテ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sea urchin <button class="mini-speak" onclick="speakText(&quot;sea urchin&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">海膽</div><div class="v-jp">ウニ <span class="v-kana">(ウニ)</span><button class="mini-speak" onclick="speakText(&quot;ウニ&quot;, 'ja-JP', &quot;ウニ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">wagyu beef skewer <button class="mini-speak" onclick="speakText(&quot;wagyu beef skewer&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">和牛串</div><div class="v-jp">和牛串 <span class="v-kana">(わぎゅうぐし)</span><button class="mini-speak" onclick="speakText(&quot;わぎゅうぐし&quot;, 'ja-JP', &quot;わぎゅうぐし&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">eat-in space <button class="mini-speak" onclick="speakText(&quot;eat-in space&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">內用／立食區</div><div class="v-jp">イートイン <span class="v-kana">(イートイン)</span><button class="mini-speak" onclick="speakText(&quot;イートイン&quot;, 'ja-JP', &quot;イートイン&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">trash bin <button class="mini-speak" onclick="speakText(&quot;trash bin&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">垃圾桶</div><div class="v-jp">ゴミ箱 <span class="v-kana">(ゴミばこ)</span><button class="mini-speak" onclick="speakText(&quot;ゴミばこ&quot;, 'ja-JP', &quot;ゴミばこ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div></div>
+      </div>
+      <h3 class="sub-title">情境對話：在黑門市場挑選現烤海鮮與和牛 (Eating Fresh Seafood at Kuromon Market)</h3>
+                  <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Excuse me, can you grill this big scallop for me right now?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Excuse me, can you grill this big scallop for me right now?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，可以現在幫我現烤這顆大干貝嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">すみません、この<ruby>大<rt>おお</rt></ruby>きいホタテを<ruby>今<rt>いま</rt></ruby><ruby>焼<rt>や</rt></ruby>いてもらえますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;すみません、この おおきい ホタテを いま やいて もらえますか？&quot;, 'ja-JP', &quot;すみません、この おおきい ホタテを いま やいて もらえますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes! It takes about three minutes with butter and soy sauce.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Yes! It takes about three minutes with butter and soy sauce.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以喔！加奶油和醬油烤大概需要 3 分鐘。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！バターじょうゆで3<ruby>分<rt>ぷん</rt></ruby>ほど<ruby>焼<rt>や</rt></ruby>きますね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい！バターじょうゆで さんぷんほど やきますね。&quot;, 'ja-JP', &quot;はい！バターじょうゆで さんぷんほど やきますね。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>「〜てもらえますか？」是 N4 非常實用的請求句型，意為「可以請您幫我做…嗎？」。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Where can we eat this? Do you have a standing area?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Where can we eat this? Do you have a standing area?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問我們可以在哪裡吃？你們有立食區嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">これはどこで<ruby>食<rt>た</rt></ruby>べられますか？<ruby>店内<rt>てんない</rt></ruby>にイートインはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;これは どこで たべられますか？てんないに イートインは ありますか？&quot;, 'ja-JP', &quot;これは どこで たべられますか？てんないに イートインは ありますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, there are seats in the back of our shop. Please throw your skewers in that bin.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Yes, there are seats in the back of our shop. Please throw your skewers in that bin.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，我們店裡面後方有座位。竹籤請丟進那個垃圾桶。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、<ruby>店<rt>みせ</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>に<ruby>席<rt>せき</rt></ruby>がありますよ。<ruby>串<rt>くし</rt></ruby>はあちらのゴミ<ruby>箱<rt>ばこ</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>いします。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい、みせの おくに せきが ありますよ。くしは あちらの ゴミばこに おねがいします。&quot;, 'ja-JP', &quot;はい、みせの おくに せきが ありますよ。くしは あちらの ゴミばこに おねがいします。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>在黑門市場避免「食べ歩き（邊走邊吃）」，先問「店内で食べられますか？」既禮貌又方便！</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">How much is this box of tuna sashimi? Can I pay by credit card?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;How much is this box of tuna sashimi? Can I pay by credit card?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問這盒鮪魚生魚片多少錢？可以刷信用卡嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">このマグロの<ruby>刺身<rt>さしみ</rt></ruby>はいくらですか？クレジットカードは<ruby>使<rt>つか</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;この マグロの さしみは いくらですか？クレジットカードは つかえますか？&quot;, 'ja-JP', &quot;この マグロの さしみは いくらですか？クレジットカードは つかえますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">It is 1,500 yen. Sorry, this stall is cash only.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;It is 1,500 yen. Sorry, this stall is cash only.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這盒 1,500 日圓。不好意思，我們這攤只收現金喔。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">1,500<ruby>円<rt>えん</rt></ruby>です。すみません、ここは<ruby>現金<rt>げんきん</rt></ruby>のみなんです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;せんごひゃくえんです。すみません、ここは げんきん のみ なんです。&quot;, 'ja-JP', &quot;せんごひゃくえんです。すみません、ここは げんきん のみ なんです。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>傳統市場不少老攤位仍是「現金のみ（げんきんのみ，僅收現金）」，逛黑門市場前記得備妥日圓小鈔。</div>
+            </div>
+    </section>
+    <section id="shinsekai_kushikatsu" class="topic-section">
+      <h2 class="section-title">4. 向南延伸：新世界與通天閣「串炸」用餐規矩 (Shinsekai &amp; Kushikatsu Etiquette)</h2>
+      <p class="section-intro">從道頓堀往南延伸（搭地鐵御堂筋線兩站至動物園前站，或步行約 20 分鐘），就是昭和復古味十足的「新世界」與地標「通天閣」。這裡是大阪庶民名物「串炸（串カツ）」的發源地！</p>
+      <div class="guide-box">
+        <div class="guide-header">🍢 本章重點速覽（CEFR A2 美食重點）</div>
+        <ul class="guide-list"><li><strong>串炸黃金鐵則：禁止沾第二次：</strong>The golden rule of Osaka kushikatsu is &#39;No double-dipping!&#39; (Nido-zuke kinshi). Dip each skewer into the shared sauce only once before taking a bite.</li><li><strong>高麗菜神救援：</strong>Free raw cabbage leaves are served with kushikatsu. If you want more sauce, use a clean piece of cabbage to scoop sauce onto your skewer!</li><li><strong>瓶裝淋醬新趨勢：</strong>For hygiene, many shops today also provide squeeze bottles of sauce, so you can pour as much as you like.</li></ul>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-header">📌 實用單字卡（JP N5–N4 &#215; EN A2）</div>
+        <div class="vocab-grid"><div class="vocab-chip"><div class="v-en">kushikatsu (fried skewers) <button class="mini-speak" onclick="speakText(&quot;kushikatsu (fried skewers)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">串炸</div><div class="v-jp">串カツ <span class="v-kana">(くしかつ)</span><button class="mini-speak" onclick="speakText(&quot;くしかつ&quot;, 'ja-JP', &quot;くしかつ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">no double-dipping <button class="mini-speak" onclick="speakText(&quot;no double-dipping&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">禁止沾兩次醬</div><div class="v-jp">二度漬け禁止 <span class="v-kana">(にどづけきんし)</span><button class="mini-speak" onclick="speakText(&quot;にどづけきんし&quot;, 'ja-JP', &quot;にどづけきんし&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">cabbage <button class="mini-speak" onclick="speakText(&quot;cabbage&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">高麗菜</div><div class="v-jp">キャベツ <span class="v-kana">(キャベツ)</span><button class="mini-speak" onclick="speakText(&quot;キャベツ&quot;, 'ja-JP', &quot;キャベツ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">crispy <button class="mini-speak" onclick="speakText(&quot;crispy&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">酥脆的</div><div class="v-jp">サクサク <span class="v-kana">(サクサク)</span><button class="mini-speak" onclick="speakText(&quot;サクサク&quot;, 'ja-JP', &quot;サクサク&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">set menu / combo <button class="mini-speak" onclick="speakText(&quot;set menu / combo&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">綜合套餐</div><div class="v-jp">盛り合わせ・セット <span class="v-kana">(もりあわせ・セット)</span><button class="mini-speak" onclick="speakText(&quot;もりあわせ・セット&quot;, 'ja-JP', &quot;もりあわせ・セット&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">lotus root / shrimp <button class="mini-speak" onclick="speakText(&quot;lotus root / shrimp&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">蓮藕／鮮蝦</div><div class="v-jp">レンコン・エビ <span class="v-kana">(レンコン・エビ)</span><button class="mini-speak" onclick="speakText(&quot;レンコン・エビ&quot;, 'ja-JP', &quot;レンコン・エビ&quot;, this)" title="聽日文發音">🔊 JP</button></div></div></div>
+      </div>
+      <h3 class="sub-title">情境對話：在新世界點串炸與了解沾醬規矩 (Ordering Kushikatsu in Shinsekai)</h3>
+                  <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">It is our first time eating kushikatsu. Could you recommend a set?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;It is our first time eating kushikatsu. Could you recommend a set?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們第一次吃串炸，可以推薦一組套餐嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text"><ruby>串<rt>くし</rt></ruby>カツは<ruby>初<rt>はじ</rt></ruby>めてです。おすすめのセットはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;くしかつは はじめてです。おすすめの セットは ありますか？&quot;, 'ja-JP', &quot;くしかつは はじめてです。おすすめの セットは ありますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Try the Shinsekai 10-skewer set! It has beef, shrimp, lotus root, quail egg, and cheese.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Try the Shinsekai 10-skewer set! It has beef, shrimp, lotus root, quail egg, and cheese.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">推薦試試「新世界 10 串套餐」！裡面有牛肉、蝦子、蓮藕、鵪鶉蛋和起司。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>新世界<rt>しんせかい</rt></ruby>10<ruby>本<rt>ほん</rt></ruby>セットがおすすめです！<ruby>牛肉<rt>ぎゅうにく</rt></ruby>、エビ、レンコン、うずら、チーズが<ruby>入<rt>はい</rt></ruby>っています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;しんせかい じゅっぽん セットが おすすめです！ぎゅうにく、エビ、レンコン、うずら、チーズが はいっています。&quot;, 'ja-JP', &quot;しんせかい じゅっぽん セットが おすすめです！ぎゅうにく、エビ、レンコン、うずら、チーズが はいっています。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>細長物體（竹籤、瓶子、傘）的量詞用「〜本（ほん／ぼん／ぽん）」：1本（いっぽん）、5本（ごほん）、10本（じゅっぽん）。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Does this sign mean &#39;no double-dipping&#39; in the sauce?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Does this sign mean \u0027no double-dipping\u0027 in the sauce?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問這個告示是「醬汁禁止沾第二次」的意思嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">この<ruby>表示<rt>ひょうじ</rt></ruby>は、ソースの<ruby>二度漬<rt>にどづ</rt></ruby>け<ruby>禁止<rt>きんし</rt></ruby>という<ruby>意味<rt>いみ</rt></ruby>ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;この ひょうじは、ソースの にどづけ きんし という いみですか？&quot;, 'ja-JP', &quot;この ひょうじは、ソースの にどづけ きんし という いみですか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, that&#39;s right! You can also pour extra sauce from this bottle, or scoop it with fresh cabbage.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Yes, that\u0027s right! You can also pour extra sauce from this bottle, or scoop it with fresh cabbage.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒錯！想要多一點醬汁的話，可以用這罐淋醬瓶，或是用乾淨的高麗菜舀醬。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、そうです！ソースを<ruby>足<rt>た</rt></ruby>したいときは、このボトルからかけるか、キャベツですくってくださいね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい、そうです！ソースを たしたいときは、この ボトルから かけるか、キャベツで すくって くださいね。&quot;, 'ja-JP', &quot;はい、そうです！ソースを たしたいときは、この ボトルから かけるか、キャベツで すくって くださいね。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>「〜という意味（いみ）ですか？」用來確認路標、告示牌或菜單上陌生字詞的意思，超級實用！</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">This lotus root skewer is so crispy and delicious! Can I order two more?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;This lotus root skewer is so crispy and delicious! Can I order two more?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">這個蓮藕串炸好酥脆好好吃！可以再加點兩串嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">このレンコン、サクサクでおいしいですね！あと2<ruby>本<rt>ほん</rt></ruby><ruby>追加<rt>ついか</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;この レンコン、サクサクで おいしいですね！あと にほん ついか できますか？&quot;, 'ja-JP', &quot;この レンコン、サクサクで おいしいですね！あと にほん ついか できますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Of course! I will fry two fresh lotus root skewers for you right now.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Of course! I will fry two fresh lotus root skewers for you right now.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒問題！我馬上幫您現炸兩串新的蓮藕。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">もちろんです！<ruby>今<rt>いま</rt></ruby>すぐ<ruby>揚<rt>あ</rt></ruby>げたてのレンコンを2<ruby>本<rt>ほん</rt></ruby>お<ruby>作<rt>つく</rt></ruby>りしますね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;もちろんです！いますぐ あげたての レンコンを にほん おつくりしますね。&quot;, 'ja-JP', &quot;もちろんです！いますぐ あげたての レンコンを にほん おつくりしますね。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>「揚げたて（あげたて）」＝剛炸好的；同理「焼きたて（やきたて）」＝剛烤好的！</div>
+            </div>
+    </section>
+    <section id="dietary_checkout" class="topic-section">
+      <h2 class="section-title">5. 飲食過敏、內用外帶與結帳實用句 (Allergies, Takeout &amp; Paying the Bill)</h2>
+      <p class="section-intro">在大阪大啖美食時，若對特定食材（如蝦蟹甲殼類、牛肉、花生）過敏，或想區分內用（10% 消費稅）與外帶（8% 消費稅）、跟朋友分開結帳，這組實用句型一定要隨身備好！</p>
+      <div class="guide-box">
+        <div class="guide-header">🧾 本章重點速覽（CEFR A2 美食重點）</div>
+        <ul class="guide-list"><li><strong>內用與外帶稅率不同：</strong>In Japan, takeout food has 8% tax, while eating inside a restaurant has 10% tax. Staff will always ask &#39;For here or to go?&#39;</li><li><strong>清楚告知過敏食材：</strong>Always tell the staff about food allergies before ordering. Remember that dashi (Japanese soup stock) often contains fish.</li><li><strong>無小費文化：</strong>Do not leave tips in Japan. Take your bill slip to the cash register near the exit to pay.</li></ul>
+      </div>
+      <div class="vocab-section">
+        <div class="vocab-header">📌 實用單字卡（JP N5–N4 &#215; EN A2）</div>
+        <div class="vocab-grid"><div class="vocab-chip"><div class="v-en">allergy <button class="mini-speak" onclick="speakText(&quot;allergy&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">過敏</div><div class="v-jp">アレルギー <span class="v-kana">(アレルギー)</span><button class="mini-speak" onclick="speakText(&quot;アレルギー&quot;, 'ja-JP', &quot;アレルギー&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">for here (dine in) <button class="mini-speak" onclick="speakText(&quot;for here (dine in)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">內用</div><div class="v-jp">店内 <span class="v-kana">(てんない)</span><button class="mini-speak" onclick="speakText(&quot;てんない&quot;, 'ja-JP', &quot;てんない&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">to go (takeout) <button class="mini-speak" onclick="speakText(&quot;to go (takeout)&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">外帶</div><div class="v-jp">持ち帰り <span class="v-kana">(もちかえり)</span><button class="mini-speak" onclick="speakText(&quot;もちかえり&quot;, 'ja-JP', &quot;もちかえり&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">check / bill <button class="mini-speak" onclick="speakText(&quot;check / bill&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">帳單／結帳</div><div class="v-jp">お会計 <span class="v-kana">(おかいけい)</span><button class="mini-speak" onclick="speakText(&quot;おかいけい&quot;, 'ja-JP', &quot;おかいけい&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pay separately <button class="mini-speak" onclick="speakText(&quot;pay separately&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">分開結帳</div><div class="v-jp">別々に払う <span class="v-kana">(べつべつにはらう)</span><button class="mini-speak" onclick="speakText(&quot;べつべつにはらう&quot;, 'ja-JP', &quot;べつべつにはらう&quot;, this)" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">receipt <button class="mini-speak" onclick="speakText(&quot;receipt&quot;, 'en-US', null, this)" title="聽英文發音">🔊 EN</button></div><div class="v-zh">收據</div><div class="v-jp">レシート <span class="v-kana">(レシート)</span><button class="mini-speak" onclick="speakText(&quot;レシート&quot;, 'ja-JP', &quot;レシート&quot;, this)" title="聽日文發音">🔊 JP</button></div></div></div>
+      </div>
+      <h3 class="sub-title">情境對話：確認過敏原、外帶與結帳 (Checking Allergies, Takeout &amp; Checkout)</h3>
+                  <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">I have a shrimp allergy. Does this dish contain shrimp?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;I have a shrimp allergy. Does this dish contain shrimp?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我對蝦子過敏。請問這道菜裡面有蝦子嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">エビのアレルギーがあります。この<ruby>料理<rt>りょうり</rt></ruby>にエビは<ruby>入<rt>はい</rt></ruby>っていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;エビの アレルギーが あります。この りょうりに エビは はいっていますか？&quot;, 'ja-JP', &quot;エビの アレルギーが あります。この りょうりに エビは はいっていますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Let me check with the kitchen. This pork okonomiyaki has no shrimp, so it is safe.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Let me check with the kitchen. This pork okonomiyaki has no shrimp, so it is safe.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我幫您跟廚房確認一下。這道豬肉大阪燒沒有蝦子，可以安心吃。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">キッチンに<ruby>確認<rt>かくにん</rt></ruby>しますね。こちらの<ruby>豚玉<rt>ぶただま</rt></ruby>にはエビは<ruby>入<rt>はい</rt></ruby>っていませんよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;キッチンに かくにん しますね。こちらの ぶただまには エビは はいって いませんよ。&quot;, 'ja-JP', &quot;キッチンに かくにん しますね。こちらの ぶただまには エビは はいって いませんよ。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>把「エビ（蝦）」換成「カニ（蟹）」、「ピーナッツ（花生）」、「そば（蕎麥）」、「牛肉（ぎゅうにく）」即可套用各種飲食禁忌。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Could I get this order to go, please? I want to eat it at my hotel.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Could I get this order to go, please? I want to eat it at my hotel.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問這份可以外帶嗎？我想帶回飯店吃。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">これを<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りにできますか？ホテルで<ruby>食<rt>た</rt></ruby>べたいです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;これを もちかえりに できますか？ホテルで たべたいです。&quot;, 'ja-JP', &quot;これを もちかえりに できますか？ホテルで たべたいです。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Sure! Would you like a plastic bag? It is 5 yen.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Sure! Would you like a plastic bag? It is 5 yen.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然可以！需要塑膠袋嗎？一個是 5 日圓。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！レジ<ruby>袋<rt>ぶくろ</rt></ruby>はご<ruby>利用<rt>りよう</rt></ruby>になりますか？1<ruby>枚<rt>まい</rt></ruby>5<ruby>円<rt>えん</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい！レジぶくろは ごりように なりますか？いちまい ごえんです。&quot;, 'ja-JP', &quot;はい！レジぶくろは ごりように なりますか？いちまい ごえんです。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>日本購物袋都需付費，不用袋子就微笑說「大丈夫です（だいじょうぶです）」或「袋はいりません（ふくろはいりません）」。</div>
+            </div>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Excuse me, check please! Can we pay separately?</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Excuse me, check please! Can we pay separately?&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，麻煩結帳！請問我們可以分開付嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5–N4)</span>
+                  <span class="jp-text">すみません、お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。<ruby>別々<rt>べつべつ</rt></ruby>に<ruby>払<rt>はら</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;すみません、おかいけいを おねがいします。べつべつに はらえますか？&quot;, 'ja-JP', &quot;すみません、おかいけいを おねがいします。べつべつに はらえますか？&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, of course. Please bring your bill to the register near the door.</span>
+                  <button class="speak-btn speak-en" onclick="speakText(&quot;Yes, of course. Please bring your bill to the register near the door.&quot;, 'en-US', null, this)">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然可以。請拿這張帳單到門口的櫃檯結帳。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、できますよ。こちらの<ruby>伝票<rt>でんぴょう</rt></ruby>を<ruby>入口<rt>いりぐち</rt></ruby>のレジへお<ruby>持<rt>も</rt></ruby>ちください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText(&quot;はい、できますよ。こちらの でんぴょうを いりぐちの レジへ おもち ください。&quot;, 'ja-JP', &quot;はい、できますよ。こちらの でんぴょうを いりぐちの レジへ おもち ください。&quot;, this)">🔊 日語</button>
+                </div>
+              </div>
+              <div class="tip-bar">💡 <strong>學習小撇步：</strong>如果大家要一起付，說「一緒にお願いします（いっしょにおねがいします）」；分開付就說「別々でお願いします（べつべつで）」。</div>
+            </div>
+    </section>
+
+    <section id="source-links" class="topic-section">
+      <h2 class="section-title">🔗 日本國家旅遊局（JNTO）官方參考連結與周邊延伸</h2>
+      <p class="section-intro">本學習手札以日本國家旅遊局官方網站「道頓堀與心齋橋」頁面為核心，向周邊大阪南區（Minami）與鄰近景點延伸編寫，點擊下方連結可瀏覽官方介紹：</p>
+      <ul class="ref-links"><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/" target="_blank" rel="noopener">JNTO 日本國家旅遊局：道頓堀與心齋橋（繁體中文主頁）</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/)</span></li><li><a href="https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/" target="_blank" rel="noopener">JNTO Official Guide: Dotonbori &amp; Shinsaibashi (English)</a> <span class="url-hint">(https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/" target="_blank" rel="noopener">JNTO 日本國家旅遊局：大阪地區旅遊總覽（含在地美食與周邊區域）</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/)</span></li><li><a href="https://www.japan.travel/en/destinations/kansai/osaka/" target="_blank" rel="noopener">JNTO Official Guide: Osaka Travel Guide (English)</a> <span class="url-hint">(https://www.japan.travel/en/destinations/kansai/osaka/)</span></li></ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  let activeBtn = null;
+
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      const hasEn = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (hasJa && hasEn) {
+        statusEl.textContent = "🔊 英日語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else if (hasJa || hasEn) {
+        statusEl.textContent = "🔊 部分語音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      } else {
+        statusEl.textContent = "🔊 系統預設語音模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function clearSpeakingHighlight() {
+    if (activeBtn) {
+      activeBtn.classList.remove("speaking");
+      activeBtn = null;
+    }
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeakingHighlight();
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang, kanaFallback, btnEl) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能，請改用 Chrome、Edge 或 Safari。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlight();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const rateSelect = document.getElementById("speechRate");
+    const rate = rateSelect ? parseFloat(rateSelect.value) : 0.88;
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = rate;
+    utter.volume = 1.0;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    if (btnEl) {
+      activeBtn = btnEl;
+      btnEl.classList.add("speaking");
+    }
+    utter.onend = clearSpeakingHighlight;
+    utter.onerror = clearSpeakingHighlight;
+
+    currentUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京都宇治旅遊英日雙語完全學習指南 | Uji Kyoto Travel English &amp; Japanese Guide</title>
+<style>
+  :root {
+    --bg: #f3f7f4;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce7df;
+    --primary: #1b5e3a;
+    --primary-soft: #ecfdf3;
+    --jp-color: #14532d;
+    --jp-bg: #f0fdf4;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f2fbf5;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --guide-bg: #fffbeb;
+    --guide-border: #fde68a;
+    --guide-text: #92400e;
+    --shadow: 0 2px 10px rgba(20, 83, 45, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.82rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #334155;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  /* Guide Facts Box */
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #78350f;
+    font-size: 0.9rem;
+  }
+  .guide-list li {
+    margin-bottom: 4px;
+  }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.08rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  /* Vocabulary Grid */
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #166534;
+    font-weight: 600;
+  }
+  .mini-speak:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dcfce7; color: #166534; }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #d1fae5; color: #065f46; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #86efac; color: #166534; }
+  .speak-jp:hover { background: #166534; color: #ffffff; }
+
+  /* Reference Links */
+  .ref-links {
+    padding-left: 20px;
+    font-size: 0.92rem;
+  }
+  .ref-links li {
+    margin-bottom: 6px;
+  }
+  .ref-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ref-links a:hover {
+    text-decoration: underline;
+  }
+  .url-hint {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">🍵 京都宇治旅遊英日雙語完全學習指南 (Uji Kyoto Travel Guide)</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋宇治景點 / 單字 / 會話..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>宇治主題章節目錄 (7大單元)</h3>
+    <a href="#overview">1. 京都茶鄉與宇治概覽 (Uji &amp; Kyoto Tea Country)</a><a href="#itinerary">2. 宇治黃金一日遊路線 (Recommended Route)</a><a href="#byodoin">3. 世界遺產・平等院 (Byodo-in Temple)</a><a href="#ujiriver">4. 宇治川與中之島公園 (Uji River &amp; Islands)</a><a href="#genji">5. 源氏物語博物館 (Tale of Genji Museum)</a><a href="#matcha_shops">6. 兩大百年抹茶名店 (Nakamura &amp; Itoh Kyuemon)</a><a href="#solo_faq">7. 宇治獨旅常見問答 (Solo Trip FAQ)</a><a href="#source-links">🔗 原站內部宇治連結總覽</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Uji Kyoto Travel English &amp; Japanese Guide｜京都宇治一日遊英日雙語完全指南</h1>
+      <div class="hero-meta">完整彙整自 Another Kyoto Official Travel Guide 宇治專欄 (column/45259) 及其內部五大宇治景點與茶舖連結 · 結合景點導覽、旅遊字彙與情境會話（已全面採用純假名單次發音，杜絕漢字與假名重疊朗讀）</div>
+    </div>
+
+    
+    <section id="overview" class="topic-section">
+      <h2 class="section-title">1. 京都茶鄉與宇治概覽 (Why Visit Kyoto Tea Country &amp; Uji)</h2>
+      <p class="section-intro">（註：您提供的京都觀光官方專欄連結主題為「京都宇治一日遊完整指南」！）宇治市（Uji City）位於京都府南部，與和束町（Wazuka Town）、城陽市（Joyo City）合稱為「京都茶鄉（Kyoto Tea Country）」。這裡不僅是日本首屈一指的高級茶產地與宇治抹茶發源地，更擁有世界遺產平等院、宇治川與《源氏物語》文學底蘊，從京都站搭 JR 奈良線快速電車僅需約 20 分鐘即可抵達。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>地理位置與茶鄉定位：</strong>Located in southern Kyoto Prefecture (京都府南部), Uji City forms &#x27;Kyoto Tea Country&#x27; (京都茶鄉) alongside Wazuka Town and Joyo City, renowned as the birthplace of Uji matcha culture.</li><li><strong>文化與自然雙重魅力：</strong>Combines centuries-old tea shops, UNESCO World Heritage Site Byodo-in Temple (世界遺產平等院), the scenic Uji River (宇治川), and sites linked to the 11th-century classic The Tale of Genji (源氏物語).</li><li><strong>便捷交通：</strong>Only about 20 minutes from Kyoto Station via the JR Nara Line rapid train (JR 奈良線快速電車), ideal for a half-day or full-day walking trip.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">birthplace / origin <button class="mini-speak" onclick="speakText('birthplace / origin', 'en-US', 'birthplace / origin')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">發源地</div><div class="v-jp">発祥の地 <span class="v-kana">(はっしょうのち)</span><button class="mini-speak" onclick="speakText('はっしょうのち', 'ja-JP', 'はっしょうのち')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tea cultivation <button class="mini-speak" onclick="speakText('tea cultivation', 'en-US', 'tea cultivation')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">茶葉栽培／種茶</div><div class="v-jp">茶の栽培 <span class="v-kana">(ちゃのさいばい)</span><button class="mini-speak" onclick="speakText('ちゃのさいばい', 'ja-JP', 'ちゃのさいばい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">delicate aroma <button class="mini-speak" onclick="speakText('delicate aroma', 'en-US', 'delicate aroma')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">優雅的茶香</div><div class="v-jp">芳醇な香り・上品な香り <span class="v-kana">(じょうひんなかおり)</span><button class="mini-speak" onclick="speakText('じょうひんなかおり', 'ja-JP', 'じょうひんなかおり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">World Heritage Site <button class="mini-speak" onclick="speakText('World Heritage Site', 'en-US', 'World Heritage Site')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">世界遺產</div><div class="v-jp">世界遺産 <span class="v-kana">(せかいいさん)</span><button class="mini-speak" onclick="speakText('せかいいさん', 'ja-JP', 'せかいいさん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">long-running tea shop <button class="mini-speak" onclick="speakText('long-running tea shop', 'en-US', 'long-running tea shop')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">老字號茶舖</div><div class="v-jp">老舗の茶舗 <span class="v-kana">(しにせのちゃほ)</span><button class="mini-speak" onclick="speakText('しにせのちゃほ', 'ja-JP', 'しにせのちゃほ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">day trip <button class="mini-speak" onclick="speakText('day trip', 'en-US', 'day trip')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">一日遊</div><div class="v-jp">日帰り旅行 <span class="v-kana">(ひがえりりょこう)</span><button class="mini-speak" onclick="speakText('ひがえりりょこう', 'ja-JP', 'ひがえりりょこう')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：前往宇治交通與一日遊規劃 (Getting to Uji &amp; Planning a Day Trip)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How long does it take to get to Uji from Kyoto Station, and can we explore the main sights on foot?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How long does it take to get to Uji from Kyoto Station, and can we explore the main sights on foot?', 'en-US', 'How long does it take to get to Uji from Kyoto Station, and can we explore the main sights on foot?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從京都站搭車到宇治要多久？主要景點都可以步行抵達嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>京都駅<rt>きょうとえき</rt></ruby>から<ruby>宇治<rt>うじ</rt></ruby>まではどのくらいかかりますか？<ruby>主要<rt>しゅよう</rt></ruby>な<ruby>観光<rt>かんこう</rt></ruby>スポットは<ruby>歩<rt>ある</rt></ruby>いて<ruby>回<rt>まわ</rt></ruby>れますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きょうとえきから うじまでは どのくらい かかりますか？ しゅような かんこう スポットは あるいて まわれますか？', 'ja-JP', 'きょうとえきから うじまでは どのくらい かかりますか？ しゅような かんこう スポットは あるいて まわれますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">It only takes about 20 minutes on the JR Nara Line rapid train, and all major temples, museums, and tea shops are within easy walking distance!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It only takes about 20 minutes on the JR Nara Line rapid train, and all major temples, museums, and tea shops are within easy walking distance!', 'en-US', 'It only takes about 20 minutes on the JR Nara Line rapid train, and all major temples, museums, and tea shops are within easy walking distance!')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">搭乘 JR 奈良線快速電車只要約 20 分鐘，而且所有主要寺院、博物館和老字號茶舖都在輕鬆步行的範圍內！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">JR<ruby>奈良線<rt>ならせん</rt></ruby>の<ruby>快速<rt>かいそく</rt></ruby>でたった20<ruby>分<rt>ぷん</rt></ruby>ほどです。<ruby>主要<rt>しゅよう</rt></ruby>なお<ruby>寺<rt>てら</rt></ruby>や<ruby>美術館<rt>びじゅつかん</rt></ruby>、<ruby>老舗<rt>しにせ</rt></ruby>のお<ruby>茶屋<rt>ちゃや</rt></ruby>さんもすべて<ruby>徒歩圏内<rt>とほけんない</rt></ruby>にありますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ジェイアール ならせんの かいそくで たった にじゅっぷん ほどです。 しゅような おてらや びじゅつかん、 しにせの おちゃやさんも すべて とほけんないに ありますよ！', 'ja-JP', 'ジェイアール ならせんの かいそくで たった にじゅっぷん ほどです。 しゅような おてらや びじゅつかん、 しにせの おちゃやさんも すべて とほけんないに ありますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Besides matcha, what makes Uji special compared to central Kyoto?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Besides matcha, what makes Uji special compared to central Kyoto?', 'en-US', 'Besides matcha, what makes Uji special compared to central Kyoto?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">除了抹茶之外，宇治和京都市區相比有什麼特別之處？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>抹茶<rt>まっちゃ</rt></ruby>のほかに、<ruby>宇治<rt>うじ</rt></ruby>は<ruby>京都市内<rt>きょうとしない</rt></ruby>と<ruby>比<rt>くら</rt></ruby>べてどんな<ruby>魅力<rt>みりょく</rt></ruby>がありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('まっちゃの ほかに、 うじは きょうとしない と くらべて どんな みりょくが ありますか？', 'ja-JP', 'まっちゃの ほかに、 うじは きょうとしない と くらべて どんな みりょくが ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Uji offers a peaceful slow-travel atmosphere where you can enjoy thousand-year-old temples, riverside breezes, and The Tale of Genji heritage without overwhelming crowds.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Uji offers a peaceful slow-travel atmosphere where you can enjoy thousand-year-old temples, riverside breezes, and The Tale of Genji heritage without overwhelming crowds.', 'en-US', 'Uji offers a peaceful slow-travel atmosphere where you can enjoy thousand-year-old temples, riverside breezes, and The Tale of Genji heritage without overwhelming crowds.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">宇治有著悠閒的慢活氛圍，您可以在不那麼擁擠的環境中，同時享受千年古寺、河畔微風與《源氏物語》的文學歷史底蘊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>宇治<rt>うじ</rt></ruby>はゆったりとした<ruby>時間<rt>じかん</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れていて、<ruby>千年<rt>せんねん</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>あるお<ruby>寺<rt>てら</rt></ruby>や<ruby>川辺<rt>かわべ</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>、『<ruby>源氏物語<rt>げんじものがたり</rt></ruby>』の<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('うじは ゆったりとした じかんが ながれていて、 せんねんの れきしある おてらや かわべの けしき、 げんじものがたりの ぶんかを おちついて たのしめます。', 'ja-JP', 'うじは ゆったりとした じかんが ながれていて、 せんねんの れきしある おてらや かわべの けしき、 げんじものがたりの ぶんかを おちついて たのしめます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="itinerary" class="topic-section">
+      <h2 class="section-title">2. 宇治經典步行一日遊路線 (The Uji Day Trip We Recommend)</h2>
+      <p class="section-intro">官網特別為初訪宇治的旅客規劃了一條順暢不繞路的 7 站步行黃金動線：從 JR 宇治站出發，參拜平等院、逛表參道商店街、品嚐老舖抹茶午餐與甜點、漫步宇治川並造訪源氏物語博物館。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>七站黃金步行路線：</strong>1. JR Uji Station → 2. Byodo-in Temple (平等院) → 3. Byodo-in Omotesando (平等院表參道) → 4. Itoh Kyuemon (伊藤久右衛門) → 5. Uji River Walk (宇治川散步) → 6. The Tale of Genji Museum (源氏物語博物館) → 7. Nakamura Tokichi Honten (中村藤吉本店).</li><li><strong>表參道商店街 (Byodo-in Omotesando)：</strong>A lively tea-scented street leading to Byodo-in Temple, lined with historic tea merchants, matcha soft-serve stands, and souvenir shops.</li><li><strong>行前避開人潮建議：</strong>Popular tea cafés like Nakamura Tokichi and Itoh Kyuemon often have wait lines on weekends and holidays; consider taking a queue ticket early or visiting off-peak.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">itinerary / route <button class="mini-speak" onclick="speakText('itinerary / route', 'en-US', 'itinerary / route')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">行程路線</div><div class="v-jp">モデルコース・ルート <span class="v-kana">(モデルコース)</span><button class="mini-speak" onclick="speakText('モデルコース', 'ja-JP', 'モデルコース')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">approach / temple street <button class="mini-speak" onclick="speakText('approach / temple street', 'en-US', 'approach / temple street')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">參道（通往神社寺廟的道路）</div><div class="v-jp">参道・表参道 <span class="v-kana">(おもてさんどう)</span><button class="mini-speak" onclick="speakText('おもてさんどう', 'ja-JP', 'おもてさんどう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">on foot / walking <button class="mini-speak" onclick="speakText('on foot / walking', 'en-US', 'on foot / walking')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">步行</div><div class="v-jp">徒歩で・歩いて <span class="v-kana">(とほで)</span><button class="mini-speak" onclick="speakText('とほで', 'ja-JP', 'とほで')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">queue / wait line <button class="mini-speak" onclick="speakText('queue / wait line', 'en-US', 'queue / wait line')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">排隊人潮／候位隊伍</div><div class="v-jp">行列・待ち時間 <span class="v-kana">(ぎょうれつ)</span><button class="mini-speak" onclick="speakText('ぎょうれつ', 'ja-JP', 'ぎょうれつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">souvenir <button class="mini-speak" onclick="speakText('souvenir', 'en-US', 'souvenir')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">伴手禮／紀念品</div><div class="v-jp">お土産 <span class="v-kana">(おみやげ)</span><button class="mini-speak" onclick="speakText('おみやげ', 'ja-JP', 'おみやげ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">peak travel season <button class="mini-speak" onclick="speakText('peak travel season', 'en-US', 'peak travel season')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">旅遊旺季</div><div class="v-jp">観光シーズン・繁忙期 <span class="v-kana">(はんぼうき)</span><button class="mini-speak" onclick="speakText('はんぼうき', 'ja-JP', 'はんぼうき')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：表參道逛街與餐廳候位登記 (Strolling Omotesando &amp; Café Waitlist)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Let&#x27;s stroll down Byodo-in Omotesando street first—the aroma of roasted green tea is coming from every shop!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let&#x27;s stroll down Byodo-in Omotesando street first—the aroma of roasted green tea is coming from every shop!', 'en-US', 'Let&#x27;s stroll down Byodo-in Omotesando street first—the aroma of roasted green tea is coming from every shop!')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們先沿著平等院表參道散步吧——每家店都飄出陣陣焙茶和抹茶的香氣！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">まずは<ruby>平等院表参道<rt>びょうどういんおもてさんどう</rt></ruby>をぶらぶら<ruby>歩<rt>ある</rt></ruby>きましょう！どのお店からも<ruby>香<rt>こう</rt></ruby>ばしいお<ruby>茶<rt>ちゃ</rt></ruby>の<ruby>香<rt>かお</rt></ruby>りがしてきますね！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('まずは びょうどういん おもてさんどうを ぶらぶら あるきましょう！ どのおみせからも こうばしい おちゃの かおりが してきますね！', 'ja-JP', 'まずは びょうどういん おもてさんどうを ぶらぶら あるきましょう！ どのおみせからも こうばしい おちゃの かおりが してきますね！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Agreed! Let&#x27;s grab a numbered ticket at the matcha café before we visit the temple so we don&#x27;t have to wait too long for lunch.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Agreed! Let&#x27;s grab a numbered ticket at the matcha café before we visit the temple so we don&#x27;t have to wait too long for lunch.', 'en-US', 'Agreed! Let&#x27;s grab a numbered ticket at the matcha café before we visit the temple so we don&#x27;t have to wait too long for lunch.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">好主意！我們在進平等院參觀前先去抹茶咖啡廳抽號碼牌，這樣午餐就不用等太久了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">そうですね！お<ruby>寺<rt>てら</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>抹茶<rt>まっちゃ</rt></ruby>カフェで<ruby>整理券<rt>せいりけん</rt></ruby>を<ruby>取<rt>と</rt></ruby>っておけば、お<ruby>昼<rt>ひる</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ち<ruby>時間<rt>じかん</rt></ruby>を<ruby>節約<rt>せつやく</rt></ruby>できますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('そうですね！ おてらを けんがく する まえに まっちゃ カフェで せいりけんを とっておけば、 おひるの まちじかんを せつやく できますよ。', 'ja-JP', 'そうですね！ おてらを けんがく する まえに まっちゃ カフェで せいりけんを とっておけば、 おひるの まちじかんを せつやく できますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Could you recommend a good walking route from JR Uji Station to The Tale of Genji Museum?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Could you recommend a good walking route from JR Uji Station to The Tale of Genji Museum?', 'en-US', 'Could you recommend a good walking route from JR Uji Station to The Tale of Genji Museum?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問從 JR 宇治站走到源氏物語博物館，有推薦的散步路線嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">JR<ruby>宇治駅<rt>うじえき</rt></ruby>から<ruby>源氏物語<rt>げんじものがたり</rt></ruby>ミュージアムまで、おすすめの<ruby>散歩<rt>さんぽ</rt></ruby>ルートはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ジェイアール うじえきから げんじものがたり ミュージアムまで、 おすすめの さんぽ ルートは ありますか？', 'ja-JP', 'ジェイアール うじえきから げんじものがたり ミュージアムまで、 おすすめの さんぽ ルートは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Walk down Omotesando to Byodo-in Temple, then cross the red bridges over the Uji River to the north bank—it&#x27;s a very scenic 20-minute walk.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Walk down Omotesando to Byodo-in Temple, then cross the red bridges over the Uji River to the north bank—it&#x27;s a very scenic 20-minute walk.', 'en-US', 'Walk down Omotesando to Byodo-in Temple, then cross the red bridges over the Uji River to the north bank—it&#x27;s a very scenic 20-minute walk.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沿著表參道走到平等院，接著走過宇治川上的紅色小橋到北岸，是一段風景非常優美的 20 分鐘步行路線。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>表参道<rt>おもてさんどう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って<ruby>平等院<rt>びょうどういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>き、<ruby>宇治川<rt>うじがわ</rt></ruby>の<ruby>赤<rt>あか</rt></ruby>い<ruby>橋<rt>はし</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>って<ruby>北岸<rt>ほくがん</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かう<ruby>景色<rt>けしき</rt></ruby>のいい20<ruby>分<rt>ぷん</rt></ruby>ほどのコースがおすすめです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('おもてさんどうを とおって びょうどういんへ いき、 うじがわの あかい はしを わたって ほくがんへ むかう けしきの いい にじゅっぷん ほどの コースが おすすめです。', 'ja-JP', 'おもてさんどうを とおって びょうどういんへ いき、 うじがわの あかい はしを わたって ほくがんへ むかう けしきの いい にじゅっぷん ほどの コースが おすすめです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="byodoin" class="topic-section">
+      <h2 class="section-title">3. 平安時代淨土建築：平等院與鳳凰堂 (Byodo-in Temple)</h2>
+      <p class="section-intro">整合原站內部景點卡片「Byodoin Temple」資訊：建於西元 1052 年，原為源融（Minamoto no Toru）的別墅，後由藤原道長（Fujiwara no Michinaga）購得並由其子藤原賴通改建為寺院，象徵藤原氏鼎盛時期的輝煌。國寶「鳳凰堂 (Phoenix Hall)」倒映在阿字池水面，其優雅建築外觀更被鑄造在日本 10 日圓硬幣上。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>歷史淵源 (內部連結詳情)：</strong>Located on the west bank of the Uji River (宇治川西岸). Originally Minamoto no Toru&#x27;s villa, later acquired by Fujiwara no Michinaga and converted into a temple in 1052 by his son Yorimichi.</li><li><strong>國寶鳳凰堂與10圓硬幣：</strong>The vermillion Phoenix Hall (鳳凰堂) beside the pond symbolizes the Buddhist Pure Land (極樂淨土) and appears on the back of Japan&#x27;s 10 yen coin.</li><li><strong>鳳翔館博物館 (Hoshokan Museum)：</strong>On-site museum displaying National Treasure cultural artifacts (國寶文物), wooden cloud-riding Bodhisattvas, and Heian-period (794–1185) Buddhist art.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">National Treasure <button class="mini-speak" onclick="speakText('National Treasure', 'en-US', 'National Treasure')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">國寶</div><div class="v-jp">国宝 <span class="v-kana">(こくほう)</span><button class="mini-speak" onclick="speakText('こくほう', 'ja-JP', 'こくほう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Phoenix Hall <button class="mini-speak" onclick="speakText('Phoenix Hall', 'en-US', 'Phoenix Hall')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鳳凰堂</div><div class="v-jp">鳳凰堂 <span class="v-kana">(ほうおうどう)</span><button class="mini-speak" onclick="speakText('ほうおうどう', 'ja-JP', 'ほうおうどう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">vermillion <button class="mini-speak" onclick="speakText('vermillion', 'en-US', 'vermillion')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">朱紅色（日本神社寺廟常見色）</div><div class="v-jp">朱色 <span class="v-kana">(しゅいろ)</span><button class="mini-speak" onclick="speakText('しゅいろ', 'ja-JP', 'しゅいろ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reflection on water <button class="mini-speak" onclick="speakText('reflection on water', 'en-US', 'reflection on water')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">水面上的倒影</div><div class="v-jp">水面の反射・水鏡 <span class="v-kana">(みなものはんしゃ)</span><button class="mini-speak" onclick="speakText('みなものはんしゃ', 'ja-JP', 'みなものはんしゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Pure Land (Buddhism) <button class="mini-speak" onclick="speakText('Pure Land (Buddhism)', 'en-US', 'Pure Land (Buddhism)')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">極樂淨土</div><div class="v-jp">極楽浄土 <span class="v-kana">(ごくらくじょうど)</span><button class="mini-speak" onclick="speakText('ごくらくじょうど', 'ja-JP', 'ごくらくじょうど')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Heian period <button class="mini-speak" onclick="speakText('Heian period', 'en-US', 'Heian period')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">平安時代 (794–1185)</div><div class="v-jp">平安時代 <span class="v-kana">(へいあんじだい)</span><button class="mini-speak" onclick="speakText('へいあんじだい', 'ja-JP', 'へいあんじだい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：參觀平等院鳳凰堂與鳳翔館 (Visiting Phoenix Hall &amp; Hoshokan Museum)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Look at the Phoenix Hall reflected in the pond—isn&#x27;t this the exact building featured on the Japanese 10 yen coin?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Look at the Phoenix Hall reflected in the pond—isn&#x27;t this the exact building featured on the Japanese 10 yen coin?', 'en-US', 'Look at the Phoenix Hall reflected in the pond—isn&#x27;t this the exact building featured on the Japanese 10 yen coin?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你看倒映在池塘裡的鳳凰堂——這不就是日本 10 日圓硬幣背面的那座建築嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>池<rt>いけ</rt></ruby>に<ruby>映<rt>うつ</rt></ruby>る<ruby>鳳凰堂<rt>ほうおうどう</rt></ruby>を<ruby>見<rt>み</rt></ruby>てください！これって<ruby>日本<rt>にほん</rt></ruby>の10<ruby>円玉<rt>えんだま</rt></ruby>に<ruby>描<rt>えが</rt></ruby>かれている<ruby>建物<rt>たてもの</rt></ruby>ですよね？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いけに うつる ほうおうどうを みてください！ これって にほんの じゅうえんだまに えがかれている たてものですよね？', 'ja-JP', 'いけに うつる ほうおうどうを みてください！ これって にほんの じゅうえんだまに えがかれている たてものですよね？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, it is! Built in 1052 during the Heian period, it was designed to represent the Buddhist Pure Land paradise on earth.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, it is! Built in 1052 during the Heian period, it was designed to represent the Buddhist Pure Land paradise on earth.', 'en-US', 'Yes, it is! Built in 1052 during the Heian period, it was designed to represent the Buddhist Pure Land paradise on earth.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒錯！它建於平安時代的 1052 年，當初設計就是為了在人間重現佛教的極樂淨土。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">その通りです！<ruby>平安時代<rt>へいあんじだい</rt></ruby>の1052<ruby>年<rt>ねん</rt></ruby>に<ruby>建<rt>た</rt></ruby>てられ、<ruby>地上<rt>ちじょう</rt></ruby>に<ruby>極楽浄土<rt>ごくらくじょうど</rt></ruby>を<ruby>再現<rt>さいげん</rt></ruby>するためにデザインされました。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('その とおりです！ へいあんじだいの せんごじゅうにねんに たてられ、 ちじょうに ごくらくじょうどを さいげん するために デザイン されました。', 'ja-JP', 'その とおりです！ へいあんじだいの せんごじゅうにねんに たてられ、 ちじょうに ごくらくじょうどを さいげん するために デザイン されました。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where can we buy a timed entry ticket to go inside the Phoenix Hall, and is Hoshokan Museum included in the regular admission?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where can we buy a timed entry ticket to go inside the Phoenix Hall, and is Hoshokan Museum included in the regular admission?', 'en-US', 'Where can we buy a timed entry ticket to go inside the Phoenix Hall, and is Hoshokan Museum included in the regular admission?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問哪裡可以買進入鳳凰堂內部的時段參觀券？另外鳳翔館博物館有包含在一般門票裡嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>鳳凰堂<rt>ほうおうどう</rt></ruby>の<ruby>内部拝観券<rt>ないぶはいかんけん</rt></ruby>はどこで<ruby>買<rt>か</rt></ruby>えますか？また、<ruby>ミュージアム鳳翔館<rt>ほうしょうかん</rt></ruby>は<ruby>通常<rt>つうじょう</rt></ruby>の<ruby>拝観料<rt>はいかんりょう</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ほうおうどうの ないぶ はいかんけんは どこで かえますか？ また、 ミュージアム ほうしょうかんは つうじょうの はいかんりょうに ふくまれていますか？', 'ja-JP', 'ほうおうどうの ないぶ はいかんけんは どこで かえますか？ また、 ミュージアム ほうしょうかんは つうじょうの はいかんりょうに ふくまれていますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Hoshokan Museum is included in your garden admission! For the Phoenix Hall interior tour, please get a timed ticket at the reception desk inside the grounds.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Hoshokan Museum is included in your garden admission! For the Phoenix Hall interior tour, please get a timed ticket at the reception desk inside the grounds.', 'en-US', 'Hoshokan Museum is included in your garden admission! For the Phoenix Hall interior tour, please get a timed ticket at the reception desk inside the grounds.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">鳳翔館博物館已經包含在庭園門票裡囉！如果想進鳳凰堂內部參觀，請到園區內的櫃檯購買指定時段參觀券。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>鳳翔館<rt>ほうしょうかん</rt></ruby>は<ruby>庭園<rt>ていえん</rt></ruby>の<ruby>拝観料<rt>はいかんりょう</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれています。<ruby>鳳凰堂<rt>ほうおうどう</rt></ruby>の<ruby>内部拝観<rt>ないぶはいかん</rt></ruby>は、<ruby>境内<rt>けいだい</rt></ruby>の<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>時間指定券<rt>じかんしていけん</rt></ruby>をお<ruby>求<rt>もと</rt></ruby>めください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ほうしょうかんは ていえんの はいかんりょうに ふくまれています。 ほうおうどうの ないぶ はいかんは、 けいだいの うけつけで じかんしていけんを おもとめ ください。', 'ja-JP', 'ほうしょうかんは ていえんの はいかんりょうに ふくまれています。 ほうおうどうの ないぶ はいかんは、 けいだいの うけつけで じかんしていけんを おもとめ ください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="ujiriver" class="topic-section">
+      <h2 class="section-title">4. 四季河畔風光：宇治川、塔之島與橘島 (Uji River &amp; Nakanoshima)</h2>
+      <p class="section-intro">整合原站內部景點卡片「Tonoshima Island &amp; Tachibanajima Island on Uji River」資訊：宇治川自古便是水運與文化樞紐，河中央有「塔之島 (Tonoshima Island)」與「橘島 (Tachibanajima Island)」兩座沙洲島嶼，合稱為「中之島 (Nakanoshima Island)」，與左岸的「宇治公園（含朝霧橋周邊）」共同構成風景如畫的宇治公園區。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>中之島與宇治公園 (內部連結詳情)：</strong>Tonoshima Island (塔之島) and Tachibanajima Island (橘島) sit in the middle of the Uji River and are collectively called Nakanoshima Island (中之島), forming Uji Park (宇治公園) together with the riverbank.</li><li><strong>四季如畫的河濱步道：</strong>Flat, easy riverside promenade offering cherry blossoms in spring, lush greenery in summer, vibrant maple leaves in autumn, and serene mist in winter.</li><li><strong>宇治慢活體驗：</strong>Enjoy views of Uji Bridge (宇治橋) and traditional wooden pleasure boats (遊覽船) while sipping a takeaway matcha latte in the river breeze.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">riverbank / riverside <button class="mini-speak" onclick="speakText('riverbank / riverside', 'en-US', 'riverbank / riverside')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">河岸／河畔</div><div class="v-jp">川岸・川辺 <span class="v-kana">(かわべ)</span><button class="mini-speak" onclick="speakText('かわべ', 'ja-JP', 'かわべ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">promenade <button class="mini-speak" onclick="speakText('promenade', 'en-US', 'promenade')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">散步步道</div><div class="v-jp">遊歩道・プロムナード <span class="v-kana">(ゆうほどう)</span><button class="mini-speak" onclick="speakText('ゆうほどう', 'ja-JP', 'ゆうほどう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">autumn foliage / maple leaves <button class="mini-speak" onclick="speakText('autumn foliage / maple leaves', 'en-US', 'autumn foliage / maple leaves')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">紅葉／楓葉</div><div class="v-jp">紅葉 <span class="v-kana">(こうよう)</span><button class="mini-speak" onclick="speakText('こうよう', 'ja-JP', 'こうよう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pleasure boat / sightseeing boat <button class="mini-speak" onclick="speakText('pleasure boat / sightseeing boat', 'en-US', 'pleasure boat / sightseeing boat')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">觀光遊覽船</div><div class="v-jp">遊覧船 <span class="v-kana">(ゆうらんせん)</span><button class="mini-speak" onclick="speakText('ゆうらんせん', 'ja-JP', 'ゆうらんせん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">takeaway / to-go <button class="mini-speak" onclick="speakText('takeaway / to-go', 'en-US', 'takeaway / to-go')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">外帶</div><div class="v-jp">テイクアウト・お持ち帰り <span class="v-kana">(おもちかえり)</span><button class="mini-speak" onclick="speakText('おもちかえり', 'ja-JP', 'おもちかえり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">river breeze <button class="mini-speak" onclick="speakText('river breeze', 'en-US', 'river breeze')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">河風／微風</div><div class="v-jp">川風 <span class="v-kana">(かわかぜ)</span><button class="mini-speak" onclick="speakText('かわかぜ', 'ja-JP', 'かわかぜ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：宇治川河畔散步與中之島公園 (Strolling Along Uji River &amp; Nakanoshima)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What are those two islands in the middle of the Uji River connected by the red bridges?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What are those two islands in the middle of the Uji River connected by the red bridges?', 'en-US', 'What are those two islands in the middle of the Uji River connected by the red bridges?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問宇治川中央那兩座由紅色小橋連接的小島是什麼地方？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>宇治川<rt>うじがわ</rt></ruby>の<ruby>真ん中<rt>まんなか</rt></ruby>にある、<ruby>赤<rt>あか</rt></ruby>い<ruby>橋<rt>はし</rt></ruby>でつながった2つの<ruby>島<rt>しま</rt></ruby>は何という<ruby>場所<rt>ばしょ</rt></ruby>ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('うじがわの まんなかに ある、 あかい はしで つながった ふたつの しまは なんという ばしょですか？', 'ja-JP', 'うじがわの まんなかに ある、 あかい はしで つながった ふたつの しまは なんという ばしょですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">They are Tonoshima Island and Tachibanajima Island, collectively known as Nakanoshima Island—part of Uji Park and a wonderful spot to enjoy the river view.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('They are Tonoshima Island and Tachibanajima Island, collectively known as Nakanoshima Island—part of Uji Park and a wonderful spot to enjoy the river view.', 'en-US', 'They are Tonoshima Island and Tachibanajima Island, collectively known as Nakanoshima Island—part of Uji Park and a wonderful spot to enjoy the river view.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">那是塔之島和橘島，合稱為「中之島」，屬於宇治公園的一部分，是欣賞河景的絕佳地點。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>塔の島<rt>とうのしま</rt></ruby>と<ruby>橘島<rt>たちばなじま</rt></ruby>で、<ruby>合<rt>あ</rt></ruby>わせて「<ruby>中之島<rt>なかのしま</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれています。<ruby>宇治公園<rt>うじこうえん</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>で、<ruby>川<rt>かわ</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむのに<ruby>最高<rt>さいこう</rt></ruby>のスポットです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('とうのしまと たちばなじまで、 あわせて なかのしまと よばれています。 うじこうえんの いちぶで、 かわの けしきを たのしむのに さいこうの スポットです。', 'ja-JP', 'とうのしまと たちばなじまで、 あわせて なかのしまと よばれています。 うじこうえんの いちぶで、 かわの けしきを たのしむのに さいこうの スポットです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Let&#x27;s get an iced matcha drink to go and sit on a bench along the Uji River to watch the boats go by.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let&#x27;s get an iced matcha drink to go and sit on a bench along the Uji River to watch the boats go by.', 'en-US', 'Let&#x27;s get an iced matcha drink to go and sit on a bench along the Uji River to watch the boats go by.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們外帶一杯冰抹茶，坐在宇治川旁的長椅上看遊覽船經過吧。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">アイス<ruby>抹茶<rt>まっちゃ</rt></ruby>をテイクアウトして、<ruby>宇治川沿<rt>うじがわぞ</rt></ruby>いのベンチに<ruby>座<rt>すわ</rt></ruby>りながら<ruby>遊覧船<rt>ゆうらんせん</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めましょう。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('アイス まっちゃを テイクアウト して、 うじがわぞいの ベンチに すわりながら ゆうらんせんを ながめましょう。', 'ja-JP', 'アイス まっちゃを テイクアウト して、 うじがわぞいの ベンチに すわりながら ゆうらんせんを ながめましょう。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">That sounds so relaxing! In autumn, the red maple leaves reflected on the water here are breathtaking.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('That sounds so relaxing! In autumn, the red maple leaves reflected on the water here are breathtaking.', 'en-US', 'That sounds so relaxing! In autumn, the red maple leaves reflected on the water here are breathtaking.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">聽起來好愜意！到了秋天，這裡倒映在水面上的紅楓更是美得令人屏息。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">とても<ruby>癒<rt>いや</rt></ruby>されますね！<ruby>秋<rt>あき</rt></ruby>になると、<ruby>水面<rt>みなも</rt></ruby>に<ruby>映<rt>うつ</rt></ruby>る<ruby>紅葉<rt>こうよう</rt></ruby>が<ruby>息<rt>いき</rt></ruby>をのむほど<ruby>美<rt>うつく</rt></ruby>しいんですよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('とても いやされますね！ あきに なると、 みなもに うつる こうようが いきを のむほど うつくしいんですよ。', 'ja-JP', 'とても いやされますね！ あきに なると、 みなもに うつる こうようが いきを のむほど うつくしいんですよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="genji" class="topic-section">
+      <h2 class="section-title">5. 世界最古長篇小說舞台：源氏物語博物館 (The Tale of Genji Museum)</h2>
+      <p class="section-intro">整合原站內部景點卡片「The Tale Of Genji Museum, UJI」資訊：《源氏物語》由平安時代女作家紫式部（Murasaki Shikibu）所著，被譽為世界最古老的長篇小說，而整部作品最後十帖「宇治十帖（Uji Chapters）」正是以宇治為舞台。館內透過精緻模型、高畫質影像與多媒體互動展示重現平安貴族的宮廷文化。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>紫式部與宇治十帖 (內部連結詳情)：</strong>Written by Murasaki Shikibu (紫式部) in the Heian Period (794–1185), depicting courtly romance; its final ten chapters (&#x27;Uji Chapters&#x27;, 宇治十帖) are set right in Uji.</li><li><strong>新手也能輕鬆看懂：</strong>Features scale models (精緻模型), high-definition films, incense-guessing games, and interactive displays that make the story accessible even if you haven&#x27;t read the novel.</li><li><strong>知性文化路線：</strong>Located across the river from Byodo-in Temple, adding deep literary heritage to your matcha and temple tour.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">classical literature <button class="mini-speak" onclick="speakText('classical literature', 'en-US', 'classical literature')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">古典文學</div><div class="v-jp">古典文学 <span class="v-kana">(こてんぶんがく)</span><button class="mini-speak" onclick="speakText('こてんぶんがく', 'ja-JP', 'こてんぶんがく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">masterpiece <button class="mini-speak" onclick="speakText('masterpiece', 'en-US', 'masterpiece')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">名著／傑作</div><div class="v-jp">名作・傑作 <span class="v-kana">(めいさく)</span><button class="mini-speak" onclick="speakText('めいさく', 'ja-JP', 'めいさく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">court culture <button class="mini-speak" onclick="speakText('court culture', 'en-US', 'court culture')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">宮廷文化</div><div class="v-jp">宮廷文化 <span class="v-kana">(きゅうていぶんか)</span><button class="mini-speak" onclick="speakText('きゅうていぶんか', 'ja-JP', 'きゅうていぶんか')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">scale model <button class="mini-speak" onclick="speakText('scale model', 'en-US', 'scale model')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">比例模型</div><div class="v-jp">精密模型・ジオラマ <span class="v-kana">(せいみつのもけい)</span><button class="mini-speak" onclick="speakText('せいみつのもけい', 'ja-JP', 'せいみつのもけい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">interactive display <button class="mini-speak" onclick="speakText('interactive display', 'en-US', 'interactive display')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">互動式展示</div><div class="v-jp">体験型展示・インタラクティブ展示 <span class="v-kana">(たいけんがたてんじ)</span><button class="mini-speak" onclick="speakText('たいけんがたてんじ', 'ja-JP', 'たいけんがたてんじ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">multilingual audio guide <button class="mini-speak" onclick="speakText('multilingual audio guide', 'en-US', 'multilingual audio guide')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">多語言語音導覽</div><div class="v-jp">多言語音声ガイド <span class="v-kana">(たげんごおんせいガイド)</span><button class="mini-speak" onclick="speakText('たげんごおんせいガイド', 'ja-JP', 'たげんごおんせいガイド')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：參觀源氏物語博物館 (Exploring The Tale of Genji Museum)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">I haven&#x27;t read The Tale of Genji yet—will I still be able to understand the exhibits at the museum?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I haven&#x27;t read The Tale of Genji yet—will I still be able to understand the exhibits at the museum?', 'en-US', 'I haven&#x27;t read The Tale of Genji yet—will I still be able to understand the exhibits at the museum?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我還沒讀過《源氏物語》——這樣去參觀博物館也能看得懂展覽嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">まだ『<ruby>源氏物語<rt>げんじものがたり</rt></ruby>』を<ruby>読<rt>よ</rt></ruby>んだことがないのですが、ミュージアムの<ruby>展示<rt>てんじ</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しめますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('まだ げんじものがたりを よんだ ことが ないのですが、 ミュージアムの てんじは たのしめますか？', 'ja-JP', 'まだ げんじものがたりを よんだ ことが ないのですが、 ミュージアムの てんじは たのしめますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Definitely! The museum uses detailed models, short films, and interactive displays to explain the characters and Heian court life in a very engaging way.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Definitely! The museum uses detailed models, short films, and interactive displays to explain the characters and Heian court life in a very engaging way.', 'en-US', 'Definitely! The museum uses detailed models, short films, and interactive displays to explain the characters and Heian court life in a very engaging way.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">絕對沒問題！博物館透過精緻模型、短片與互動展示，用非常生動易懂的方式介紹人物關係與平安宮廷生活。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">もちろんです！<ruby>精密<rt>せいみつ</rt></ruby>な<ruby>模型<rt>もけい</rt></ruby>や<ruby>映像<rt>えいぞう</rt></ruby>、<ruby>体験型<rt>たいけんがた</rt></ruby>の<ruby>展示<rt>てんじ</rt></ruby>で、<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>や<ruby>平安貴族<rt>へいあんきぞく</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしをわかりやすく<ruby>紹介<rt>しょうかい</rt></ruby>しています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もちろんです！ せいみつな もけいや えいぞう、 たいけんがたの てんじで、 とうじょうじんぶつや へいあんきぞくの くらしを わかりやすく しょうかい しています。', 'ja-JP', 'もちろんです！ せいみつな もけいや えいぞう、 たいけんがたの てんじで、 とうじょうじんぶつや へいあんきぞくの くらしを わかりやすく しょうかい しています。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Do you have an English audio guide or pamphlet available at the ticket counter?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do you have an English audio guide or pamphlet available at the ticket counter?', 'en-US', 'Do you have an English audio guide or pamphlet available at the ticket counter?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問售票櫃檯有提供英文語音導覽或簡介手冊嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>受付<rt>うけつけ</rt></ruby>で<ruby>英語<rt>えいご</rt></ruby>の<ruby>音声<rt>おんせい</rt></ruby>ガイドやパンフレットは<ruby>利用<rt>りよう</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('うけつけで えいごの おんせい ガイドや パンフレットは りよう できますか？', 'ja-JP', 'うけつけで えいごの おんせい ガイドや パンフレットは りよう できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, multilingual pamphlets and audio guides are available right at the entrance desk.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, multilingual pamphlets and audio guides are available right at the entrance desk.', 'en-US', 'Yes, multilingual pamphlets and audio guides are available right at the entrance desk.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，入口服務台就有提供多語言簡介手冊與語音導覽機。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>多言語<rt>たげんご</rt></ruby>のパンフレットと<ruby>音声<rt>おんせい</rt></ruby>ガイドをご<ruby>用意<rt>ようい</rt></ruby>しております。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、 いりぐちの うけつけで たげんごの パンフレットと おんせい ガイドを ごようい しております。', 'ja-JP', 'はい、 いりぐちの うけつけで たげんごの パンフレットと おんせい ガイドを ごようい しております。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="matcha_shops" class="topic-section">
+      <h2 class="section-title">6. 宇治必訪百年茶舖：中村藤吉本店與伊藤久右衛門 (Famous Matcha Cafés)</h2>
+      <p class="section-intro">整合原站兩大內部名店卡片「Nakamura Tokichi Honten Main Store」與「Itohkyuemon Uji Main Store」資訊：兩家皆是創業於江戶時代末期的宇治代表性茶商，既保留傳統製茶工藝，又將宇治抹茶與焙茶融入聖代、蕎麥麵與伴手禮之中。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>中村藤吉本店 (Nakamura Tokichi Honten - 1854年創業)：</strong>Over 170 years of history, currently run by the 7th generation. Housed in a historic machiya townhouse (町家) just steps from JR Uji Station; famous for bamboo-tube matcha parfait and matcha soba noodles (抹茶蕎麥麵).</li><li><strong>伊藤久右衛門 宇治本店 (Itohkyuemon - 1832年創業)：</strong>Founded in the late Edo period (1832), historically supplying renowned temples and shrines. Located on the right bank of the Uji River; famous for photogenic seasonal matcha &amp; hojicha parfaits (季節限定抹茶・焙茶聖代) and matcha gift sets.</li><li><strong>點餐與伴手禮攻略：</strong>Both stores feature a dine-in tea café and a retail shop selling loose-leaf tea (茶葉), matcha cookies, and seasonal wagashi (和菓子).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">matcha parfait <button class="mini-speak" onclick="speakText('matcha parfait', 'en-US', 'matcha parfait')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">抹茶聖代／芭菲</div><div class="v-jp">抹茶パフェ <span class="v-kana">(まっちゃパフェ)</span><button class="mini-speak" onclick="speakText('まっちゃパフェ', 'ja-JP', 'まっちゃパフェ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">hojicha (roasted green tea) <button class="mini-speak" onclick="speakText('hojicha (roasted green tea)', 'en-US', 'hojicha (roasted green tea)')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">焙茶</div><div class="v-jp">ほうじ茶 <span class="v-kana">(ほうじちゃ)</span><button class="mini-speak" onclick="speakText('ほうじちゃ', 'ja-JP', 'ほうじちゃ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">matcha soba noodles <button class="mini-speak" onclick="speakText('matcha soba noodles', 'en-US', 'matcha soba noodles')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">抹茶蕎麥麵</div><div class="v-jp">抹茶そば <span class="v-kana">(まっちゃそば)</span><button class="mini-speak" onclick="speakText('まっちゃそば', 'ja-JP', 'まっちゃそば')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">traditional townhouse <button class="mini-speak" onclick="speakText('traditional townhouse', 'en-US', 'traditional townhouse')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">傳統町家建築</div><div class="v-jp">町家 <span class="v-kana">(まちや)</span><button class="mini-speak" onclick="speakText('まちや', 'ja-JP', 'まちや')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">seasonal limited edition <button class="mini-speak" onclick="speakText('seasonal limited edition', 'en-US', 'seasonal limited edition')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">季節限定</div><div class="v-jp">季節限定 <span class="v-kana">(きせつげんてい)</span><button class="mini-speak" onclick="speakText('きせつげんてい', 'ja-JP', 'きせつげんてい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">loose-leaf tea <button class="mini-speak" onclick="speakText('loose-leaf tea', 'en-US', 'loose-leaf tea')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">散裝茶葉</div><div class="v-jp">茶葉・リーフティー <span class="v-kana">(ちゃば)</span><button class="mini-speak" onclick="speakText('ちゃば', 'ja-JP', 'ちゃば')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：中村藤吉與伊藤久右衛門點餐與購買茶葉 (Ordering Parfaits &amp; Buying Tea)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What is the difference between Nakamura Tokichi Honten and Itoh Kyuemon?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What is the difference between Nakamura Tokichi Honten and Itoh Kyuemon?', 'en-US', 'What is the difference between Nakamura Tokichi Honten and Itoh Kyuemon?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問「中村藤吉本店」和「伊藤久右衛門」各有什麼特色？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">「<ruby>中村藤吉本店<rt>なかむらとうきちほんてん</rt></ruby>」と「<ruby>伊藤久右衛門<rt>いとうきゅうえもん</rt></ruby>」にはそれぞれどんな<ruby>特徴<rt>とくちょう</rt></ruby>がありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なかむら とうきち ほんてんと いとう きゅうえもんには それぞれ どんな とくちょうが ありますか？', 'ja-JP', 'なかむら とうきち ほんてんと いとう きゅうえもんには それぞれ どんな とくちょうが ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Nakamura Tokichi is right near JR Uji Station in a historic townhouse and is famous for both matcha soba meals and parfaits, while Itoh Kyuemon is renowned for its gorgeous seasonal matcha and hojicha parfaits.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Nakamura Tokichi is right near JR Uji Station in a historic townhouse and is famous for both matcha soba meals and parfaits, while Itoh Kyuemon is renowned for its gorgeous seasonal matcha and hojicha parfaits.', 'en-US', 'Nakamura Tokichi is right near JR Uji Station in a historic townhouse and is famous for both matcha soba meals and parfaits, while Itoh Kyuemon is renowned for its gorgeous seasonal matcha and hojicha parfaits.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">中村藤吉就在 JR 宇治站旁的歷史町家裡，以抹茶蕎麥麵和聖代聞名；伊藤久右衛門則以造型華麗的季節限定抹茶與焙茶聖代著稱。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>中村藤吉<rt>なかむらとうきち</rt></ruby>はJR<ruby>宇治駅<rt>うじえき</rt></ruby>近くの<ruby>町家<rt>まちや</rt></ruby>にあり<ruby>抹茶<rt>まっちゃ</rt></ruby>そばやパフェが<ruby>有名<rt>ゆうめい</rt></ruby>で、<ruby>伊藤久右衛門<rt>いとうきゅうえもん</rt></ruby>は<ruby>華<rt>はな</rt></ruby>やかな<ruby>季節限定<rt>きせつげんてい</rt></ruby>の<ruby>抹茶<rt>まっちゃ</rt></ruby>・ほうじ<ruby>茶<rt>ちゃ</rt></ruby>パフェが<ruby>大人気<rt>だいにんき</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なかむら とうきちは ジェイアール うじえき ちかくの まちやに あり まっちゃ そばや パフェが ゆうめいで、 いとう きゅうえもんは はなやかな きせつ げんていの まっちゃ ほうじちゃ パフェが だいにんきです。', 'ja-JP', 'なかむら とうきちは ジェイアール うじえき ちかくの まちやに あり まっちゃ そばや パフェが ゆうめいで、 いとう きゅうえもんは はなやかな きせつ げんていの まっちゃ ほうじちゃ パフェが だいにんきです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">We&#x27;d like to order one seasonal matcha parfait and one hojicha parfait. Also, what tea leaves do you recommend as souvenirs?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('We&#x27;d like to order one seasonal matcha parfait and one hojicha parfait. Also, what tea leaves do you recommend as souvenirs?', 'en-US', 'We&#x27;d like to order one seasonal matcha parfait and one hojicha parfait. Also, what tea leaves do you recommend as souvenirs?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們想點一份季節限定抹茶聖代和一份焙茶聖代。另外，伴手禮的話推薦哪一款茶葉呢？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>季節限定<rt>きせつげんてい</rt></ruby>の<ruby>抹茶<rt>まっちゃ</rt></ruby>パフェを1つと、ほうじ<ruby>茶<rt>ちゃ</rt></ruby>パフェを1つお<ruby>願<rt>ねが</rt></ruby>いします。それと、お<ruby>土産<rt>みやげ</rt></ruby>におすすめの<ruby>茶葉<rt>ちゃば</rt></ruby>はどれですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きせつ げんていの まっちゃ パフェを ひとつと、 ほうじちゃ パフェを ひとつ おねがいします。 それと、 おみやげに おすすめの ちゃばは どれですか？', 'ja-JP', 'きせつ げんていの まっちゃ パフェを ひとつと、 ほうじちゃ パフェを ひとつ おねがいします。 それと、 おみやげに おすすめの ちゃばは どれですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Certainly! For souvenirs, our ceremonial-grade Uji matcha powder and sencha green tea tins are our bestsellers.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Certainly! For souvenirs, our ceremonial-grade Uji matcha powder and sencha green tea tins are our bestsellers.', 'en-US', 'Certainly! For souvenirs, our ceremonial-grade Uji matcha powder and sencha green tea tins are our bestsellers.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">好的！伴手禮的話，我們店裡的宇治抹茶粉和煎茶茶葉罐是最受歡迎的招牌商品。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">かしこまりました！お<ruby>土産<rt>みやげ</rt></ruby>でしたら、<ruby>宇治抹茶<rt>うじまっちゃ</rt></ruby>のパウダーや<ruby>煎茶<rt>せんちゃ</rt></ruby>の<ruby>缶<rt>かん</rt></ruby>が<ruby>一番人気<rt>いちばんにんき</rt></ruby>ですよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('かしこまりました！ おみやげ でしたら、 うじまっちゃの パウダーや せんちゃの かんが いちばん にんきですよ。', 'ja-JP', 'かしこまりました！ おみやげ でしたら、 うじまっちゃの パウダーや せんちゃの かんが いちばん にんきですよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="solo_faq" class="topic-section">
+      <h2 class="section-title">7. 宇治半日／一日獨旅常見問答與延伸行程 (Solo Trip FAQ)</h2>
+      <p class="section-intro">整理自原文「Frequently Asked Questions About Solo Trips to Uji」：宇治景點高度集中、治安良好且步行友善，非常適合一個人旅行。若時間充裕，還可順道串聯同在 JR 奈良線上的「伏見稻荷大社（Fushimi）」或京都市區景點。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍵 Another Kyoto 宇治旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>半日遊或一日遊？(Q1)：</strong>Half-day (半日遊) covers Byodo-in Temple and one matcha café; Full-day (一日遊) lets you comfortably add Uji River, Tale of Genji Museum, and both famous tea houses.</li><li><strong>周邊順遊推薦 (Fushimi)：</strong>Because Uji sits on the JR Nara Line, you can easily combine Uji with Fushimi Inari Taisha (伏見稻荷大社) or Fushimi sake district on your way back to Kyoto Station.</li><li><strong>獨旅友善提示：</strong>Solo travelers can easily grab counter seats or single takeaway matcha treats along Omotesando, though arriving early on weekends helps avoid long waits.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">solo trip / solo traveler <button class="mini-speak" onclick="speakText('solo trip / solo traveler', 'en-US', 'solo trip / solo traveler')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">獨自旅行／獨旅者</div><div class="v-jp">一人旅 <span class="v-kana">(ひとりたび)</span><button class="mini-speak" onclick="speakText('ひとりたび', 'ja-JP', 'ひとりたび')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">half-day trip <button class="mini-speak" onclick="speakText('half-day trip', 'en-US', 'half-day trip')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">半日遊</div><div class="v-jp">半日観光・半日旅行 <span class="v-kana">(はんにちかんこう)</span><button class="mini-speak" onclick="speakText('はんにちかんこう', 'ja-JP', 'はんにちかんこう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">combine with / stop by <button class="mini-speak" onclick="speakText('combine with / stop by', 'en-US', 'combine with / stop by')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">順道造訪／結合行程</div><div class="v-jp">立ち寄る・組み合わせる <span class="v-kana">(たちよる)</span><button class="mini-speak" onclick="speakText('たちよる', 'ja-JP', 'たちよる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">on the way back <button class="mini-speak" onclick="speakText('on the way back', 'en-US', 'on the way back')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">回程途中</div><div class="v-jp">帰り道に <span class="v-kana">(かえりみちに)</span><button class="mini-speak" onclick="speakText('かえりみちに', 'ja-JP', 'かえりみちに')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">crowded / wait time <button class="mini-speak" onclick="speakText('crowded / wait time', 'en-US', 'crowded / wait time')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">擁擠／等待時間</div><div class="v-jp">混雑・待ち時間 <span class="v-kana">(こんざつ)</span><button class="mini-speak" onclick="speakText('こんざつ', 'ja-JP', 'こんざつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">slow travel <button class="mini-speak" onclick="speakText('slow travel', 'en-US', 'slow travel')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">慢活旅行</div><div class="v-jp">スロートラベル・のんびり旅 <span class="v-kana">(のんびりたび)</span><button class="mini-speak" onclick="speakText('のんびりたび', 'ja-JP', 'のんびりたび')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：獨旅時間安排與順遊伏見稻荷 (Solo Itinerary &amp; Combining with Fushimi)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">I&#x27;m traveling solo and only have half a day. Can I still visit Byodo-in Temple and try authentic Uji matcha?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I&#x27;m traveling solo and only have half a day. Can I still visit Byodo-in Temple and try authentic Uji matcha?', 'en-US', 'I&#x27;m traveling solo and only have half a day. Can I still visit Byodo-in Temple and try authentic Uji matcha?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我是一個人旅行，而且只有半天時間。這樣來得及參觀平等院和品嚐道地的宇治抹茶嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>一人旅<rt>ひとりたび</rt></ruby>で<ruby>半日<rt>はんにち</rt></ruby>しか<ruby>時間<rt>じかん</rt></ruby>がないのですが、<ruby>平等院<rt>びょうどういん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>本格的<rt>ほんかくてき</rt></ruby>な<ruby>宇治抹茶<rt>うじまっちゃ</rt></ruby>を<ruby>味<rt>あじ</rt></ruby>わうことはできますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ひとりたびで はんにちしか じかんが ないのですが、 びょうどういんを みて ほんかくてきな うじまっちゃを あじわう ことは できますか？', 'ja-JP', 'ひとりたびで はんにちしか じかんが ないのですが、 びょうどういんを みて ほんかくてきな うじまっちゃを あじわう ことは できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, easily! Since everything is within walking distance of the station, 3 to 4 hours is plenty for Byodo-in Temple and a relaxed matcha break.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, easily! Since everything is within walking distance of the station, 3 to 4 hours is plenty for Byodo-in Temple and a relaxed matcha break.', 'en-US', 'Yes, easily! Since everything is within walking distance of the station, 3 to 4 hours is plenty for Byodo-in Temple and a relaxed matcha break.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">完全沒問題！因為所有景點都在車站步行範圍內，3 到 4 個小時就足夠悠閒參觀平等院並享受抹茶下午茶了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>れますよ！すべて<ruby>駅<rt>えき</rt></ruby>から<ruby>徒歩圏内<rt>とほけんない</rt></ruby>なので、3〜4<ruby>時間<rt>じかん</rt></ruby>あれば<ruby>平等院<rt>びょうどういん</rt></ruby>と<ruby>抹茶<rt>まっちゃ</rt></ruby>カフェをゆったり<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、 じゅうぶんに まわれますよ！ すべて えきから とほけんないなので、 さん じかんから よじかん あれば びょうどういんと まっちゃ カフェを ゆったり たのしめます。', 'ja-JP', 'はい、 じゅうぶんに まわれますよ！ すべて えきから とほけんないなので、 さん じかんから よじかん あれば びょうどういんと まっちゃ カフェを ゆったり たのしめます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">If we finish sightseeing in Uji early, can we stop by Fushimi Inari Taisha on the way back to Kyoto Station?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('If we finish sightseeing in Uji early, can we stop by Fushimi Inari Taisha on the way back to Kyoto Station?', 'en-US', 'If we finish sightseeing in Uji early, can we stop by Fushimi Inari Taisha on the way back to Kyoto Station?')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">如果我們提早逛完宇治，回京都站的路上可以順道去伏見稻荷大社嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>宇治<rt>うじ</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>が<ruby>早<rt>はや</rt></ruby>めに<ruby>終<rt>お</rt></ruby>わったら、<ruby>京都駅<rt>きょうとえき</rt></ruby>へ<ruby>戻<rt>もど</rt></ruby>る<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>伏見稲荷大社<rt>ふしみいなりたいしゃ</rt></ruby>に<ruby>立<rt>た</rt></ruby>ち<ruby>寄<rt>よ</rt></ruby>れますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('うじの かんこうが はやめに おわったら、 きょうとえきへ もどる とちゅうで ふしみいなりたいしゃに たちよれますか？', 'ja-JP', 'うじの かんこうが はやめに おわったら、 きょうとえきへ もどる とちゅうで ふしみいなりたいしゃに たちよれますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes! Both Uji and Inari Station are on the JR Nara Line—just hop on a local train heading toward Kyoto and get off at Inari Station.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes! Both Uji and Inari Station are on the JR Nara Line—just hop on a local train heading toward Kyoto and get off at Inari Station.', 'en-US', 'Yes! Both Uji and Inari Station are on the JR Nara Line—just hop on a local train heading toward Kyoto and get off at Inari Station.')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以！宇治站和稻荷站都在同一條 JR 奈良線上——只要搭往京都方向的普通電車，在稻荷站下車就到了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！<ruby>宇治駅<rt>うじえき</rt></ruby>も<ruby>稲荷駅<rt>いなりえき</rt></ruby>も<ruby>同<rt>おな</rt></ruby>じJR<ruby>奈良線<rt>ならせん</rt></ruby>ですので、<ruby>京都方面<rt>きょうとほうめん</rt></ruby>の<ruby>普通電車<rt>ふつうでんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>稲荷駅<rt>いなりえき</rt></ruby>で<ruby>降<rt>お</rt></ruby>りるだけですよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい！ うじえきも いなりえきも おなじ ジェイアール ならせんですので、 きょうと ほうめんの ふつう でんしゃに のって いなりえきで おりる だけですよ。', 'ja-JP', 'はい！ うじえきも いなりえきも おなじ ジェイアール ならせんですので、 きょうと ほうめんの ふつう でんしゃに のって いなりえきで おりる だけですよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="source-links" class="topic-section">
+  <h2 class="section-title">🔗 京都觀光官方專欄與內部宇治景點連結總覽</h2>
+  <p class="section-intro">本教材完整彙整自 Another Kyoto Official Travel Guide 宇治專欄及其內文嵌入的所有宇治景點與茶舖介紹卡片，點擊下方連結可開啟原始英文網頁參考：</p>
+  <ul class="ref-links"><li><a href="https://www.kyototourism.org/en/column/45259/" target="_blank" rel="noopener">A Day-Trip Plan in Uji: Matcha Sweets, Local Cuisine &amp; Byodo-in Temple (主專欄文章)</a> <span class="url-hint">(https://www.kyototourism.org/en/column/45259/)</span></li><li><a href="https://www.kyototourism.org/en/sightseeing/140/" target="_blank" rel="noopener">Byodoin Temple (平等院｜宇治川西岸・藤原氏榮華與國寶鳳凰堂)</a> <span class="url-hint">(https://www.kyototourism.org/en/sightseeing/140/)</span></li><li><a href="https://www.kyototourism.org/en/sightseeing/3226/" target="_blank" rel="noopener">Tonoshima Island &amp; Tachibanajima Island on Uji River (宇治川塔之島與橘島・中之島公園)</a> <span class="url-hint">(https://www.kyototourism.org/en/sightseeing/3226/)</span></li><li><a href="https://www.kyototourism.org/en/sightseeing/2458/" target="_blank" rel="noopener">The Tale Of Genji Museum, UJI (宇治市源氏物語博物館・紫式部與宇治十帖)</a> <span class="url-hint">(https://www.kyototourism.org/en/sightseeing/2458/)</span></li><li><a href="https://www.kyototourism.org/en/restaurant/1895/" target="_blank" rel="noopener">Nakamura Tokichi Honten Main Store (中村藤吉本店・1854年創業七代茶舖)</a> <span class="url-hint">(https://www.kyototourism.org/en/restaurant/1895/)</span></li><li><a href="https://www.kyototourism.org/en/restaurant/1896/" target="_blank" rel="noopener">Itohkyuemon Uji Main Store (伊藤久右衛門宇治本店・1832年創業抹茶名店)</a> <span class="url-hint">(https://www.kyototourism.org/en/restaurant/1896/)</span></li><li><a href="https://www.kyototourism.org/en/column/45071/" target="_blank" rel="noopener">Wazuka Tea Plantation: A Guide to Kyoto&#x27;s Rolling Tea Fields (延伸閱讀：京都茶鄉和束町茶園)</a> <span class="url-hint">(https://www.kyototourism.org/en/column/45071/)</span></li></ul>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 日語語音已就緒（無重疊單次發音）";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式（無重疊）";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

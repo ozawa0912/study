@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅遊英日雙語完全指南 | Travel English &amp; Japanese Bilingual Guide (Preply)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f4c81;
+    --primary-soft: #eff6ff;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 220px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1220px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.85rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 44px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+  }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.08rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  /* Vocabulary Grid */
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    padding: 1px 5px;
+  }
+  .mini-speak:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  /* Tips */
+  .tips-container {
+    display: grid;
+    gap: 12px;
+  }
+  .tip-item {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 6px;
+  }
+  .tip-item strong {
+    color: #92400e;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .tip-item p {
+    margin: 0;
+    color: #78350f;
+    font-size: 0.94rem;
+  }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">🌍 旅遊英日雙語完全指南 (Preply Travel Guide)</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋中 / 英 / 日文關鍵字..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>主題章節目錄 (9大情境)</h3>
+    <a href="#airport">1. 機場英文 (The Airport)</a><a href="#airplane">2. 機上英文 (The Airplane)</a><a href="#trains">3. 火車與鐵路 (Trains)</a><a href="#directions">4. 問路與方向 (Directions)</a><a href="#hotels">5. 飯店與青旅 (Hotels &amp; Hostels)</a><a href="#restaurants">6. 美食與餐廳 (Food &amp; Restaurants)</a><a href="#shopping">7. 逛街購物 (Shopping)</a><a href="#sightseeing">8. 觀光與景點 (Sightseeing)</a><a href="#locals">9. 與當地人交流 (Talking to Locals)</a><a href="#prep-tips">💡 出發前準備建議</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Travel English &amp; Japanese Bilingual Guide｜旅遊英日雙語完全手冊</h1>
+      <div class="hero-meta">整理自 Preply Travel English Vocabulary &amp; Phrases (A2/B1) · 涵蓋 9 大旅遊情境問答、常見回覆與核心單字（支援 Firefox 離線瀏覽與英日雙語發音）</div>
+    </div>
+
+    
+    <section id="airport" class="topic-section">
+      <h2 class="section-title">1. 機場英文 (The Airport)</h2>
+      <p class="section-intro">從辦理登機、外幣兌換、安檢規定到行李轉盤遺失查詢，掌握機場問答核心句型。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">check-in counter</div><div class="v-zh">報到櫃檯</div><div class="v-jp">チェックインカウンター <span class="v-kana">(チェックインカウンター)</span><button class="mini-speak" onclick="speakText('チェックインカウンター', 'ja-JP', 'チェックインカウンター')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">terminal</div><div class="v-zh">航廈</div><div class="v-jp">ターミナル <span class="v-kana">(ターミナル)</span><button class="mini-speak" onclick="speakText('ターミナル', 'ja-JP', 'ターミナル')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">priority boarding</div><div class="v-zh">優先登機</div><div class="v-jp">優先搭乗 <span class="v-kana">(ゆうせんとうじょう)</span><button class="mini-speak" onclick="speakText('優先搭乗', 'ja-JP', 'ゆうせんとうじょう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">currency exchange</div><div class="v-zh">外幣兌換處</div><div class="v-jp">両替所 <span class="v-kana">(りょうがえじょ)</span><button class="mini-speak" onclick="speakText('両替所', 'ja-JP', 'りょうがえじょ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">checked baggage</div><div class="v-zh">託運行李</div><div class="v-jp">受託手荷物 <span class="v-kana">(じゅたくてにもつ)</span><button class="mini-speak" onclick="speakText('受託手荷物', 'ja-JP', 'じゅたくてにもつ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">hand luggage / carry-on</div><div class="v-zh">手提／隨身行李</div><div class="v-jp">機内持ち込み手荷物 <span class="v-kana">(きないもちこみてにもつ)</span><button class="mini-speak" onclick="speakText('機内持ち込み手荷物', 'ja-JP', 'きないもちこみてにもつ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">departure lounge</div><div class="v-zh">候機室</div><div class="v-jp">出発ロビー <span class="v-kana">(しゅっぱつロビー)</span><button class="mini-speak" onclick="speakText('出発ロビー', 'ja-JP', 'しゅっぱつロビー')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">baggage claim area</div><div class="v-zh">行李提領區</div><div class="v-jp">手荷物受取所 <span class="v-kana">(てにもつうけとりじょ)</span><button class="mini-speak" onclick="speakText('手荷物受取所', 'ja-JP', 'てにもつうけとりじょ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">conveyor belt</div><div class="v-zh">行李輸送帶</div><div class="v-jp">ベルトコンベア <span class="v-kana">(ベルトコンベア)</span><button class="mini-speak" onclick="speakText('ベルトコンベア', 'ja-JP', 'ベルトコンベア')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">connecting flight</div><div class="v-zh">轉機航班</div><div class="v-jp">乗り継ぎ便 <span class="v-kana">(のりつぎびん)</span><button class="mini-speak" onclick="speakText('乗り継ぎ便', 'ja-JP', 'のりつぎびん')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">旅客常問問題與櫃檯回覆 (Questions You Might Need to Ask &amp; Answers)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Where is the check-in counter for British Airways?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where is the check-in counter for British Airways?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">英國航空的報到櫃檯在哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>英国航空<rt>えいこくこうくう</rt></ruby>のチェックインカウンターはどこですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('英国航空えいこくこうくうのチェックインカウンターはどこですか？', 'ja-JP', 'えいこくこうくうの チェックインカウンターは どこですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">It&#x27;s in the other terminal over the road. / It&#x27;s on the right just opposite the Starbucks.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It&#x27;s in the other terminal over the road. / It&#x27;s on the right just opposite the Starbucks.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">在馬路對面的另一座航廈。 / 就在星巴克正對面的右手邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>道路<rt>どうろ</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>った<ruby>別<rt>べつ</rt></ruby>のターミナルにあります。 / スターバックスのすぐ<ruby>向<rt>む</rt></ruby>かい、<ruby>右側<rt>みぎがわ</rt></ruby>にあります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('道路を渡った別のターミナルにあります。 / スターバックスのすぐ向かい、右側にあります。', 'ja-JP', '道路を渡った別のターミナルにあります。 / スターバックスのすぐ向かい、右側にあります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Am I in the right queue?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Am I in the right queue?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問我排對隊伍了嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">この<ruby>列<rt>れつ</rt></ruby>で<ruby>合<rt>あ</rt></ruby>っていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('この列れつで合あっていますか？', 'ja-JP', 'この れつで あっていますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">No, this is for customers with priority boarding. / Yes, you&#x27;re in the right place.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('No, this is for customers with priority boarding. / Yes, you&#x27;re in the right place.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">不是喔，這是優先登機旅客的隊伍。 / 是的，您排對地方了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">いいえ、こちらは<ruby>優先搭乗<rt>ゆうせんとうじょう</rt></ruby>のお客様専用です。 / はい、<ruby>合<rt>あ</rt></ruby>っています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいえ、こちらは優先搭乗のお客様専用です。 / はい、合っています。', 'ja-JP', 'いいえ、こちらは優先搭乗のお客様専用です。 / はい、合っています。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Where is the currency exchange?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where is the currency exchange?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">外幣兌換處在哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>両替所<rt>りょうがえじょ</rt></ruby>はどこにありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('両替所りょうがえじょはどこにありますか？', 'ja-JP', 'りょうがえじょは どこに ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">There&#x27;s a booth right next to the front entrance. / There&#x27;s an ATM on the other side of security.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('There&#x27;s a booth right next to the front entrance. / There&#x27;s an ATM on the other side of security.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">正門入口旁邊就有一個兌換亭。 / 安檢門另一側有一台自動提款機。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>正面入口<rt>しょうめんいりぐち</rt></ruby>のすぐ<ruby>隣<rt>となり</rt></ruby>にブースがあります。 / <ruby>保安検査場<rt>ほあんけんさじょう</rt></ruby>の<ruby>向<rt>む</rt></ruby>こう<ruby>側<rt>がわ</rt></ruby>にATMがあります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('正面入口のすぐ隣にブースがあります。 / 保安検査場の向こう側にATMがあります。', 'ja-JP', '正面入口のすぐ隣にブースがあります。 / 保安検査場の向こう側にATMがあります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Will I be allowed to take this on the plane?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Will I be allowed to take this on the plane?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問這個可以帶上飛機嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">これを<ruby>機内<rt>きない</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>むことはできますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('これを機内きないに持もち込こむことはできますか？', 'ja-JP', 'これを きないに もちこむ ことは できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">No, I&#x27;m afraid you&#x27;ll have to empty the container or throw it away. / Yes, that should be fine as long as it&#x27;s in your checked baggage.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('No, I&#x27;m afraid you&#x27;ll have to empty the container or throw it away. / Yes, that should be fine as long as it&#x27;s in your checked baggage.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">恐怕不行，您必須把容器倒空或丟棄。 / 可以，只要放在託運行李裡就沒問題。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">申し訳ありませんが、<ruby>容器<rt>ようき</rt></ruby>を<ruby>空<rt>から</rt></ruby>にするか<ruby>捨<rt>す</rt></ruby>てていただく<ruby>必要<rt>ひつよう</rt></ruby>があります。 / はい、<ruby>受託手荷物<rt>じゅたくてにもつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れていただければ<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('申し訳ありませんが、容器を空にするか捨てていただく必要があります。 / はい、受託手荷物に入れていただければ大丈夫です。', 'ja-JP', '申し訳ありませんが、容器を空にするか捨てていただく必要があります。 / はい、受託手荷物に入れていただければ大丈夫です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Do you have any more information on why my flight has been delayed?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do you have any more information on why my flight has been delayed?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問有關於我的班機為什麼延誤的進一步消息嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>搭乗便<rt>とうじょうびん</rt></ruby>が<ruby>遅延<rt>ちえん</rt></ruby>している<ruby>理由<rt>りゆう</rt></ruby>について、<ruby>詳<rt>くわ</rt></ruby>しい<ruby>情報<rt>じょうほう</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('搭乗便とうじょうびんが遅延ちえんしている理由りゆうについて、詳くわしい情報じょうほうはありますか？', 'ja-JP', 'とうじょうびんが ちえんしている りゆうについて、くわしい じょうほうは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">There are some minor Air Traffic Control issues today. / There are adverse weather conditions on the flight journey.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('There are some minor Air Traffic Control issues today. / There are adverse weather conditions on the flight journey.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">今天空中交通管制有些微狀況。 / 航程沿途遇到惡劣天氣。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>航空管制<rt>こうくうかんせい</rt></ruby>に<ruby>軽微<rt>けいび</rt></ruby>なトラブルが<ruby>発生<rt>はっせい</rt></ruby>しています。 / <ruby>飛行ルート<rt>ひこうルート</rt></ruby>上で<ruby>悪天候<rt>あくてんこう</rt></ruby>となっています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日は航空管制に軽微なトラブルが発生しています。 / 飛行ルート上で悪天候となっています。', 'ja-JP', '本日は航空管制に軽微なトラブルが発生しています。 / 飛行ルート上で悪天候となっています。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Is there a shuttle bus that runs between terminals?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is there a shuttle bus that runs between terminals?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">航廈之間有接駁巴士行駛嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ターミナル<ruby>間<rt>かん</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るシャトルバスはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ターミナル間かんを走はしるシャトルバスはありますか？', 'ja-JP', 'ターミナルかんを はしる シャトルバスは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, go to the end of this terminal and down the escalators. / No, but there&#x27;s a train between terminals 2 and 5.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, go to the end of this terminal and down the escalators. / No, but there&#x27;s a train between terminals 2 and 5.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有，請走到這座航廈盡頭並搭電扶梯往下。 / 沒有，但第2與第5航廈之間有電車。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、このターミナルの<ruby>端<rt>はし</rt></ruby>まで<ruby>行<rt>い</rt></ruby>き、エスカレーターを<ruby>降<rt>お</rt></ruby>りてください。 / いいえ、でも第2と第5ターミナルの<ruby>間<rt>あいだ</rt></ruby>に<ruby>電車<rt>でんしゃ</rt></ruby>があります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、このターミナルの端まで行き、エスカレーターを降りてください。 / いいえ、でも第2と第5ターミナルの間に電車があります。', 'ja-JP', 'はい、このターミナルの端まで行き、エスカレーターを降りてください。 / いいえ、でも第2と第5ターミナルの間に電車があります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">How long will it take me to get to the gate? / Where is the departure lounge?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How long will it take me to get to the gate? / Where is the departure lounge?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">走到登機門需要多久？ / 候機室在哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>搭乗ゲート<rt>とうじょうゲート</rt></ruby>までどのくらいかかりますか？ / <ruby>出発ロビー<rt>しゅっぱつロビー</rt></ruby>はどこですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('搭乗ゲートとうじょうゲートまでどのくらいかかりますか？ / 出発ロビーしゅっぱつロビーはどこですか？', 'ja-JP', 'とうじょうゲートまで どのくらい かかりますか？ しゅっぱつロビーは どこですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">It&#x27;s a five or ten-minute walk. Just around the corner, on the right.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It&#x27;s a five or ten-minute walk. Just around the corner, on the right.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">步行大約五到十分鐘。就在轉角處的右手邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>歩<rt>ある</rt></ruby>いて5〜10<ruby>分<rt>ぷん</rt></ruby>ほどです。<ruby>角<rt>かど</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>がってすぐ<ruby>右側<rt>みぎがわ</rt></ruby>にあります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('歩いて5〜10分ほどです。角を曲がってすぐ右側にあります。', 'ja-JP', '歩いて5〜10分ほどです。角を曲がってすぐ右側にあります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Excuse me, where is the baggage claim area? I can&#x27;t see my suitcase on the conveyor belt!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, where is the baggage claim area? I can&#x27;t see my suitcase on the conveyor belt!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，行李提領區在哪？我在輸送帶上沒看到我的行李箱！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、<ruby>手荷物受取所<rt>てにもつうけとりじょ</rt></ruby>はどこですか？ベルトコンベアにスーツケースが<ruby>見当<rt>みあ</rt></ruby>たりません！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、手荷物受取所てにもつうけとりじょはどこですか？ベルトコンベアにスーツケースが見当みあたりません！', 'ja-JP', 'すみません、てにもつうけとりじょは どこですか？ ベルトコンベアに スーツケースが みあたりません！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Not all of the suitcases from your flight are out yet. Come and speak to a colleague of mine, please.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Not all of the suitcases from your flight are out yet. Come and speak to a colleague of mine, please.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">您這班飛機的行李還沒全部出來。請過來找我的同事協助登記。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">ご<ruby>搭乗便<rt>とうじょうびん</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>はまだすべて<ruby>出<rt>で</rt></ruby>ていません。こちらで<ruby>担当スタッフ<rt>たんとうスタッフ</rt></ruby>にお<ruby>話<rt>はな</rt></ruby>しください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ご搭乗便の荷物はまだすべて出ていません。こちらで担当スタッフにお話しください。', 'ja-JP', 'ご搭乗便の荷物はまだすべて出ていません。こちらで担当スタッフにお話しください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Can I request an aisle seat, please? / When is the final boarding call?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can I request an aisle seat, please? / When is the final boarding call?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以幫我安排走道座位嗎？ / 最後登機廣播是什麼時候？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>通路側<rt>つうろがわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いできますか？ / <ruby>最終搭乗案内<rt>さいしゅうとうじょうあんない</rt></ruby>は何時ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('通路側つうろがわの席せきをお願ねがいできますか？ / 最終搭乗案内さいしゅうとうじょうあんないは何時ですか？', 'ja-JP', 'つうろがわの せきを おねがい できますか？ さいしゅうとうじょうあんないは なんじですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Of course, you can change seats for an extra $15. / Final boarding call is in ten minutes!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Of course, you can change seats for an extra $15. / Final boarding call is in ten minutes!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然，加付15美元即可更換座位。 / 十分鐘後就是最後登機廣播！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、<ruby>追加料金<rt>ついかりょうきん</rt></ruby>15ドルで<ruby>座席<rt>ざせき</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>ができます。 / <ruby>最終搭乗案内<rt>さいしゅうとうじょうあんない</rt></ruby>はあと10<ruby>分後<rt>ぷんご</rt></ruby>です！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、追加料金15ドルで座席の変更ができます。 / 最終搭乗案内はあと10分後です！', 'ja-JP', 'はい、追加料金15ドルで座席の変更ができます。 / 最終搭乗案内はあと10分後です！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            <h3 class="sub-title">地勤與海關常問問題 (Questions You Might Be Asked &amp; Answers)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">What&#x27;s the purpose of your trip? / May I see your boarding pass and passport?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What&#x27;s the purpose of your trip? / May I see your boarding pass and passport?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問您這趟旅行的目的是什麼？ / 可以看一下您的登機證和護照嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？ / <ruby>搭乗券<rt>とうじょうけん</rt></ruby>とパスポートを<ruby>拝見<rt>はいけん</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('旅行りょこうの目的もくてきは何なんですか？ / 搭乗券とうじょうけんとパスポートを拝見はいけんできますか？', 'ja-JP', 'りょこうの もくてきは なんですか？ とうじょうけんと パスポートを はいけん できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">I&#x27;m going on holiday for a few weeks. / I&#x27;m visiting on business. — Sure, here you go.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I&#x27;m going on holiday for a few weeks. / I&#x27;m visiting on business. — Sure, here you go.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我要去度假幾個星期。 / 我是來出差的。—— 好的，請看。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>数週間<rt>すうしゅうかん</rt></ruby>の<ruby>休暇<rt>きゅうか</rt></ruby>で<ruby>観光<rt>かんこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。 / <ruby>出張<rt>しゅっちょう</rt></ruby>です。—— はい、どうぞ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('数週間の休暇で観光に行きます。 / 出張です。—— はい、どうぞ。', 'ja-JP', '数週間の休暇で観光に行きます。 / 出張です。—— はい、どうぞ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">How many pieces of luggage are you checking in today? Do you have a carry-on?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How many pieces of luggage are you checking in today? Do you have a carry-on?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">您今天有幾件行李要託運？有隨身行李嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>本日<rt>ほんじつ</rt></ruby>お<ruby>預<rt>あず</rt></ruby>けになるお<ruby>荷物<rt>にもつ</rt></ruby>はいくつですか？<ruby>機内持込手荷物<rt>きないもちこみてにもつ</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日ほんじつお預あずけになるお荷物にもつはいくつですか？機内持込手荷物きないもちこみてにもつはありますか？', 'ja-JP', 'ほんじつ おあずけに なる おにもつは いくつですか？ きないもちこみてにもつは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">None, I only have hand luggage. / Two pieces, and yes, here is my carry-on.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('None, I only have hand luggage. / Two pieces, and yes, here is my carry-on.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒有託運，我只有手提行李。 / 兩件託運，是的，這件是我的隨身行李。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">ありません、<ruby>機内持込<rt>きないもちこみ</rt></ruby>だけです。 / 2<ruby>個<rt>こ</rt></ruby>です。はい、こちらが<ruby>機内持込手荷物<rt>きないもちこみてにもつ</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ありません、機内持込だけです。 / 2個です。はい、こちらが機内持込手荷物です。', 'ja-JP', 'ありません、機内持込だけです。 / 2個です。はい、こちらが機内持込手荷物です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Did you pack your suitcase yourself? Have you left your luggage unattended?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Did you pack your suitcase yourself? Have you left your luggage unattended?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">行李是您親自打包的嗎？在機場有讓行李離開過視線嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">スーツケースはご<ruby>自身<rt>じしん</rt></ruby>で<ruby>荷造<rt>にづく</rt></ruby>りされましたか？<ruby>荷物<rt>にもつ</rt></ruby>から<ruby>目<rt>め</rt></ruby>を<ruby>離<rt>はな</rt></ruby>しましたか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('スーツケースはご自身じしんで荷造にづくりされましたか？荷物にもつから目めを離はなしましたか？', 'ja-JP', 'スーツケースは ごじしんで にづくり されましたか？ にもつから めを はなしましたか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, I packed it myself. / No, I haven&#x27;t left it unattended.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, I packed it myself. / No, I haven&#x27;t left it unattended.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">是的，我自己打包的。 / 沒有，一直帶在身邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>荷造<rt>にづく</rt></ruby>りしました。 / いいえ、<ruby>目<rt>め</rt></ruby>を<ruby>離<rt>はな</rt></ruby>していません。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、自分で荷造りしました。 / いいえ、目を離していません。', 'ja-JP', 'はい、自分で荷造りしました。 / いいえ、目を離していません。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Could you take your laptop out of its case and put all electrical items in a tray, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Could you take your laptop out of its case and put all electrical items in a tray, please?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請把筆記型電腦從保護套取出，並將所有電子產品放進置物籃裡好嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ノートパソコンをケースから<ruby>出<rt>だ</rt></ruby>し、<ruby>電子機器<rt>でんしきき</rt></ruby>をすべてトレイに<ruby>入<rt>い</rt></ruby>れていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ノートパソコンをケースから出だし、電子機器でんしききをすべてトレイに入いれていただけますか？', 'ja-JP', 'ノートパソコンを ケースから だし、でんしききを すべて トレイに いれて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Sure, of course.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Sure, of course.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">好的，沒問題。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、かしこまりました。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、かしこまりました。', 'ja-JP', 'はい、かしこまりました。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Is Barcelona your final destination or are you transferring on to somewhere else?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is Barcelona your final destination or are you transferring on to somewhere else?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">巴塞隆納是您的最終目的地，還是您要轉機前往其他地方？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">バルセロナが<ruby>最終目的地<rt>さいしゅうもくてきち</rt></ruby>ですか、それとも<ruby>他<rt>ほか</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>乗<rt>の</rt></ruby>り<ruby>継<rt>つ</rt></ruby>ぎますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('バルセロナが最終目的地さいしゅうもくてきちですか、それとも他ほかの場所ばしょへ乗のり継つぎますか？', 'ja-JP', 'バルセロナが さいしゅうもくてきちですか、それとも ほかの ばしょへ のりつぎますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">It&#x27;s a connecting flight. I have to catch another flight to Lisbon. / Barcelona is my final destination.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It&#x27;s a connecting flight. I have to catch another flight to Lisbon. / Barcelona is my final destination.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這是轉機航班，我還要搭另一班飛機去里斯本。 / 巴塞隆納就是我的最終目的地。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>乗<rt>の</rt></ruby>り<ruby>継<rt>つ</rt></ruby>ぎ<ruby>便<rt>びん</rt></ruby>です。リスボン<ruby>行<rt>ゆ</rt></ruby>きの<ruby>便<rt>びん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えます。 / バルセロナが<ruby>最終目的地<rt>さいしゅうもくてきち</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('乗り継ぎ便です。リスボン行きの便に乗り換えます。 / バルセロナが最終目的地です。', 'ja-JP', '乗り継ぎ便です。リスボン行きの便に乗り換えます。 / バルセロナが最終目的地です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="airplane" class="topic-section">
+      <h2 class="section-title">2. 機上英文 (The Airplane)</h2>
+      <p class="section-intro">機上餐點需求、遇到亂流、換座位以及空服員安全指示的常用對話。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">complimentary meal</div><div class="v-zh">免費機上餐</div><div class="v-jp">無料機内食 <span class="v-kana">(むりょうきないしょく)</span><button class="mini-speak" onclick="speakText('無料機内食', 'ja-JP', 'むりょうきないしょく')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">turbulence</div><div class="v-zh">亂流</div><div class="v-jp">乱気流 <span class="v-kana">(らんきりゅう)</span><button class="mini-speak" onclick="speakText('乱気流', 'ja-JP', 'らんきりゅう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">aisle seat</div><div class="v-zh">走道座位</div><div class="v-jp">通路側の席 <span class="v-kana">(つうろがわのせき)</span><button class="mini-speak" onclick="speakText('通路側の席', 'ja-JP', 'つうろがわのせき')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">touchdown</div><div class="v-zh">飛機著陸</div><div class="v-jp">着陸 <span class="v-kana">(ちゃくりく)</span><button class="mini-speak" onclick="speakText('着陸', 'ja-JP', 'ちゃくりく')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">overhead compartment</div><div class="v-zh">頭頂置物櫃</div><div class="v-jp">上の荷物入れ <span class="v-kana">(うえのにもついれ)</span><button class="mini-speak" onclick="speakText('上の荷物入れ', 'ja-JP', 'うえのにもついれ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">tray table</div><div class="v-zh">餐桌板</div><div class="v-jp">テーブル <span class="v-kana">(テーブル)</span><button class="mini-speak" onclick="speakText('テーブル', 'ja-JP', 'テーブル')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">arrival card / landing card</div><div class="v-zh">入境卡</div><div class="v-jp">入国カード <span class="v-kana">(にゅうこくカード)</span><button class="mini-speak" onclick="speakText('入国カード', 'ja-JP', 'にゅうこくカード')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">disembark</div><div class="v-zh">下飛機</div><div class="v-jp">降機する <span class="v-kana">(こうきする)</span><button class="mini-speak" onclick="speakText('降機する', 'ja-JP', 'こうきする')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">乘客與空服員實用對話 (In-Flight Requests &amp; Crew Instructions)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Do you have any food that&#x27;s suitable for vegetarians?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do you have any food that&#x27;s suitable for vegetarians?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問你們有適合素食者的餐點嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>ベジタリアン向<rt>む</rt></ruby>けの<ruby>食事<rt>しょくじ</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ベジタリアン向むけの食事しょくじはありますか？', 'ja-JP', 'ベジタリアンむけの しょくじは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, of course, we have a cheese sandwich.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, of course, we have a cheese sandwich.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，當然，我們有起司三明治。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、もちろんございます。チーズサンドイッチのご<ruby>用意<rt>ようい</rt></ruby>があります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、もちろんございます。チーズサンドイッチのご用意があります。', 'ja-JP', 'はい、もちろんございます。チーズサンドイッチのご用意があります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Can I have a bottle of water, please? / Is there a complimentary meal?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can I have a bottle of water, please? / Is there a complimentary meal?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以給我一瓶水嗎？ / 請問有提供免費機上餐嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">お<ruby>水<rt>みず</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby>いただけますか？ / <ruby>無料<rt>むりょう</rt></ruby>の<ruby>機内食<rt>きないしょく</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('お水みずを1本ぽんいただけますか？ / 無料むりょうの機内食きないしょくはありますか？', 'ja-JP', 'おみずを いっぽん いただけますか？ むりょうの きないしょくは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Of course, here you go. / Yes, a trolley will be around in fifteen minutes or so.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Of course, here you go. / Yes, a trolley will be around in fifteen minutes or so.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然，給您。 / 有的，餐車大約十五分鐘後會推過來。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、どうぞ。 / はい、15<ruby>分<rt>ぷん</rt></ruby>ほどで<ruby>ワゴン<rt>ワゴン</rt></ruby>が<ruby>参<rt>まい</rt></ruby>ります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、どうぞ。 / はい、15分ほどでワゴンが参ります。', 'ja-JP', 'はい、どうぞ。 / はい、15分ほどでワゴンが参ります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Am I allowed to get out of my seat? / This turbulence is frightening, when will it pass?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Am I allowed to get out of my seat? / This turbulence is frightening, when will it pass?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問我現在可以離開座位嗎？ / 這陣亂流好可怕，什麼時候會過去？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>席<rt>せき</rt></ruby>を<ruby>立<rt>た</rt></ruby>ってもいいですか？ / <ruby>揺<rt>ゆ</rt></ruby>れが<ruby>怖<rt>こわ</rt></ruby>いのですが、いつ<ruby>収<rt>おさ</rt></ruby>まりますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('席せきを立たってもいいですか？ / 揺ゆれが怖こわいのですが、いつ収おさまりますか？', 'ja-JP', 'せきを たっても いいですか？ ゆれが こわいのですが、いつ おさまりますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Not during take-off. Wait until the red light goes off. / Don&#x27;t worry, it&#x27;s just a bit bumpy, it will pass soon.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Not during take-off. Wait until the red light goes off. / Don&#x27;t worry, it&#x27;s just a bit bumpy, it will pass soon.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">起飛期間不行喔，請等紅燈熄滅。 / 別擔心，只是有點顛簸，很快就會過去了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>離陸中<rt>りりくちゅう</rt></ruby>はご<ruby>遠慮<rt>えんりょ</rt></ruby>ください。<ruby>赤<rt>あか</rt></ruby>いランプが<ruby>消<rt>き</rt></ruby>えるまでお<ruby>待<rt>ま</rt></ruby>ちください。 / ご<ruby>心配<rt>しんぱい</rt></ruby>いりません、<ruby>少<rt>すこ</rt></ruby>し<ruby>揺<rt>ゆ</rt></ruby>れているだけですので、すぐに<ruby>収<rt>おさ</rt></ruby>まります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('離陸中はご遠慮ください。赤いランプが消えるまでお待ちください。 / ご心配いりません、少し揺れているだけですので、すぐに収まります。', 'ja-JP', '離陸中はご遠慮ください。赤いランプが消えるまでお待ちください。 / ご心配いりません、少し揺れているだけですので、すぐに収まります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Is the aisle seat taken? / Could you move up one seat, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is the aisle seat taken? / Could you move up one seat, please?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問走道這個位子有人坐嗎？ / 請問您可以往旁邊移一個位子嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>通路側<rt>つうろがわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>は<ruby>空<rt>あ</rt></ruby>いていますか？ / 1<ruby>席<rt>せき</rt></ruby>ずれていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('通路側つうろがわの席せきは空あいていますか？ / 1席せきずれていただけますか？', 'ja-JP', 'つうろがわの せきは あいていますか？ いっせき ずれて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">No, do you want to swap? / Sure thing, let me just move my bag.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('No, do you want to swap? / Sure thing, let me just move my bag.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒人坐，你想換位子嗎？ / 沒問題，我拿一下我的包包。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">いいえ、<ruby>席<rt>せき</rt></ruby>を<ruby>替<rt>か</rt></ruby>わりますか？ / いいですよ、カバンを<ruby>動<rt>うご</rt></ruby>かしますね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいえ、席を替わりますか？ / いいですよ、カバンを動かしますね。', 'ja-JP', 'いいえ、席を替わりますか？ / いいですよ、カバンを動かしますね。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">How long until touchdown?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How long until touchdown?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問還有多久會降落？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>着陸<rt>ちゃくりく</rt></ruby>まであとどのくらいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('着陸ちゃくりくまであとどのくらいですか？', 'ja-JP', 'ちゃくりくまで あと どのくらいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Not long now, another forty minutes or so.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Not long now, another forty minutes or so.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">快到了，大約再四十分鐘左右。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">もうすぐです、あと40<ruby>分<rt>ぷん</rt></ruby>ほどです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もうすぐです、あと40分ほどです。', 'ja-JP', 'もうすぐです、あと40分ほどです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Can you put your carry-on in the overhead compartment and fasten your seatbelt, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can you put your carry-on in the overhead compartment and fasten your seatbelt, please?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">（空服員）請將您的隨身行李放入頭頂置物櫃，並繫好安全帶好嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>手荷物<rt>てにもつ</rt></ruby>を<ruby>上<rt>うえ</rt></ruby>の<ruby>棚<rt>たな</rt></ruby>に<ruby>入<rt>い</rt></ruby>れ、シートベルトをお<ruby>締<rt>し</rt></ruby>めいただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('手荷物てにもつを上うえの棚たなに入いれ、シートベルトをお締しめいただけますか？', 'ja-JP', 'てにもつを うえの たなに いれ、シートベルトを おしめ いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Can you fasten your tray table in the upright position for take-off? / Please wait for the green light to disembark.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can you fasten your tray table in the upright position for take-off? / Please wait for the green light to disembark.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">起飛前請將餐桌板收起扣好。 / 請等候綠燈亮起再下飛機。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>離陸<rt>りりく</rt></ruby>のためテーブルを<ruby>元<rt>もと</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>にお<ruby>戻<rt>もど</rt></ruby>しください。 / <ruby>緑<rt>みどり</rt></ruby>のランプが<ruby>点<rt>つ</rt></ruby>くまで<ruby>降機<rt>こうき</rt></ruby>をお<ruby>待<rt>ま</rt></ruby>ちください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('離陸のためテーブルを元の位置にお戻しください。 / 緑のランプが点くまで降機をお待ちください。', 'ja-JP', '離陸のためテーブルを元の位置にお戻しください。 / 緑のランプが点くまで降機をお待ちください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="trains" class="topic-section">
+      <h2 class="section-title">3. 火車與鐵路 (Trains)</h2>
+      <p class="section-intro">購買來回票、查詢離峰票價、確認月台與轉車資訊的必備鐵道英文。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">return ticket</div><div class="v-zh">來回票（英式）</div><div class="v-jp">往復切符 <span class="v-kana">(おうふくきっぷ)</span><button class="mini-speak" onclick="speakText('往復切符', 'ja-JP', 'おうふくきっぷ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">off-peak fares</div><div class="v-zh">離峰時段票價</div><div class="v-jp">オフピーク料金 <span class="v-kana">(オフピークりょうきん)</span><button class="mini-speak" onclick="speakText('オフピーク料金', 'ja-JP', 'オフピークりょうきん')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">platform</div><div class="v-zh">月台</div><div class="v-jp">ホーム・プラットホーム <span class="v-kana">(ホーム)</span><button class="mini-speak" onclick="speakText('ホーム・プラットホーム', 'ja-JP', 'ホーム')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">underpass</div><div class="v-zh">地下道</div><div class="v-jp">地下道 <span class="v-kana">(ちかどう)</span><button class="mini-speak" onclick="speakText('地下道', 'ja-JP', 'ちかどう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">sleeper seats</div><div class="v-zh">臥鋪座位</div><div class="v-jp">寝台席 <span class="v-kana">(しんだいせき)</span><button class="mini-speak" onclick="speakText('寝台席', 'ja-JP', 'しんだいせき')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">buffet car</div><div class="v-zh">餐車</div><div class="v-jp">食堂車 <span class="v-kana">(しょくどうしゃ)</span><button class="mini-speak" onclick="speakText('食堂車', 'ja-JP', 'しょくどうしゃ')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">購票、月台與轉乘問答 (Tickets, Platforms &amp; Transfers)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">How much is a return ticket to Liverpool? / When are off-peak fares valid?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How much is a return ticket to Liverpool? / When are off-peak fares valid?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">去利物浦的來回票多少錢？ / 離峰票價什麼時段有效？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">リバプールまでの<ruby>往復切符<rt>おうふくきっぷ</rt></ruby>はいくらですか？ / オフピーク<ruby>料金<rt>りょうきん</rt></ruby>はいつ<ruby>使<rt>つか</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('リバプールまでの往復切符おうふくきっぷはいくらですか？ / オフピーク料金りょうきんはいつ使つかえますか？', 'ja-JP', 'リバプールまでの おうふくきっぷは いくらですか？ オフピークりょうきんは いつ つかえますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">$59 if you are coming back today. / If you&#x27;re traveling between 9am and 4pm, or on the weekends.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('$59 if you are coming back today. / If you&#x27;re traveling between 9am and 4pm, or on the weekends.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">如果您今天當天來回的話是59美元。 / 早上9點到下午4點之間，或是週末時段。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>本日中<rt>ほんじつちゅう</rt></ruby>にお<ruby>戻<rt>もど</rt></ruby>りでしたら59ドルです。 / <ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>午後<rt>ごご</rt></ruby>4<ruby>時<rt>じ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>、または<ruby>週末<rt>しゅうまつ</rt></ruby>にご<ruby>利用<rt>りよう</rt></ruby>いただけます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日中にお戻りでしたら59ドルです。 / 午前9時から午後4時の間、または週末にご利用いただけます。', 'ja-JP', '本日中にお戻りでしたら59ドルです。 / 午前9時から午後4時の間、または週末にご利用いただけます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Does it go directly, or do I need to change? / Which platform is it on?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Does it go directly, or do I need to change? / Which platform is it on?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">這班車是直達的，還是需要轉車？ / 請問在哪一個月台？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">これは<ruby>直通<rt>ちょくつう</rt></ruby>ですか、それとも<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えが<ruby>必要<rt>ひつよう</rt></ruby>ですか？ / <ruby>何番<rt>なんばん</rt></ruby>ホームですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('これは直通ちょくつうですか、それとも乗のり換かえが必要ひつようですか？ / 何番なんばんホームですか？', 'ja-JP', 'これは ちょくつうですか、それとも のりかえが ひつようですか？ なんばんホームですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">You have to change at Hull. / The platform hasn&#x27;t been announced yet. You&#x27;ll see it on the boards in a few minutes.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('You have to change at Hull. / The platform hasn&#x27;t been announced yet. You&#x27;ll see it on the boards in a few minutes.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">您必須在赫爾站轉車。 / 月台還沒公布，幾分鐘後看板上就會顯示了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">ハルで<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>える<ruby>必要<rt>ひつよう</rt></ruby>があります。 / ホームはまだ<ruby>発表<rt>はっぴょう</rt></ruby>されていません。<ruby>数分後<rt>すうふんご</rt></ruby>に<ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby>に<ruby>表示<rt>ひょうじ</rt></ruby>されます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ハルで乗り換える必要があります。 / ホームはまだ発表されていません。数分後に電光掲示板に表示されます。', 'ja-JP', 'ハルで乗り換える必要があります。 / ホームはまだ発表されていません。数分後に電光掲示板に表示されます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">How do I get to platform 6? / How many stops left until we get to Tulsa?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How do I get to platform 6? / How many stops left until we get to Tulsa?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問怎麼去第6月台？ / 距離抵達塔爾薩還有幾站？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">6<ruby>番<rt>ばん</rt></ruby>ホームへはどう<ruby>行<rt>い</rt></ruby>けばいいですか？ / タルサまであと<ruby>何駅<rt>なんえき</rt></ruby>ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('6番ばんホームへはどう行いけばいいですか？ / タルサまであと何駅なんえきですか？', 'ja-JP', 'ろくばんホームへは どう いけば いいですか？ タルサまで あと なんえきですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">You need to go through the underpass, then it&#x27;s the third exit on the right. / Thirteen stops, about an hour and ten minutes longer.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('You need to go through the underpass, then it&#x27;s the third exit on the right. / Thirteen stops, about an hour and ten minutes longer.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">您需要穿過地下道，然後右手邊第三個出口就是了。 / 還有13站，大約還要1小時10分鐘。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>地下道<rt>ちかどう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って、<ruby>右側<rt>みぎがわ</rt></ruby>3つ<ruby>目<rt>め</rt></ruby>の<ruby>出口<rt>でぐち</rt></ruby>です。 / あと13<ruby>駅<rt>えき</rt></ruby>で、1<ruby>時間<rt>じかん</rt></ruby>10<ruby>分<rt>ぷん</rt></ruby>ほどかかります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('地下道を通って、右側3つ目の出口です。 / あと13駅で、1時間10分ほどかかります。', 'ja-JP', '地下道を通って、右側3つ目の出口です。 / あと13駅で、1時間10分ほどかかります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">I booked my ticket online. Do I need to collect a paper version?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I booked my ticket online. Do I need to collect a paper version?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我在網路上訂了票，需要領取紙本車票嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">オンラインで<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>予約<rt>よやく</rt></ruby>したのですが、<ruby>紙<rt>かみ</rt></ruby>の<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>発券<rt>はっけん</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>がありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('オンラインで切符きっぷを予約よやくしたのですが、紙かみの切符きっぷを発券はっけんする必要ひつようがありますか？', 'ja-JP', 'オンラインで きっぷを よやくしたのですが、かみの きっぷを はっけんする ひつようが ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">No, just show the QR code on your phone. / Yes, type your reservation code into one of the machines over there.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('No, just show the QR code on your phone. / Yes, type your reservation code into one of the machines over there.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">不用，只要出示手機上的 QR Code 即可。 / 需要，請在旁邊的自動售票機輸入您的訂位代號。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">いいえ、スマホのQRコードを<ruby>見<rt>み</rt></ruby>せるだけで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。 / はい、あちらの<ruby>券売機<rt>けんばいき</rt></ruby>に<ruby>予約番号<rt>よやくばんごう</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>してください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいえ、スマホのQRコードを見せるだけで大丈夫です。 / はい、あちらの券売機に予約番号を入力してください。', 'ja-JP', 'いいえ、スマホのQRコードを見せるだけで大丈夫です。 / はい、あちらの券売機に予約番号を入力してください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Can you swap places with me? I want to sit next to my girlfriend.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can you swap places with me? I want to sit next to my girlfriend.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以跟我換個位子嗎？我想坐在我女朋友旁邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>席<rt>せき</rt></ruby>を<ruby>替<rt>か</rt></ruby>わっていただけますか？<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>りたいのですが。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('席せきを替かわっていただけますか？彼女かのじょの隣となりに座すわりたいのですが。', 'ja-JP', 'せきを かわって いただけますか？ かのじょの となりに すわりたいのですが。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Sure! Where&#x27;s your seat?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Sure! Where&#x27;s your seat?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然可以！你的座位在哪裡？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">いいですよ！あなたの<ruby>席<rt>せき</rt></ruby>はどこですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいですよ！あなたの席はどこですか？', 'ja-JP', 'いいですよ！あなたの席はどこですか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="directions" class="topic-section">
+      <h2 class="section-title">4. 問路與方向 (Directions)</h2>
+      <p class="section-intro">在陌生城市問路、確認步行距離與聽懂當地人指路的關鍵方位表達。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">pedestrian crossing / crosswalk</div><div class="v-zh">行人穿越道／斑馬線</div><div class="v-jp">横断歩道 <span class="v-kana">(おうだんほどう)</span><button class="mini-speak" onclick="speakText('横断歩道', 'ja-JP', 'おうだんほどう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">roundabout</div><div class="v-zh">圓環</div><div class="v-jp">ロータリー・環状交差点 <span class="v-kana">(かんじょうこうさてん)</span><button class="mini-speak" onclick="speakText('ロータリー・環状交差点', 'ja-JP', 'かんじょうこうさてん')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">traffic lights</div><div class="v-zh">紅綠燈</div><div class="v-jp">信号 <span class="v-kana">(しんごう)</span><button class="mini-speak" onclick="speakText('信号', 'ja-JP', 'しんごう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">block</div><div class="v-zh">街區</div><div class="v-jp">ブロック・区画 <span class="v-kana">(くかく)</span><button class="mini-speak" onclick="speakText('ブロック・区画', 'ja-JP', 'くかく')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">landmarks</div><div class="v-zh">地標</div><div class="v-jp">ランドマーク・目印 <span class="v-kana">(めじるし)</span><button class="mini-speak" onclick="speakText('ランドマーク・目印', 'ja-JP', 'めじるし')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">opposite / across from</div><div class="v-zh">在……對面</div><div class="v-jp">〜の向かい側 <span class="v-kana">(むかいがわ)</span><button class="mini-speak" onclick="speakText('〜の向かい側', 'ja-JP', 'むかいがわ')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">問路開場與常見指引回覆 (Asking for &amp; Understanding Directions)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Excuse me, could you tell me how to get to the train station?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, could you tell me how to get to the train station?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，請問可以告訴我怎麼去火車站嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、<ruby>駅<rt>えき</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>けばいいか<ruby>教<rt>おし</rt></ruby>えていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、駅えきへはどう行いけばいいか教おしえていただけますか？', 'ja-JP', 'すみません、えきへは どう いけば いいか おしえて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Go straight ahead for two blocks, then turn left at the traffic lights.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Go straight ahead for two blocks, then turn left at the traffic lights.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">直走兩個街區，然後在紅綠燈處左轉。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">2ブロックまっすぐ<ruby>進<rt>すす</rt></ruby>んで、<ruby>信号<rt>しんごう</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('2ブロックまっすぐ進んで、信号を左に曲がってください。', 'ja-JP', '2ブロックまっすぐ進んで、信号を左に曲がってください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Is it within walking distance, or should I take a bus?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is it within walking distance, or should I take a bus?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">走路可以到嗎，還是我應該搭公車？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>ける<ruby>距離<rt>きょり</rt></ruby>ですか、それともバスに<ruby>乗<rt>の</rt></ruby>ったほうがいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('歩あるいて行いける距離きょりですか、それともバスに乗のったほうがいいですか？', 'ja-JP', 'あるいて いける きょりですか、それとも バスに のったほうが いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">It&#x27;s only about a ten-minute walk. Just follow this road until you reach the roundabout.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It&#x27;s only about a ten-minute walk. Just follow this road until you reach the roundabout.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">走路只要大約十分鐘。沿著這條路走直到圓環就到了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>歩<rt>ある</rt></ruby>いて10<ruby>分<rt>ぷん</rt></ruby>ほどです。ロータリーに<ruby>着<rt>つ</rt></ruby>くまでこの<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>進<rt>すす</rt></ruby>んでください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('歩いて10分ほどです。ロータリーに着くまでこの道をまっすぐ進んでください。', 'ja-JP', '歩いて10分ほどです。ロータリーに着くまでこの道をまっすぐ進んでください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Am I going the right way for the city center?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Am I going the right way for the city center?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問我往市中心的方向走對了嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>市内中心部<rt>しないちゅうしんぶ</rt></ruby>へは、この<ruby>方向<rt>ほうこう</rt></ruby>で<ruby>合<rt>あ</rt></ruby>っていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('市内中心部しないちゅうしんぶへは、この方向ほうこうで合あっていますか？', 'ja-JP', 'しないちゅうしんぶへは、この ほうこうで あっていますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Actually, you&#x27;re going the wrong way. Turn around and walk back past the museum.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Actually, you&#x27;re going the wrong way. Turn around and walk back past the museum.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">其實你走反方向了。轉身往回走，經過博物館就對了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>実<rt>じつ</rt></ruby>は<ruby>反対方向<rt>はんたいほうこう</rt></ruby>です。<ruby>戻<rt>もど</rt></ruby>って<ruby>博物館<rt>はくぶつかん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎてください。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('実は反対方向です。戻って博物館を通り過ぎてください。', 'ja-JP', '実は反対方向です。戻って博物館を通り過ぎてください。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Could you point it out for me on this map, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Could you point it out for me on this map, please?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以在這張地圖上指給我看嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">この<ruby>地図<rt>ちず</rt></ruby>で<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>さして<ruby>教<rt>おし</rt></ruby>えていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('この地図ちずで場所ばしょを指ゆびさして教おしえていただけますか？', 'ja-JP', 'この ちずで ばしょを ゆびさして おしえて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Sure, we are right here, and the cathedral is just across the bridge on your right.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Sure, we are right here, and the cathedral is just across the bridge on your right.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然，我們現在在這裡，大教堂就在過橋後的右手邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、<ruby>現在地<rt>げんざいち</rt></ruby>はここで、<ruby>大聖堂<rt>だいせいどう</rt></ruby>は<ruby>橋<rt>はし</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ってすぐ<ruby>右側<rt>みぎがわ</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、現在地はここで、大聖堂は橋を渡ってすぐ右側です。', 'ja-JP', 'はい、現在地はここで、大聖堂は橋を渡ってすぐ右側です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="hotels" class="topic-section">
+      <h2 class="section-title">5. 飯店與青旅 (Hotels &amp; Hostels)</h2>
+      <p class="section-intro">辦理入住、確認房型設施、要求額外備品與寄放行李的住宿實用英語。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">reservation / booking</div><div class="v-zh">訂房預約</div><div class="v-jp">予約 <span class="v-kana">(よやく)</span><button class="mini-speak" onclick="speakText('予約', 'ja-JP', 'よやく')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">double room / twin room</div><div class="v-zh">雙人一大床／雙床房</div><div class="v-jp">ダブルルーム／ツインルーム <span class="v-kana">(ダブルルーム／ツインルーム)</span><button class="mini-speak" onclick="speakText('ダブルルーム／ツインルーム', 'ja-JP', 'ダブルルーム／ツインルーム')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">dormitory (dorm)</div><div class="v-zh">青年旅館多人房</div><div class="v-jp">ドミトリー（相部屋） <span class="v-kana">(ドミトリー)</span><button class="mini-speak" onclick="speakText('ドミトリー（相部屋）', 'ja-JP', 'ドミトリー')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">en-suite bathroom</div><div class="v-zh">房內獨立衛浴</div><div class="v-jp">専用バスルーム <span class="v-kana">(せんようバスルーム)</span><button class="mini-speak" onclick="speakText('専用バスルーム', 'ja-JP', 'せんようバスルーム')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">key card</div><div class="v-zh">房卡</div><div class="v-jp">カードキー <span class="v-kana">(カードキー)</span><button class="mini-speak" onclick="speakText('カードキー', 'ja-JP', 'カードキー')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">deposit</div><div class="v-zh">押金</div><div class="v-jp">デポジット・保証金 <span class="v-kana">(ほしょうきん)</span><button class="mini-speak" onclick="speakText('デポジット・保証金', 'ja-JP', 'ほしょうきん')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">housekeeping</div><div class="v-zh">房務清潔</div><div class="v-jp">ハウスキーピング・客室清掃 <span class="v-kana">(きゃくしつせいそう)</span><button class="mini-speak" onclick="speakText('ハウスキーピング・客室清掃', 'ja-JP', 'きゃくしつせいそう')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">入住登記與住宿需求 (Check-In &amp; Room Requests)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Hi, I have a reservation under the name Chen for three nights.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Hi, I have a reservation under the name Chen for three nights.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你好，我用 Chen 的名字預訂了三晚的房間。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">こんにちは、チェンという<ruby>名前<rt>なまえ</rt></ruby>で3<ruby>泊<rt>ぱく</rt></ruby><ruby>予約<rt>よやく</rt></ruby>しています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こんにちは、チェンという名前なまえで3泊ぱく予約よやくしています。', 'ja-JP', 'こんにちは、チェンという なまえで さんぱく よやくしています。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Welcome! Could I see your passport and a credit card for the security deposit?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Welcome! Could I see your passport and a credit card for the security deposit?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">歡迎光臨！可以看一下您的護照和用來刷押金的信用卡嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">ようこそ！パスポートとデポジット<ruby>用<rt>よう</rt></ruby>のクレジットカードを<ruby>拝見<rt>はいけん</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ようこそ！パスポートとデポジット用のクレジットカードを拝見できますか？', 'ja-JP', 'ようこそ！パスポートとデポジット用のクレジットカードを拝見できますか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Is breakfast included in the room rate? What time is it served?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is breakfast included in the room rate? What time is it served?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">房價有包含早餐嗎？早餐幾點供應？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>宿泊料金<rt>しゅくはくりょうきん</rt></ruby>に<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>含<rt>ふく</rt></ruby>まれていますか？<ruby>何時<rt>なんじ</rt></ruby>からですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('宿泊料金しゅくはくりょうきんに朝食ちょうしょくは含ふくまれていますか？何時なんじからですか？', 'ja-JP', 'しゅくはくりょうきんに ちょうしょくは ふくまれていますか？ なんじからですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, breakfast is served from 7:00 to 10:00 AM in the dining room on the ground floor.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, breakfast is served from 7:00 to 10:00 AM in the dining room on the ground floor.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，早餐於早上7點到10點在一樓餐廳供應。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>午前<rt>ごぜん</rt></ruby>7<ruby>時<rt>じ</rt></ruby>から10<ruby>時<rt>じ</rt></ruby>まで1<ruby>階<rt>かい</rt></ruby>のダイニングで<ruby>提供<rt>ていきょう</rt></ruby>しております。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、朝食は午前7時から10時まで1階のダイニングで提供しております。', 'ja-JP', 'はい、朝食は午前7時から10時まで1階のダイニングで提供しております。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Could we have some extra towels and pillows sent up to room 405?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Could we have some extra towels and pillows sent up to room 405?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以多送幾條毛巾和枕頭到 405 號房嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">405<ruby>号室<rt>ごうしつ</rt></ruby>に<ruby>追加<rt>ついか</rt></ruby>のタオルと<ruby>枕<rt>まくら</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('405号室ごうしつに追加ついかのタオルと枕まくらを届とどけていただけますか？', 'ja-JP', 'よんまるごうしつに ついかの タオルと まくらを とどけて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Certainly, I&#x27;ll send housekeeping up right away.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Certainly, I&#x27;ll send housekeeping up right away.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒問題，我馬上請房務人員送上去。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">かしこまりました、すぐにスタッフに<ruby>届<rt>とど</rt></ruby>けさせます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('かしこまりました、すぐにスタッフに届けさせます。', 'ja-JP', 'かしこまりました、すぐにスタッフに届けさせます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">My key card isn&#x27;t working. Could you re-activate it, please?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('My key card isn&#x27;t working. Could you re-activate it, please?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我的房卡感應不到，請問可以幫我重新設定嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">カードキーが<ruby>反応<rt>はんのう</rt></ruby>しません。<ruby>再設定<rt>さいせってい</rt></ruby>していただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('カードキーが反応はんのうしません。再設定さいせっていしていただけますか？', 'ja-JP', 'カードキーが はんのうしません。さいせってい して いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Of course, sorry about that. Here you go, it&#x27;s all set now.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Of course, sorry about that. Here you go, it&#x27;s all set now.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然可以，真不好意思。給您，現在已經設定好了。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">もちろん、<ruby>大変<rt>たいへん</rt></ruby>失礼いたしました。どうぞ、<ruby>再設定<rt>さいせってい</rt></ruby>いたしました。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もちろん、大変失礼いたしました。どうぞ、再設定いたしました。', 'ja-JP', 'もちろん、大変失礼いたしました。どうぞ、再設定いたしました。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">What time is check-out? Could we leave our luggage here for a few hours after checking out?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What time is check-out? Could we leave our luggage here for a few hours after checking out?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問幾點退房？退房後我們可以把行李寄放在這裡幾個小時嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">チェックアウトは<ruby>何時<rt>なんじ</rt></ruby>ですか？チェックアウト<ruby>後<rt>ご</rt></ruby>に<ruby>数時間<rt>すうじかん</rt></ruby><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>かってもらえますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('チェックアウトは何時なんじですか？チェックアウト後ごに数時間すうじかん荷物にもつを預あずかってもらえますか？', 'ja-JP', 'チェックアウトは なんじですか？ チェックアウトごに すうじかん にもつを あずかって もらえますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Check-out is at 11:00 AM, and yes, we have a free luggage storage room behind reception.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Check-out is at 11:00 AM, and yes, we have a free luggage storage room behind reception.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">退房時間是上午11點。可以的，櫃檯後方有免費的行李寄放室。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">チェックアウトは<ruby>午前<rt>ごぜん</rt></ruby>11<ruby>時<rt>じ</rt></ruby>です。はい、フロントの<ruby>裏<rt>うら</rt></ruby>に<ruby>無料<rt>むりょう</rt></ruby>の<ruby>荷物預<rt>にもつあず</rt></ruby>かり<ruby>室<rt>しつ</rt></ruby>がございます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('チェックアウトは午前11時です。はい、フロントの裏に無料の荷物預かり室がございます。', 'ja-JP', 'チェックアウトは午前11時です。はい、フロントの裏に無料の荷物預かり室がございます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="restaurants" class="topic-section">
+      <h2 class="section-title">6. 美食與餐廳 (Food &amp; Restaurants)</h2>
+      <p class="section-intro">訂位候位、詢問招牌菜、飲食禁忌過敏告知，以及結帳分帳的道地餐廳用語。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">starter / appetizer</div><div class="v-zh">前菜／開胃菜</div><div class="v-jp">前菜 <span class="v-kana">(ぜんさい)</span><button class="mini-speak" onclick="speakText('前菜', 'ja-JP', 'ぜんさい')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">main course / entrée</div><div class="v-zh">主菜</div><div class="v-jp">メインディッシュ <span class="v-kana">(メインディッシュ)</span><button class="mini-speak" onclick="speakText('メインディッシュ', 'ja-JP', 'メインディッシュ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">side dish</div><div class="v-zh">配菜</div><div class="v-jp">サイドメニュー・付け合わせ <span class="v-kana">(つけあわせ)</span><button class="mini-speak" onclick="speakText('サイドメニュー・付け合わせ', 'ja-JP', 'つけあわせ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">tap water</div><div class="v-zh">自來水（歐美餐廳免費飲用水）</div><div class="v-jp">水道水（無料のお水） <span class="v-kana">(すいどうすい)</span><button class="mini-speak" onclick="speakText('水道水（無料のお水）', 'ja-JP', 'すいどうすい')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">service charge / tip</div><div class="v-zh">服務費／小費</div><div class="v-jp">サービス料・チップ <span class="v-kana">(サービスりょう)</span><button class="mini-speak" onclick="speakText('サービス料・チップ', 'ja-JP', 'サービスりょう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">takeaway / to go</div><div class="v-zh">外帶</div><div class="v-jp">テイクアウト・お持ち帰り <span class="v-kana">(おもちかえり)</span><button class="mini-speak" onclick="speakText('テイクアウト・お持ち帰り', 'ja-JP', 'おもちかえり')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">入座、點餐與結帳對話 (Seating, Ordering &amp; Paying)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">A table for two, please. Do we need a reservation, or is there a short wait?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('A table for two, please. Do we need a reservation, or is there a short wait?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問兩位。需要事先訂位嗎，還是稍微等一下就有位子？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">2<ruby>名<rt>めい</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。<ruby>予約<rt>よやく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですか、それとも<ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>てば<ruby>入<rt>はい</rt></ruby>れますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('2名めいでお願ねがいします。予約よやくが必要ひつようですか、それとも少すこし待まてば入はいれますか？', 'ja-JP', 'にめいで おねがいします。よやくが ひつようですか、それとも すこし まてば はいれますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">It&#x27;s about a fifteen-minute wait. Would you like to wait at the bar?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It&#x27;s about a fifteen-minute wait. Would you like to wait at the bar?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">大約需要等十五分鐘。你們要先在吧檯區稍候嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">15<ruby>分<rt>ぷん</rt></ruby>ほどお<ruby>待<rt>ま</rt></ruby>ちいただきます。バーカウンターでお<ruby>待<rt>ま</rt></ruby>ちになりますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('15分ほどお待ちいただきます。バーカウンターでお待ちになりますか？', 'ja-JP', '15分ほどお待ちいただきます。バーカウンターでお待ちになりますか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">What are today&#x27;s specials? / What local dish would you recommend?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What are today&#x27;s specials? / What local dish would you recommend?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">今天的特餐是什麼？ / 你會推薦哪一道當地特色菜？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>本日<rt>ほんじつ</rt></ruby>のおすすめメニューは何ですか？ / <ruby>地元<rt>じもと</rt></ruby>の<ruby>名物料理<rt>めいぶつりょうり</rt></ruby>でおすすめはどれですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日ほんじつのおすすめメニューは何ですか？ / 地元じもとの名物料理めいぶつりょうりでおすすめはどれですか？', 'ja-JP', 'ほんじつの おすすめメニューは なんですか？ じもとの めいぶつりょうりで おすすめは どれですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">The sea bass is very fresh today, and our homemade pasta is our signature dish.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('The sea bass is very fresh today, and our homemade pasta is our signature dish.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">今天的海鱸魚非常新鮮，而手工義大利麵是我們的招牌菜。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>本日<rt>ほんじつ</rt></ruby>はスズキがとても<ruby>新鮮<rt>しんせん</rt></ruby>です。また、<ruby>自家製<rt>じかせい</rt></ruby>パスタが<ruby>看板メニュー<rt>かんばんメニュー</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日はスズキがとても新鮮です。また、自家製パスタが看板メニューです。', 'ja-JP', '本日はスズキがとても新鮮です。また、自家製パスタが看板メニューです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">I&#x27;m allergic to nuts and shellfish. Does this dish contain any?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I&#x27;m allergic to nuts and shellfish. Does this dish contain any?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我對堅果和貝類海鮮過敏。請問這道菜含有這些成分嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">ナッツと<ruby>甲殻類<rt>こうかくるい</rt></ruby>のアレルギーがあります。この<ruby>料理<rt>りょうり</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ナッツと甲殻類こうかくるいのアレルギーがあります。この料理りょうりに含ふくまれていますか？', 'ja-JP', 'ナッツと こうかくるいの アレルギーが あります。この りょうりに ふくまれていますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Let me double-check with the chef to be 100% sure.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let me double-check with the chef to be 100% sure.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">讓我跟主廚再次確認一下，確保萬無一失。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>念<rt>ねん</rt></ruby>のためシェフに<ruby>確認<rt>かくにん</rt></ruby>して参ります。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('念のためシェフに確認して参ります。', 'ja-JP', '念のためシェフに確認して参ります。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Could we have the bill, please? Is service included, or should we leave a tip?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Could we have the bill, please? Is service included, or should we leave a tip?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問可以買單嗎？帳單有包含服務費嗎，還是我們應該留小費？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。サービス<ruby>料<rt>りょう</rt></ruby>は<ruby>含<rt>ふく</rt></ruby>まれていますか、それともチップが<ruby>必要<rt>ひつよう</rt></ruby>ですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('お会計かいけいをお願ねがいします。サービス料りょうは含ふくまれていますか、それともチップが必要ひつようですか？', 'ja-JP', 'おかいけいを おねがいします。サービスりょうは ふくまれていますか、それとも チップが ひつようですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Service is not included. You can pay by card or cash.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Service is not included. You can pay by card or cash.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">沒有包含服務費。您可以刷卡或付現。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">サービス<ruby>料<rt>りょう</rt></ruby>は<ruby>含<rt>ふく</rt></ruby>まれておりません。カードでも<ruby>現金<rt>げんきん</rt></ruby>でもお<ruby>支払<rt>しはら</rt></ruby>いいただけます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('サービス料は含まれておりません。カードでも現金でもお支払いいただけます。', 'ja-JP', 'サービス料は含まれておりません。カードでも現金でもお支払いいただけます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="shopping" class="topic-section">
+      <h2 class="section-title">7. 逛街購物 (Shopping)</h2>
+      <p class="section-intro">詢問尺寸顏色、試穿、退稅（Tax-Free）與退換貨規定的購物實用會話。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">fitting room / changing room</div><div class="v-zh">試衣間</div><div class="v-jp">試着室 <span class="v-kana">(しちゃくしつ)</span><button class="mini-speak" onclick="speakText('試着室', 'ja-JP', 'しちゃくしつ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">tax refund / tax-free</div><div class="v-zh">退稅／免稅</div><div class="v-jp">免税・タックスリファンド <span class="v-kana">(めんぜい)</span><button class="mini-speak" onclick="speakText('免税・タックスリファンド', 'ja-JP', 'めんぜい')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">receipt</div><div class="v-zh">收據／發票</div><div class="v-jp">レシート・領収書 <span class="v-kana">(りょうしゅうしょ)</span><button class="mini-speak" onclick="speakText('レシート・領収書', 'ja-JP', 'りょうしゅうしょ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">exchange / refund</div><div class="v-zh">換貨／退款</div><div class="v-jp">交換／返金 <span class="v-kana">(こうかん／へんきん)</span><button class="mini-speak" onclick="speakText('交換／返金', 'ja-JP', 'こうかん／へんきん')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">in stock / sold out</div><div class="v-zh">有現貨／售完</div><div class="v-jp">在庫あり／売り切れ <span class="v-kana">(ざいこあり／うりきれ)</span><button class="mini-speak" onclick="speakText('在庫あり／売り切れ', 'ja-JP', 'ざいこあり／うりきれ')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">挑選尺寸、試穿與退稅問答 (Sizes, Fitting Rooms &amp; Tax Refund)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">I&#x27;m just looking around, thank you. / Do you have this jacket in a medium?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I&#x27;m just looking around, thank you. / Do you have this jacket in a medium?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我先隨便看看，謝謝。 / 請問這件外套有 M 號嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>見<rt>み</rt></ruby>ているだけです、ありがとうございます。 / このジャケットのMサイズはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('見みているだけです、ありがとうございます。 / このジャケットのMサイズはありますか？', 'ja-JP', 'みているだけです、ありがとうございます。 この ジャケットの エムサイズは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Let me check in the stockroom for you. / Where are the fitting rooms? — Right at the back on the left.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let me check in the stockroom for you. / Where are the fitting rooms? — Right at the back on the left.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我幫您去倉庫查查看。 / 試衣間在哪裡？—— 就在最裡面的左手邊。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>在庫<rt>ざいこ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>して参ります。 / <ruby>試着室<rt>しちゃくしつ</rt></ruby>はどこですか？—— 一番<ruby>奥<rt>おく</rt></ruby>の<ruby>左側<rt>ひだりがわ</rt></ruby>にございます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('在庫を確認して参ります。 / 試着室はどこですか？—— 一番奥の左側にございます。', 'ja-JP', '在庫を確認して参ります。 / 試着室はどこですか？—— 一番奥の左側にございます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Do you offer tax-free shopping for tourists? How do I claim the VAT refund?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do you offer tax-free shopping for tourists? How do I claim the VAT refund?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問你們有提供觀光客免稅服務嗎？我要怎麼辦理退稅？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>観光客向<rt>かんこうきゃくむ</rt></ruby>けの<ruby>免税<rt>めんぜい</rt></ruby>サービスはありますか？どうやって<ruby>還付<rt>かんぷ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('観光客向かんこうきゃくむけの免税めんぜいサービスはありますか？どうやって還付かんぷを受うけますか？', 'ja-JP', 'かんこうきゃくむけの めんぜいサービスは ありますか？ どうやって かんぷを うけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, if you spend over $100. Just show your passport at the checkout and we&#x27;ll give you the tax form.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, if you spend over $100. Just show your passport at the checkout and we&#x27;ll give you the tax form.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，消費滿100美元即可。結帳時出示護照，我們會給您退稅單。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、100ドル<ruby>以上<rt>いじょう</rt></ruby>のお<ruby>買<rt>か</rt></ruby>い<ruby>上<rt>あ</rt></ruby>げで<ruby>対象<rt>たいしょう</rt></ruby>となります。お<ruby>会計時<rt>かいけいじ</rt></ruby>にパスポートをご<ruby>提示<rt>ていじ</rt></ruby>いただければ<ruby>免税書類<rt>めんぜいしょるい</rt></ruby>をお<ruby>渡<rt>わた</rt></ruby>しします。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、100ドル以上のお買い上げで対象となります。お会計時にパスポートをご提示いただければ免税書類をお渡しします。', 'ja-JP', 'はい、100ドル以上のお買い上げで対象となります。お会計時にパスポートをご提示いただければ免税書類をお渡しします。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Can I return or exchange this if it doesn&#x27;t fit?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Can I return or exchange this if it doesn&#x27;t fit?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">如果尺寸不合的話，可以退貨或換貨嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">もしサイズが<ruby>合<rt>あ</rt></ruby>わない<ruby>場合<rt>ばあい</rt></ruby>、<ruby>返品<rt>へんぴん</rt></ruby>や<ruby>交換<rt>こうかん</rt></ruby>はできますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もしサイズが合あわない場合ばあい、返品へんぴんや交換こうかんはできますか？', 'ja-JP', 'もし サイズが あわない ばあい、へんぴんや こうかんは できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, within 14 days as long as you keep the receipt and the tags attached.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, within 14 days as long as you keep the receipt and the tags attached.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以，只要保留收據且吊牌未剪，14天內都可以退換。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、レシートとタグが<ruby>付<rt>つ</rt></ruby>いたままであれば14<ruby>日以内<rt>にちいない</rt></ruby>に<ruby>返品・交換<rt>へんぴん・こうかん</rt></ruby>が<ruby>可能<rt>かのう</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、レシートとタグが付いたままであれば14日以内に返品・交換が可能です。', 'ja-JP', 'はい、レシートとタグが付いたままであれば14日以内に返品・交換が可能です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="sightseeing" class="topic-section">
+      <h2 class="section-title">8. 觀光與景點 (Sightseeing)</h2>
+      <p class="section-intro">購買門票、租借語音導覽、參加導覽團以及請路人幫忙拍照的觀光英文。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">admission fee / entrance ticket</div><div class="v-zh">入場費／門票</div><div class="v-jp">入場料／入場券 <span class="v-kana">(にゅうじょうりょう)</span><button class="mini-speak" onclick="speakText('入場料／入場券', 'ja-JP', 'にゅうじょうりょう')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">audio guide</div><div class="v-zh">語音導覽機</div><div class="v-jp">音声ガイド <span class="v-kana">(おんせいガイド)</span><button class="mini-speak" onclick="speakText('音声ガイド', 'ja-JP', 'おんせいガイド')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">guided tour</div><div class="v-zh">專人導覽團</div><div class="v-jp">ガイド付きツアー <span class="v-kana">(ガイドつきツアー)</span><button class="mini-speak" onclick="speakText('ガイド付きツアー', 'ja-JP', 'ガイドつきツアー')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">opening hours</div><div class="v-zh">開放時間</div><div class="v-jp">営業時間・開館時間 <span class="v-kana">(えいぎょうじかん)</span><button class="mini-speak" onclick="speakText('営業時間・開館時間', 'ja-JP', 'えいぎょうじかん')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">skip-the-line ticket</div><div class="v-zh">快速通關票</div><div class="v-jp">優先入場チケット <span class="v-kana">(ゆうせんにゅうじょうチケット)</span><button class="mini-speak" onclick="speakText('優先入場チケット', 'ja-JP', 'ゆうせんにゅうじょうチケット')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">買票、語音導覽與拍照請求 (Tickets, Audio Guides &amp; Photos)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Two adult tickets, please. Do you have audio guides available in Mandarin or Japanese?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Two adult tickets, please. Do you have audio guides available in Mandarin or Japanese?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請給我兩張成人票。請問有中文或日文的語音導覽嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>大人<rt>おとな</rt></ruby>2<ruby>枚<rt>まい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。<ruby>中国語<rt>ちゅうごくご</rt></ruby>や<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>音声ガイド<rt>おんせいガイド</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('大人おとな2枚まいお願ねがいします。中国語ちゅうごくごや日本語にほんごの音声ガイドおんせいガイドはありますか？', 'ja-JP', 'おとな にまい おねがいします。ちゅうごくごや にほんごの おんせいガイドは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes, audio guides are $5 each at the desk just past the entrance.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, audio guides are $5 each at the desk just past the entrance.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，語音導覽每台5美元，過入口後的服務台即可租借。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい、<ruby>音声ガイド<rt>おんせいガイド</rt></ruby>は1<ruby>台<rt>だい</rt></ruby>5ドルで、<ruby>入口<rt>いりぐち</rt></ruby>を<ruby>入<rt>はい</rt></ruby>ってすぐのカウンターで<ruby>貸<rt>か</rt></ruby>し<ruby>出<rt>だ</rt></ruby>しています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、音声ガイドは1台5ドルで、入口を入ってすぐのカウンターで貸し出しています。', 'ja-JP', 'はい、音声ガイドは1台5ドルで、入口を入ってすぐのカウンターで貸し出しています。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">What time does the museum close today? / Are we allowed to take photos inside?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What time does the museum close today? / Are we allowed to take photos inside?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">博物館今天幾點閉館？ / 裡面可以拍照嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>本日<rt>ほんじつ</rt></ruby>、<ruby>博物館<rt>はくぶつかん</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>閉館<rt>へいかん</rt></ruby>しますか？ / <ruby>館内<rt>かんない</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('本日ほんじつ、博物館はくぶつかんは何時なんじに閉館へいかんしますか？ / 館内かんないで写真しゃしんを撮とってもいいですか？', 'ja-JP', 'ほんじつ、はくぶつかんは なんじに へいかんしますか？ かんないで しゃしんを とっても いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">We close at 6:00 PM, with last admission at 5:15. Photos are fine, just no flash please.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('We close at 6:00 PM, with last admission at 5:15. Photos are fine, just no flash please.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我們晚上6點閉館，最後入場時間是5點15分。可以拍照，但請勿使用閃光燈。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text"><ruby>午後<rt>ごご</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>閉館<rt>へいかん</rt></ruby>します（<ruby>最終入館<rt>さいしゅうにゅうかん</rt></ruby>は5<ruby>時<rt>じ</rt></ruby>15<ruby>分<rt>ふん</rt></ruby>）。フラッシュを使わなければ<ruby>撮影<rt>さつえい</rt></ruby>していただいて構いません。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('午後6時に閉館します（最終入館は5時15分）。フラッシュを使わなければ撮影していただいて構いません。', 'ja-JP', '午後6時に閉館します（最終入館は5時15分）。フラッシュを使わなければ撮影していただいて構いません。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Excuse me, would you mind taking a picture of us in front of the fountain?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, would you mind taking a picture of us in front of the fountain?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，可以麻煩幫我們在噴水池前面拍張照嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみませんが、<ruby>噴水<rt>ふんすい</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っていただけませんか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみませんが、噴水ふんすいの前まえで写真しゃしんを撮とっていただけませんか？', 'ja-JP', 'すみませんが、ふんすいの まえで しゃしんを とって いただけませんか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Not at all! Just press this button here, right? Say cheese!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Not at all! Just press this button here, right? Say cheese!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">完全不介意！只要按這裡這個按鈕對吧？笑一個！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">もちろんです！ここのボタンを<ruby>押<rt>お</rt></ruby>せばいいんですよね？はい、チーズ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もちろんです！ここのボタンを押せばいいんですよね？はい、チーズ！', 'ja-JP', 'もちろんです！ここのボタンを押せばいいんですよね？はい、チーズ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="locals" class="topic-section">
+      <h2 class="section-title">9. 與當地人交流 (Talking to Locals &amp; New Friends)</h2>
+      <p class="section-intro">在青旅、咖啡館或旅途中結識新朋友、閒聊家鄉與交換聯絡方式的自然社交句型。</p>
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Key Specialist Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">solo traveler</div><div class="v-zh">獨自旅行者</div><div class="v-jp">一人旅の旅行者 <span class="v-kana">(ひとりたびのりょこうしゃ)</span><button class="mini-speak" onclick="speakText('一人旅の旅行者', 'ja-JP', 'ひとりたびのりょこうしゃ')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">hidden gem</div><div class="v-zh">私房景點／秘境</div><div class="v-jp">穴場スポット <span class="v-kana">(あなばスポット)</span><button class="mini-speak" onclick="speakText('穴場スポット', 'ja-JP', 'あなばスポット')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">itinerary</div><div class="v-zh">行程表</div><div class="v-jp">旅程・スケジュール <span class="v-kana">(りょてい)</span><button class="mini-speak" onclick="speakText('旅程・スケジュール', 'ja-JP', 'りょてい')" title="聽日文發音">🔊</button></div></div><div class="vocab-chip"><div class="v-en">keep in touch</div><div class="v-zh">保持聯絡</div><div class="v-jp">連絡を取り合う <span class="v-kana">(れんらくをとりあう)</span><button class="mini-speak" onclick="speakText('連絡を取り合う', 'ja-JP', 'れんらくをとりあう')" title="聽日文發音">🔊</button></div></div></div></div>
+      <h3 class="sub-title">破冰寒暄與交換聯絡方式 (Small Talk &amp; Making Friends)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Hi! Mind if I join you? Where are you traveling from?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Hi! Mind if I join you? Where are you traveling from?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">嗨！介意我坐這裡嗎？你從哪裡來旅行的？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">こんにちは！ご<ruby>一緒<rt>いっしょ</rt></ruby>してもいいですか？どちらから<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>来<rt>き</rt></ruby>たのですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こんにちは！ご一緒いっしょしてもいいですか？どちらから旅行りょこうに来きたのですか？', 'ja-JP', 'こんにちは！ ごいっしょしても いいですか？ どちらから りょこうに きたのですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Not at all, have a seat! I&#x27;m from Taiwan. How long have you been here?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Not at all, have a seat! I&#x27;m from Taiwan. How long have you been here?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">完全不介意，請坐！我來自台灣。你來這裡多久了？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">ぜんぜん構いません、どうぞお<ruby>座<rt>すわ</rt></ruby>りください！<ruby>台湾<rt>たいわん</rt></ruby>から<ruby>来<rt>き</rt></ruby>ました。ここにはどのくらい<ruby>滞在<rt>たいざい</rt></ruby>していますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ぜんぜん構いません、どうぞお座りください！台湾から来ました。ここにはどのくらい滞在していますか？', 'ja-JP', 'ぜんぜん構いません、どうぞお座りください！台湾から来ました。ここにはどのくらい滞在していますか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">Are there any hidden gems or local cafes around here that tourists don&#x27;t usually know about?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Are there any hidden gems or local cafes around here that tourists don&#x27;t usually know about?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">這附近有沒有什麼觀光客通常不知道的私房景點或在地咖啡館？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">このあたりに<ruby>観光客<rt>かんこうきゃく</rt></ruby>があまり<ruby>知<rt>し</rt></ruby>らない<ruby>穴場スポット<rt>あなばスポット</rt></ruby>や<ruby>地元<rt>じもと</rt></ruby>のカフェはありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('このあたりに観光客かんこうきゃくがあまり知しらない穴場スポットあなばスポットや地元じもとのカフェはありますか？', 'ja-JP', 'このあたりに かんこうきゃくが あまり しらない あなばスポットや じもとの カフェは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Definitely! Check out the little bakery down by the river — locals love it.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Definitely! Check out the little bakery down by the river — locals love it.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">當然有！去河邊那家小烘焙坊看看，當地人都超愛去。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">もちろん！<ruby>川沿<rt>かわぞ</rt></ruby>いにある<ruby>小<rt>ちい</rt></ruby>さなパン<ruby>屋<rt>や</rt></ruby>さんに<ruby>行<rt>い</rt></ruby>ってみてください、<ruby>地元<rt>じもと</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>大人気<rt>だいにんき</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('もちろん！川沿いにある小さなパン屋さんに行ってみてください、地元の人に大人気です。', 'ja-JP', 'もちろん！川沿いにある小さなパン屋さんに行ってみてください、地元の人に大人気です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 問句</span>
+                  <span class="phrase-text">It was great chatting with you! Are you on Instagram so we can keep in touch?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('It was great chatting with you! Are you on Instagram so we can keep in touch?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">跟你聊天真開心！你有在用 Instagram 嗎？我們可以保持聯絡！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">お<ruby>話<rt>はな</rt></ruby>しできてとても<ruby>楽<rt>たの</rt></ruby>しかったです！<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>合<rt>あ</rt></ruby>えるようにインスタはやっていますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('お話はなしできてとても楽たのしかったです！連絡れんらくを取とり合あえるようにインスタはやっていますか？', 'ja-JP', 'おはなし できて とても たのしかったです！ れんらくを とりあえるように インスタは やっていますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">常見回覆</span>
+                  <span class="reply-en-text">Yes! Here&#x27;s my handle. Safe travels on the rest of your trip!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes! Here&#x27;s my handle. Safe travels on the rest of your trip!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有啊！這是我的帳號。祝你接下來的旅程一路平安順利！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">日文回覆</span>
+                  <span class="jp-sub-text">はい！これが私のアカウントです。<ruby>残<rt>のこ</rt></ruby>りの<ruby>旅<rt>たび</rt></ruby>も<ruby>気<rt>き</rt></ruby>をつけて<ruby>楽<rt>たの</rt></ruby>しんでくださいね！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい！これが私のアカウントです。残りの旅も気をつけて楽しんでくださいね！', 'ja-JP', 'はい！これが私のアカウントです。残りの旅も気をつけて楽しんでくださいね！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="prep-tips" class="topic-section">
+  <h2 class="section-title">💡 出發前旅遊語言準備建議 (The Best Way to Prepare)</h2>
+  <div class="tips-container"><div class="tip-item"><strong>1. 善用圖片記憶法，保持「外語腦」思維</strong><p>遇到不確定的旅遊專有名詞（如 conveyor belt、roundabout），先用圖片搜尋建立視覺連結，避免腦中一直逐字翻譯。</p></div>
+<div class="tip-item"><strong>2. 區分「旅客發問」與「服務人員可能回覆」</strong><p>旅行中最常卡關的不是不會問，而是聽不懂對方的回答。本手冊每題皆附上對方常見的兩種回覆方式，出發前請連同答句一起聽熟。</p></div>
+<div class="tip-item"><strong>3. 針對個人行程定制情境演練</strong><p>根據這趟是商務出差、自助背包客或親子家庭旅遊，利用本頁的「隱藏日文／中文」功能進行模擬對話與角色扮演。</p></div></div>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 日語語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

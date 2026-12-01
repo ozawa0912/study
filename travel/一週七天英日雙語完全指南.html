@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一週七天英日雙語完全指南 | Days of the Week in English &amp; Japanese (Preply)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f4c81;
+    --primary-soft: #eff6ff;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  .layout {
+    max-width: 1180px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 235px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.8rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 42px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.32rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    margin: 0 0 18px 0;
+    font-size: 0.95rem;
+  }
+
+  /* Day Cards */
+  .day-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+
+  .day-header {
+    background: linear-gradient(90deg, #f8fafc, #ffffff);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .day-main-titles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .day-en-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .day-en {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .day-ipa {
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+    color: #64748b;
+    font-size: 0.95rem;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .day-abbr {
+    font-size: 0.84rem;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 1px 7px;
+    border-radius: 5px;
+  }
+
+  .day-jp-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--jp-bg);
+    padding: 5px 12px;
+    border-radius: 8px;
+  }
+
+  .day-jp {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--jp-color);
+  }
+
+  .day-zh {
+    font-size: 0.92rem;
+    color: #475569;
+  }
+
+  .day-origin {
+    padding: 10px 18px;
+    background: #fffdf7;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.92rem;
+    color: #57534e;
+  }
+
+  .day-example {
+    padding: 12px 18px;
+    background: #ffffff;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+
+  .vocab-chip {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 9px;
+    padding: 10px 14px;
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.96rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.86rem;
+    margin-top: 2px;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.9rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    padding: 1px 5px;
+  }
+  .mini-speak:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .q-block { padding: 12px 16px; background: #ffffff; }
+  .a-block { padding: 12px 16px; background: var(--reply-bg); border-top: 1px dashed #cbd5e1; }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child { margin-bottom: 0; }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text { font-weight: 700; color: #0f172a; font-size: 1.02rem; flex: 1; }
+  .reply-en-text { font-weight: 600; color: #334155; font-size: 0.98rem; flex: 1; }
+  .zh-text, .zh-sub-text { color: #475569; font-size: 0.94rem; flex: 1; }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt { font-size: 0.65em; color: #475569; font-weight: normal; }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .day-jp-group, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .day-zh, body.hide-zh .v-zh { display: none; }
+
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  .tips-container { display: grid; gap: 12px; }
+  .tip-item {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 6px;
+  }
+  .tip-item strong { color: #92400e; display: block; margin-bottom: 4px; }
+  .tip-item p { margin: 0; color: #78350f; font-size: 0.94rem; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">📅 一週七天英日雙語完全指南 (Days of the Week)</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋中 / 英 / 日文..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>章節導覽目錄</h3>
+    <a href="#seven-days">📅 一週七天詳解 (Mon–Sun)</a>
+    <a href="#time-vocab">⏰ 平日、週末與時間單字</a>
+    <a href="#asking-day">💬 1. 詢問星期幾與預約</a>
+    <a href="#idioms">🎭 2. 星期道地片語與文化</a>
+    <a href="#grammar-rules">💡 3. 拼寫、發音與文法重點</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Days of the Week in English &amp; Japanese｜一週七天英日雙語完全指南</h1>
+      <div class="hero-meta">整理自 Preply Days of the Week Guide · 包含發音音標、縮寫、神話與星象語源、實用會話及慣用語（支援 Firefox 離線瀏覽與雙語發音）</div>
+    </div>
+
+    <section id="seven-days" class="topic-section">
+      <h2 class="section-title">📅 一週七天英日對照與語源詳解 (The 7 Days of the Week)</h2>
+      <p class="section-intro">英文星期名稱源自北歐與羅馬神話星象，與日文的「日月火水木金土」七曜概念高度對應。</p>
+      
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 1</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Monday</span>
+            <span class="day-ipa">/ˈmʌn.deɪ/</span>
+            <span class="day-abbr">縮寫: Mon.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Monday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>月曜日<rt>げつようび</rt></ruby></span>
+            <span class="day-zh">（星期一（週一））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('月曜日', 'ja-JP', 'げつようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自古英語 Mōnandæg，意為「月亮之日 (Moon&#x27;s day)」，與日文「月曜日」的月亮意涵完全相同。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">I have a team meeting every Monday morning.</span>
+          <button class="speak-btn speak-en" onclick="speakText('I have a team meeting every Monday morning.', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">我每個星期一早上都有團隊會議。</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text"><ruby>毎週<rt>まいしゅう</rt></ruby><ruby>月曜日<rt>げつようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、チームミーティングがあります。</span>
+          <button class="speak-btn speak-jp" onclick="speakText('毎週月曜日の朝、チームミーティングがあります。', 'ja-JP', 'まいしゅう げつようびの あさ、チームミーティングが あります。')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 2</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Tuesday</span>
+            <span class="day-ipa">/ˈtuːz.deɪ/</span>
+            <span class="day-abbr">縮寫: Tue. / Tues.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Tuesday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>火曜日<rt>かようび</rt></ruby></span>
+            <span class="day-zh">（星期二（週二））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('火曜日', 'ja-JP', 'かようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自北歐戰神提爾 (Tiw / Tyr)，古英語為 Tīwesdæg；日文則對應五行中的「火（火星）」。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">Are you free to grab coffee this Tuesday?</span>
+          <button class="speak-btn speak-en" onclick="speakText('Are you free to grab coffee this Tuesday?', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">這個星期二你有空一起喝杯咖啡嗎？</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text"><ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>火曜日<rt>かようび</rt></ruby>、コーヒーを<ruby>飲<rt>の</rt></ruby>みに<ruby>行<rt>い</rt></ruby>く<ruby>時間<rt>じかん</rt></ruby>はありますか？</span>
+          <button class="speak-btn speak-jp" onclick="speakText('今週の火曜日、コーヒーを飲みに行く時間はありますか？', 'ja-JP', 'こんしゅうの かようび、コーヒーを のみに いく じかんは ありますか？')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 3</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Wednesday</span>
+            <span class="day-ipa">/ˈwenz.deɪ/</span>
+            <span class="day-abbr">縮寫: Wed.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Wednesday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>水曜日<rt>すいようび</rt></ruby></span>
+            <span class="day-zh">（星期三（週三））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('水曜日', 'ja-JP', 'すいようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自北歐主神奧丁 (Woden / Odin)，注意字母 d 不發音（唸作 /ˈwenz.deɪ/）；日文對應「水（水星）」。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">The library stays open late on Wednesdays.</span>
+          <button class="speak-btn speak-en" onclick="speakText('The library stays open late on Wednesdays.', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">圖書館每個星期三都會開到比較晚。</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text"><ruby>図書館<rt>としょかん</rt></ruby>は<ruby>水曜日<rt>すいようび</rt></ruby>に<ruby>遅<rt>おそ</rt></ruby>くまで<ruby>開<rt>あ</rt></ruby>いています。</span>
+          <button class="speak-btn speak-jp" onclick="speakText('図書館は水曜日に遅くまで開いています。', 'ja-JP', 'としょかんは すいようびに おそくまで あいています。')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 4</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Thursday</span>
+            <span class="day-ipa">/ˈθɜːrz.deɪ/</span>
+            <span class="day-abbr">縮寫: Thu. / Thurs.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Thursday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>木曜日<rt>もくようび</rt></ruby></span>
+            <span class="day-zh">（星期四（週四））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('木曜日', 'ja-JP', 'もくようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自北歐雷神索爾 (Thor)，意為「索爾之日 (Thor&#x27;s day)」；日文對應「木（木星）」。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">My online English lesson is scheduled for Thursday.</span>
+          <button class="speak-btn speak-en" onclick="speakText('My online English lesson is scheduled for Thursday.', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">我的線上英文課排在星期四。</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text">オンライン<ruby>英語<rt>えいご</rt></ruby>レッスンは<ruby>木曜日<rt>もくようび</rt></ruby>に<ruby>予定<rt>よてい</rt></ruby>されています。</span>
+          <button class="speak-btn speak-jp" onclick="speakText('オンライン英語レッスンは木曜日に予定されています。', 'ja-JP', 'オンライン えいごレッスンは もくようびに よてい されています。')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 5</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Friday</span>
+            <span class="day-ipa">/ˈfraɪ.deɪ/</span>
+            <span class="day-abbr">縮寫: Fri.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Friday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>金曜日<rt>きんようび</rt></ruby></span>
+            <span class="day-zh">（星期五（週五））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('金曜日', 'ja-JP', 'きんようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自北歐愛與美之神芙蕾雅 (Frigg / Freya)；日文對應「金（金星）」。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">Thank goodness it&#x27;s Friday! Do you have plans tonight?</span>
+          <button class="speak-btn speak-en" onclick="speakText('Thank goodness it&#x27;s Friday! Do you have plans tonight?', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">謝天謝地終於星期五了！你今晚有計畫嗎？</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text">やっと<ruby>金曜日<rt>きんようび</rt></ruby>だ！<ruby>今夜<rt>こんや</rt></ruby>は<ruby>予定<rt>よてい</rt></ruby>がありますか？</span>
+          <button class="speak-btn speak-jp" onclick="speakText('やっと金曜日だ！今夜は予定がありますか？', 'ja-JP', 'やっと きんようびだ！ こんやは よていが ありますか？')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 6</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Saturday</span>
+            <span class="day-ipa">/ˈsæt.ər.deɪ/</span>
+            <span class="day-abbr">縮寫: Sat.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Saturday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>土曜日<rt>どようび</rt></ruby></span>
+            <span class="day-zh">（星期六（週六））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('土曜日', 'ja-JP', 'どようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>唯一直接源自羅馬農神薩圖爾努斯 (Saturn) 的英語星期名，與日文「土曜日（土星）」完全呼應。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">We usually go grocery shopping on Saturday afternoon.</span>
+          <button class="speak-btn speak-en" onclick="speakText('We usually go grocery shopping on Saturday afternoon.', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">我們通常在星期六下午去採買日用品。</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text"><ruby>普段<rt>ふだん</rt></ruby>、<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。</span>
+          <button class="speak-btn speak-jp" onclick="speakText('普段、土曜日の午後に食料品の買い物に行きます。', 'ja-JP', 'ふだん、どようびの ごごに しょくりょうひんの かいものに いきます。')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">Day 7</div>
+        <div class="day-main-titles">
+          <div class="day-en-group">
+            <span class="day-en">Sunday</span>
+            <span class="day-ipa">/ˈsʌn.deɪ/</span>
+            <span class="day-abbr">縮寫: Sun.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Sunday', 'en-US')">🔊 英語</button>
+          </div>
+          <div class="day-jp-group" data-type="jp">
+            <span class="day-jp"><ruby>日曜日<rt>にちようび</rt></ruby></span>
+            <span class="day-zh">（星期日（週日））</span>
+            <button class="speak-btn speak-jp" onclick="speakText('日曜日', 'ja-JP', 'にちようび')">🔊 日語</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-origin">
+        <strong>📖 語源與星象對照：</strong>源自古英語 Sunnandæg，意為「太陽之日 (Sun&#x27;s day)」，與日文「日曜日」的太陽意涵完全相同。
+      </div>
+
+      <div class="day-example">
+        <div class="lang-row">
+          <span class="tag tag-en">EN 例句</span>
+          <span class="phrase-text">Sunday is my favorite day to relax and read a book.</span>
+          <button class="speak-btn speak-en" onclick="speakText('Sunday is my favorite day to relax and read a book.', 'en-US')">🔊 英語</button>
+        </div>
+        <div class="lang-row zh-row">
+          <span class="tag tag-zh">中文</span>
+          <span class="zh-text">星期日是我最喜歡用來放鬆和看書的日子。</span>
+        </div>
+        <div class="lang-row jp-row" data-type="jp">
+          <span class="tag tag-jp">JP 日文</span>
+          <span class="jp-text"><ruby>日曜日<rt>にちようび</rt></ruby>はリラックスして<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのに<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きな<ruby>日<rt>ひ</rt></ruby>です。</span>
+          <button class="speak-btn speak-jp" onclick="speakText('日曜日はリラックスして本を読むのに一番好きな日です。', 'ja-JP', 'にちようびは リラックスして ほんを よむのに いちばん すきな ひです。')">🔊 日語</button>
+        </div>
+      </div>
+    </div>
+    
+    </section>
+
+    <section id="time-vocab" class="topic-section">
+      <h2 class="section-title">⏰ 平日、週末與常用時間表達 (Weekdays, Weekends &amp; Time)</h2>
+      <p class="section-intro">搭配星期使用的核心時間副詞與名詞（點擊喇叭可聆聽英日雙語發音）。</p>
+      <div class="vocab-grid">
+        
+    <div class="vocab-chip">
+      <div class="v-en">weekday <button class="mini-speak" onclick="speakText('weekday', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">平日（週一至週五）</div>
+      <div class="v-jp">平日 <span class="v-kana">(へいじつ)</span>
+        <button class="mini-speak" onclick="speakText('平日', 'ja-JP', 'へいじつ')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">weekend <button class="mini-speak" onclick="speakText('weekend', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">週末（週六與週日）</div>
+      <div class="v-jp">週末 <span class="v-kana">(しゅうまつ)</span>
+        <button class="mini-speak" onclick="speakText('週末', 'ja-JP', 'しゅうまつ')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">today <button class="mini-speak" onclick="speakText('today', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">今天</div>
+      <div class="v-jp">今日 <span class="v-kana">(きょう)</span>
+        <button class="mini-speak" onclick="speakText('今日', 'ja-JP', 'きょう')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">tomorrow <button class="mini-speak" onclick="speakText('tomorrow', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">明天</div>
+      <div class="v-jp">明日 <span class="v-kana">(あした)</span>
+        <button class="mini-speak" onclick="speakText('明日', 'ja-JP', 'あした')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">yesterday <button class="mini-speak" onclick="speakText('yesterday', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">昨天</div>
+      <div class="v-jp">昨日 <span class="v-kana">(きのう)</span>
+        <button class="mini-speak" onclick="speakText('昨日', 'ja-JP', 'きのう')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">the day after tomorrow <button class="mini-speak" onclick="speakText('the day after tomorrow', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">後天</div>
+      <div class="v-jp">明後日 <span class="v-kana">(あさって)</span>
+        <button class="mini-speak" onclick="speakText('明後日', 'ja-JP', 'あさって')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">the day before yesterday <button class="mini-speak" onclick="speakText('the day before yesterday', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">前天</div>
+      <div class="v-jp">一昨日 <span class="v-kana">(おととい)</span>
+        <button class="mini-speak" onclick="speakText('一昨日', 'ja-JP', 'おととい')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">this week / next week / last week <button class="mini-speak" onclick="speakText('this week / next week / last week', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">本週／下週／上週</div>
+      <div class="v-jp">今週／来週／先週 <span class="v-kana">(こんしゅう／らいしゅう／せんしゅう)</span>
+        <button class="mini-speak" onclick="speakText('今週／来週／先週', 'ja-JP', 'こんしゅう／らいしゅう／せんしゅう')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">every Monday (on Mondays) <button class="mini-speak" onclick="speakText('every Monday (on Mondays)', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">每個星期一</div>
+      <div class="v-jp">毎週月曜日 <span class="v-kana">(まいしゅうげつようび)</span>
+        <button class="mini-speak" onclick="speakText('毎週月曜日', 'ja-JP', 'まいしゅうげつようび')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+    <div class="vocab-chip">
+      <div class="v-en">on the weekend / at the weekend <button class="mini-speak" onclick="speakText('on the weekend / at the weekend', 'en-US')" title="聽英文發音">🔊</button></div>
+      <div class="v-zh">在週末（美式 on / 英式 at）</div>
+      <div class="v-jp">週末に <span class="v-kana">(しゅうまつに)</span>
+        <button class="mini-speak" onclick="speakText('週末に', 'ja-JP', 'しゅうまつに')" title="聽日文發音">🔊</button>
+      </div>
+    </div>
+    
+      </div>
+    </section>
+
+    
+    <section id="asking-day" class="topic-section">
+      <h2 class="section-title">1. 詢問星期幾與時間確認 (Asking What Day It Is)</h2>
+      <p class="section-intro">日常確認今天星期幾、預約日期以及星期介系詞（on + 星期）的標準問答。</p>
+      
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">What day is it today? / What day of the week is your flight?</span>
+              <button class="speak-btn speak-en" onclick="speakText('What day is it today? / What day of the week is your flight?', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">今天是星期幾？ / 你的班機是星期幾？</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>今日<rt>きょう</rt></ruby>は<ruby>何曜日<rt>なんようび</rt></ruby>ですか？ / <ruby>飛行機<rt>ひこうき</rt></ruby>は<ruby>何曜日<rt>なんようび</rt></ruby>ですか？</span>
+              <button class="speak-btn speak-jp" onclick="speakText('今日は何曜日ですか？ / 飛行機は何曜日ですか？', 'ja-JP', 'きょうは なんようびですか？ ひこうきは なんようびですか？')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">Today is Wednesday. / My flight leaves on Friday evening.</span>
+              <button class="speak-btn speak-en" onclick="speakText('Today is Wednesday. / My flight leaves on Friday evening.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">今天是星期三。 / 我的班機在星期五晚上起飛。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text"><ruby>今日<rt>きょう</rt></ruby>は<ruby>水曜日<rt>すいようび</rt></ruby>です。 / <ruby>金曜日<rt>きんようび</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>します。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('今日は水曜日です。 / 金曜日の夜に出発します。', 'ja-JP', '今日は水曜日です。 / 金曜日の夜に出発します。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">Does the museum open on Mondays?</span>
+              <button class="speak-btn speak-en" onclick="speakText('Does the museum open on Mondays?', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">這間博物館星期一有開門嗎？（注意：表示每個週一常態時，星期要加 s）</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text">その<ruby>博物館<rt>はくぶつかん</rt></ruby>は<ruby>月曜日<rt>げつようび</rt></ruby>も<ruby>開<rt>あ</rt></ruby>いていますか？</span>
+              <button class="speak-btn speak-jp" onclick="speakText('その博物館は月曜日も開いていますか？', 'ja-JP', 'その はくぶつかんは げつようびも あいていますか？')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">No, it&#x27;s closed on Mondays, but it&#x27;s open from Tuesday to Sunday.</span>
+              <button class="speak-btn speak-en" onclick="speakText('No, it&#x27;s closed on Mondays, but it&#x27;s open from Tuesday to Sunday.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">沒有，它每週一休館，但星期二到星期日都有開放。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text">いいえ、<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>休館<rt>きゅうかん</rt></ruby>ですが、<ruby>火曜日<rt>かようび</rt></ruby>から<ruby>日曜日<rt>にちようび</rt></ruby>まで<ruby>開<rt>あ</rt></ruby>いています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('いいえ、月曜日は休館ですが、火曜日から日曜日まで開いています。', 'ja-JP', 'いいえ、月曜日は休館ですが、火曜日から日曜日まで開いています。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">Can we reschedule our appointment from Thursday to next Monday?</span>
+              <button class="speak-btn speak-en" onclick="speakText('Can we reschedule our appointment from Thursday to next Monday?', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">我們可以把預約從這星期四改期到下星期一嗎？</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>予約<rt>よやく</rt></ruby>を<ruby>木曜日<rt>もくようび</rt></ruby>から<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に<ruby>変更<rt>へんこう</rt></ruby>できますか？</span>
+              <button class="speak-btn speak-jp" onclick="speakText('予約を木曜日から来週の月曜日に変更できますか？', 'ja-JP', 'よやくを もくようびから らいしゅうの げつようびに へんこう できますか？')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">Sure, Monday at 2:00 PM works well for me.</span>
+              <button class="speak-btn speak-en" onclick="speakText('Sure, Monday at 2:00 PM works well for me.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">沒問題，星期一下午兩點對我來說很方便。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text">はい、<ruby>月曜日<rt>げつようび</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('はい、月曜日の午後2時で大丈夫です。', 'ja-JP', 'はい、月曜日の午後2時で大丈夫です。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">What do you usually do on weekends?</span>
+              <button class="speak-btn speak-en" onclick="speakText('What do you usually do on weekends?', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">你週末通常都在做什麼？</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>普段<rt>ふだん</rt></ruby><ruby>何<rt>なに</rt></ruby>をしていますか？</span>
+              <button class="speak-btn speak-jp" onclick="speakText('週末は普段何をしていますか？', 'ja-JP', 'しゅうまつは ふだん なにを していますか？')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">On Saturdays I go hiking, and on Sundays I cook at home.</span>
+              <button class="speak-btn speak-en" onclick="speakText('On Saturdays I go hiking, and on Sundays I cook at home.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">星期六我會去爬山健行，星期日則在家裡做飯。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text"><ruby>土曜日<rt>どようび</rt></ruby>はハイキングに<ruby>行<rt>い</rt></ruby>き、<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>料理<rt>りょうり</rt></ruby>をします。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('土曜日はハイキングに行き、日曜日は家で料理をします。', 'ja-JP', '土曜日はハイキングに行き、日曜日は家で料理をします。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="idioms" class="topic-section">
+      <h2 class="section-title">2. 星期相關道地片語與文化 (Idioms &amp; Cultural Expressions)</h2>
+      <p class="section-intro">Preply 文章中特別介紹的英文日常慣用語與日文自然對照表達。</p>
+      
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">Monday blues (a case of the Mondays)</span>
+              <button class="speak-btn speak-en" onclick="speakText('Monday blues (a case of the Mondays)', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">星期一症候群／藍色星期一（週末結束後不想上班上學的低落感）</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>月曜病<rt>げつようびょう</rt></ruby>・ブルーマンデー（<ruby>週明<rt>しゅうあ</rt></ruby>けのゆううつな<ruby>気分<rt>きぶん</rt></ruby>）</span>
+              <button class="speak-btn speak-jp" onclick="speakText('月曜病・ブルーマンデー（週明けのゆううつな気分）', 'ja-JP', 'げつようびょう、ブルーマンデー')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">I always get the Monday blues after a relaxing weekend.</span>
+              <button class="speak-btn speak-en" onclick="speakText('I always get the Monday blues after a relaxing weekend.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">在悠閒的週末過後，我總是會犯星期一症候群。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text">のんびりした<ruby>週末<rt>しゅうまつ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>は、いつもブルーマンデーになります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('のんびりした週末の後は、いつもブルーマンデーになります。', 'ja-JP', 'のんびりした週末の後は、いつもブルーマンデーになります。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">TGIF! (Thank Goodness / God It&#x27;s Friday!)</span>
+              <button class="speak-btn speak-en" onclick="speakText('TGIF! (Thank Goodness / God It&#x27;s Friday!)', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">謝天謝地終於星期五了！（迎接週末的歡呼語）</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>花金<rt>はなきん</rt></ruby>！やっと<ruby>金曜日<rt>きんようび</rt></ruby>だ！</span>
+              <button class="speak-btn speak-jp" onclick="speakText('花金！やっと金曜日だ！', 'ja-JP', 'はなきん！ やっと きんようびだ！')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">TGIF! Let&#x27;s go out for dinner tonight to celebrate.</span>
+              <button class="speak-btn speak-en" onclick="speakText('TGIF! Let&#x27;s go out for dinner tonight to celebrate.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">終於週五啦！我們今晚出去吃頓大餐慶祝吧。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text">やっと<ruby>金曜日<rt>きんようび</rt></ruby>だね！<ruby>今夜<rt>こんや</rt></ruby>は<ruby>外食<rt>がいしょく</rt></ruby>して<ruby>お祝<rt>いわ</rt></ruby>いしよう。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('やっと金曜日だね！今夜は外食してお祝いしよう。', 'ja-JP', 'やっと金曜日だね！今夜は外食してお祝いしよう。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">Sunday driver</span>
+              <button class="speak-btn speak-en" onclick="speakText('Sunday driver', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">星期日駕駛（形容開車非常慢、猶豫不決或不常上路的駕駛人）</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text">サンデードライバー（<ruby>休日<rt>きゅうじつ</rt></ruby>だけ<ruby>運転<rt>うんてん</rt></ruby>する<ruby>不慣<rt>ふな</rt></ruby>れな<ruby>運転手<rt>うんてんしゅ</rt></ruby>）</span>
+              <button class="speak-btn speak-jp" onclick="speakText('サンデードライバー（休日だけ運転する不慣れな運転手）', 'ja-JP', 'サンデードライバー')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">Be patient, the car in front of us is just a Sunday driver.</span>
+              <button class="speak-btn speak-en" onclick="speakText('Be patient, the car in front of us is just a Sunday driver.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">耐心點，前面那台車只是個假日才開車的新手駕駛。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text"><ruby>焦<rt>あせ</rt></ruby>らないで、<ruby>前<rt>まえ</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>はサンデードライバーなだけだから。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('焦らないで、前の車はサンデードライバーなだけだから。', 'ja-JP', '焦らないで、前の車はサンデードライバーなだけだから。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-card">
+          <div class="q-block">
+            <div class="lang-row">
+              <span class="tag tag-en">EN 表達</span>
+              <span class="phrase-text">Monday-morning quarterback</span>
+              <button class="speak-btn speak-en" onclick="speakText('Monday-morning quarterback', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文</span>
+              <span class="zh-text">事後諸葛（在事情發生後才在批評或指點別人當初應該怎麼做的人）</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp">JP 日文</span>
+              <span class="jp-text"><ruby>後出<rt>あとだ</rt></ruby>しジャンケン・<ruby>結果論<rt>けっかろん</rt></ruby>で<ruby>批判<rt>ひはん</rt></ruby>する<ruby>人<rt>ひと</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText('後出しジャンケン・結果論で批判する人', 'ja-JP', 'あとだし ジャンケン、けっかろんで ひはんする ひと')">🔊 日語</button>
+            </div>
+          </div>
+          <div class="a-block">
+            <div class="lang-row">
+              <span class="tag tag-reply">例句 / 回覆</span>
+              <span class="reply-en-text">It&#x27;s easy to be a Monday-morning quarterback after the game is over.</span>
+              <button class="speak-btn speak-en" onclick="speakText('It&#x27;s easy to be a Monday-morning quarterback after the game is over.', 'en-US')">🔊 英語</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh-sub">中譯</span>
+              <span class="zh-sub-text">比賽結束後要當事後諸葛誰都會。</span>
+            </div>
+            <div class="lang-row jp-row" data-type="jp">
+              <span class="tag tag-jp-sub">日文對照</span>
+              <span class="jp-sub-text"><ruby>試合<rt>しあい</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<ruby>後<rt>あと</rt></ruby>なら、<ruby>誰<rt>だれ</rt></ruby>でも<ruby>結果論<rt>けっかろん</rt></ruby>で<ruby>批判<rt>ひはん</rt></ruby>できるよ。</span>
+              <button class="speak-btn speak-jp" onclick="speakText('試合が終わった後なら、誰でも結果論で批判できるよ。', 'ja-JP', '試合が終わった後なら、誰でも結果論で批判できるよ。')">🔊 日語</button>
+            </div>
+          </div>
+        </div>
+        
+    </section>
+    
+
+    <section id="grammar-rules" class="topic-section">
+      <h2 class="section-title">💡 英文星期必備拼寫、發音與介系詞規則 (Key Grammar &amp; Spelling Rules)</h2>
+      <div class="tips-container">
+        <div class="tip-item"><strong>1. 永遠大寫 (Always Capitalize)</strong><p>英文中一週七天的第一個字母在任何位置都必須大寫（Monday, Tuesday...），不可寫成 monday。日文則以漢字「〜曜日」表示。</p></div>
+<div class="tip-item"><strong>2. 介系詞搭配「on」(Use &#x27;on&#x27; with Days)</strong><p>表示「在星期幾」時，英文固定使用介系詞 on（例如：on Monday、on Friday night），不可用 in 或 at。若前面有 this / next / last / every 則省略 on（例如：next Monday）。</p></div>
+<div class="tip-item"><strong>3. 發音陷阱提醒 (Pronunciation Tips)</strong><p>Wednesday 只有兩個音節 /ˈwenz.deɪ/（中間的 d 與第二個 e 不發音）；Tuesday 的美式發音常唸作 /ˈtuːz.deɪ/，英式則為 /ˈtjuːz.deɪ/；Thursday 的 Th 需咬舌發清音 /θ/。</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 日語語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".day-card, .qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

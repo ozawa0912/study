@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商務與日常電話英日雙語完全教學 | Phone English &amp; Japanese Master Guide</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f4c81;
+    --primary-soft: #eff6ff;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --vocab-bg: #f8fafc;
+    --shadow: 0 2px 10px rgba(15, 76, 129, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .test-btn {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+  }
+  .test-btn:hover {
+    background: #166534;
+    color: #ffffff;
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1220px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 255px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 7px 10px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.87rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.78rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 44px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.32rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #475569;
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+  }
+
+  /* Vocab Box */
+  .vocab-box {
+    background: var(--vocab-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .vocab-title {
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 10px;
+  }
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.94rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .v-zh {
+    color: #475569;
+    font-size: 0.84rem;
+  }
+  .v-jp {
+    color: var(--jp-color);
+    font-size: 0.87rem;
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .v-kana {
+    font-size: 0.77rem;
+    color: #64748b;
+  }
+  .mini-speak {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    color: #334155;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .mini-speak:hover {
+    background: #334155;
+    color: #fff;
+  }
+  .mini-jp {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+  .mini-jp:hover {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  /* Sentence Cards */
+  .sentence-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .role-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #0f4c81;
+    background: #e0f2fe;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .region-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child { margin-bottom: 0; }
+
+  .lang-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+
+  .en-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .zh-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  .usage-note {
+    margin-top: 8px;
+    padding: 7px 11px;
+    background: #f0fdf4;
+    border-left: 3px solid #22c55e;
+    border-radius: 4px;
+    font-size: 0.86rem;
+    color: #166534;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  /* Table */
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin-top: 10px;
+  }
+  .rev-table th, .rev-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .rev-table th {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .rev-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">📞 電話英日雙語完全教學指南</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋情境 / 片語 / 例句..." oninput="filterContent()">
+    <button class="ctrl-btn test-btn" onclick="speakText('Hello, this is Emily speaking. How may I help you?', 'en-US', '')">🔊 測試英語</button>
+    <button class="ctrl-btn test-btn" onclick="speakText('おでんわ ありがとう ございました', 'ja-JP', 'おでんわ ありがとう ございました')">🔊 測試日語</button>
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>電話應對章節目錄</h3>
+    <a href="#answering-intro">1. 接聽電話與開場報上名號</a><a href="#hold-transfer">2. 請對方稍候與轉接電話</a><a href="#unavailable-messages">3. 對方不在位子上與留言服務</a><a href="#connection-clarify">4. 訊號不良、聽不清楚與拼字確認</a><a href="#closing-etiquette">5. 確認重點、禮貌收尾與文化禮儀</a><a href="#phrasal-table">📊 電話高頻動詞片語速查表</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Phone English &amp; Japanese Master Guide｜電話英日雙語完全教學</h1>
+      <div class="hero-meta">綜合 ELLE Taiwan（必學20句電話英文）、關鍵評論網（電話溝通實戰與訊號排除）、經理人（商務電話片語與禮儀） · 內建離線雙語語音朗讀與純假名相容引擎</div>
+    </div>
+
+    
+    <section id="answering-intro" class="topic-section">
+      <h2 class="section-title">1. 接聽電話與開場報上名號 (Answering &amp; Introducing Yourself)</h2>
+      <p class="section-intro">整合 ELLE 與經理人商務禮儀：接起電話時語氣要清晰友善；英文習慣用「This is [Name] speaking.」報上身分（避免直接說 I am...），日文商務電話則習慣先報公司名與姓氏「お電話ありがとうございます。〇〇株式会社の△△でございます。」</p>
+      <div class="vocab-box">
+        <div class="vocab-title">📌 本章核心電話詞彙與片語 (Key Phone Vocabulary)</div>
+        <div class="vocab-grid">
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>This is [Name] speaking.</span>
+            <button class="mini-speak" onclick="speakText('This is [Name] speaking.', 'en-US', 'This is [Name] speaking.')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">我是……（電話專用自我介紹）</div>
+          <div class="v-jp">
+            <span>私、〜と申します <span class="v-kana">(わたくし、と もうします)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('わたくし、と もうします', 'ja-JP', 'わたくし、と もうします')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>How may I help you?</span>
+            <button class="mini-speak" onclick="speakText('How may I help you?', 'en-US', 'How may I help you?')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">請問有什麼可以為您服務的嗎？</div>
+          <div class="v-jp">
+            <span>どのようなご用件でしょうか <span class="v-kana">(どのような ごようけん でしょうか)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('どのような ごようけん でしょうか', 'ja-JP', 'どのような ごようけん でしょうか')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>speaking</span>
+            <button class="mini-speak" onclick="speakText('speaking', 'en-US', 'speaking')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">（電話中）本人就是／請說</div>
+          <div class="v-jp">
+            <span>はい、私です（本人です） <span class="v-kana">(はい、 わたくしです)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('はい、 わたくしです', 'ja-JP', 'はい、 わたくしです')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>extension (ext.)</span>
+            <button class="mini-speak" onclick="speakText('extension (ext.)', 'en-US', 'extension (ext.)')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">分機號碼</div>
+          <div class="v-jp">
+            <span>内線番号 <span class="v-kana">(ないせん ばんごう)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('ないせん ばんごう', 'ja-JP', 'ないせん ばんごう')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">商務總機／公司接聽</span>
+            <span class="region-badge">商務正式</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Good morning, ABC Company. This is Emily speaking. How may I help you?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Good morning, ABC Company. This is Emily speaking. How may I help you?', 'en-US', 'Good morning, ABC Company. This is Emily speaking. How may I help you?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">早安，ABC 公司，我是 Emily。請問有什麼可以為您服務的嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">おはようございます、ABC<ruby>株式会社<rt>かぶしきがいしゃ</rt></ruby>でございます。<ruby>担当<rt>たんとう</rt></ruby>のエミリーと<ruby>申<rt>もう</rt></ruby>します。どのようなご<ruby>用件<rt>ようけん</rt></ruby>でしょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おはようございます、 エービーシー かぶしきがいしゃで ございます。 たんとうの エミリーと もうします。 どのような ごようけん でしょうか？', 'ja-JP', 'おはようございます、 エービーシー かぶしきがいしゃで ございます。 たんとうの エミリーと もうします。 どのような ごようけん でしょうか？')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>電話中介紹自己切勿說 &#x27;I am Emily.&#x27;，道地說法是 &#x27;This is Emily.&#x27; 或 &#x27;Emily speaking.&#x27;</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">接聽個人手機／分機</span>
+            <span class="region-badge">日常／職場通用</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Hello, this is David speaking. Who&#x27;s calling, please?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Hello, this is David speaking. Who\\'s calling, please?', 'en-US', 'Hello, this is David speaking. Who\\'s calling, please?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">你好，我是 David。請問哪位來電？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">はい、デビッドでございます。どちら<ruby>様<rt>さま</rt></ruby>でしょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('はい、 デビッドで ございます。 どちらさま でしょうか？', 'ja-JP', 'はい、 デビッドで ございます。 どちらさま でしょうか？')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">來電者自我介紹並找人</span>
+            <span class="region-badge">商務正式</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Hi, this is Kenji Tanaka from Tokyo Tech. May I speak with Ms. Sarah Lin, please?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Hi, this is Kenji Tanaka from Tokyo Tech. May I speak with Ms. Sarah Lin, please?', 'en-US', 'Hi, this is Kenji Tanaka from Tokyo Tech. May I speak with Ms. Sarah Lin, please?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">你好，我是東京科技的田中健二。請問可以請 Sarah Lin 小姐聽電話嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">いつもお<ruby>世話<rt>せわ</rt></ruby>になっております。<ruby>東京<rt>とうきょう</rt></ruby>テックの<ruby>田中<rt>たなか</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。サラ・リン<ruby>様<rt>さま</rt></ruby>はいらっしゃいますでしょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('いつも おせわに なって おります。 とうきょうテックの たなかと もうします。 サラ・リンさまは いらっしゃいます でしょうか？', 'ja-JP', 'いつも おせわに なって おります。 とうきょうテックの たなかと もうします。 サラ・リンさまは いらっしゃいます でしょうか？')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>商務找人用 &#x27;May I speak with...?&#x27; 或 &#x27;Could I speak to...?&#x27; 最禮貌得體。</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">確認對方身分／分機</span>
+            <span class="region-badge">職場必備</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Could I speak to someone in the Marketing Department? / Extension 305, please.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Could I speak to someone in the Marketing Department? / Extension 305, please.', 'en-US', 'Could I speak to someone in the Marketing Department? / Extension 305, please.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請問可以幫我轉接行銷部的人嗎？／請幫我轉分機 305。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>マーケティング部<rt>ぶ</rt></ruby>のご<ruby>担当者<rt>たんとうしゃ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いできますか？／<ruby>内線<rt>ないせん</rt></ruby>305<ruby>番<rt>ばん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('マーケティングぶの ごたんとうしゃを おねがい できますか？ ないせん さんまるごばんを おねがいします。', 'ja-JP', 'マーケティングぶの ごたんとうしゃを おねがい できますか？ ないせん さんまるごばんを おねがいします。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">本人接聽確認</span>
+            <span class="region-badge">簡潔回應</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Speaking! What can I do for you?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Speaking! What can I do for you?', 'en-US', 'Speaking! What can I do for you?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">我就是（請說）！請問有什麼事嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">はい、<ruby>私<rt>わたくし</rt></ruby>が<ruby>本人<rt>ほんにん</rt></ruby>です。ご<ruby>用件<rt>ようけん</rt></ruby>を伺います。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('はい、 わたくしが ほんにんです。 ごようけんを うかがいます。', 'ja-JP', 'はい、 わたくしが ほんにんです。 ごようけんを うかがいます。')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>對方問 &#x27;May I speak with [你的名字]?&#x27; 時，直接回答 &#x27;Speaking.&#x27; 即可。</div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section id="hold-transfer" class="topic-section">
+      <h2 class="section-title">2. 請對方稍候與轉接電話 (Putting on Hold &amp; Transferring)</h2>
+      <p class="section-intro">整合經理人《經理人英語》核心片語：轉接電話常用「put you through」或「transfer your call」，請對方稍等則用「hold on / hold the line」。讓對方等待超過 30 秒時，記得先徵求同意。</p>
+      <div class="vocab-box">
+        <div class="vocab-title">📌 本章核心電話詞彙與片語 (Key Phone Vocabulary)</div>
+        <div class="vocab-grid">
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>put someone through</span>
+            <button class="mini-speak" onclick="speakText('put someone through', 'en-US', 'put someone through')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">幫某人接通／轉接電話</div>
+          <div class="v-jp">
+            <span>おつなぎする・転送する <span class="v-kana">(おつなぎ する てんそう する)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('おつなぎ する てんそう する', 'ja-JP', 'おつなぎ する てんそう する')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>hold on / hold the line</span>
+            <button class="mini-speak" onclick="speakText('hold on / hold the line', 'en-US', 'hold on / hold the line')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">請稍候（別掛斷）</div>
+          <div class="v-jp">
+            <span>少々お待ちください <span class="v-kana">(しょうしょう おまち ください)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('しょうしょう おまち ください', 'ja-JP', 'しょうしょう おまち ください')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>transfer a call</span>
+            <button class="mini-speak" onclick="speakText('transfer a call', 'en-US', 'transfer a call')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">轉接來電</div>
+          <div class="v-jp">
+            <span>電話を取り次ぐ <span class="v-kana">(でんわを とりつぐ)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんわを とりつぐ', 'ja-JP', 'でんわを とりつぐ')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>connect you to...</span>
+            <button class="mini-speak" onclick="speakText('connect you to...', 'en-US', 'connect you to...')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">為您接通至……</div>
+          <div class="v-jp">
+            <span>〜におつなぎします <span class="v-kana">(に おつなぎ します)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('に おつなぎ します', 'ja-JP', 'に おつなぎ します')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">禮貌詢問來電者大名</span>
+            <span class="region-badge">商務標準</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">May I ask who&#x27;s calling, please? / Could I have your name and company?</span>
+            <button class="speak-btn speak-en" onclick="speakText('May I ask who\\'s calling, please? / Could I have your name and company?', 'en-US', 'May I ask who\\'s calling, please? / Could I have your name and company?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請問哪位找他呢？／請問貴姓以及您所屬的公司？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">失礼ですが、どちら<ruby>様<rt>さま</rt></ruby>でしょうか？／お<ruby>名前<rt>なまえ</rt></ruby>とご<ruby>社名<rt>しゃめい</rt></ruby>を伺ってもよろしいでしょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('しつれい ですが、 どちらさま でしょうか？ おなまえと ごしゃめいを うかがっても よろしい でしょうか？', 'ja-JP', 'しつれい ですが、 どちらさま でしょうか？ おなまえと ごしゃめいを うかがっても よろしい でしょうか？')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">請對方在線上稍候</span>
+            <span class="region-badge">ELLE 精選</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">One moment, please. Please hold the line while I check if she&#x27;s available.</span>
+            <button class="speak-btn speak-en" onclick="speakText('One moment, please. Please hold the line while I check if she\\'s available.', 'en-US', 'One moment, please. Please hold the line while I check if she\\'s available.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請稍等一下，請別掛斷，我幫您確認一下她現在方便接聽嗎。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。<ruby>席<rt>せき</rt></ruby>にいるか<ruby>確認<rt>かくにん</rt></ruby>いたしますので、そのままお<ruby>待<rt>ま</rt></ruby>ちください。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('しょうしょう おまち ください。 せきに いるか かくにん いたしますので、 そのまま おまち ください。', 'ja-JP', 'しょうしょう おまち ください。 せきに いるか かくにん いたしますので、 そのまま おまち ください。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">幫對方轉接電話</span>
+            <span class="region-badge">經理人片語</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Hold on, please. I&#x27;ll put you through to Mr. Chen&#x27;s office right away.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Hold on, please. I\\'ll put you through to Mr. Chen\\'s office right away.', 'en-US', 'Hold on, please. I\\'ll put you through to Mr. Chen\\'s office right away.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請稍候，我馬上幫您轉接到陳先生的辦公室。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。ただいま<ruby>陳<rt>ちん</rt></ruby>の<ruby>部署<rt>ぶしょ</rt></ruby>へおつなぎいたします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('しょうしょう おまち ください。 ただいま ちんの ぶしょへ おつなぎ いたします。', 'ja-JP', 'しょうしょう おまち ください。 ただいま ちんの ぶしょへ おつなぎ いたします。')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>&#x27;put someone through (to...)&#x27; 是電話轉接最高頻的動詞片語。</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">感謝對方耐心等候</span>
+            <span class="region-badge">貼心禮儀</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Thank you for holding. I&#x27;m transferring your call now.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Thank you for holding. I\\'m transferring your call now.', 'en-US', 'Thank you for holding. I\\'m transferring your call now.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">謝謝您的耐心等候，我現在為您轉接。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">お<ruby>待<rt>ま</rt></ruby>たせいたしました。ただいまお<ruby>電話<rt>でんわ</rt></ruby>をおつなぎします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おまたせ いたしました。 ただいま おでんわを おつなぎ します。', 'ja-JP', 'おまたせ いたしました。 ただいま おでんわを おつなぎ します。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+    
+    <section id="unavailable-messages" class="topic-section">
+      <h2 class="section-title">3. 對方不在位子上、忙線與留言 (Unavailable &amp; Taking Messages)</h2>
+      <p class="section-intro">整合 ELLE 20 句與關鍵評論網實用技巧：當同事在開會、外出或忙線時，避免直接說「He is not here.」，改用「stepped away from his desk / in a meeting / on another line」更顯專業，並主動詢問是否需要留言或回電。</p>
+      <div class="vocab-box">
+        <div class="vocab-title">📌 本章核心電話詞彙與片語 (Key Phone Vocabulary)</div>
+        <div class="vocab-grid">
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>be on another line</span>
+            <button class="mini-speak" onclick="speakText('be on another line', 'en-US', 'be on another line')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">正在講另一通電話（忙線中）</div>
+          <div class="v-jp">
+            <span>他の電話に出ている <span class="v-kana">(ほかの でんわに でている)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('ほかの でんわに でている', 'ja-JP', 'ほかの でんわに でている')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>step away from one&#x27;s desk</span>
+            <button class="mini-speak" onclick="speakText('step away from one\\'s desk', 'en-US', 'step away from one\\'s desk')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">暫時離開座位</div>
+          <div class="v-jp">
+            <span>席を外している <span class="v-kana">(せきを はずしている)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('せきを はずしている', 'ja-JP', 'せきを はずしている')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>take a message</span>
+            <button class="mini-speak" onclick="speakText('take a message', 'en-US', 'take a message')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">幫忙記下留言</div>
+          <div class="v-jp">
+            <span>伝言を承る <span class="v-kana">(でんごんを うけたまわる)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんごんを うけたまわる', 'ja-JP', 'でんごんを うけたまわる')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>leave a message</span>
+            <button class="mini-speak" onclick="speakText('leave a message', 'en-US', 'leave a message')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">留下口信／語音留言</div>
+          <div class="v-jp">
+            <span>伝言を残す <span class="v-kana">(でんごんを のこす)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんごんを のこす', 'ja-JP', 'でんごんを のこす')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>call back / return a call</span>
+            <button class="mini-speak" onclick="speakText('call back / return a call', 'en-US', 'call back / return a call')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">回電</div>
+          <div class="v-jp">
+            <span>折り返し電話する <span class="v-kana">(おりかえし でんわ する)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('おりかえし でんわ する', 'ja-JP', 'おりかえし でんわ する')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">對方正在忙線／開會中</span>
+            <span class="region-badge">商務委婉</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">I&#x27;m sorry, she&#x27;s on another line right now. / He&#x27;s in a meeting until 3 p.m.</span>
+            <button class="speak-btn speak-en" onclick="speakText('I\\'m sorry, she\\'s on another line right now. / He\\'s in a meeting until 3 p.m.', 'en-US', 'I\\'m sorry, she\\'s on another line right now. / He\\'s in a meeting until 3 p.m.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">抱歉，她現在正在講另一通電話。／他正在開會，要到下午三點才結束。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません、ただいま<ruby>他<rt>ほか</rt></ruby>の<ruby>電話<rt>でんわ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ております。／<ruby>午後<rt>ごご</rt></ruby>3<ruby>時<rt>じ</rt></ruby>まで<ruby>会議中<rt>かいぎちゅう</rt></ruby>でございます。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('もうしわけ ございません、 ただいま ほかの でんわに でて おります。 ごご さんじまで かいぎちゅうで ございます。', 'ja-JP', 'もうしわけ ございません、 ただいま ほかの でんわに でて おります。 ごご さんじまで かいぎちゅうで ございます。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">對方暫時離開座位／不在</span>
+            <span class="region-badge">ELLE 精選</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">I&#x27;m afraid he has stepped away from his desk. Would you like to leave a message?</span>
+            <button class="speak-btn speak-en" onclick="speakText('I\\'m afraid he has stepped away from his desk. Would you like to leave a message?', 'en-US', 'I\\'m afraid he has stepped away from his desk. Would you like to leave a message?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">不好意思，他暫時離開座位了。請問您要留言嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、ただいま<ruby>席<rt>せき</rt></ruby>を<ruby>外<rt>はず</rt></ruby>しております。よろしければご<ruby>伝言<rt>でんごん</rt></ruby>を承りましょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おそれ いりますが、 ただいま せきを はずして おります。 よろしければ ごでんごんを うけたまわり ましょうか？', 'ja-JP', 'おそれ いりますが、 ただいま せきを はずして おります。 よろしければ ごでんごんを うけたまわり ましょうか？')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">主動提議請對方回電</span>
+            <span class="region-badge">商務貼心</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Can I take your name and number and have her call you back as soon as she&#x27;s free?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Can I take your name and number and have her call you back as soon as she\\'s free?', 'en-US', 'Can I take your name and number and have her call you back as soon as she\\'s free?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">我可以記下您的大名和電話，等她一有空就請她回電給您嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">お<ruby>名前<rt>なまえ</rt></ruby>とお<ruby>電話番号<rt>でんわばんごう</rt></ruby>を伺い、<ruby>戻<rt>もど</rt></ruby>り<ruby>次第<rt>しだい</rt></ruby><ruby>折<rt>お</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しお<ruby>電話<rt>でんわ</rt></ruby>させましょうか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おなまえと おでんわばんごうを うかがい、 もどり しだい おりかえし おでんわ させましょうか？', 'ja-JP', 'おなまえと おでんわばんごうを うかがい、 もどり しだい おりかえし おでんわ させましょうか？')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">來電者要求轉語音信箱或留話</span>
+            <span class="region-badge">來電應對</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Could you please ask him to return my call? My number is 0912-345-678. / Could you transfer me to her voicemail?</span>
+            <button class="speak-btn speak-en" onclick="speakText('Could you please ask him to return my call? My number is 0912-345-678. / Could you transfer me to her voicemail?', 'en-US', 'Could you please ask him to return my call? My number is 0912-345-678. / Could you transfer me to her voicemail?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">可以請他回電給我嗎？我的電話是 0912-345-678。／可以幫我轉接她的語音信箱嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>折<rt>お</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しお<ruby>電話<rt>でんわ</rt></ruby>いただけるようお<ruby>伝<rt>つた</rt></ruby>えいただけますか？<ruby>番号<rt>ばんごう</rt></ruby>は0912-345-678です。／<ruby>留守番電話<rt>るすばんでんわ</rt></ruby>につないでいただけますか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おりかえし おでんわ いただけるよう おつたえ いただけますか？ ばんごうは ゼロきゅういちに さんよんご ろくななはち です。 るすばんでんわに つないで いただけますか？', 'ja-JP', 'おりかえし おでんわ いただけるよう おつたえ いただけますか？ ばんごうは ゼロきゅういちに さんよんご ろくななはち です。 るすばんでんわに つないで いただけますか？')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+    
+    <section id="connection-clarify" class="topic-section">
+      <h2 class="section-title">4. 訊號不良、聽不清楚與拼字確認 (Bad Connection &amp; Clarifying)</h2>
+      <p class="section-intro">整合關鍵評論網《電話溝通實戰》重點：講外語電話最怕聽不清楚對方講話或訊號斷斷續續！千萬別硬著頭皮裝懂，善用「breaking up（聲音斷斷續續）」、「speak up（講大聲一點）」以及拼字確認（A as in Apple）就能輕鬆化解。</p>
+      <div class="vocab-box">
+        <div class="vocab-title">📌 本章核心電話詞彙與片語 (Key Phone Vocabulary)</div>
+        <div class="vocab-grid">
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>breaking up</span>
+            <button class="mini-speak" onclick="speakText('breaking up', 'en-US', 'breaking up')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">（訊號）聲音斷斷續續</div>
+          <div class="v-jp">
+            <span>音声が途切れる <span class="v-kana">(おんせいが とぎれる)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('おんせいが とぎれる', 'ja-JP', 'おんせいが とぎれる')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>bad connection / poor reception</span>
+            <button class="mini-speak" onclick="speakText('bad connection / poor reception', 'en-US', 'bad connection / poor reception')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">訊號不好／收訊差</div>
+          <div class="v-jp">
+            <span>電波が悪い・接続が悪い <span class="v-kana">(でんぱが わるい)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんぱが わるい', 'ja-JP', 'でんぱが わるい')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>get cut off</span>
+            <button class="mini-speak" onclick="speakText('get cut off', 'en-US', 'get cut off')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">電話突然斷線</div>
+          <div class="v-jp">
+            <span>電話が途中で切れる <span class="v-kana">(でんわが とちゅうで きれる)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんわが とちゅうで きれる', 'ja-JP', 'でんわが とちゅうで きれる')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>speak up / slow down</span>
+            <button class="mini-speak" onclick="speakText('speak up / slow down', 'en-US', 'speak up / slow down')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">講大聲一點 / 講慢一點</div>
+          <div class="v-jp">
+            <span>もう少し大きな声で / ゆっくり話す <span class="v-kana">(もうすこし おおきな こえで ゆっくり はなす)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('もうすこし おおきな こえで ゆっくり はなす', 'ja-JP', 'もうすこし おおきな こえで ゆっくり はなす')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>spell that for me</span>
+            <button class="mini-speak" onclick="speakText('spell that for me', 'en-US', 'spell that for me')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">幫我拼出來</div>
+          <div class="v-jp">
+            <span>スペルを教えてもらう <span class="v-kana">(スペルを おしえて もらう)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('スペルを おしえて もらう', 'ja-JP', 'スペルを おしえて もらう')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">訊號斷斷續續／收訊差</span>
+            <span class="region-badge">關鍵評論網精選</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">I&#x27;m sorry, you&#x27;re breaking up a bit. We have a bad connection — could you say that again?</span>
+            <button class="speak-btn speak-en" onclick="speakText('I\\'m sorry, you\\'re breaking up a bit. We have a bad connection — could you say that again?', 'en-US', 'I\\'m sorry, you\\'re breaking up a bit. We have a bad connection — could you say that again?')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">不好意思，你的聲音有點斷斷續續的，我們收訊不太好——可以請你再說一次嗎？</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">すみません、<ruby>音声<rt>おんせい</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>途切<rt>とぎ</rt></ruby>れています。<ruby>電波<rt>でんぱ</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いようなので、もう一度おっしゃっていただけますか？</span>
+            <button class="speak-btn speak-jp" onclick="speakText('すみません、 おんせいが すこし とぎれて います。 でんぱが わるい ようなので、 もういちど おっしゃって いただけますか？', 'ja-JP', 'すみません、 おんせいが すこし とぎれて います。 でんぱが わるい ようなので、 もういちど おっしゃって いただけますか？')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>&#x27;You&#x27;re breaking up.&#x27; 是形容手機訊號斷斷續續最道地的美式口語。</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">請對方講慢一點／大聲一點</span>
+            <span class="region-badge">聽力救星</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Could you speak a little slower, please? / Would you mind speaking up a bit? I can barely hear you.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Could you speak a little slower, please? / Would you mind speaking up a bit? I can barely hear you.', 'en-US', 'Could you speak a little slower, please? / Would you mind speaking up a bit? I can barely hear you.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請問可以請你說慢一點嗎？／方便請你講大聲一點嗎？我幾乎聽不到你的聲音。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">もう少しゆっくりお<ruby>話<rt>はな</rt></ruby>しいただけますか？／もう少し<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>でお<ruby>話<rt>はな</rt></ruby>しいただけますか？少し<ruby>聞<rt>き</rt></ruby>こえづらいようです。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('もうすこし ゆっくり おはなし いただけますか？ もうすこし おおきな こえで おはなし いただけますか？ すこし きこえづらい ようです。', 'ja-JP', 'もうすこし ゆっくり おはなし いただけますか？ もうすこし おおきな こえで おはなし いただけますか？ すこし きこえづらい ようです。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">確認姓名／Email 拼字</span>
+            <span class="region-badge">避免記錯</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Could you spell your last name for me, please? — That&#x27;s C-H-E-N, C as in Charlie.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Could you spell your last name for me, please? — That\\'s C-H-E-N, C as in Charlie.', 'en-US', 'Could you spell your last name for me, please? — That\\'s C-H-E-N, C as in Charlie.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">請問可以幫我拼一下您的姓氏嗎？—— 拼法是 C-H-E-N，Charlie 的 C。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">お<ruby>名前<rt>なまえ</rt></ruby>のスペルを<ruby>教<rt>おし</rt></ruby>えていただけますか？—— C-H-E-Nです。チャーリーのCです。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おなまえの スペルを おしえて いただけますか？ シー エイチ イー エヌ です。 チャーリーの シー です。', 'ja-JP', 'おなまえの スペルを おしえて いただけますか？ シー エイチ イー エヌ です。 チャーリーの シー です。')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>電話中區分 B/P、M/N、C/Z 時，加上 &#x27;A as in Apple / B as in Boy&#x27; 非常專業有效。</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">斷線後重新撥通</span>
+            <span class="region-badge">經理人片語</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Hi, it&#x27;s me again — I think we got cut off!</span>
+            <button class="speak-btn speak-en" onclick="speakText('Hi, it\\'s me again — I think we got cut off!', 'en-US', 'Hi, it\\'s me again — I think we got cut off!')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">嗨，又是我——我想我們剛剛突然斷線了！</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">すみません、先ほどの者です。<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>電話<rt>でんわ</rt></ruby>が<ruby>切<rt>き</rt></ruby>れてしまったようです！</span>
+            <button class="speak-btn speak-jp" onclick="speakText('すみません、 さきほどの ものです。 とちゅうで でんわが きれて しまった ようです！', 'ja-JP', 'すみません、 さきほどの ものです。 とちゅうで でんわが きれて しまった ようです！')">🔊 日語</button>
+          </div>
+          <div class="usage-note">💡 <strong>實戰提示：</strong>&#x27;get cut off&#x27; 指通話中途因訊號或技術問題突然中斷；主動掛斷則是 &#x27;hang up&#x27;。</div>
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">打錯電話禮貌應對</span>
+            <span class="region-badge">ELLE 精選</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">I&#x27;m sorry, I think you have the wrong number. There&#x27;s no one here by that name.</span>
+            <button class="speak-btn speak-en" onclick="speakText('I\\'m sorry, I think you have the wrong number. There\\'s no one here by that name.', 'en-US', 'I\\'m sorry, I think you have the wrong number. There\\'s no one here by that name.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">不好意思，我想你打錯電話了，我們這裡沒有這個人。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません、おかけ<ruby>間違<rt>まちが</rt></ruby>いかと<ruby>思<rt>おも</rt></ruby>います。そのような<ruby>者<rt>もの</rt></ruby>はおりません。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('もうしわけ ありません、 おかけ まちがいかと おもいます。 そのような ものは おりません。', 'ja-JP', 'もうしわけ ありません、 おかけ まちがいかと おもいます。 そのような ものは おりません。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+    
+    <section id="closing-etiquette" class="topic-section">
+      <h2 class="section-title">5. 確認重點、禮貌收尾與英日電話禮儀 (Closing &amp; Etiquette)</h2>
+      <p class="section-intro">掛電話前先簡短複誦重要資訊（時間、地點、回電號碼），道謝後再掛斷。日本商務禮儀特別講究「目下之人（或接聽方）等對方先掛斷後再輕輕放話筒」，而歐美則習慣雙方互道「Thanks for calling. Have a great day! / Bye!」後同時掛斷。</p>
+      <div class="vocab-box">
+        <div class="vocab-title">📌 本章核心電話詞彙與片語 (Key Phone Vocabulary)</div>
+        <div class="vocab-grid">
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>hang up</span>
+            <button class="mini-speak" onclick="speakText('hang up', 'en-US', 'hang up')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">掛斷電話</div>
+          <div class="v-jp">
+            <span>電話を切る <span class="v-kana">(でんわを きる)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('でんわを きる', 'ja-JP', 'でんわを きる')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>get back to you</span>
+            <button class="mini-speak" onclick="speakText('get back to you', 'en-US', 'get back to you')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">再回覆您／給您答覆</div>
+          <div class="v-jp">
+            <span>折り返しご連絡する <span class="v-kana">(おりかえし ごれんらく する)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('おりかえし ごれんらく する', 'ja-JP', 'おりかえし ごれんらく する')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>Thanks for calling.</span>
+            <button class="mini-speak" onclick="speakText('Thanks for calling.', 'en-US', 'Thanks for calling.')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">感謝您的來電。</div>
+          <div class="v-jp">
+            <span>お電話ありがとうございました <span class="v-kana">(おでんわ ありがとう ございました)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('おでんわ ありがとう ございました', 'ja-JP', 'おでんわ ありがとう ございました')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        
+        <div class="vocab-chip">
+          <div class="v-en">
+            <span>Talk to you soon.</span>
+            <button class="mini-speak" onclick="speakText('Talk to you soon.', 'en-US', 'Talk to you soon.')" title="聽英文發音">🔊 EN</button>
+          </div>
+          <div class="v-zh">回頭再聊／保持聯繫。</div>
+          <div class="v-jp">
+            <span>またご連絡します <span class="v-kana">(また ごれんらく します)</span></span>
+            <button class="mini-speak mini-jp" onclick="speakText('また ごれんらく します', 'ja-JP', 'また ごれんらく します')" title="聽日文發音">🔊 JP</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">掛斷前複誦確認</span>
+            <span class="region-badge">專業零失誤</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Let me just repeat that back to make sure I got everything right.</span>
+            <button class="speak-btn speak-en" onclick="speakText('Let me just repeat that back to make sure I got everything right.', 'en-US', 'Let me just repeat that back to make sure I got everything right.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">讓我複誦一遍確認一下，確保我都記對了。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>念<rt>ねん</rt></ruby>のため、<ruby>伺<rt>うかが</rt></ruby>った<ruby>内容<rt>ないよう</rt></ruby>を<ruby>復唱<rt>ふくしょう</rt></ruby>いたします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('ねんの ため、 うかがった ないようを ふくしょう いたします。', 'ja-JP', 'ねんの ため、 うかがった ないようを ふくしょう いたします。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">承諾後續回覆</span>
+            <span class="region-badge">職場高頻</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">I&#x27;ll look into that and get back to you by the end of the day.</span>
+            <button class="speak-btn speak-en" onclick="speakText('I\\'ll look into that and get back to you by the end of the day.', 'en-US', 'I\\'ll look into that and get back to you by the end of the day.')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">我會去確認一下這件事，今天下班前再回覆您。</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>確認<rt>かくにん</rt></ruby>いたしまして、<ruby>本日中<rt>ほんじつちゅう</rt></ruby>に<ruby>折<rt>お</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しご<ruby>連絡<rt>れんらく</rt></ruby>いたします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('かくにん いたしまして、 ほんじつちゅうに おりかえし ごれんらく いたします。', 'ja-JP', 'かくにん いたしまして、 ほんじつちゅうに おりかえし ごれんらく いたします。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">商務電話禮貌結束</span>
+            <span class="region-badge">商務正式</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Thank you for calling ABC Company. Have a wonderful rest of your day!</span>
+            <button class="speak-btn speak-en" onclick="speakText('Thank you for calling ABC Company. Have a wonderful rest of your day!', 'en-US', 'Thank you for calling ABC Company. Have a wonderful rest of your day!')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">感謝您致電 ABC 公司，祝您今天有個美好的一天！</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text">お<ruby>電話<rt>でんわ</rt></ruby>ありがとうございました。それでは<ruby>失礼<rt>しつれい</rt></ruby>いたします。</span>
+            <button class="speak-btn speak-jp" onclick="speakText('おでんわ ありがとう ございました。 それでは しつれい いたします。', 'ja-JP', 'おでんわ ありがとう ございました。 それでは しつれい いたします。')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+        <div class="sentence-card">
+          <div class="card-meta">
+            <span class="role-badge">同事／朋友輕鬆道別</span>
+            <span class="region-badge">日常自然</span>
+          </div>
+          <div class="lang-row en-row">
+            <span class="lang-tag tag-en">EN 英語</span>
+            <span class="en-text">Thanks for the update! Talk to you soon. Bye!</span>
+            <button class="speak-btn speak-en" onclick="speakText('Thanks for the update! Talk to you soon. Bye!', 'en-US', 'Thanks for the update! Talk to you soon. Bye!')">🔊 英語</button>
+          </div>
+          <div class="lang-row zh-row">
+            <span class="lang-tag tag-zh">中文</span>
+            <span class="zh-text">謝謝你告訴我最新進度！回頭再聊，掰掰！</span>
+          </div>
+          <div class="lang-row jp-row">
+            <span class="lang-tag tag-jp">JP 日語</span>
+            <span class="jp-text"><ruby>連絡<rt>れんらく</rt></ruby>ありがとう！またね！</span>
+            <button class="speak-btn speak-jp" onclick="speakText('れんらく ありがとう！ またね！', 'ja-JP', 'れんらく ありがとう！ またね！')">🔊 日語</button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+    
+<section id="phrasal-table" class="topic-section">
+  <h2 class="section-title">📊 職場電話高頻動詞片語速查表 (Phone Phrasal Verbs)</h2>
+  <p class="section-intro">經理人英語必考片語對照，點選右側按鈕可直接聆聽英日雙語發音：</p>
+  <table class="rev-table">
+    <thead>
+      <tr>
+        <th style="width:24%">英文片語</th>
+        <th style="width:24%">中文意思</th>
+        <th style="width:32%">日文對應表達</th>
+        <th style="width:20%">語音朗讀</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>pick up (the phone)</strong></td>
+        <td>接起電話</td>
+        <td><ruby>電話<rt>でんわ</rt></ruby>に<ruby>出<rt>で</rt></ruby>る</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('pick up the phone', 'en-US', 'pick up the phone')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('でんわに でる', 'ja-JP', 'でんわに でる')">🔊 JP</button>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>hold on / hold the line</strong></td>
+        <td>請稍候（別掛斷）</td>
+        <td><ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('hold the line', 'en-US', 'hold the line')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('しょうしょう おまち ください', 'ja-JP', 'しょうしょう おまち ください')">🔊 JP</button>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>put someone through</strong></td>
+        <td>幫某人轉接電話</td>
+        <td>おつなぎする・<ruby>転送<rt>てんそう</rt></ruby>する</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('put you through', 'en-US', 'put you through')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('おつなぎ する', 'ja-JP', 'おつなぎ する')">🔊 JP</button>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>call back / get back to</strong></td>
+        <td>回電／後續回覆</td>
+        <td><ruby>折<rt>お</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>し<ruby>電話<rt>でんわ</rt></ruby>する</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('call you back', 'en-US', 'call you back')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('おりかえし でんわ する', 'ja-JP', 'おりかえし でんわ する')">🔊 JP</button>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>get cut off</strong></td>
+        <td>（訊號不良）突然斷線</td>
+        <td><ruby>途中<rt>とちゅう</rt></ruby>で<ruby>電話<rt>でんわ</rt></ruby>が<ruby>切<rt>き</rt></ruby>れる</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('we got cut off', 'en-US', 'we got cut off')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('とちゅうで でんわが きれる', 'ja-JP', 'とちゅうで でんわが きれる')">🔊 JP</button>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>hang up</strong></td>
+        <td>掛斷電話</td>
+        <td><ruby>電話<rt>でんわ</rt></ruby>を<ruby>切<rt>き</rt></ruby>る</td>
+        <td>
+          <button class="mini-speak" onclick="speakText('hang up the phone', 'en-US', 'hang up the phone')">🔊 EN</button>
+          <button class="mini-speak mini-jp" onclick="speakText('でんわを きる', 'ja-JP', 'でんわを きる')">🔊 JP</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日語音引擎已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能，請使用 Chrome、Edge、Firefox 或 Safari 開啟本檔案。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+    utter.volume = 1.0;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    currentUtterance = utter;
+    setTimeout(() => {
+      window.speechSynthesis.speak(utter);
+    }, 30);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".sentence-card, .vocab-chip, .rev-table tbody tr").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

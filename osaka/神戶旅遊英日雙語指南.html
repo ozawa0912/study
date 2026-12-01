@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神戶旅遊英日雙語完全學習指南 | Kobe Travel English &amp; Japanese Guide</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f4c81;
+    --primary-soft: #eff6ff;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --guide-bg: #fffbeb;
+    --guide-border: #fde68a;
+    --guide-text: #92400e;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.85rem;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 76px;
+  }
+
+  h2.section-title {
+    margin: 0 0 10px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-intro {
+    color: #334155;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  /* Guide Facts Box */
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #78350f;
+    font-size: 0.9rem;
+  }
+  .guide-list li {
+    margin-bottom: 4px;
+  }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.08rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  /* Vocabulary Grid */
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #166534;
+    font-weight: 600;
+  }
+  .mini-speak:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #fef3c7; color: #92400e; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover { background: #334155; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  /* Reference Links */
+  .ref-links {
+    padding-left: 20px;
+    font-size: 0.92rem;
+  }
+  .ref-links li {
+    margin-bottom: 6px;
+  }
+  .ref-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ref-links a:hover {
+    text-decoration: underline;
+  }
+  .url-hint {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">⚓ 神戶旅遊英日雙語完全學習指南 (Kobe Travel Guide)</div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋景點 / 單字 / 會話..." oninput="filterContent()">
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>神戶主題章節目錄 (9大單元)</h3>
+    <a href="#overview">1. 神戶城市概覽 (Kobe Overview)</a><a href="#access">2. 交通指南 (Access &amp; Orientation)</a><a href="#kobebeef">3. 神戶牛美食 (Kobe Beef)</a><a href="#arima">4. 有馬溫泉 (Arima Onsen)</a><a href="#rokko_nunobiki">5. 六甲山與布引香草園 (Mt. Rokko &amp; Nunobiki)</a><a href="#kitano_sorakuen">6. 北野異人館與相樂園 (Kitano &amp; Sorakuen)</a><a href="#harbor_chinatown">7. 美利堅公園・港樂園・南京町 (Port &amp; Chinatown)</a><a href="#nada_sake">8. 灘五鄉清酒巡禮 (Nada Sake Breweries)</a><a href="#museums_akashi">9. 博物館群與明石海峽大橋 (Museums &amp; Bridge)</a><a href="#source-links">🔗 原站內部連結總覽</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Kobe Travel English &amp; Japanese Guide｜神戶旅遊英日雙語完全指南</h1>
+      <div class="hero-meta">完整彙整自 Japan Guide 神戶主頁 (e2159) 及全站 15 大神戶景點、交通與美食專題 · 結合景點導覽、旅遊字彙與情境會話（支援 Firefox 離線瀏覽與英日語音朗讀）</div>
+    </div>
+
+    
+    <section id="overview" class="topic-section">
+      <h2 class="section-title">1. 神戶城市概覽 (Kobe City Overview)</h2>
+      <p class="section-intro">神戶（神戸, Kōbe）是兵庫縣縣廳所在地，也是日本十大都市之一。坐落於瀨戶內海與六甲山脈之間，自19世紀開港以來便是日本重要的國際貿易港都；在1995年阪神淡路大地震後成功重建，展現山海交織的迷人風貌。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>地理位置與城市定位：</strong>Hyogo Prefecture capital (兵庫縣首府), located between the sea and the Rokko mountain range (依山傍海，介於大海與六甲山脈之間).</li><li><strong>開港歷史：</strong>Opened to foreign trade in the 19th century (1868) alongside Yokohama, Nagasaki, Hakodate, and Niigata (19世紀首批對外開放通商的五大港口之一).</li><li><strong>震後重生：</strong>Hit by the 1995 Great Hanshin-Awaji Earthquake (阪神・淡路大震災), today completely rebuilt into a vibrant modern harbor city.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">prefectural capital <button class="mini-speak" onclick="speakText('prefectural capital', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">縣廳所在地／首府</div><div class="v-jp">県庁所在地 <span class="v-kana">(けんちょうしょざいち)</span><button class="mini-speak" onclick="speakText('けんちょうしょざいち', 'ja-JP', 'けんちょうしょざいち')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">port city / harbor city <button class="mini-speak" onclick="speakText('port city / harbor city', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">港口城市</div><div class="v-jp">港町 <span class="v-kana">(みなとまち)</span><button class="mini-speak" onclick="speakText('みなとまち', 'ja-JP', 'みなとまち')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">mountain range <button class="mini-speak" onclick="speakText('mountain range', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">山脈</div><div class="v-jp">山脈 <span class="v-kana">(さんみゃく)</span><button class="mini-speak" onclick="speakText('さんみゃく', 'ja-JP', 'さんみゃく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">foreign trade <button class="mini-speak" onclick="speakText('foreign trade', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">對外貿易</div><div class="v-jp">外国貿易 <span class="v-kana">(がいこくぼうえき)</span><button class="mini-speak" onclick="speakText('がいこくぼうえき', 'ja-JP', 'がいこくぼうえき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">earthquake <button class="mini-speak" onclick="speakText('earthquake', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地震</div><div class="v-jp">地震 <span class="v-kana">(じしん)</span><button class="mini-speak" onclick="speakText('じしん', 'ja-JP', 'じしん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">rebuild / reconstruct <button class="mini-speak" onclick="speakText('rebuild / reconstruct', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">重建</div><div class="v-jp">復興する・再建する <span class="v-kana">(ふっこうする)</span><button class="mini-speak" onclick="speakText('ふっこうする', 'ja-JP', 'ふっこうする')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：初訪神戶與城市印象 (First Impressions of Kobe)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Kobe is nestled right between the sea and the Rokko mountain range, making it one of Japan&#x27;s most attractive harbor cities.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Kobe is nestled right between the sea and the Rokko mountain range, making it one of Japan&#x27;s most attractive harbor cities.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">神戶正好坐落在大海與六甲山脈之間，是日本最具魅力的港口城市之一。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>神戸<rt>こうべ</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>と<ruby>六甲山脈<rt>ろっこうさんみゃく</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に<ruby>位置<rt>いち</rt></ruby>しており、<ruby>日本<rt>にほん</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>魅力的<rt>みりょくてき</rt></ruby>な<ruby>港町<rt>みなとまち</rt></ruby>のひとつです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こうべは うみと ろっこうさんみゃくの あいだに いちしており、にほんで もっとも みりょくてきな みなとまちの ひとつです。', 'ja-JP', 'こうべは うみと ろっこうさんみゃくの あいだに いちしており、にほんで もっとも みりょくてきな みなとまちの ひとつです。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">That explains why you can enjoy mountain views, hot springs, and oceanfront dining all in the same city!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('That explains why you can enjoy mountain views, hot springs, and oceanfront dining all in the same city!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">難怪在同一座城市裡就能同時享受山景、溫泉與海濱美食！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">だからこそ、<ruby>同<rt>おな</rt></ruby>じ<ruby>街<rt>まち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>山<rt>やま</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>も<ruby>温泉<rt>おんせん</rt></ruby>も<ruby>海辺<rt>うみべ</rt></ruby>のグルメも<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>楽<rt>たの</rt></ruby>しめるんですね！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('だからこそ、同じ街の中で山の景色も温泉も海辺のグルメも全部楽しめるんですね！', 'ja-JP', 'だからこそ、同じ街の中で山の景色も温泉も海辺のグルメも全部楽しめるんですね！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">When was the Port of Kobe opened to international trade?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('When was the Port of Kobe opened to international trade?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">神戶港是什麼時候開放國際貿易的？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>神戸港<rt>こうべこう</rt></ruby>はいつ<ruby>外国貿易<rt>がいこくぼうえき</rt></ruby>に<ruby>開港<rt>かいこう</rt></ruby>されたのですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こうべこうは いつ がいこくぼうえきに かいこう されたのですか？', 'ja-JP', 'こうべこうは いつ がいこくぼうえきに かいこう されたのですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">In the 19th century, specifically 1868, which brought Western architecture, Chinese merchants, and cosmopolitan culture to the city.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('In the 19th century, specifically 1868, which brought Western architecture, Chinese merchants, and cosmopolitan culture to the city.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">在19世紀（具體是1868年），這為這座城市帶來了西洋建築、華商文化與國際化的氛圍。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">19<ruby>世紀<rt>せいき</rt></ruby>（1868<ruby>年<rt>ねん</rt></ruby>）です。それにより<ruby>西洋建築<rt>せいようけんちく</rt></ruby>や<ruby>華僑<rt>かきょう</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>など<ruby>国際色<rt>こくさいしょく</rt></ruby><ruby>豊<rt>ゆた</rt></ruby>かな<ruby>文化<rt>ぶんか</rt></ruby>が<ruby>根付<rt>ねづ</rt></ruby>きました。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('19世紀（1868年）です。それにより西洋建築や華僑文化など国際色豊かな文化が根付きました。', 'ja-JP', '19世紀（1868年）です。それにより西洋建築や華僑文化など国際色豊かな文化が根付きました。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="access" class="topic-section">
+      <h2 class="section-title">2. 交通與市區移動 (Getting There &amp; Around)</h2>
+      <p class="section-intro">整合 Japan Guide「Kobe Access &amp; Orientation」核心資訊：神戶最繁忙的交通樞紐不是 JR 神戶站，而是市中心的「三宮站 (Sannomiya)」；新幹線停靠「新神戶站 (Shin-Kobe)」，前往市區景點可善用 City Loop 觀光巴士或一日乘車券。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>核心交通樞紐：</strong>Sannomiya Station (三宮站) is Kobe&#x27;s busiest hub (JR, Hankyu, Hanshin, Subway, Port Liner). Shin-Kobe Station (新神戶站) is for Shinkansen bullet trains.</li><li><strong>從東京出發：</strong>Tokaido/Sanyo Shinkansen: Nozomi (~160 mins, ~15,000 yen) or Hikari (~195 mins, covered by JR Pass). Flights from Haneda to Kobe Airport take ~75 mins.</li><li><strong>神戶機場聯外：</strong>Kobe Airport (神戶機場) is on a man-made island, connected to Sannomiya Station via Port Liner monorail in under 20 minutes (340 yen).</li><li><strong>市區周遊票券：</strong>City Loop Bus (300 yen/ride, 800 yen/1-day pass); Kobe Meguri 1 Day Coupon (1,000 yen, includes subway/non-JR trains + 800 yen attraction coupon).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">bullet train / shinkansen <button class="mini-speak" onclick="speakText('bullet train / shinkansen', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">新幹線</div><div class="v-jp">新幹線 <span class="v-kana">(しんかんせん)</span><button class="mini-speak" onclick="speakText('しんかんせん', 'ja-JP', 'しんかんせん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reserved seat / non-reserved seat <button class="mini-speak" onclick="speakText('reserved seat / non-reserved seat', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">指定席／自由席</div><div class="v-jp">指定席／自由席 <span class="v-kana">(していせき／じゆうせき)</span><button class="mini-speak" onclick="speakText('していせき／じゆうせき', 'ja-JP', 'していせき／じゆうせき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">man-made island <button class="mini-speak" onclick="speakText('man-made island', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">人工島</div><div class="v-jp">人工島 <span class="v-kana">(じんこうとう)</span><button class="mini-speak" onclick="speakText('じんこうとう', 'ja-JP', 'じんこうとう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">loop bus <button class="mini-speak" onclick="speakText('loop bus', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">環狀觀光巴士</div><div class="v-jp">シティーループバス <span class="v-kana">(シティーループバス)</span><button class="mini-speak" onclick="speakText('シティーループバス', 'ja-JP', 'シティーループバス')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">one-day pass <button class="mini-speak" onclick="speakText('one-day pass', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">一日乘車券</div><div class="v-jp">一日乗車券 <span class="v-kana">(いちにちじょうしゃけん)</span><button class="mini-speak" onclick="speakText('いちにちじょうしゃけん', 'ja-JP', 'いちにちじょうしゃけん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">transfer / change trains <button class="mini-speak" onclick="speakText('transfer / change trains', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">轉車／換乘</div><div class="v-jp">乗り換える <span class="v-kana">(のりかえる)</span><button class="mini-speak" onclick="speakText('のりかえる', 'ja-JP', 'のりかえる')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：新幹線轉乘三宮與購買一日券 (Station Transfer &amp; Day Passes)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Excuse me, I just arrived at Shin-Kobe Station on the Shinkansen. How do I get to downtown Sannomiya?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Excuse me, I just arrived at Shin-Kobe Station on the Shinkansen. How do I get to downtown Sannomiya?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">不好意思，我剛搭新幹線抵達新神戶站。請問怎麼去市中心的三宮？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">すみません、<ruby>新幹線<rt>しんかんせん</rt></ruby>で<ruby>新神戸駅<rt>しんこうべえき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたばかりです。<ruby>中心部<rt>ちゅうしんぶ</rt></ruby>の<ruby>三宮<rt>さんのみや</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>けばいいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('すみません、しんかんせんで しんこうべえきに ついた ばかりです。ちゅうしんぶの さんのみやへは どう いけば いいですか？', 'ja-JP', 'すみません、しんかんせんで しんこうべえきに ついた ばかりです。ちゅうしんぶの さんのみやへは どう いけば いいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Just take the Seishin-Yamate Subway Line one stop south. It only takes two minutes!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Just take the Seishin-Yamate Subway Line one stop south. It only takes two minutes!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">只要搭地鐵西神・山手線往南坐一站就到了，只需要兩分鐘！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>地下鉄<rt>ちかてつ</rt></ruby>の<ruby>西神・山手線<rt>せいしん・やまてせん</rt></ruby>で<ruby>南<rt>みなみ</rt></ruby>へ1<ruby>駅<rt>えき</rt></ruby>です。たった2<ruby>分<rt>ふん</rt></ruby>で<ruby>着<rt>つ</rt></ruby>きますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('地下鉄の西神・山手線で南へ1駅です。たった2分で着きますよ！', 'ja-JP', '地下鉄の西神・山手線で南へ1駅です。たった2分で着きますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where can I buy a City Loop Bus one-day pass, and does it stop at Kitano-cho and Harborland?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where can I buy a City Loop Bus one-day pass, and does it stop at Kitano-cho and Harborland?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問哪裡可以買到 City Loop 觀光巴士一日券？它有停靠北野町和神戶港樂園嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">シティーループの<ruby>一日乗車券<rt>いちにちじょうしゃけん</rt></ruby>はどこで<ruby>買<rt>か</rt></ruby>えますか？<ruby>北野町<rt>きたのちょう</rt></ruby>やハーバーランドにも<ruby>止<rt>と</rt></ruby>まりますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('シティーループの いちにちじょうしゃけんは どこで かえますか？ きたのちょうや ハーバーランドにも とまりますか？', 'ja-JP', 'シティーループの いちにちじょうしゃけんは どこで かえますか？ きたのちょうや ハーバーランドにも とまりますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">You can buy it directly from the bus driver or at the tourist information center for 800 yen. Yes, it connects all major sights!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('You can buy it directly from the bus driver or at the tourist information center for 800 yen. Yes, it connects all major sights!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">您可以直接向巴士司機或在觀光案內所購買，一張800日圓。是的，它串聯了所有主要景點！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">バスの<ruby>運転手<rt>うんてんしゅ</rt></ruby>さんか<ruby>観光案内所<rt>かんこうあんないじょ</rt></ruby>で800<ruby>円<rt>えん</rt></ruby>で<ruby>購入<rt>こうにゅう</rt></ruby>できます。はい、<ruby>主要<rt>しゅよう</rt></ruby>な<ruby>観光スポット<rt>かんこうスポット</rt></ruby>をすべて<ruby>結<rt>むす</rt></ruby>んでいますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('バスの運転手さんか観光案内所で800円で購入できます。はい、主要な観光スポットをすべて結んでいますよ！', 'ja-JP', 'バスの運転手さんか観光案内所で800円で購入できます。はい、主要な観光スポットをすべて結んでいますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="kobebeef" class="topic-section">
+      <h2 class="section-title">3. 神戶牛美食饗宴 (Kobe Beef)</h2>
+      <p class="section-intro">神戶牛（神戸ビーフ）是全球最負盛名的和牛品牌，源自兵庫縣出生並屠宰的純種但馬牛（Tajima cattle），需通過極嚴格的油花霜降（marbling）標準才能獲得官方認證標章。鐵板燒（Teppanyaki）是最經典的品嚐方式。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>正統血統與認證：</strong>Produced from pedigreed Tajima cattle (純種但馬牛) born and slaughtered in Hyogo Prefecture, meeting strict fat marbling standards.</li><li><strong>破解常見迷思：</strong>Despite popular rumor, Kobe cows are NOT usually fed beer or massaged with sake (官方澄清：牛隻平常並不喝啤酒或用清酒按摩).</li><li><strong>料理方式與預算：</strong>Served as Teppanyaki steak (鐵板燒牛排), Shabu-shabu (涮涮鍋), or Sukiyaki (壽喜燒). Full teppanyaki courses typically cost 8,000–30,000 yen.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">wagyu / Japanese beef <button class="mini-speak" onclick="speakText('wagyu / Japanese beef', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">和牛</div><div class="v-jp">和牛 <span class="v-kana">(わぎゅう)</span><button class="mini-speak" onclick="speakText('わぎゅう', 'ja-JP', 'わぎゅう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">marbling / marbled fat <button class="mini-speak" onclick="speakText('marbling / marbled fat', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">油花／霜降脂肪</div><div class="v-jp">霜降り・サシ <span class="v-kana">(しもふり)</span><button class="mini-speak" onclick="speakText('しもふり', 'ja-JP', 'しもふり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pedigreed cattle <button class="mini-speak" onclick="speakText('pedigreed cattle', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">純種血統牛</div><div class="v-jp">純血種の牛 <span class="v-kana">(じゅんけっしゅのうし)</span><button class="mini-speak" onclick="speakText('じゅんけっしゅのうし', 'ja-JP', 'じゅんけっしゅのうし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">teppanyaki <button class="mini-speak" onclick="speakText('teppanyaki', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鐵板燒</div><div class="v-jp">鉄板焼き <span class="v-kana">(てっぱんやき)</span><button class="mini-speak" onclick="speakText('てっぱんやき', 'ja-JP', 'てっぱんやき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tenderloin / sirloin <button class="mini-speak" onclick="speakText('tenderloin / sirloin', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">菲力（里肌）／沙朗</div><div class="v-jp">ヒレ（テンダーロイン）／サーロイン <span class="v-kana">(ヒレ／サーロイン)</span><button class="mini-speak" onclick="speakText('ヒレ／サーロイン', 'ja-JP', 'ヒレ／サーロイン')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">medium-rare <button class="mini-speak" onclick="speakText('medium-rare', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">三分熟</div><div class="v-jp">ミディアムレア <span class="v-kana">(ミディアムレア)</span><button class="mini-speak" onclick="speakText('ミディアムレア', 'ja-JP', 'ミディアムレア')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：神戶牛鐵板燒餐廳點餐 (Ordering at a Teppanyaki Restaurant)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Good evening. Do you have a table for two, and could you tell us the difference between the sirloin and the tenderloin?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Good evening. Do you have a table for two, and could you tell us the difference between the sirloin and the tenderloin?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">晚安。請問有兩位的座位嗎？另外可以請教沙朗和菲力的差別嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">こんばんは。2<ruby>名<rt>めい</rt></ruby>ですが<ruby>席<rt>せき</rt></ruby>はありますか？それと、サーロインとヒレの<ruby>違<rt>ちが</rt></ruby>いを<ruby>教<rt>おし</rt></ruby>えていただけますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こんばんは。にめいですが せきは ありますか？ それと、サーロインと ヒレの ちがいを おしえて いただけますか？', 'ja-JP', 'こんばんは。にめいですが せきは ありますか？ それと、サーロインと ヒレの ちがいを おしえて いただけますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Welcome! The sirloin has rich, melt-in-your-mouth fat marbling, while the tenderloin is leaner and exceptionally tender.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Welcome! The sirloin has rich, melt-in-your-mouth fat marbling, while the tenderloin is leaner and exceptionally tender.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">歡迎光臨！沙朗擁有豐富、入口即化的霜降油花，而菲力脂肪較少、肉質極為軟嫩。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">いらっしゃいませ！サーロインは<ruby>口<rt>くち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でとろける<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>霜降<rt>しもふ</rt></ruby>りが<ruby>特徴<rt>とくちょう</rt></ruby>で、ヒレは<ruby>脂身<rt>あぶらみ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なくとても<ruby>柔<rt>やわ</rt></ruby>らかいです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いらっしゃいませ！サーロインは口の中でとろける豊かな霜降りが特徴で、ヒレは脂身が少なくとても柔らかいです。', 'ja-JP', 'いらっしゃいませ！サーロインは口の中でとろける豊かな霜降りが特徴で、ヒレは脂身が少なくとても柔らかいです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How would you like your Kobe Beef steak cooked? Our chef recommends medium-rare.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How would you like your Kobe Beef steak cooked? Our chef recommends medium-rare.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">（主廚）請問您的神戶牛排想要幾分熟？我們主廚推薦三分熟。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>神戸牛<rt>こうべぎゅう</rt></ruby>ステーキの<ruby>焼<rt>や</rt></ruby>き<ruby>加減<rt>かげん</rt></ruby>はいかがいたしますか？シェフのおすすめはミディアムレアです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こうべぎゅう ステーキの やきかげんは いかが いたしますか？ シェフの おすすめは ミディアムレアです。', 'ja-JP', 'こうべぎゅう ステーキの やきかげんは いかが いたしますか？ シェフの おすすめは ミディアムレアです。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Medium-rare sounds perfect, thank you. And we&#x27;d love to see the certificate of authenticity if possible!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Medium-rare sounds perfect, thank you. And we&#x27;d love to see the certificate of authenticity if possible!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">三分熟聽起來太棒了，謝謝。如果可以的話，我們也很想看看神戶牛的認證書！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">ミディアムレアでお願いします。もしよければ、<ruby>神戸ビーフ<rt>こうべビーフ</rt></ruby>の<ruby>認定証<rt>にんていしょう</rt></ruby>も<ruby>拝見<rt>はいけん</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ミディアムレアでお願いします。もしよければ、神戸ビーフの認定証も拝見できますか？', 'ja-JP', 'ミディアムレアでお願いします。もしよければ、神戸ビーフの認定証も拝見できますか？')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="arima" class="topic-section">
+      <h2 class="section-title">4. 千年古湯：有馬溫泉 (Arima Onsen)</h2>
+      <p class="section-intro">有馬溫泉位於六甲山北側，雖在神戶市轄區內卻宛如世外桃源，擁有超過千年歷史，名列日本三大古湯。以富含鐵質的紅褐色「金泉 (Kinsen)」與無色透明含碳酸與鐳的「銀泉 (Ginsen)」聞名。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>雙泉質特色：</strong>Kinsen (金泉 - Gold Water): iron-rich brown water good for skin &amp; muscle pain. Ginsen (銀泉 - Silver Water): clear water with radium &amp; carbonate.</li><li><strong>兩大公共外湯：</strong>Kin no Yu (金の湯, 800 yen, free foot bath outside) &amp; Gin no Yu (銀の湯, 700 yen). Combination ticket for both is 1,200 yen.</li><li><strong>大型溫泉與老舖旅館：</strong>Taiko no Yu (太閤の湯, 2,750–2,970 yen) offers diverse baths &amp; saunas; Goshobo (御所坊, 12th century) allows daytime bath visits (2,250 yen).</li><li><strong>交通方式：</strong>30–40 mins by train via Tanigami &amp; Arima-guchi (720 yen), 25–30 mins by direct bus from Sannomiya, or scenic Rokko Cablecar + Ropeway route (1,780 yen one-way pass).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">hot spring resort <button class="mini-speak" onclick="speakText('hot spring resort', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">溫泉勝地／溫泉鄉</div><div class="v-jp">温泉街・温泉地 <span class="v-kana">(おんせんがい)</span><button class="mini-speak" onclick="speakText('おんせんがい', 'ja-JP', 'おんせんがい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">public bath house <button class="mini-speak" onclick="speakText('public bath house', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">公共浴場／外湯</div><div class="v-jp">外湯・公衆浴場 <span class="v-kana">(そとゆ)</span><button class="mini-speak" onclick="speakText('そとゆ', 'ja-JP', 'そとゆ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">foot bath <button class="mini-speak" onclick="speakText('foot bath', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">足湯</div><div class="v-jp">足湯 <span class="v-kana">(あしゆ)</span><button class="mini-speak" onclick="speakText('あしゆ', 'ja-JP', 'あしゆ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">open-air bath <button class="mini-speak" onclick="speakText('open-air bath', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">露天風呂</div><div class="v-jp">露天風呂 <span class="v-kana">(ろてんぶろ)</span><button class="mini-speak" onclick="speakText('ろてんぶろ', 'ja-JP', 'ろてんぶろ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">day-trip bathing <button class="mini-speak" onclick="speakText('day-trip bathing', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">純泡湯（不住宿日歸入浴）</div><div class="v-jp">日帰り入浴 <span class="v-kana">(ひがえりにゅうよく)</span><button class="mini-speak" onclick="speakText('ひがえりにゅうよく', 'ja-JP', 'ひがえりにゅうよく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">traditional inn <button class="mini-speak" onclick="speakText('traditional inn', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">日式溫泉旅館</div><div class="v-jp">旅館 <span class="v-kana">(りょかん)</span><button class="mini-speak" onclick="speakText('りょかん', 'ja-JP', 'りょかん')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：有馬溫泉購買金銀湯聯票與泡湯禮儀 (Buying Bath Tickets &amp; Onsen Etiquette)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Hello, we&#x27;re just visiting Arima Onsen for a day trip. Can we buy a combination ticket for both Kin no Yu and Gin no Yu?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Hello, we&#x27;re just visiting Arima Onsen for a day trip. Can we buy a combination ticket for both Kin no Yu and Gin no Yu?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你好，我們今天是來有馬溫泉一日遊的。請問可以買「金之湯」和「銀之湯」的聯票嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">こんにちは、<ruby>日帰<rt>ひがえ</rt></ruby>りで<ruby>有馬温泉<rt>ありまおんせん</rt></ruby>に<ruby>来<rt>き</rt></ruby>ました。「<ruby>金<rt>きん</rt></ruby>の<ruby>湯<rt>ゆ</rt></ruby>」と「<ruby>銀<rt>ぎん</rt></ruby>の<ruby>湯<rt>ゆ</rt></ruby>」の<ruby>共通券<rt>きょうつうけん</rt></ruby>は<ruby>買<rt>か</rt></ruby>えますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こんにちは、ひがえりで ありまおんせんに きました。きんのゆと ぎんのゆの きょうつうけんは かえますか？', 'ja-JP', 'こんにちは、ひがえりで ありまおんせんに きました。きんのゆと ぎんのゆの きょうつうけんは かえますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, the combination ticket is 1,200 yen. You can also enjoy the free foot bath right outside Kin no Yu!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, the combination ticket is 1,200 yen. You can also enjoy the free foot bath right outside Kin no Yu!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">可以，聯票是1,200日圓。金之湯外面也有免費的足湯可以泡喔！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、2<ruby>館共通券<rt>かんきょうつうけん</rt></ruby>は1,200<ruby>円<rt>えん</rt></ruby>です。<ruby>金<rt>きん</rt></ruby>の<ruby>湯<rt>ゆ</rt></ruby>のすぐ<ruby>外<rt>そと</rt></ruby>には<ruby>無料<rt>むりょう</rt></ruby>の<ruby>足湯<rt>あしゆ</rt></ruby>もありますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、2館共通券は1,200円です。金の湯のすぐ外には無料の足湯もありますよ！', 'ja-JP', 'はい、2館共通券は1,200円です。金の湯のすぐ外には無料の足湯もありますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">What is the difference between Kinsen (gold water) and Ginsen (silver water)?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('What is the difference between Kinsen (gold water) and Ginsen (silver water)?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問「金泉」和「銀泉」有什麼不同？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">「<ruby>金泉<rt>きんせん</rt></ruby>」と「<ruby>銀泉<rt>ぎんせん</rt></ruby>」にはどんな<ruby>違<rt>ちが</rt></ruby>いがありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きんせんと ぎんせんには どんな ちがいが ありますか？', 'ja-JP', 'きんせんと ぎんせんには どんな ちがいが ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Kinsen is reddish-brown due to high iron and salt content, great for warming the body, while Ginsen is clear and rich in minerals.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Kinsen is reddish-brown due to high iron and salt content, great for warming the body, while Ginsen is clear and rich in minerals.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">金泉因為富含鐵質與鹽分而呈紅褐色，非常暖身；銀泉則是無色透明且富含礦物質。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>金泉<rt>きんせん</rt></ruby>は<ruby>鉄分<rt>てつぶん</rt></ruby>と<ruby>塩分<rt>えんぷん</rt></ruby>を<ruby>多<rt>おお</rt></ruby>く<ruby>含<rt>ふく</rt></ruby>む<ruby>茶褐色<rt>ちゃかっしょく</rt></ruby>のお<ruby>湯<rt>ゆ</rt></ruby>で<ruby>体<rt>からだ</rt></ruby>がよく<ruby>温<rt>あたた</rt></ruby>まり、<ruby>銀泉<rt>ぎんせん</rt></ruby>は<ruby>無色透明<rt>むしょくとうめい</rt></ruby>です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('金泉は鉄分と塩分を多く含む茶褐色のお湯で体がよく温まり、銀泉は無色透明です。', 'ja-JP', '金泉は鉄分と塩分を多く含む茶褐色のお湯で体がよく温まり、銀泉は無色透明です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="rokko_nunobiki" class="topic-section">
+      <h2 class="section-title">5. 山海全景：六甲山與神戶布引纜車 (Mount Rokko &amp; Nunobiki)</h2>
+      <p class="section-intro">六甲山（海拔931公尺）是神戶的綠色屏障，擁有俯瞰神戶與大阪灣的「千萬美元夜景」；新神戶站旁的布引纜車則可輕鬆直達布引瀑布與日本最大級的布引香草園。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>六甲山 (Mount Rokko)：</strong>931m peak offering panoramic views of Kobe and Osaka. Features Rokko Garden Terrace, Botanical Garden, Music Box Museum, and circular bus line.</li><li><strong>六甲山交通：</strong>Hankyu Kobe Line to Rokko Station (7 mins) -&gt; Kobe City Bus #16 (10 mins) -&gt; Rokko Cablecar (10 mins, 800 yen one-way / 1,550 yen round-trip).</li><li><strong>神戶布引纜車與香草園：</strong>Departs next to Shin-Kobe Station (2,000 yen round-trip incl. Herb Gardens). Passes 43m-tall Nunobiki Waterfall (布引の滝) and Rose Symphony Garden.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">panoramic view <button class="mini-speak" onclick="speakText('panoramic view', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">全景視野</div><div class="v-jp">パノラマビュー・大パノラマ <span class="v-kana">(だいパノラマ)</span><button class="mini-speak" onclick="speakText('だいパノラマ', 'ja-JP', 'だいパノラマ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">observation deck <button class="mini-speak" onclick="speakText('observation deck', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">觀景台</div><div class="v-jp">展望台 <span class="v-kana">(てんぼうだい)</span><button class="mini-speak" onclick="speakText('てんぼうだい', 'ja-JP', 'てんぼうだい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">cablecar / ropeway <button class="mini-speak" onclick="speakText('cablecar / ropeway', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">地面登山纜車／空中纜車</div><div class="v-jp">ケーブルカー／ロープウェイ <span class="v-kana">(ケーブルカー／ロープウェイ)</span><button class="mini-speak" onclick="speakText('ケーブルカー／ロープウェイ', 'ja-JP', 'ケーブルカー／ロープウェイ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">waterfall <button class="mini-speak" onclick="speakText('waterfall', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">瀑布</div><div class="v-jp">滝 <span class="v-kana">(たき)</span><button class="mini-speak" onclick="speakText('たき', 'ja-JP', 'たき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">herb garden / glasshouse <button class="mini-speak" onclick="speakText('herb garden / glasshouse', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">香草園／溫室</div><div class="v-jp">ハーブ園／温室 <span class="v-kana">(ハーブえん／おんしつ)</span><button class="mini-speak" onclick="speakText('ハーブえん／おんしつ', 'ja-JP', 'ハーブえん／おんしつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">night view <button class="mini-speak" onclick="speakText('night view', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">夜景</div><div class="v-jp">夜景 <span class="v-kana">(やけい)</span><button class="mini-speak" onclick="speakText('やけい', 'ja-JP', 'やけい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：搭乘布引纜車與六甲山觀景 (Ropeway Tickets &amp; Night Views)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Does the Kobe Nunobiki Ropeway ticket include admission to the Herb Gardens, and can we hike down via the waterfall?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Does the Kobe Nunobiki Ropeway ticket include admission to the Herb Gardens, and can we hike down via the waterfall?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問神戶布引纜車的票價有包含香草園門票嗎？我們可以沿著瀑布步道走下山嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>神戸布引<rt>こうべぬのびき</rt></ruby>ロープウェイの<ruby>チケット<rt>チケット</rt></ruby>にハーブ<ruby>園<rt>えん</rt></ruby>の<ruby>入園料<rt>にゅうえんりょう</rt></ruby>は<ruby>含<rt>ふく</rt></ruby>まれていますか？<ruby>滝<rt>たき</rt></ruby>を通って<ruby>歩<rt>ある</rt></ruby>いて<ruby>下山<rt>げざん</rt></ruby>できますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こうべぬのびき ロープウェイの チケットに ハーブえんの にゅうえんりょうは ふくまれていますか？ たきを とおって あるいて げざん できますか？', 'ja-JP', 'こうべぬのびき ロープウェイの チケットに ハーブえんの にゅうえんりょうは ふくまれていますか？ たきを とおって あるいて げざん できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes! A one-way ticket is 1,400 yen including the garden. You can take the ropeway up to the top and walk down past Nunobiki Waterfall to Shin-Kobe Station.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes! A one-way ticket is 1,400 yen including the garden. You can take the ropeway up to the top and walk down past Nunobiki Waterfall to Shin-Kobe Station.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的！單程票1,400日圓已包含香草園入園費。您可以搭纜車上山頂，再步行下山順道欣賞布引瀑布回到新神戶站。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい！<ruby>片道券<rt>かたみちけん</rt></ruby>1,400<ruby>円<rt>えん</rt></ruby>にハーブ<ruby>園<rt>えん</rt></ruby>の<ruby>入園料<rt>にゅうえんりょう</rt></ruby>が<ruby>含<rt>ふく</rt></ruby>まれています。<ruby>山頂<rt>さんちょう</rt></ruby>までロープウェイで<ruby>上<rt>あ</rt></ruby>がり、<ruby>布引<rt>ぬのびき</rt></ruby>の<ruby>滝<rt>たき</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら<ruby>新神戸駅<rt>しんこうべえき</rt></ruby>へ<ruby>下<rt>お</rt></ruby>りられますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい！片道券1,400円にハーブ園の入園料が含まれています。山頂までロープウェイで上がり、布引の滝を見ながら新神戸駅へ下りられますよ。', 'ja-JP', 'はい！片道券1,400円にハーブ園の入園料が含まれています。山頂までロープウェイで上がり、布引の滝を見ながら新神戸駅へ下りられますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">When is the best time to visit Mount Rokko for the view?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('When is the best time to visit Mount Rokko for the view?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">什麼時候去六甲山看風景最漂亮？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>六甲山<rt>ろっこうさん</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>るのに一番おすすめの<ruby>時間帯<rt>じかんたい</rt></ruby>はいつですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ろっこうさんの けしきを みるのに いちばん おすすめの じかんたいは いつですか？', 'ja-JP', 'ろっこうさんの けしきを みるのに いちばん おすすめの じかんたいは いつですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Arrive just before sunset so you can see both the daytime panorama of Osaka Bay and the dazzling night lights.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Arrive just before sunset so you can see both the daytime panorama of Osaka Bay and the dazzling night lights.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">建議在日落前抵達，這樣就能一次把大阪灣的白天全景和璀璨夜景盡收眼底。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>日没<rt>にちぼつ</rt></ruby>の<ruby>少<rt>すこ</rt></ruby>し<ruby>前<rt>まえ</rt></ruby>に<ruby>到着<rt>とうちゃく</rt></ruby>するのがおすすめです。<ruby>大阪湾<rt>おおさかわん</rt></ruby>の<ruby>昼間<rt>ひるま</rt></ruby>のパノラマと<ruby>輝<rt>かがや</rt></ruby>く<ruby>夜景<rt>やけい</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('日没の少し前に到着するのがおすすめです。大阪湾の昼間のパノラマと輝く夜景の両方を楽しめます。', 'ja-JP', '日没の少し前に到着するのがおすすめです。大阪湾の昼間のパノラマと輝く夜景の両方を楽しめます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="kitano_sorakuen" class="topic-section">
+      <h2 class="section-title">6. 明治異國風情：北野町異人館與相樂園 (Kitano &amp; Sorakuen)</h2>
+      <p class="section-intro">1868年神戶開港後，外國商人與外交官聚集在六甲山腳下的「北野町」建造洋房（異人館）；而市中心的「相樂園」則是前神戶市長小寺謙吉的日式迴遊式庭園，園內保留了歐風廄舍與哈薩姆住宅。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>北野異人館街 (Kitano-cho)：</strong>10–15 min walk from Sannomiya or Shin-Kobe. Over a dozen mansions open as museums (550–1,050 yen each; 3–7 house combo passes 1,500–3,300 yen).</li><li><strong>代表性異人館：</strong>Uroko House (魚鱗之家, fish-scale slate exterior, 1,050 yen), England House (英國館, Sherlock Holmes room, 880 yen), France House (洋館長屋, 550 yen), Dutch Fragrance House (香之家荷蘭館, perfume workshop, 700 yen).</li><li><strong>相樂園 (Sorakuen Garden)：</strong>Traditional Japanese landscape garden (300 yen, closed Thursdays). Features sole WWII survivor European-style stable (舊小寺家廄舍) and Hassam House (舊哈薩姆住宅).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">former residence / mansion <button class="mini-speak" onclick="speakText('former residence / mansion', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">故居／洋館豪宅</div><div class="v-jp">旧邸宅・異人館 <span class="v-kana">(いじんかん)</span><button class="mini-speak" onclick="speakText('いじんかん', 'ja-JP', 'いじんかん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">diplomat / merchant <button class="mini-speak" onclick="speakText('diplomat / merchant', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">外交官／商人</div><div class="v-jp">外交官／貿易商 <span class="v-kana">(がいこうかん／ぼうえきしょう)</span><button class="mini-speak" onclick="speakText('がいこうかん／ぼうえきしょう', 'ja-JP', 'がいこうかん／ぼうえきしょう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">combination ticket <button class="mini-speak" onclick="speakText('combination ticket', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">聯票／套票</div><div class="v-jp">共通入館券 <span class="v-kana">(きょうつうにゅうかんけん)</span><button class="mini-speak" onclick="speakText('きょうつうにゅうかんけん', 'ja-JP', 'きょうつうにゅうかんけん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">fish scales <button class="mini-speak" onclick="speakText('fish scales', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">魚鱗（魚鱗之家外觀特徵）</div><div class="v-jp">魚の鱗（うろこ） <span class="v-kana">(うろこ)</span><button class="mini-speak" onclick="speakText('うろこ', 'ja-JP', 'うろこ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Japanese landscape garden <button class="mini-speak" onclick="speakText('Japanese landscape garden', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">日式迴遊式庭園</div><div class="v-jp">日本庭園 <span class="v-kana">(にほんていえん)</span><button class="mini-speak" onclick="speakText('にほんていえん', 'ja-JP', 'にほんていえん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">boutique / cafe <button class="mini-speak" onclick="speakText('boutique / cafe', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">精品店／咖啡館</div><div class="v-jp">ブティック／カフェ <span class="v-kana">(ブティック／カフェ)</span><button class="mini-speak" onclick="speakText('ブティック／カフェ', 'ja-JP', 'ブティック／カフェ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：購買異人館聯票與漫步北野坂 (Buying Ijinkan Combo Tickets)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">We&#x27;d like to visit Uroko House, England House, and the Dutch Fragrance House. Is there a combination ticket available?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('We&#x27;d like to visit Uroko House, England House, and the Dutch Fragrance House. Is there a combination ticket available?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們想參觀魚鱗之家、英國館和香之家荷蘭館。請問有聯票可以買嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>うろこの家<rt>いえ</rt></ruby>、<ruby>英国館<rt>えいこくかん</rt></ruby>、<ruby>香<rt>かお</rt></ruby>りの<ruby>家<rt>いえ</rt></ruby>オランダ<ruby>館<rt>かん</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>したいのですが、<ruby>共通券<rt>きょうつうけん</rt></ruby>はありますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('うろこのいえ、えいこくかん、かおりのいえ オランダかんを けんがく したいのですが、きょうつうけんは ありますか？', 'ja-JP', 'うろこのいえ、えいこくかん、かおりのいえ オランダかんを けんがく したいのですが、きょうつうけんは ありますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, we offer combination passes for 3 to 7 houses ranging from 1,500 to 3,300 yen, which saves you quite a bit compared to individual tickets.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, we offer combination passes for 3 to 7 houses ranging from 1,500 to 3,300 yen, which saves you quite a bit compared to individual tickets.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">有的，我們提供3館到7館的聯票，價格從1,500到3,300日圓不等，比單買門票划算很多喔。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、3<ruby>館<rt>かん</rt></ruby>から7<ruby>館<rt>かん</rt></ruby>までの<ruby>共通パス<rt>きょうつうパス</rt></ruby>（1,500〜3,300<ruby>円<rt>えん</rt></ruby>）があり、<ruby>個別<rt>こべつ</rt></ruby>に<ruby>買<rt>か</rt></ruby>うよりずっとお得です。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、3館から7館までの共通パス（1,500〜3,300円）があり、個別に買うよりずっとお得です。', 'ja-JP', 'はい、3館から7館までの共通パス（1,500〜3,300円）があり、個別に買うよりずっとお得です。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Why is Uroko House called &#x27;Uroko&#x27;?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Why is Uroko House called &#x27;Uroko&#x27;?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">為什麼「魚鱗之家 (Uroko House)」叫做 Uroko？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">なぜ「うろこの<ruby>家<rt>いえ</rt></ruby>」という<ruby>名前<rt>なまえ</rt></ruby>なのですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なぜ うろこのいえという なまえなのですか？', 'ja-JP', 'なぜ うろこのいえという なまえなのですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">&#x27;Uroko&#x27; means fish scales in Japanese—its exterior walls are covered in overlapping natural slate tiles that look just like fish scales.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('&#x27;Uroko&#x27; means fish scales in Japanese—its exterior walls are covered in overlapping natural slate tiles that look just like fish scales.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">「Uroko」在日文裡是「魚鱗」的意思——它的外牆鋪滿了層層重疊的天然石板瓦，看起來就像魚鱗一樣。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>外壁<rt>がいへき</rt></ruby>に<ruby>貼<rt>は</rt></ruby>られた<ruby>天然石<rt>てんねんせき</rt></ruby>のスレートが、<ruby>魚<rt>さかな</rt></ruby>の<ruby>鱗<rt>うろこ</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えることからその<ruby>名<rt>な</rt></ruby>がつきました。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('外壁に貼られた天然石のスレートが、魚の鱗のように見えることからその名がつきました。', 'ja-JP', '外壁に貼られた天然石のスレートが、魚の鱗のように見えることからその名がつきました。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="harbor_chinatown" class="topic-section">
+      <h2 class="section-title">7. 港灣地標與中華街 (Meriken Park, Harborland &amp; Nankinmachi)</h2>
+      <p class="section-intro">神戶海濱精華區串聯了現代建築林立的「美利堅公園 (Meriken Park)」、浪漫購物娛樂區「神戶港樂園 (Harborland)」，以及關西華人文化中心「南京町中華街 (Nankinmachi)」，三者之間步行僅需5至10分鐘。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>美利堅公園 (Meriken Park)：</strong>Home to the 108m red Kobe Port Tower (1,000–1,200 yen), Kobe Maritime Museum &amp; Kawasaki Good Times World (900 yen), and the Great Hanshin Earthquake Memorial.</li><li><strong>神戶港樂園 (Kobe Harborland)：</strong>Features umie shopping complex (Mosaic, South &amp; North Malls), Gaslight Street, Renga Soko (19th-century brick warehouses), Ferris wheel, and Anpanman Museum (2,000–2,500 yen).</li><li><strong>南京町 (Nankinmachi Chinatown)：</strong>5 mins south of Motomachi Station. Two intersecting main streets packed with food stalls selling steamed buns (butaman/manju), ramen, and tapioca drinks.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">waterfront / boardwalk <button class="mini-speak" onclick="speakText('waterfront / boardwalk', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">海濱／木棧道</div><div class="v-jp">ウォーターフロント・海辺の遊歩道 <span class="v-kana">(うみべのゆうほどう)</span><button class="mini-speak" onclick="speakText('うみべのゆうほどう', 'ja-JP', 'うみべのゆうほどう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">reclaimed land <button class="mini-speak" onclick="speakText('reclaimed land', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">填海造陸地</div><div class="v-jp">埋立地 <span class="v-kana">(うめたてち)</span><button class="mini-speak" onclick="speakText('うめたてち', 'ja-JP', 'うめたてち')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">brick warehouse <button class="mini-speak" onclick="speakText('brick warehouse', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">紅磚倉庫</div><div class="v-jp">煉瓦倉庫 <span class="v-kana">(れんがそうこ)</span><button class="mini-speak" onclick="speakText('れんがそうこ', 'ja-JP', 'れんがそうこ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sightseeing cruise <button class="mini-speak" onclick="speakText('sightseeing cruise', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">觀光遊覽船</div><div class="v-jp">観光クルーズ船 <span class="v-kana">(かんこうクルーズせん)</span><button class="mini-speak" onclick="speakText('かんこうクルーズせん', 'ja-JP', 'かんこうクルーズせん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">steamed pork bun <button class="mini-speak" onclick="speakText('steamed pork bun', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">中華肉包（豚饅）</div><div class="v-jp">豚まん・中華まん <span class="v-kana">(ぶたまん)</span><button class="mini-speak" onclick="speakText('ぶたまん', 'ja-JP', 'ぶたまん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">illuminated / light-up <button class="mini-speak" onclick="speakText('illuminated / light-up', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">點燈夜景</div><div class="v-jp">ライトアップ <span class="v-kana">(ライトアップ)</span><button class="mini-speak" onclick="speakText('ライトアップ', 'ja-JP', 'ライトアップ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：海濱散步、遊船與南京町小吃 (Harbor Walk &amp; Street Food)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Where can we catch a sightseeing cruise around Kobe Bay, and how long is the ride?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Where can we catch a sightseeing cruise around Kobe Bay, and how long is the ride?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問我們在哪裡可以搭神戶灣觀光遊船？航程大約多久？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>神戸湾<rt>こうべわん</rt></ruby>の<ruby>観光クルーズ<rt>かんこうクルーズ</rt></ruby>はどこから<ruby>乗<rt>の</rt></ruby>れますか？<ruby>所要時間<rt>しょようじかん</rt></ruby>はどのくらいですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('こうべわんの かんこうクルーズは どこから のれますか？ しょようじかんは どのくらいですか？', 'ja-JP', 'こうべわんの かんこうクルーズは どこから のれますか？ しょようじかんは どのくらいですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Right at Nakatottei Chuo Terminal next to Kobe Port Tower. A standard cruise takes about 45 minutes and starts at 1,500 yen.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Right at Nakatottei Chuo Terminal next to Kobe Port Tower. A standard cruise takes about 45 minutes and starts at 1,500 yen.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">就在神戶港塔旁邊的中突堤中央航站。一般遊船航程約45分鐘，票價1,500日圓起。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>神戸ポートタワー<rt>こうべポートタワー</rt></ruby>のすぐ<ruby>隣<rt>となり</rt></ruby>にある<ruby>中突堤中央ターミナル<rt>なかとっていちゅうおうターミナル</rt></ruby>から<ruby>出航<rt>しゅっこう</rt></ruby>します。<ruby>約<rt>やく</rt></ruby>45<ruby>分<rt>ぷん</rt></ruby>のコースで1,500<ruby>円<rt>えん</rt></ruby>からです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('神戸ポートタワーのすぐ隣にある中突堤中央ターミナルから出航します。約45分のコースで1,500円からです。', 'ja-JP', '神戸ポートタワーのすぐ隣にある中突堤中央ターミナルから出航します。約45分のコースで1,500円からです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Let&#x27;s walk five minutes north to Nankinmachi Chinatown and grab some famous steamed buns (butaman) for lunch!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let&#x27;s walk five minutes north to Nankinmachi Chinatown and grab some famous steamed buns (butaman) for lunch!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我們往北走五分鐘去南京町中華街，買些有名的豚饅肉包當午餐吧！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>北<rt>きた</rt></ruby>へ5<ruby>分<rt>ふん</rt></ruby>ほど<ruby>歩<rt>ある</rt></ruby>いて<ruby>南京町<rt>なんきんまち</rt></ruby>へ<ruby>行<rt>い</rt></ruby>き、お<ruby>昼<rt>ひる</rt></ruby>に<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>豚<rt>ぶた</rt></ruby>まんを<ruby>食<rt>た</rt></ruby>べましょう！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きたへ ごふんほど あるいて なんきんまちへ いき、おひるに ゆうめいな ぶたまんを たべましょう！', 'ja-JP', 'きたへ ごふんほど あるいて なんきんまちへ いき、おひるに ゆうめいな ぶたまんを たべましょう！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Great idea! And later tonight we can come back to Mosaic at Harborland to see Kobe Port Tower lit up across the water.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Great idea! And later tonight we can come back to Mosaic at Harborland to see Kobe Port Tower lit up across the water.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">好主意！晚上我們還可以回到港樂園的 Mosaic，隔著海灣欣賞點燈後的神戶港塔。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">いいですね！<ruby>夜<rt>よる</rt></ruby>はまたハーバーランドのモザイクに<ruby>戻<rt>もど</rt></ruby>って、<ruby>海<rt>うみ</rt></ruby>の<ruby>向<rt>む</rt></ruby>こうにライトアップされたポートタワーを<ruby>見<rt>み</rt></ruby>ましょう。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('いいですね！夜はまたハーバーランドのモザイクに戻って、海の向こうにライトアップされたポートタワーを見ましょう。', 'ja-JP', 'いいですね！夜はまたハーバーランドのモザイクに戻って、海の向こうにライトアップされたポートタワーを見ましょう。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="nada_sake" class="topic-section">
+      <h2 class="section-title">8. 日本第一清酒產地：灘五鄉酒藏 (Nada Sake District)</h2>
+      <p class="section-intro">神戶的「灘 (Nada)」地區是日本產量第一的清酒聖地，受惠於優質酒米「山田錦」、六甲山湧出的名水「宮水 (Miyamizu)」、寒冷冬季氣候以及鄰近神戶港的運輸便利，聚集了眾多百年酒造與免費博物館。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>三大釀酒優勢：</strong>High quality sake rice (Yamada Nishiki), mineral-rich spring water (Miyamizu), cold winter weather, and proximity to Kobe Port.</li><li><strong>必訪酒藏博物館 (多數免費入場)：</strong>Hakutsuru Sake Brewery Museum (白鶴酒造資料館, life-sized replicas &amp; English guides), Kikumasamune Sake Museum (菊正宗酒造記念館), Sawanotsuru (澤之鶴), Hamafukutsuru (濱福鶴吟釀工房), Kobe Shushinkan (神戶酒心館 - 福壽).</li><li><strong>交通方式：</strong>Take Hanshin Main Line from Sannomiya to Sumiyoshi or Uozaki Station (~10 mins, 200 yen); 5-minute walk to Hakutsuru.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">sake brewery <button class="mini-speak" onclick="speakText('sake brewery', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">清酒酒造／釀酒廠</div><div class="v-jp">酒造・酒蔵 <span class="v-kana">(しゅぞう・さかぐら)</span><button class="mini-speak" onclick="speakText('しゅぞう・さかぐら', 'ja-JP', 'しゅぞう・さかぐら')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sake tasting <button class="mini-speak" onclick="speakText('sake tasting', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">清酒試飲</div><div class="v-jp">試飲・利き酒 <span class="v-kana">(しいん・ききざけ)</span><button class="mini-speak" onclick="speakText('しいん・ききざけ', 'ja-JP', 'しいん・ききざけ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">wooden cask / barrel <button class="mini-speak" onclick="speakText('wooden cask / barrel', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">木製酒桶（樽酒）</div><div class="v-jp">酒樽・樽酒 <span class="v-kana">(さかだる・たるざけ)</span><button class="mini-speak" onclick="speakText('さかだる・たるざけ', 'ja-JP', 'さかだる・たるざけ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sake lees <button class="mini-speak" onclick="speakText('sake lees', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">酒粕（釀酒過濾後的副產物）</div><div class="v-jp">酒粕 <span class="v-kana">(さけかす)</span><button class="mini-speak" onclick="speakText('さけかす', 'ja-JP', 'さけかす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ginjo sake <button class="mini-speak" onclick="speakText('ginjo sake', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">吟釀清酒</div><div class="v-jp">吟醸酒 <span class="v-kana">(ぎんじょうしゅ)</span><button class="mini-speak" onclick="speakText('ぎんじょうしゅ', 'ja-JP', 'ぎんじょうしゅ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">brewing process <button class="mini-speak" onclick="speakText('brewing process', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">釀造過程</div><div class="v-jp">醸造工程 <span class="v-kana">(じょうぞうこうてい)</span><button class="mini-speak" onclick="speakText('じょうぞうこうてい', 'ja-JP', 'じょうぞうこうてい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：參觀白鶴酒造資料館與清酒試飲 (Brewery Tour &amp; Sake Tasting)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Why is Kobe&#x27;s Nada district famous as Japan&#x27;s top sake-producing region?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Why is Kobe&#x27;s Nada district famous as Japan&#x27;s top sake-producing region?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">為什麼神戶的灘區會成為日本第一的清酒產地？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text">なぜ<ruby>神戸<rt>こうべ</rt></ruby>の<ruby>灘<rt>なだ</rt></ruby><ruby>地区<rt>ちく</rt></ruby>は<ruby>日本一<rt>にほんいち</rt></ruby>の<ruby>酒処<rt>さけどころ</rt></ruby>として<ruby>有名<rt>ゆうめい</rt></ruby>なのですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('なぜ こうべの なだ ちくは にほんいちの さけどころとして ゆうめいなのですか？', 'ja-JP', 'なぜ こうべの なだ ちくは にほんいちの さけどころとして ゆうめいなのですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Because it has high-quality rice, ideal mineral water from Mount Rokko, cold winter winds, and easy shipping access from Kobe Port.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Because it has high-quality rice, ideal mineral water from Mount Rokko, cold winter winds, and easy shipping access from Kobe Port.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">因為這裡有高品質的酒米、六甲山流出的優質礦泉水、適合釀酒的冬季冷風，以及神戶港便利的海運條件。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>良質<rt>りょうしつ</rt></ruby>なお<ruby>米<rt>こめ</rt></ruby>、<ruby>六甲山<rt>ろっこうさん</rt></ruby>からの<ruby>名水<rt>めいすい</rt></ruby>（<ruby>宮水<rt>みやみず</rt></ruby>）、<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>寒<rt>さむ</rt></ruby>さ、そして<ruby>神戸港<rt>こうべこう</rt></ruby>からの<ruby>出荷<rt>しゅっか</rt></ruby>のしやすさが<ruby>揃<rt>そろ</rt></ruby>っているからです。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('良質なお米、六甲山からの名水（宮水）、冬の寒さ、そして神戸港からの出荷のしやすさが揃っているからです。', 'ja-JP', '良質なお米、六甲山からの名水（宮水）、冬の寒さ、そして神戸港からの出荷のしやすさが揃っているからです。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Is admission to the Hakutsuru Sake Brewery Museum free, and can we try a tasting?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Is admission to the Hakutsuru Sake Brewery Museum free, and can we try a tasting?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問白鶴酒造資料館是免費入場嗎？裡面有提供試飲嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>白鶴酒造資料館<rt>はくつるしゅぞうしりょうかん</rt></ruby>は<ruby>入館無料<rt>にゅうかんむりょう</rt></ruby>ですか？<ruby>試飲<rt>しいん</rt></ruby>もできますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はくつるしゅぞうしりょうかんは にゅうかんむりょうですか？ しいんも できますか？', 'ja-JP', 'はくつるしゅぞうしりょうかんは にゅうかんむりょうですか？ しいんも できますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, admission is completely free, and you can sample several varieties of fresh sake at the museum shop!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, admission is completely free, and you can sample several varieties of fresh sake at the museum shop!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">是的，完全免費入場，而且在資料館商店裡還可以試飲好幾款新鮮清酒！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、<ruby>入館<rt>にゅうかん</rt></ruby>は<ruby>完全無料<rt>かんぜんむりょう</rt></ruby>で、ショップでは<ruby>数種類<rt>すうしゅるい</rt></ruby>の<ruby>日本酒<rt>にほんしゅ</rt></ruby>を<ruby>試飲<rt>しいん</rt></ruby>することができますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、入館は完全無料で、ショップでは数種類の日本酒を試飲することができますよ！', 'ja-JP', 'はい、入館は完全無料で、ショップでは数種類の日本酒を試飲することができますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="museums_akashi" class="topic-section">
+      <h2 class="section-title">9. 藝術、防災紀念與跨海奇蹟 (Museums &amp; Akashi Kaikyo Bridge)</h2>
+      <p class="section-intro">從安藤忠雄設計的兵庫縣立美術館、紀念1995大地震的人與防災未來中心、收藏南蠻藝術的神戶市立博物館，到全長近4公里的世界最長吊橋「明石海峽大橋」，展現神戶的人文深度與工程奇蹟。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🗺️ Japan Guide 旅遊重點速覽 (Key Travel Facts)</div>
+      <ul class="guide-list"><li><strong>人與防災未來中心 (Earthquake Memorial Museum)：</strong>Located in HAT Kobe (600 yen, closed Mondays). Commemorates the Jan 17, 1995 Great Hanshin-Awaji Earthquake with large-screen theater &amp; disaster prevention games.</li><li><strong>兵庫縣立美術館 (Hyogo Prefectural Museum of Art)：</strong>Next to the Earthquake Museum in HAT Kobe (500 yen). Designed by Tadao Ando (安藤忠雄); western Japan&#x27;s largest modern &amp; contemporary art museum.</li><li><strong>神戶市立博物館 (Kobe City Museum)：</strong>10 mins from Sannomiya/Motomachi (300 yen). Famous for historic Japanese maps and one of the world&#x27;s largest collections of Namban Art (南蠻藝術).</li><li><strong>明石海峽大橋 (Akashi Kaikyo Bridge)：</strong>Almost 4 km long, world&#x27;s longest suspension bridge connecting Kobe and Awaji Island (淡路島). Walk the Maiko Marine Promenade (舞子海上散步道, 250–300 yen) 50m above the sea.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本章核心旅遊單字 (Essential Vocabulary)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">disaster prevention <button class="mini-speak" onclick="speakText('disaster prevention', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">防災</div><div class="v-jp">防災 <span class="v-kana">(ぼうさい)</span><button class="mini-speak" onclick="speakText('ぼうさい', 'ja-JP', 'ぼうさい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">contemporary architecture <button class="mini-speak" onclick="speakText('contemporary architecture', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">當代建築</div><div class="v-jp">現代建築 <span class="v-kana">(げんだいけんちく)</span><button class="mini-speak" onclick="speakText('げんだいけんちく', 'ja-JP', 'げんだいけんちく')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Namban Art <button class="mini-speak" onclick="speakText('Namban Art', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">南蠻藝術（16世紀西洋傳入藝術）</div><div class="v-jp">南蛮美術 <span class="v-kana">(なんばんびじゅつ)</span><button class="mini-speak" onclick="speakText('なんばんびじゅつ', 'ja-JP', 'なんばんびじゅつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">folding screen <button class="mini-speak" onclick="speakText('folding screen', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">屏風</div><div class="v-jp">屏風 <span class="v-kana">(びょうぶ)</span><button class="mini-speak" onclick="speakText('びょうぶ', 'ja-JP', 'びょうぶ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">suspension bridge <button class="mini-speak" onclick="speakText('suspension bridge', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">吊橋／懸索橋</div><div class="v-jp">吊り橋 <span class="v-kana">(つりばし)</span><button class="mini-speak" onclick="speakText('つりばし', 'ja-JP', 'つりばし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">marine promenade <button class="mini-speak" onclick="speakText('marine promenade', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">海上散步道</div><div class="v-jp">海上プロムナード <span class="v-kana">(かいじょうプロムナード)</span><button class="mini-speak" onclick="speakText('かいじょうプロムナード', 'ja-JP', 'かいじょうプロムナード')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">情境對話：參觀美術館與舞子海上散步道 (Museums &amp; Akashi Bridge Promenade)</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">Both the Earthquake Memorial Museum and the Hyogo Prefectural Museum of Art are in HAT Kobe, right?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Both the Earthquake Memorial Museum and the Hyogo Prefectural Museum of Art are in HAT Kobe, right?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">「人與防災未來中心」和「兵庫縣立美術館」都在 HAT 神戶區，對嗎？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>人<rt>ひと</rt></ruby>と<ruby>防災未来<rt>ぼうさいみらい</rt></ruby>センターと<ruby>兵庫県立美術館<rt>ひょうごけんりつびじゅつかん</rt></ruby>は、どちらもHAT<ruby>神戸<rt>こうべ</rt></ruby>にありますよね？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ひとと ぼうさいみらいセンターと ひょうごけんりつびじゅつかんは、どちらも ハットこうべに ありますよね？', 'ja-JP', 'ひとと ぼうさいみらいセンターと ひょうごけんりつびじゅつかんは、どちらも ハットこうべに ありますよね？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Yes, they are just a few steps apart! You can easily visit both from Iwaya Station on the Hanshin Line.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yes, they are just a few steps apart! You can easily visit both from Iwaya Station on the Hanshin Line.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">是的，兩座館舍相距只有幾步之遙！從阪神電車岩屋站走過去就能輕鬆一次參觀。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text">はい、すぐ<ruby>隣同士<rt>となりどうし</rt></ruby>です！<ruby>阪神電車<rt>はんしんでんしゃ</rt></ruby>の<ruby>岩屋駅<rt>いわやえき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>両方<rt>りょうほう</rt></ruby>とも<ruby>気軽<rt>きがる</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>れますよ。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はい、すぐ隣同士です！阪神電車の岩屋駅から歩いて両方とも気軽に回れますよ。', 'ja-JP', 'はい、すぐ隣同士です！阪神電車の岩屋駅から歩いて両方とも気軽に回れますよ。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN 句型</span>
+                  <span class="phrase-text">How do we get up to the Maiko Marine Promenade under the Akashi Kaikyo Bridge?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('How do we get up to the Maiko Marine Promenade under the Akashi Kaikyo Bridge?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">請問要怎麼上去明石海峽大橋下方的舞子海上散步道？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP 日文</span>
+                  <span class="jp-text"><ruby>明石海峡大橋<rt>あかしかいきょうおおはし</rt></ruby>の<ruby>下<rt>した</rt></ruby>にある<ruby>舞子海上<rt>まいこかいじょう</rt></ruby>プロムナードへはどうやって<ruby>上<rt>あ</rt></ruby>がりますか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('あかしかいきょうおおはしの したにある まいこかいじょう プロムナードへは どうやって あがりますか？', 'ja-JP', 'あかしかいきょうおおはしの したにある まいこかいじょう プロムナードへは どうやって あがりますか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 回應</span>
+                  <span class="reply-en-text">Take the elevator from the base of the bridge on the Kobe side. It takes you 50 meters above the Akashi Strait with glass floor sections!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Take the elevator from the base of the bridge on the Kobe side. It takes you 50 meters above the Akashi Strait with glass floor sections!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">從神戶側橋墩底部的電梯上去即可。電梯會帶您升到海面上方50公尺處，還有透明玻璃地板步道喔！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 回應</span>
+                  <span class="jp-sub-text"><ruby>神戸側<rt>こうべがわ</rt></ruby>の<ruby>橋<rt>はし</rt></ruby>のたもとからエレベーターで<ruby>上<rt>あ</rt></ruby>がります。<ruby>海上<rt>かいじょう</rt></ruby>50メートルの<ruby>高<rt>たか</rt></ruby>さにあり、ガラス<ruby>張<rt>ば</rt></ruby>りの<ruby>床<rt>ゆか</rt></ruby>もありますよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('神戸側の橋のたもとからエレベーターで上がります。海上50メートルの高さにあり、ガラス張りの床もありますよ！', 'ja-JP', '神戸側の橋のたもとからエレベーターで上がります。海上50メートルの高さにあり、ガラス張りの床もありますよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="source-links" class="topic-section">
+  <h2 class="section-title">🔗 Japan Guide 神戶專區完整內部連結總覽</h2>
+  <p class="section-intro">本教材完整彙整自 Japan Guide 神戶主頁及其所有相關景點與交通子頁面，點擊下方連結可開啟原始英文頁面參考：</p>
+  <ul class="ref-links"><li><a href="https://www.japan-guide.com/e/e2159.html" target="_blank" rel="noopener">Kobe City Overview (神戶總覽)</a> <span class="url-hint">(https://www.japan-guide.com/e/e2159.html)</span></li><li><a href="https://www.japan-guide.com/e/e3554.html" target="_blank" rel="noopener">Getting There &amp; Around (交通與市區移動)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3554.html)</span></li><li><a href="https://www.japan-guide.com/e/e3564.html" target="_blank" rel="noopener">Kobe Airport (神戶機場聯外交通)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3564.html)</span></li><li><a href="https://www.japan-guide.com/e/e3560.html" target="_blank" rel="noopener">Kobe Beef (神戶牛美食指南)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3560.html)</span></li><li><a href="https://www.japan-guide.com/e/e3558.html" target="_blank" rel="noopener">Arima Onsen (有馬溫泉金銀湯)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3558.html)</span></li><li><a href="https://www.japan-guide.com/e/e3557.html" target="_blank" rel="noopener">Mount Rokko (六甲山全景與交通)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3557.html)</span></li><li><a href="https://www.japan-guide.com/e/e3563.html" target="_blank" rel="noopener">Kobe Nunobiki Ropeway &amp; Waterfall (布引纜車與香草園)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3563.html)</span></li><li><a href="https://www.japan-guide.com/e/e3550.html" target="_blank" rel="noopener">Kitano-cho District (北野町異人館街)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3550.html)</span></li><li><a href="https://www.japan-guide.com/e/e3562.html" target="_blank" rel="noopener">Sorakuen Garden (相樂園日式庭園)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3562.html)</span></li><li><a href="https://www.japan-guide.com/e/e3552.html" target="_blank" rel="noopener">Meriken Park &amp; Kobe Port Tower (美利堅公園與神戶港塔)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3552.html)</span></li><li><a href="https://www.japan-guide.com/e/e3553.html" target="_blank" rel="noopener">Kobe Harborland (神戶港樂園 umie)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3553.html)</span></li><li><a href="https://www.japan-guide.com/e/e3551.html" target="_blank" rel="noopener">Nankinmachi Chinatown (南京町中華街)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3551.html)</span></li><li><a href="https://www.japan-guide.com/e/e3556.html" target="_blank" rel="noopener">Nada Sake District (灘五鄉清酒酒藏)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3556.html)</span></li><li><a href="https://www.japan-guide.com/e/e3555.html" target="_blank" rel="noopener">Kobe Earthquake Memorial Museum (人與防災未來中心)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3555.html)</span></li><li><a href="https://www.japan-guide.com/e/e3561.html" target="_blank" rel="noopener">Hyogo Prefectural Museum of Art (兵庫縣立美術館)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3561.html)</span></li><li><a href="https://www.japan-guide.com/e/e3560.html" target="_blank" rel="noopener">Kobe City Museum (神戶市立博物館)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3560.html)</span></li><li><a href="https://www.japan-guide.com/e/e3559.html" target="_blank" rel="noopener">Akashi Kaikyo Bridge (明石海峽大橋)</a> <span class="url-hint">(https://www.japan-guide.com/e/e3559.html)</span></li></ul>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 日語語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 純假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.92;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

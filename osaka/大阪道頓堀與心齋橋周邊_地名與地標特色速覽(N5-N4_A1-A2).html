@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪道頓堀與心齋橋周邊｜地名與地標特色雙語圖鑑（JP N5–N4 &#215; EN A1–A2）</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ee;
+    --primary: #b91c1c;
+    --primary-soft: #fef2f2;
+    --accent: #0f4c81;
+    --jp-color: #1e3a8a;
+    --jp-bg: #eff6ff;
+    --en-bg: #f8fafc;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .level-pill {
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.87rem;
+    width: 205px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .rate-select {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ctrl-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .ctrl-btn.stop-btn {
+    border-color: #fca5a5;
+    color: #b91c1c;
+  }
+
+  .voice-badge {
+    font-size: 0.76rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1260px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .filter-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lvl-filter-btn {
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lvl-filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .lvl-filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.72rem;
+    color: var(--primary);
+    line-height: 1.35;
+  }
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.91rem;
+    margin-bottom: 16px;
+  }
+
+  /* Compass Map Overview */
+  .compass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .compass-cell {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 0.82rem;
+    transition: all 0.15s;
+  }
+  .compass-cell:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-1px);
+  }
+  .compass-cell.center-cell {
+    background: #fef2f2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+  }
+  .compass-cell strong { display: block; font-size: 0.85rem; }
+  .compass-cell span { color: var(--muted); font-size: 0.76rem; }
+  .compass-cell.center-cell span { color: #b91c1c; }
+
+  /* Zone Sections */
+  .zone-section {
+    margin-bottom: 44px;
+    scroll-margin-top: 80px;
+  }
+  .zone-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+  }
+  .zone-dir {
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+  h2.section-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.28rem;
+  }
+  .section-intro {
+    color: #475569;
+    margin: 0 0 16px 0;
+    font-size: 0.94rem;
+  }
+
+  /* Spot Cards */
+  .spots-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .spot-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.15s;
+  }
+  .spot-card:hover { border-color: #94a3b8; }
+
+  .spot-head {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .spot-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .spot-num {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .spot-zh-name {
+    margin: 0;
+    font-size: 1.08rem;
+    color: #0f172a;
+  }
+  .dist-pill {
+    font-size: 0.77rem;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .spot-lvl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+  .lvl-n5 { background: #dcfce7; color: #166534; }
+  .lvl-n4 { background: #dbeafe; color: #1d4ed8; }
+
+  /* Bilingual Place Name Strip */
+  .name-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .name-box {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .name-box.en-col {
+    background: #ffffff;
+    border-right: 1px dashed #e2e8f0;
+  }
+  .name-box.jp-col {
+    background: #f5f9ff;
+  }
+  .mini-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .lbl-en { background: #e0e7ff; color: #1e3a8a; }
+  .lbl-jp { background: #dbeafe; color: #1d4ed8; }
+
+  .name-en-val {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.01rem;
+    flex: 1;
+  }
+  .name-jp-val {
+    font-weight: 700;
+    color: var(--jp-color);
+    font-size: 1.05rem;
+    flex: 1;
+  }
+
+  /* Feature Descriptions */
+  .desc-block {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tag-en { background: #e0e7ff; color: #1e3a8a; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+
+  .en-desc {
+    color: #0f172a;
+    font-size: 0.96rem;
+    font-weight: 500;
+    flex: 1;
+  }
+  .zh-desc {
+    color: #475569;
+    font-size: 0.93rem;
+    flex: 1;
+  }
+  .jp-desc {
+    color: var(--jp-color);
+    background: var(--jp-bg);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .spot-foot {
+    padding: 7px 16px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kw-tag {
+    font-size: 0.75rem;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 1px 8px;
+    border-radius: 10px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.65em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #334155; }
+  .speak-en:hover, .speak-en.speaking { background: #334155; color: #ffffff; border-color: #334155; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover, .speak-jp.speaking { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .jp-col { display: none; }
+  body.hide-en .en-row, body.hide-en .en-col { display: none; }
+  body.hide-zh .zh-row { display: none; }
+  body.hide-jp .name-grid, body.hide-en .name-grid { grid-template-columns: 1fr; }
+
+  .ref-links { padding-left: 20px; font-size: 0.91rem; }
+  .ref-links li { margin-bottom: 6px; }
+  .ref-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .ref-links a:hover { text-decoration: underline; }
+  .url-hint { color: var(--muted); font-size: 0.8rem; word-break: break-all; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+    .name-grid { grid-template-columns: 1fr; }
+    .name-box.en-col { border-right: none; border-bottom: 1px dashed #e2e8f0; }
+    .compass-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+    .spot-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">
+    道頓堀・心齋橋周邊：地名與地標特色速覽
+    <span class="level-pill">JP N5–N4 &#215; EN A1–A2</span>
+  </div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋地名、日文或特色..." oninput="applyFilters()">
+    <select id="speechRate" class="rate-select" title="調整朗讀語速">
+      <option value="0.72">🐢 慢速 0.72x</option>
+      <option value="0.88" selected>▶ 標準 0.88x</option>
+      <option value="1.05">⚡ 偏快 1.05x</option>
+    </select>
+    <button class="ctrl-btn stop-btn" onclick="stopSpeech()">⏹ 停止</button>
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名', '隱藏假名')">隱藏假名</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文', '隱藏日文')">隱藏日文</button>
+    <button class="ctrl-btn" id="btnEn" onclick="toggleMode('hide-en', 'btnEn', '顯示英文', '隱藏英文')">隱藏英文</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文', '隱藏中文')">隱藏中文</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>🧭 方位分區目錄 (共 40 地標)</h3>
+    <a href="#zone-center">🎯 中心：道頓堀核心 (7)</a><a href="#zone-north">⬆️ 北：心齋橋與御堂筋 (6)</a><a href="#zone-west">⬅️ 西：美國村與堀江 (5)</a><a href="#zone-south">⬇️ 南：法善寺與難波 (7)</a><a href="#zone-east">➡️ 東：黑門市場與日本橋 (5)</a><a href="#zone-far-south">↘️ 再往南：新世界與天王寺 (5)</a><a href="#zone-city">🏙️ 延伸：大阪城與梅田 (5)</a><a href="#source-links">🔗 JNTO 官方參考連結</a>
+    <div class="filter-box">
+      <h3>📊 依日語程度篩選</h3>
+      <div class="filter-group">
+        <button class="lvl-filter-btn active" id="fltAll" onclick="setLevelFilter('ALL', this)">全部地標（40 筆）</button>
+        <button class="lvl-filter-btn" id="fltN5" onclick="setLevelFilter('N5', this)">🟢 只看 N5 入門（19 筆）</button>
+        <button class="lvl-filter-btn" id="fltN4" onclick="setLevelFilter('N4', this)">🔵 只看 N4 基礎（21 筆）</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>大阪道頓堀與心齋橋周邊｜地名・地標與特色英日雙語圖鑑</h1>
+      <div class="hero-meta">以日本國家旅遊局（JNTO）「道頓堀與心齋橋」為中心，依東南西北方位向外延伸爬梳 40 個代表地名與地標 &#183; 每筆皆含英日名稱與簡短特色發音、全漢字振假名及 N5／N4 程度標示</div>
+
+      <div class="compass-grid">
+        <a class="compass-cell" href="#zone-city">
+          <strong>🏙️ 市區延伸（北／東北）</strong>
+          <span>大阪城・歷史博物館・中之島・梅田</span>
+        </a>
+        <a class="compass-cell" href="#zone-north">
+          <strong>⬆️ 向北：心齋橋・御堂筋</strong>
+          <span>心齋橋筋・大丸・PARCO・船場</span>
+        </a>
+        <a class="compass-cell" href="#zone-east">
+          <strong>➡️ 向東：黑門市場・日本橋</strong>
+          <span>黑門市場・文樂劇場・電電城・裏難波</span>
+        </a>
+        <a class="compass-cell" href="#zone-west">
+          <strong>⬅️ 向西：美國村・南堀江</strong>
+          <span>美國村・三角公園・BIG STEP・立花通</span>
+        </a>
+        <a class="compass-cell center-cell" href="#zone-center">
+          <strong>🎯 中心核心：道頓堀</strong>
+          <span>戎橋・固力果・觀光船・螃蟹道樂・惠比壽塔</span>
+        </a>
+        <a class="compass-cell" href="#zone-south">
+          <strong>⬇️ 向南：法善寺・大難波</strong>
+          <span>法善寺橫丁・浮世繪館・松竹座・道具屋筋</span>
+        </a>
+        <a class="compass-cell" href="#zone-far-south" style="grid-column: 1 / -1;">
+          <strong>↘️ 再往南延伸（御堂筋線 2–3 站）：新世界與天王寺</strong>
+          <span>新世界・通天閣・鏘鏘橫丁・四天王寺・阿倍野 HARUKAS</span>
+        </a>
+      </div>
+    </div>
+
+        <section id="zone-center" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">🎯 中心核心</span>
+        <h2 class="section-title">1. 中心核心：道頓堀一帶 (Center: Dotonbori Core)</h2>
+      </div>
+      <p class="section-intro">大阪南區（Minami）最具代表性的美食、運河與霓虹娛樂中心，所有周邊探索皆從這裡出發。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">01</span>
+              <h3 class="spot-zh-name">道頓堀</h3>
+              <span class="dist-pill">📍 中心起點</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Dotonbori</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Dotonbori&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>道頓堀<rt>どうとんぼり</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;どうとんぼり&quot;, 'ja-JP', &quot;どうとんぼり&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Dotonbori is Osaka&#39;s most lively food and nightlife street. It is famous for bright neon signs and tasty street food.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Dotonbori is Osaka\u0027s most lively food and nightlife street. It is famous for bright neon signs and tasty street food.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">大阪最熱鬧的美食與夜生活街道，以絢麗的霓虹招牌與道地街頭小吃聞名。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>道頓堀<rt>どうとんぼり</rt></ruby>は<ruby>大阪<rt>おおさか</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>賑<rt>にぎ</rt></ruby>やかなグルメと<ruby>夜<rt>よる</rt></ruby>の<ruby>街<rt>まち</rt></ruby>です。<ruby>明<rt>あか</rt></ruby>るいネオンと<ruby>屋台<rt>やたい</rt></ruby>グルメで<ruby>有名<rt>ゆうめい</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;どうとんぼりは おおさかで いちばん にぎやかな グルメと よるの まちです。あかるい ネオンと やたい グルメで ゆうめいです。&quot;, 'ja-JP', &quot;どうとんぼりは おおさかで いちばん にぎやかな グルメと よるの まちです。あかるい ネオンと やたい グルメで ゆうめいです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#美食中心</span><span class="kw-tag">#霓虹夜景</span><span class="kw-tag">#400年運河</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">02</span>
+              <h3 class="spot-zh-name">戎橋</h3>
+              <span class="dist-pill">📍 道頓堀中心</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Ebisubashi Bridge</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Ebisubashi Bridge&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>戎橋<rt>えびすばし</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;えびすばし&quot;, 'ja-JP', &quot;えびすばし&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">This bridge connects Shinsaibashi and Dotonbori across the canal. It is the best photo spot for the Glico sign.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;This bridge connects Shinsaibashi and Dotonbori across the canal. It is the best photo spot for the Glico sign.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">橫跨道頓堀川、連接心齋橋與道頓堀的橋樑，是拍攝固力果看板的最佳地點。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>心斎橋<rt>しんさいばし</rt></ruby>と<ruby>道頓堀<rt>どうとんぼり</rt></ruby>をつなぐ<ruby>橋<rt>はし</rt></ruby>です。グリコの<ruby>看板<rt>かんばん</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのに<ruby>一番<rt>いちばん</rt></ruby>いい<ruby>場所<rt>ばしょ</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしと どうとんぼりを つなぐ はしです。グリコの かんばんの しゃしんを とるのに いちばん いい ばしょです。&quot;, 'ja-JP', &quot;しんさいばしと どうとんぼりを つなぐ はしです。グリコの かんばんの しゃしんを とるのに いちばん いい ばしょです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#打卡名橋</span><span class="kw-tag">#心齋橋交界</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">03</span>
+              <h3 class="spot-zh-name">固力果跑跑人看板</h3>
+              <span class="dist-pill">📍 戎橋旁</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Glico Running Man Sign</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Glico Running Man Sign&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">グリコの<ruby>看板<rt>かんばん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;グリコの かんばん&quot;, 'ja-JP', &quot;グリコの かんばん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A huge neon billboard of a smiling runner above the canal. It has been a famous symbol of Osaka since 1935.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A huge neon billboard of a smiling runner above the canal. It has been a famous symbol of Osaka since 1935.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">高掛在運河畔的巨型發光跑者看板，自 1935 年起就是大阪最具代表性的地標。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>川<rt>かわ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>大<rt>おお</rt></ruby>きいランナーの<ruby>看板<rt>かんばん</rt></ruby>です。1935<ruby>年<rt>ねん</rt></ruby>から<ruby>大阪<rt>おおさか</rt></ruby>のシンボルとして<ruby>人気<rt>にんき</rt></ruby>があります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;かわの うえに ある おおきい ランナーの かんばんです。せんきゅうひゃく さんじゅうごねん から おおさかの シンボル として にんきが あります。&quot;, 'ja-JP', &quot;かわの うえに ある おおきい ランナーの かんばんです。せんきゅうひゃく さんじゅうごねん から おおさかの シンボル として にんきが あります。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#大阪象徵</span><span class="kw-tag">#必拍地標</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">04</span>
+              <h3 class="spot-zh-name">道頓堀川與水上觀光船</h3>
+              <span class="dist-pill">📍 道頓堀川沿線</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Dotonbori Canal &amp; Tombori River Cruise</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Dotonbori Canal \u0026 Tombori River Cruise&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>道頓堀川<rt>どうとんぼりがわ</rt></ruby>と<ruby>観光船<rt>かんこうせん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;どうとんぼりがわ と かんこうせん&quot;, 'ja-JP', &quot;どうとんぼりがわ と かんこうせん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A 400-year-old canal running through southern Osaka. You can take a 20-minute boat ride to see nine bridges and bright lights.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A 400-year-old canal running through southern Osaka. You can take a 20-minute boat ride to see nine bridges and bright lights.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">擁有 400 年歷史的運河，可搭乘約 20 分鐘的水上觀光船，從河面欣賞九座橋與璀璨燈火。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">400<ruby>年<rt>ねん</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>がある<ruby>運河<rt>うんが</rt></ruby>です。20<ruby>分<rt>ぷん</rt></ruby>の<ruby>船<rt>ふね</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って、9つの<ruby>橋<rt>はし</rt></ruby>と<ruby>夜景<rt>やけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;よんひゃくねんの れきしが ある うんがです。にじゅっぷんの ふねに のって、ここのつの はしと やけいを みることが できます。&quot;, 'ja-JP', &quot;よんひゃくねんの れきしが ある うんがです。にじゅっぷんの ふねに のって、ここのつの はしと やけいを みることが できます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#水上遊船</span><span class="kw-tag">#運河步道</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">05</span>
+              <h3 class="spot-zh-name">螃蟹道樂本店</h3>
+              <span class="dist-pill">📍 戎橋南側步行 1 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Kani Doraku Main Store</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Kani Doraku Main Store&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">かに<ruby>道楽<rt>どうらく</rt></ruby><ruby>本店<rt>ほんてん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;かにどうらく ほんてん&quot;, 'ja-JP', &quot;かにどうらく ほんてん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A well-known crab restaurant in the heart of Dotonbori. Look up to see its giant crab sign moving its legs!</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A well-known crab restaurant in the heart of Dotonbori. Look up to see its giant crab sign moving its legs!&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">位於道頓堀核心的知名螃蟹料理餐廳，抬頭就能看到腳會擺動的巨型大螃蟹立體招牌。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>道頓堀<rt>どうとんぼり</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>なカニ<ruby>料理<rt>りょうり</rt></ruby>のレストランです。<ruby>足<rt>あし</rt></ruby>が<ruby>動<rt>うご</rt></ruby>く<ruby>大<rt>おお</rt></ruby>きいカニの<ruby>看板<rt>かんばん</rt></ruby>が<ruby>目印<rt>めじるし</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;どうとんぼりで ゆうめいな カニ りょうりの レストランです。あしが うごく おおきい カニの かんばんが めじるしです。&quot;, 'ja-JP', &quot;どうとんぼりで ゆうめいな カニ りょうりの レストランです。あしが うごく おおきい カニの かんばんが めじるしです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#巨型招牌</span><span class="kw-tag">#螃蟹料理</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">06</span>
+              <h3 class="spot-zh-name">中座食倒大樓與食倒太郎</h3>
+              <span class="dist-pill">📍 道頓堀主街步行 2 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Nakaza Kuidaore Building &amp; Kuidaore Taro</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Nakaza Kuidaore Building \u0026 Kuidaore Taro&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>中座<rt>なかざ</rt></ruby>くいだおれビルとくいだおれ<ruby>太郎<rt>たろう</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なかざ くいだおれ ビル と くいだおれ たろう&quot;, 'ja-JP', &quot;なかざ くいだおれ ビル と くいだおれ たろう&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A fun dining and souvenir building where Kuidaore Taro stands. He is a famous clown puppet wearing red and white stripes.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A fun dining and souvenir building where Kuidaore Taro stands. He is a famous clown puppet wearing red and white stripes.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">聚集美食與大阪伴手禮的熱鬧商場，門口站著身穿紅白條紋、愛打鼓的知名吉祥物「食倒太郎」。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>赤<rt>あか</rt></ruby>と<ruby>白<rt>しろ</rt></ruby>の<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>た<ruby>人形<rt>にんぎょう</rt></ruby>「くいだおれ<ruby>太郎<rt>たろう</rt></ruby>」がいるビルです。<ruby>中<rt>なか</rt></ruby>では<ruby>大阪<rt>おおさか</rt></ruby>のお<ruby>土産<rt>みやげ</rt></ruby>やグルメを<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;あかと しろの ふくを きた にんぎょう、くいだおれ たろうが いる ビルです。なかでは おおさかの おみやげや グルメを たのしめます。&quot;, 'ja-JP', &quot;あかと しろの ふくを きた にんぎょう、くいだおれ たろうが いる ビルです。なかでは おおさかの おみやげや グルメを たのしめます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#吉祥物</span><span class="kw-tag">#大阪伴手禮</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">07</span>
+              <h3 class="spot-zh-name">道頓堀唐吉訶德與惠比壽塔</h3>
+              <span class="dist-pill">📍 道頓堀川北岸步行 2 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Don Quijote Dotonbori &amp; Ebisu Tower</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Don Quijote Dotonbori \u0026 Ebisu Tower&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">ドン・キホーテ<ruby>道頓堀店<rt>どうとんぼりてん</rt></ruby>とえびすタワー</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ドンキホーテ どうとんぼりてん と えびすタワー&quot;, 'ja-JP', &quot;ドンキホーテ どうとんぼりてん と えびすタワー&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A huge discount store by the canal with a yellow oval Ferris wheel on top. You can shop late and enjoy city views.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A huge discount store by the canal with a yellow oval Ferris wheel on top. You can shop late and enjoy city views.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">道頓堀川畔的大型折扣商場，建築上方設有罕見的黃色橢圓形摩天輪，能購物兼賞夜景。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>川<rt>かわ</rt></ruby>のそばにある<ruby>大<rt>おお</rt></ruby>きいディスカウントストアです。<ruby>珍<rt>めずら</rt></ruby>しい<ruby>黄色<rt>きいろ</rt></ruby>い<ruby>観覧車<rt>かんらんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>街<rt>まち</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>られます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;かわの そばに ある おおきい ディスカウント ストアです。めずらしい きいろい かんらんしゃに のって まちの けしきを みられます。&quot;, 'ja-JP', &quot;かわの そばに ある おおきい ディスカウント ストアです。めずらしい きいろい かんらんしゃに のって まちの けしきを みられます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#橢圓摩天輪</span><span class="kw-tag">#深夜購物</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-north" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">⬆️ 向北延伸</span>
+        <h2 class="section-title">2. 向北延伸：心齋橋與御堂筋 (North: Shinsaibashi &amp; Midosuji)</h2>
+      </div>
+      <p class="section-intro">從戎橋一路向北延伸至心齋橋站與本町方向，是大阪最經典的百年購物拱廊、百貨與時尚大道。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">08</span>
+              <h3 class="spot-zh-name">心齋橋筋商店街</h3>
+              <span class="dist-pill">📍 戎橋向北直通</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Shinsaibashi-suji Shopping Street</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Shinsaibashi-suji Shopping Street&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>心斎橋筋<rt>しんさいばしすじ</rt></ruby><ruby>商店街<rt>しょうてんがい</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしすじ しょうてんがい&quot;, 'ja-JP', &quot;しんさいばしすじ しょうてんがい&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A 600-meter covered shopping arcade with about 400 years of history. It has fashion shops, drugstores, and cafes for any weather.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A 600-meter covered shopping arcade with about 400 years of history. It has fashion shops, drugstores, and cafes for any weather.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">擁有約 400 年歷史、全長近 600 公尺的有頂棚購物街，聚集服飾、藥妝與咖啡店，晴雨皆宜。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>約<rt>やく</rt></ruby>400<ruby>年<rt>ねん</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>がある<ruby>長<rt>なが</rt></ruby>いアーケード<ruby>商店街<rt>しょうてんがい</rt></ruby>です。<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>でも<ruby>服<rt>ふく</rt></ruby>やコスメの<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>が<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;やく よんひゃくねんの れきしが ある ながい アーケード しょうてんがいです。あめの ひでも ふくや コスメの かいものが たのしめます。&quot;, 'ja-JP', &quot;やく よんひゃくねんの れきしが ある ながい アーケード しょうてんがいです。あめの ひでも ふくや コスメの かいものが たのしめます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#百年拱廊</span><span class="kw-tag">#藥妝服飾</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">09</span>
+              <h3 class="spot-zh-name">御堂筋</h3>
+              <span class="dist-pill">📍 心齋橋西側並行</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Midosuji Boulevard</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Midosuji Boulevard&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>御堂筋<rt>みどうすじ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;みどうすじ&quot;, 'ja-JP', &quot;みどうすじ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Osaka&#39;s main north-south avenue lined with luxury shops and ginkgo trees. In winter, the whole street glows with colorful lights.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka\u0027s main north-south avenue lined with luxury shops and ginkgo trees. In winter, the whole street glows with colorful lights.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">貫穿大阪南北的主要精品大道，兩旁種滿銀杏樹，秋冬季節有金黃葉景與璀璨彩燈展。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>南北<rt>なんぼく</rt></ruby>を<ruby>走<rt>はし</rt></ruby>る<ruby>大通<rt>おおどお</rt></ruby>りです。イチョウの<ruby>木<rt>き</rt></ruby>が<ruby>並<rt>なら</rt></ruby>び、<ruby>冬<rt>ふゆ</rt></ruby>にはきれいなイルミネーションが<ruby>見<rt>み</rt></ruby>られます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかの なんぼくを はしる おおどおりです。イチョウの きが ならび、ふゆには きれいな イルミネーションが みられます。&quot;, 'ja-JP', &quot;おおさかの なんぼくを はしる おおどおりです。イチョウの きが ならび、ふゆには きれいな イルミネーションが みられます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#精品大道</span><span class="kw-tag">#銀杏與點燈</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">10</span>
+              <h3 class="spot-zh-name">大丸心齋橋店</h3>
+              <span class="dist-pill">📍 向北步行 5 分（心齋橋站直通）</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Daimaru Shinsaibashi</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Daimaru Shinsaibashi&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>大丸<rt>だいまる</rt></ruby><ruby>心斎橋店<rt>しんさいばしてん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;だいまる しんさいばしてん&quot;, 'ja-JP', &quot;だいまる しんさいばしてん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A historic department store directly connected to Shinsaibashi Station. It is famous for its elegant classic architecture and luxury goods.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A historic department store directly connected to Shinsaibashi Station. It is famous for its elegant classic architecture and luxury goods.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">與心齋橋站直結的百年老字號百貨公司，以優雅的裝飾藝術風格建築、精品與地下美食聞名。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>心斎橋駅<rt>しんさいばしえき</rt></ruby>に<ruby>直結<rt>ちょっけつ</rt></ruby>している<ruby>老舗<rt>しにせ</rt></ruby>の<ruby>百貨店<rt>ひゃっかてん</rt></ruby>です。<ruby>美<rt>うつく</rt></ruby>しいクラシックな<ruby>建物<rt>たてもの</rt></ruby>とブランド<ruby>品<rt>ひん</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしえきに ちょっけつ している しにせの ひゃっかてんです。うつくしい クラシックな たてものと ブランドひんで ゆうめいです。&quot;, 'ja-JP', &quot;しんさいばしえきに ちょっけつ している しにせの ひゃっかてんです。うつくしい クラシックな たてものと ブランドひんで ゆうめいです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#經典百貨</span><span class="kw-tag">#歷史建築</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">11</span>
+              <h3 class="spot-zh-name">心齋橋 PARCO</h3>
+              <span class="dist-pill">📍 大丸心齋橋店旁</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Shinsaibashi PARCO</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Shinsaibashi PARCO&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>心斎橋<rt>しんさいばし</rt></ruby>パルコ</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばし パルコ&quot;, 'ja-JP', &quot;しんさいばし パルコ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A trendy shopping mall next to Daimaru. It is packed with Japanese character shops like Pok&#233;mon and Studio Ghibli, plus fun restaurants.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A trendy shopping mall next to Daimaru. It is packed with Japanese character shops like Pok&#233;mon and Studio Ghibli, plus fun restaurants.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">緊鄰大丸百貨的時尚商場，館內有寶可夢、吉卜力橡子共和國等動漫專賣店與特色美食街。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大丸<rt>だいまる</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>にあるおしゃれなショッピングビルです。ポケモンやジブリの<ruby>店<rt>みせ</rt></ruby>、カフェなどがたくさんあります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;だいまるの となりに ある おしゃれな ショッピング ビルです。ポケモンや ジブリの みせ、カフェなどが たくさん あります。&quot;, 'ja-JP', &quot;だいまるの となりに ある おしゃれな ショッピング ビルです。ポケモンや ジブリの みせ、カフェなどが たくさん あります。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#潮流商場</span><span class="kw-tag">#動漫周邊</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">12</span>
+              <h3 class="spot-zh-name">長堀地下街（Crysta Nagahori）</h3>
+              <span class="dist-pill">📍 心齋橋站地下直通</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Crysta Nagahori Underground Mall</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Crysta Nagahori Underground Mall&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">クリスタ<ruby>長堀<rt>ながほり</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;クリスタ ながほり&quot;, 'ja-JP', &quot;クリスタ ながほり&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A bright, spacious underground shopping street under Nagahori-dori. Skylights bring in natural light while you browse shops and eateries.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A bright, spacious underground shopping street under Nagahori-dori. Skylights bring in natural light while you browse shops and eateries.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">位於長堀通下方的寬敞地下街，玻璃天窗引入自然陽光，串聯多座地鐵站並擁有眾多商店餐廳。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>心斎橋駅<rt>しんさいばしえき</rt></ruby>につながる<ruby>広<rt>ひろ</rt></ruby>い<ruby>地下街<rt>ちかがい</rt></ruby>です。<ruby>天井<rt>てんじょう</rt></ruby>から<ruby>光<rt>ひかり</rt></ruby>が<ruby>入<rt>はい</rt></ruby>り、<ruby>涼<rt>すず</rt></ruby>しく<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>や<ruby>食事<rt>しょくじ</rt></ruby>ができます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしえきに つながる ひろい ちかがいです。てんじょうから ひかりが はいり、すずしく かいものや しょくじが できます。&quot;, 'ja-JP', &quot;しんさいばしえきに つながる ひろい ちかがいです。てんじょうから ひかりが はいり、すずしく かいものや しょくじが できます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#採光地下街</span><span class="kw-tag">#避暑避雨</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">13</span>
+              <h3 class="spot-zh-name">船場（心齋橋北側）</h3>
+              <span class="dist-pill">📍 向北步行 10 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Semba</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Semba&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>船場<rt>せんば</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;せんば&quot;, 'ja-JP', &quot;せんば&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A historic wholesale and merchant district just north of Shinsaibashi. Today it blends old architecture with cozy cafes and textile shops.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A historic wholesale and merchant district just north of Shinsaibashi. Today it blends old architecture with cozy cafes and textile shops.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">位於心齋橋北側的歷史商業與批發老區，如今融合了復古近代建築、布料行與特色咖啡廳。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>心斎橋<rt>しんさいばし</rt></ruby>の<ruby>北<rt>きた</rt></ruby>にある<ruby>古<rt>ふる</rt></ruby>い<ruby>商業<rt>しょうぎょう</rt></ruby>エリアです。レトロな<ruby>建物<rt>たてもの</rt></ruby>や<ruby>静<rt>しず</rt></ruby>かなカフェ、<ruby>問屋街<rt>とんやがい</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしの きたに ある ふるい しょうぎょう エリアです。レトロな たてものや しずかな カフェ、とんやがいが のこっています。&quot;, 'ja-JP', &quot;しんさいばしの きたに ある ふるい しょうぎょう エリアです。レトロな たてものや しずかな カフェ、とんやがいが のこっています。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#歷史商街</span><span class="kw-tag">#復古建築</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-west" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">⬅️ 向西延伸</span>
+        <h2 class="section-title">3. 向西延伸：美國村與南堀江 (West: Amerikamura &amp; Horie)</h2>
+      </div>
+      <p class="section-intro">跨過御堂筋向西走，立刻從主流商業街轉入青春次文化「美國村」與大人質感設計街區「南堀江」。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">14</span>
+              <h3 class="spot-zh-name">美國村</h3>
+              <span class="dist-pill">📍 心齋橋向西步行 5 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Amerikamura (Amemura)</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Amerikamura (Amemura)&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">アメリカ<ruby>村<rt>むら</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;アメリカむら&quot;, 'ja-JP', &quot;アメリカむら&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Osaka&#39;s lively center of youth culture west of Shinsaibashi. It is full of vintage clothing stores, record shops, and colorful street art.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka\u0027s lively center of youth culture west of Shinsaibashi. It is full of vintage clothing stores, record shops, and colorful street art.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">位於心齋橋西側的大阪年輕人次文化聖地，聚集古著二手衣、黑膠唱片行與吸睛街頭塗鴉。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>心斎橋<rt>しんさいばし</rt></ruby>の<ruby>西<rt>にし</rt></ruby>にある<ruby>若者<rt>わかもの</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>の<ruby>中心地<rt>ちゅうしんち</rt></ruby>です。<ruby>古着屋<rt>ふるぎや</rt></ruby>、レコード<ruby>店<rt>てん</rt></ruby>、ストリートアートがたくさんあります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばしの にしに ある わかもの ぶんかの ちゅうしんちです。ふるぎや、レコードてん、ストリート アートが たくさん あります。&quot;, 'ja-JP', &quot;しんさいばしの にしに ある わかもの ぶんかの ちゅうしんちです。ふるぎや、レコードてん、ストリート アートが たくさん あります。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#古著聖地</span><span class="kw-tag">#街頭塗鴉</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">15</span>
+              <h3 class="spot-zh-name">三角公園</h3>
+              <span class="dist-pill">📍 美國村中心</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Triangle Park (Sankaku Koen)</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Triangle Park (Sankaku Koen)&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>三角公園<rt>さんかくこうえん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;さんかく こうえん&quot;, 'ja-JP', &quot;さんかく こうえん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A small triangle-shaped park in the center of Amerikamura. Young locals meet here to watch street performances and eat takoyaki.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A small triangle-shaped park in the center of Amerikamura. Young locals meet here to watch street performances and eat takoyaki.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">位於美國村中央的三角形小公園，是年輕人相約聚會、看街頭表演與吃章魚燒的熱門廣場。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">アメリカ<ruby>村<rt>むら</rt></ruby>の<ruby>中心<rt>ちゅうしん</rt></ruby>にある<ruby>小<rt>ちい</rt></ruby>さな<ruby>公園<rt>こうえん</rt></ruby>です。<ruby>若者<rt>わかもの</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、たこ<ruby>焼<rt>や</rt></ruby>きを<ruby>食<rt>た</rt></ruby>べたりパフォーマンスを<ruby>見<rt>み</rt></ruby>たりします。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;アメリカむらの ちゅうしんに ある ちいさな こうえんです。わかものが あつまり、たこやきを たべたり パフォーマンスを みたり します。&quot;, 'ja-JP', &quot;アメリカむらの ちゅうしんに ある ちいさな こうえんです。わかものが あつまり、たこやきを たべたり パフォーマンスを みたり します。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#街頭表演</span><span class="kw-tag">#人氣聚點</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">16</span>
+              <h3 class="spot-zh-name">心齋橋 BIG STEP</h3>
+              <span class="dist-pill">📍 美國村內</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Shinsaibashi BIG STEP</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Shinsaibashi BIG STEP&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>心斎橋<rt>しんさいばし</rt></ruby>ビッグステップ</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんさいばし ビッグステップ&quot;, 'ja-JP', &quot;しんさいばし ビッグステップ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A landmark complex in Amerikamura with an open-air staircase. Inside you will find indie fashion, a mini-cinema, and a live music hall.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A landmark complex in Amerikamura with an open-air staircase. Inside you will find indie fashion, a mini-cinema, and a live music hall.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">美國村代表性的開放式中庭商場，匯集個性潮牌、獨立電影院、展演空間與復古彈珠台區。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">アメリカ<ruby>村<rt>むら</rt></ruby>のランドマーク<ruby>的<rt>てき</rt></ruby>な<ruby>商業施設<rt>しょうぎょうしせつ</rt></ruby>です。<ruby>個性的<rt>こせいてき</rt></ruby>なファッション<ruby>店<rt>てん</rt></ruby>や<ruby>映画館<rt>えいがかん</rt></ruby>、ライブハウスが<ruby>入<rt>はい</rt></ruby>っています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;アメリカむらの ランドマークてきな しょうぎょう しせつです。こせいてきな ファッションてんや えいがかん、ライブハウスが はいっています。&quot;, 'ja-JP', &quot;アメリカむらの ランドマークてきな しょうぎょう しせつです。こせいてきな ファッションてんや えいがかん、ライブハウスが はいっています。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#獨立影院</span><span class="kw-tag">#個性潮牌</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">17</span>
+              <h3 class="spot-zh-name">南堀江</h3>
+              <span class="dist-pill">📍 美國村向西步行 5 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Minami-Horie</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Minami-Horie&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>南堀江<rt>みなみほりえ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;みなみほりえ&quot;, 'ja-JP', &quot;みなみほりえ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A stylish, relaxed neighborhood just west of Amerikamura. It is loved for its calm atmosphere, indie boutiques, and specialty coffee shops.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A stylish, relaxed neighborhood just west of Amerikamura. It is loved for its calm atmosphere, indie boutiques, and specialty coffee shops.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">美國村再往西延伸的質感街區，步調悠閒舒適，聚集設計師小店、個性品牌與風格咖啡廳。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">アメリカ<ruby>村<rt>むら</rt></ruby>の<ruby>西<rt>にし</rt></ruby>にある<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いたおしゃれな<ruby>街<rt>まち</rt></ruby>です。セレクトショップや<ruby>人気<rt>にんき</rt></ruby>のカフェが<ruby>並<rt>なら</rt></ruby>んでいます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;アメリカむらの にしに ある おちついた おしゃれな まちです。セレクトショップや にんきの カフェが ならんでいます。&quot;, 'ja-JP', &quot;アメリカむらの にしに ある おちついた おしゃれな まちです。セレクトショップや にんきの カフェが ならんでいます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#文青質感</span><span class="kw-tag">#悠閒散步</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">18</span>
+              <h3 class="spot-zh-name">立花通（橘子街）</h3>
+              <span class="dist-pill">📍 南堀江核心街道</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Orange Street (Tachibana-dori)</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Orange Street (Tachibana-dori)&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>立花通<rt>たちばなどお</rt></ruby>り（オレンジストリート）</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;たちばなどおり、オレンジストリート&quot;, 'ja-JP', &quot;たちばなどおり、オレンジストリート&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Once Osaka&#39;s traditional furniture street, Orange Street is now a chic avenue of interior design stores, streetwear brands, and modern cafes.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Once Osaka\u0027s traditional furniture street, Orange Street is now a chic avenue of interior design stores, streetwear brands, and modern cafes.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">昔日為大阪知名家具老街，如今華麗轉身為設計師家具、潮流選品店與質感咖啡廳林立的散步道。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>昔<rt>むかし</rt></ruby>は<ruby>家具<rt>かぐ</rt></ruby>の<ruby>街<rt>まち</rt></ruby>でしたが、<ruby>今<rt>いま</rt></ruby>はインテリアショップやトレンドの<ruby>服屋<rt>ふくや</rt></ruby>、カフェが<ruby>集<rt>あつ</rt></ruby>まる<ruby>人気<rt>にんき</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;むかしは かぐの まちでしたが、いまは インテリア ショップや トレンドの ふくや、カフェが あつまる にんきの とおりです。&quot;, 'ja-JP', &quot;むかしは かぐの まちでしたが、いまは インテリア ショップや トレンドの ふくや、カフェが あつまる にんきの とおりです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#設計家具</span><span class="kw-tag">#質感選品</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-south" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">⬇️ 向南延伸</span>
+        <h2 class="section-title">4. 向南延伸：法善寺與大難波區 (South: Hozenji &amp; Namba)</h2>
+      </div>
+      <p class="section-intro">從道頓堀向南步行 1 至 10 分鐘，串聯江戶古巷法善寺、百年劇院、喜劇殿堂、廚具街與大型商場。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">19</span>
+              <h3 class="spot-zh-name">法善寺與水掛不動尊</h3>
+              <span class="dist-pill">📍 道頓堀向南步行 2 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Hozenji Temple &amp; Mizukake Fudoson</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Hozenji Temple \u0026 Mizukake Fudoson&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>法善寺<rt>ほうぜんじ</rt></ruby>と<ruby>水掛<rt>みずかけ</rt></ruby><ruby>不動尊<rt>ふどうそん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ほうぜんじ と みずかけ ふどうそん&quot;, 'ja-JP', &quot;ほうぜんじ と みずかけ ふどうそん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A peaceful Buddhist temple hidden near busy Dotonbori. Visitors pour water over the moss-covered statue while making a wish.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A peaceful Buddhist temple hidden near busy Dotonbori. Visitors pour water over the moss-covered statue while making a wish.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">隱身於熱鬧道頓堀旁的寧靜古寺，參拜時向佈滿青苔的水掛不動明王潑水祈福是一大特色。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>道頓堀<rt>どうとんぼり</rt></ruby>のそばにある<ruby>静<rt>しず</rt></ruby>かなお<ruby>寺<rt>てら</rt></ruby>です。<ruby>苔<rt>こけ</rt></ruby>のついた<ruby>仏像<rt>ぶつぞう</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をかけてお<ruby>願<rt>ねが</rt></ruby>いをします。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;にぎやかな どうとんぼりの そばに ある しずかな おてらです。こけの ついた ぶつぞうに みずを かけて おねがいを します。&quot;, 'ja-JP', &quot;にぎやかな どうとんぼりの そばに ある しずかな おてらです。こけの ついた ぶつぞうに みずを かけて おねがいを します。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#青苔神像</span><span class="kw-tag">#潑水祈福</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">20</span>
+              <h3 class="spot-zh-name">法善寺橫丁</h3>
+              <span class="dist-pill">📍 法善寺周邊</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Hozenji Yokocho</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Hozenji Yokocho&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>法善寺<rt>ほうぜんじ</rt></ruby><ruby>横丁<rt>よこちょう</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ほうぜんじ よこちょう&quot;, 'ja-JP', &quot;ほうぜんじ よこちょう&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A narrow stone-paved alley lit by warm lanterns at night. It is lined with traditional Japanese restaurants and classic sweet shops.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A narrow stone-paved alley lit by warm lanterns at night. It is lined with traditional Japanese restaurants and classic sweet shops.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">鋪著古樸石板路、入夜點起溫暖燈籠的傳統小巷，林立懷舊日式料理老店與知名紅豆湯鋪。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>石畳<rt>いしだたみ</rt></ruby>と<ruby>提灯<rt>ちょうちん</rt></ruby>が<ruby>美<rt>うつく</rt></ruby>しい<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>横丁<rt>よこちょう</rt></ruby>です。<ruby>和食<rt>わしょく</rt></ruby>の<ruby>老舗<rt>しにせ</rt></ruby>やぜんざいの<ruby>名店<rt>めいてん</rt></ruby>が<ruby>並<rt>なら</rt></ruby>んでいます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;いしだたみと ちょうちんが うつくしい むかし ながらの よこちょうです。わしょくの しにせや ぜんざいの めいてんが ならんでいます。&quot;, 'ja-JP', &quot;いしだたみと ちょうちんが うつくしい むかし ながらの よこちょうです。わしょくの しにせや ぜんざいの めいてんが ならんでいます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#石板小巷</span><span class="kw-tag">#江戶風情</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">21</span>
+              <h3 class="spot-zh-name">上方浮世繪館</h3>
+              <span class="dist-pill">📍 法善寺旁步行 1 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Kamigata Ukiyoe Museum</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Kamigata Ukiyoe Museum&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>上方<rt>かみがた</rt></ruby><ruby>浮世絵館<rt>うきよえかん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;かみがた うきよえかん&quot;, 'ja-JP', &quot;かみがた うきよえかん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A small museum dedicated to Osaka&#39;s Edo-period kabuki woodblock prints. Visitors can also try making their own ukiyo-e print.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A small museum dedicated to Osaka\u0027s Edo-period kabuki woodblock prints. Visitors can also try making their own ukiyo-e print.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">世界唯一常設展出大阪江戶歌舞伎浮世繪的美術館，館內還能親手體驗木版畫刷印。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>江戸時代<rt>えどじだい</rt></ruby>の<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>浮世絵<rt>うきよえ</rt></ruby>を<ruby>展示<rt>てんじ</rt></ruby>している<ruby>美術館<rt>びじゅつかん</rt></ruby>です。<ruby>浮世絵<rt>うきよえ</rt></ruby>の<ruby>摺<rt>す</rt></ruby>り<ruby>体験<rt>たいけん</rt></ruby>もできます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;えどじだいの おおさかの うきよえを てんじ している びじゅつかんです。うきよえの すり たいけんも できます。&quot;, 'ja-JP', &quot;えどじだいの おおさかの うきよえを てんじ している びじゅつかんです。うきよえの すり たいけんも できます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#浮世繪</span><span class="kw-tag">#版畫體驗</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">22</span>
+              <h3 class="spot-zh-name">大阪松竹座</h3>
+              <span class="dist-pill">📍 道頓堀主街西側</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Osaka Shochikuza Theater</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka Shochikuza Theater&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>大阪<rt>おおさか</rt></ruby><ruby>松竹座<rt>しょうちくざ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさか しょうちくざ&quot;, 'ja-JP', &quot;おおさか しょうちくざ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A historic theater built in 1923 with a grand Western-style arch. It stages traditional kabuki and live shows right on Dotonbori Street.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A historic theater built in 1923 with a grand Western-style arch. It stages traditional kabuki and live shows right on Dotonbori Street.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">1923 年落成的經典劇院，保留華麗的文藝復興式拱門外觀，至今仍上演歌舞伎與舞台劇。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">1923<ruby>年<rt>ねん</rt></ruby>に<ruby>建<rt>た</rt></ruby>てられた<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>劇場<rt>げきじょう</rt></ruby>です。<ruby>立派<rt>りっぱ</rt></ruby>なアーチの<ruby>外観<rt>がいかん</rt></ruby>が<ruby>特徴<rt>とくちょう</rt></ruby>で、<ruby>歌舞伎<rt>かぶき</rt></ruby>などを<ruby>上演<rt>じょうえん</rt></ruby>しています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;せんきゅうひゃく にじゅうさんねんに たてられた れきしある げきじょうです。りっぱな アーチの がいかんが とくちょうで、かぶき などを じょうえん しています。&quot;, 'ja-JP', &quot;せんきゅうひゃく にじゅうさんねんに たてられた れきしある げきじょうです。りっぱな アーチの がいかんが とくちょうで、かぶき などを じょうえん しています。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#歌舞伎劇場</span><span class="kw-tag">#百年建築</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">23</span>
+              <h3 class="spot-zh-name">難波大花月劇場</h3>
+              <span class="dist-pill">📍 向南步行 6 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Namba Grand Kagetsu</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Namba Grand Kagetsu&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">なんばグランド<ruby>花月<rt>かげつ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なんば グランド かげつ&quot;, 'ja-JP', &quot;なんば グランド かげつ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">The home theater of Osaka&#39;s famous Yoshimoto comedy troupe. Live Japanese stand-up comedy (Manzai) and funny plays run every day.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;The home theater of Osaka\u0027s famous Yoshimoto comedy troupe. Live Japanese stand-up comedy (Manzai) and funny plays run every day.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">大阪吉本興業的喜劇大本營，每天熱鬧上演漫才與吉本新喜劇，一樓還有趣味伴手禮店。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大阪<rt>おおさか</rt></ruby>のお<ruby>笑<rt>わら</rt></ruby>いの<ruby>殿堂<rt>でんどう</rt></ruby>として<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>劇場<rt>げきじょう</rt></ruby>です。<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>漫才<rt>まんざい</rt></ruby>や<ruby>吉本新喜劇<rt>よしもとしんきげき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかの おわらいの でんどう として ゆうめいな げきじょうです。まいにち、まんざいや よしもと しんきげきが おこなわれて います。&quot;, 'ja-JP', &quot;おおさかの おわらいの でんどう として ゆうめいな げきじょうです。まいにち、まんざいや よしもと しんきげきが おこなわれて います。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#漫才喜劇</span><span class="kw-tag">#大阪笑聲</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">24</span>
+              <h3 class="spot-zh-name">千日前道具屋筋商店街</h3>
+              <span class="dist-pill">📍 向南步行 7 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Sennichimae Doguyasuji Shopping Street</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Sennichimae Doguyasuji Shopping Street&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>千日前<rt>せんにちまえ</rt></ruby><ruby>道具屋筋<rt>どうぐやすじ</rt></ruby><ruby>商店街<rt>しょうてんがい</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;せんにちまえ どうぐやすじ しょうてんがい&quot;, 'ja-JP', &quot;せんにちまえ どうぐやすじ しょうてんがい&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A 150-meter arcade specializing in kitchenware and restaurant supplies. You can buy Japanese chef knives, takoyaki pans, and plastic food replicas.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A 150-meter arcade specializing in kitchenware and restaurant supplies. You can buy Japanese chef knives, takoyaki pans, and plastic food replicas.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">全長約 150 公尺的廚具專業街，專賣日本名刀、章魚燒烤盤、日式餐具與逼真食物模型。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>料理<rt>りょうり</rt></ruby>の<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>売<rt>う</rt></ruby>る<ruby>専門<rt>せんもん</rt></ruby>の<ruby>商店街<rt>しょうてんがい</rt></ruby>です。<ruby>日本<rt>にほん</rt></ruby>の<ruby>包丁<rt>ほうちょう</rt></ruby>やたこ<ruby>焼<rt>や</rt></ruby>き<ruby>器<rt>き</rt></ruby>、<ruby>食品<rt>しょくひん</rt></ruby>サンプルが<ruby>人気<rt>にんき</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;りょうりの どうぐを うる せんもんの しょうてんがいです。にほんの ほうちょうや たこやきき、しょくひん サンプルが にんきです。&quot;, 'ja-JP', &quot;りょうりの どうぐを うる せんもんの しょうてんがいです。にほんの ほうちょうや たこやきき、しょくひん サンプルが にんきです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#廚刀餐具</span><span class="kw-tag">#食物模型</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">25</span>
+              <h3 class="spot-zh-name">難波公園與難波城</h3>
+              <span class="dist-pill">📍 向南步行 10 分（南海難波站旁）</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Namba Parks &amp; Namba City</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Namba Parks \u0026 Namba City&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">なんばパークスとなんばCITY</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なんばパークス と なんばシティ&quot;, 'ja-JP', &quot;なんばパークス と なんばシティ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Large modern shopping centers next to Nankai Namba Station. Namba Parks has a beautiful green rooftop garden where you can rest.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Large modern shopping centers next to Nankai Namba Station. Namba Parks has a beautiful green rooftop garden where you can rest.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">緊鄰南海難波站的大型現代商場，難波公園的階梯式空中綠意花園非常適合逛累時歇腳。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>南海<rt>なんかい</rt></ruby><ruby>難波駅<rt>なんばえき</rt></ruby>のすぐそばにある<ruby>大<rt>おお</rt></ruby>きいショッピングモールです。<ruby>緑<rt>みどり</rt></ruby>がいっぱいの<ruby>屋上庭園<rt>おくじょうていえん</rt></ruby>で<ruby>休<rt>やす</rt></ruby>めます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なんかい なんばえきの すぐ そばに ある おおきい ショッピング モールです。みどりが いっぱいの おくじょう ていえんで やすめます。&quot;, 'ja-JP', &quot;なんかい なんばえきの すぐ そばに ある おおきい ショッピング モールです。みどりが いっぱいの おくじょう ていえんで やすめます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#空中花園</span><span class="kw-tag">#難波樞紐</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-east" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">➡️ 向東延伸</span>
+        <h2 class="section-title">5. 向東延伸：黑門市場與日本橋 (East: Kuromon Market &amp; Nipponbashi)</h2>
+      </div>
+      <p class="section-intro">從道頓堀向東步行約 8 至 12 分鐘，涵蓋大阪人的廚房、傳統木偶戲殿堂、動漫電玩街與在地巷弄美食。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">26</span>
+              <h3 class="spot-zh-name">黑門市場</h3>
+              <span class="dist-pill">📍 向東步行 10 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Kuromon Ichiba Market</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Kuromon Ichiba Market&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>黒門市場<rt>くろもんいちば</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;くろもん いちば&quot;, 'ja-JP', &quot;くろもん いちば&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Known as &#39;Osaka&#39;s Kitchen,&#39; this lively covered market has around 150 stalls. Visitors come for fresh seafood, grilled scallops, and wagyu beef.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Known as \u0027Osaka\u0027s Kitchen,\u0027 this lively covered market has around 150 stalls. Visitors come for fresh seafood, grilled scallops, and wagyu beef.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">被譽為「大阪人的廚房」的熱鬧傳統市場，約 150 家攤商販售新鮮生魚片、烤干貝與和牛。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">「<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>台所<rt>だいどころ</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>市場<rt>いちば</rt></ruby>です。<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>海鮮<rt>かいせん</rt></ruby>やホタテ、<ruby>和牛<rt>わぎゅう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べられます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかの だいどころと よばれる にぎやかな いちばです。しんせんな かいせんや ホタテ、わぎゅうを たべられます。&quot;, 'ja-JP', &quot;おおさかの だいどころと よばれる にぎやかな いちばです。しんせんな かいせんや ホタテ、わぎゅうを たべられます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#大阪廚房</span><span class="kw-tag">#現烤海鮮</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">27</span>
+              <h3 class="spot-zh-name">國立文樂劇場</h3>
+              <span class="dist-pill">📍 向東步行 8 分（日本橋站旁）</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">National Bunraku Theatre</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;National Bunraku Theatre&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>国立<rt>こくりつ</rt></ruby><ruby>文楽<rt>ぶんらく</rt></ruby><ruby>劇場<rt>げきじょう</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;こくりつ ぶんらく げきじょう&quot;, 'ja-JP', &quot;こくりつ ぶんらく げきじょう&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A national theater for Bunraku, Osaka&#39;s UNESCO-listed traditional puppet drama. English audio guides help visitors enjoy the performance.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A national theater for Bunraku, Osaka\u0027s UNESCO-listed traditional puppet drama. English audio guides help visitors enjoy the performance.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">專演大阪發源、列為聯合國無形文化遺產的「文樂」傳統木偶戲殿堂，提供外語語音導覽。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>伝統芸能<rt>でんとうげいのう</rt></ruby>「<ruby>文楽<rt>ぶんらく</rt></ruby>」を<ruby>見<rt>み</rt></ruby>られる<ruby>劇場<rt>げきじょう</rt></ruby>です。<ruby>英語<rt>えいご</rt></ruby>の<ruby>音声<rt>おんせい</rt></ruby>ガイドがあるので<ruby>初<rt>はじ</rt></ruby>めてでも<ruby>楽<rt>たの</rt></ruby>しめます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかの でんとう げいのう、ぶんらくを みられる げきじょうです。えいごの おんせい ガイドが あるので はじめてでも たのしめます。&quot;, 'ja-JP', &quot;おおさかの でんとう げいのう、ぶんらくを みられる げきじょうです。えいごの おんせい ガイドが あるので はじめてでも たのしめます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#世界遺產</span><span class="kw-tag">#傳統木偶戲</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">28</span>
+              <h3 class="spot-zh-name">日本橋電電城</h3>
+              <span class="dist-pill">📍 向東南步行 12 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Nipponbashi Den Den Town</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Nipponbashi Den Den Town&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>日本橋<rt>にっぽんばし</rt></ruby>でんでんタウン</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;にっぽんばし でんでんタウン&quot;, 'ja-JP', &quot;にっぽんばし でんでんタウン&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Osaka&#39;s answer to Tokyo&#39;s Akihabara! This district is full of anime figures, model kits, retro video games, and electronics shops.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka\u0027s answer to Tokyo\u0027s Akihabara! This district is full of anime figures, model kits, retro video games, and electronics shops.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">被譽為「關西秋葉原」的次文化街區，滿是動漫周邊、公仔模型、復古電玩與電子零件行。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>関西<rt>かんさい</rt></ruby>の<ruby>秋葉原<rt>あきはばら</rt></ruby>と<ruby>言<rt>い</rt></ruby>われるエリアです。アニメグッズやフィギュア、レトロゲームの<ruby>店<rt>みせ</rt></ruby>がたくさんあります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;かんさいの あきはばらと いわれる エリアです。アニメ グッズや フィギュア、レトロ ゲームの みせが たくさん あります。&quot;, 'ja-JP', &quot;かんさいの あきはばらと いわれる エリアです。アニメ グッズや フィギュア、レトロ ゲームの みせが たくさん あります。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#動漫電玩</span><span class="kw-tag">#關西秋葉原</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">29</span>
+              <h3 class="spot-zh-name">裏難波</h3>
+              <span class="dist-pill">📍 難波與黑門市場之間</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Ura-Namba</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Ura-Namba&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>裏難波<rt>うらなんば</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;うらなんば&quot;, 'ja-JP', &quot;うらなんば&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A maze of lively backstreets between Namba and Nipponbashi. Locals love hopping between cozy izakayas and standing bars here at night.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A maze of lively backstreets between Namba and Nipponbashi. Locals love hopping between cozy izakayas and standing bars here at night.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">夾在難波與日本橋之間的在地美食巷弄，夜晚匯聚滿滿平價立飲酒吧與高人氣小餐館。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>難波<rt>なんば</rt></ruby>と<ruby>日本橋<rt>にっぽんばし</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>にあるグルメな<ruby>路地裏<rt>ろじうら</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>は<ruby>安<rt>やす</rt></ruby>くておいしい<ruby>居酒屋<rt>いざかや</rt></ruby>や<ruby>立<rt>た</rt></ruby>ち<ruby>飲<rt>の</rt></ruby>み<ruby>屋<rt>や</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わいます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なんばと にっぽんばしの あいだに ある グルメな ろじうらです。よるは やすくて おいしい いざかやや たちのみやで にぎわいます。&quot;, 'ja-JP', &quot;なんばと にっぽんばしの あいだに ある グルメな ろじうらです。よるは やすくて おいしい いざかやや たちのみやで にぎわいます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#巷弄美食</span><span class="kw-tag">#立飲居酒屋</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">30</span>
+              <h3 class="spot-zh-name">難波八阪神社</h3>
+              <span class="dist-pill">📍 難波站向南步行 7 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Namba Yasaka Shrine</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Namba Yasaka Shrine&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>難波<rt>なんば</rt></ruby><ruby>八阪<rt>やさか</rt></ruby><ruby>神社<rt>じんじゃ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なんば やさか じんじゃ&quot;, 'ja-JP', &quot;なんば やさか じんじゃ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A unique shrine famous for its 12-meter-tall lion head stage. People believe its wide-open mouth swallows bad luck and brings good fortune.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A unique shrine famous for its 12-meter-tall lion head stage. People believe its wide-open mouth swallows bad luck and brings good fortune.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">以高達 12 公尺的巨型獅子頭殿聞名，相傳獅子大口能吞噬厄運、帶來學業與事業好運。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>高<rt>たか</rt></ruby>さ12メートルの<ruby>大<rt>おお</rt></ruby>きい<ruby>獅子<rt>しし</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>の<ruby>建物<rt>たてもの</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>神社<rt>じんじゃ</rt></ruby>です。<ruby>悪<rt>わる</rt></ruby>い<ruby>運<rt>うん</rt></ruby>を<ruby>飲<rt>の</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、<ruby>幸運<rt>こううん</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ぶと<ruby>言<rt>い</rt></ruby>われています。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;たかさ じゅうに メートルの おおきい ししの かおの たてもので ゆうめいな じんじゃです。わるい うんを のみこみ、こううんを よぶと いわれています。&quot;, 'ja-JP', &quot;たかさ じゅうに メートルの おおきい ししの かおの たてもので ゆうめいな じんじゃです。わるい うんを のみこみ、こううんを よぶと いわれています。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#巨型獅子殿</span><span class="kw-tag">#招福神社</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-far-south" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">↘️ 再往南延伸</span>
+        <h2 class="section-title">6. 再往南延伸：新世界與天王寺 (Further South: Shinsekai &amp; Tennoji)</h2>
+      </div>
+      <p class="section-intro">從難波搭地鐵御堂筋線 2 至 3 站（約 5 分鐘）即達，體驗昭和復古下町、千年古寺與高空展望台。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">31</span>
+              <h3 class="spot-zh-name">新世界</h3>
+              <span class="dist-pill">📍 難波搭地鐵 2 站（動物園前站）</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Shinsekai</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Shinsekai&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>新世界<rt>しんせかい</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんせかい&quot;, 'ja-JP', &quot;しんせかい&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A retro neighborhood built in 1912 with colorful signs and old-school charm. It is famous as the birthplace of Osaka&#39;s fried skewers (kushikatsu).</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A retro neighborhood built in 1912 with colorful signs and old-school charm. It is famous as the birthplace of Osaka\u0027s fried skewers (kushikatsu).&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">開發於 1912 年的懷舊復古街區，以繽紛誇張的招牌、昭和下町風情與大阪串炸聞名。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">1912<ruby>年<rt>ねん</rt></ruby>にできたレトロな<ruby>街<rt>まち</rt></ruby>です。カラフルな<ruby>看板<rt>かんばん</rt></ruby>と<ruby>大阪<rt>おおさか</rt></ruby><ruby>名物<rt>めいぶつ</rt></ruby>の<ruby>串<rt>くし</rt></ruby>カツでとても<ruby>有名<rt>ゆうめい</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;せんきゅうひゃく じゅうにねんに できた レトロな まちです。カラフルな かんばんと おおさか めいぶつの くしかつで とても ゆうめいです。&quot;, 'ja-JP', &quot;せんきゅうひゃく じゅうにねんに できた レトロな まちです。カラフルな かんばんと おおさか めいぶつの くしかつで とても ゆうめいです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#昭和復古</span><span class="kw-tag">#串炸發源地</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">32</span>
+              <h3 class="spot-zh-name">通天閣</h3>
+              <span class="dist-pill">📍 新世界中心</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Tsutenkaku Tower</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Tsutenkaku Tower&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>通天閣<rt>つうてんかく</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;つうてんかく&quot;, 'ja-JP', &quot;つうてんかく&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">The iconic 103-meter tower of Shinsekai. Visitors go up to see the city view, rub Billiken&#39;s feet for good luck, or ride a giant slide.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;The iconic 103-meter tower of Shinsekai. Visitors go up to see the city view, rub Billiken\u0027s feet for good luck, or ride a giant slide.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">高 103 公尺的新世界地標高塔，可登塔賞景、摸幸運神比利肯的腳底，還能挑戰溜滑梯。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>新世界<rt>しんせかい</rt></ruby>のシンボルである<ruby>高<rt>たか</rt></ruby>さ103メートルのタワーです。<ruby>展望台<rt>てんぼうだい</rt></ruby>には<ruby>幸運<rt>こううん</rt></ruby>の<ruby>神様<rt>かみさま</rt></ruby>ビリケンさんがいます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんせかいの シンボル である たかさ ひゃくさん メートルの タワーです。てんぼうだいには こううんの かみさま ビリケンさんが います。&quot;, 'ja-JP', &quot;しんせかいの シンボル である たかさ ひゃくさん メートルの タワーです。てんぼうだいには こううんの かみさま ビリケンさんが います。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#大阪地標塔</span><span class="kw-tag">#比利肯神像</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">33</span>
+              <h3 class="spot-zh-name">鏘鏘橫丁</h3>
+              <span class="dist-pill">📍 通天閣向南步行 3 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Jan-Jan Yokocho</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Jan-Jan Yokocho&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">ジャンジャン<ruby>横丁<rt>よこちょう</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ジャンジャン よこちょう&quot;, 'ja-JP', &quot;ジャンジャン よこちょう&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A lively retro shopping alley in southern Shinsekai. It is packed with popular kushikatsu counters, traditional diners, and shogi clubs.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A lively retro shopping alley in southern Shinsekai. It is packed with popular kushikatsu counters, traditional diners, and shogi clubs.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">新世界南側充滿下町活力的復古小巷，聚集老字號串炸名店、立飲食堂與傳統將棋俱樂部。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>新世界<rt>しんせかい</rt></ruby>の<ruby>南<rt>みなみ</rt></ruby>にある<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>商店街<rt>しょうてんがい</rt></ruby>です。<ruby>安<rt>やす</rt></ruby>い<ruby>串<rt>くし</rt></ruby>カツ<ruby>屋<rt>や</rt></ruby>さんや<ruby>将棋<rt>しょうぎ</rt></ruby>クラブが<ruby>並<rt>なら</rt></ruby>んでいます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;しんせかいの みなみに ある むかし ながらの しょうてんがいです。やすい くしかつやさんや しょうぎ クラブが ならんでいます。&quot;, 'ja-JP', &quot;しんせかいの みなみに ある むかし ながらの しょうてんがいです。やすい くしかつやさんや しょうぎ クラブが ならんでいます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#平價串炸</span><span class="kw-tag">#懷舊老巷</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">34</span>
+              <h3 class="spot-zh-name">四天王寺</h3>
+              <span class="dist-pill">📍 難波搭地鐵約 10 分</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Shitennoji Temple</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Shitennoji Temple&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>四天王寺<rt>してんのうじ</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;してんのうじ&quot;, 'ja-JP', &quot;してんのうじ&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Founded in 593, it is one of Japan&#39;s oldest Buddhist temples. Its five-story pagoda and peaceful garden offer a calm break from the city.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Founded in 593, it is one of Japan\u0027s oldest Buddhist temples. Its five-story pagoda and peaceful garden offer a calm break from the city.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">創建於西元 593 年的日本最古老官寺之一，莊嚴的五重塔與庭園讓人感受千年靜謐。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">593<ruby>年<rt>ねん</rt></ruby>に<ruby>建<rt>た</rt></ruby>てられた<ruby>日本<rt>にほん</rt></ruby>でとても<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>です。<ruby>五重塔<rt>ごじゅうのとう</rt></ruby>と<ruby>静<rt>しず</rt></ruby>かな<ruby>庭園<rt>ていえん</rt></ruby>が<ruby>美<rt>うつく</rt></ruby>しいです。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ごひゃく きゅうじゅうさんねんに たてられた にほんで とても ふるい おてらです。ごじゅうのとうと しずかな ていえんが うつくしいです。&quot;, 'ja-JP', &quot;ごひゃく きゅうじゅうさんねんに たてられた にほんで とても ふるい おてらです。ごじゅうのとうと しずかな ていえんが うつくしいです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#千年古寺</span><span class="kw-tag">#五重塔</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">35</span>
+              <h3 class="spot-zh-name">阿倍野 HARUKAS</h3>
+              <span class="dist-pill">📍 難波搭御堂筋線 3 站（天王寺站）</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Abeno Harukas</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Abeno Harukas&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val">あべのハルカス</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;あべのハルカス&quot;, 'ja-JP', &quot;あべのハルカス&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A 300-meter skyscraper right above Tennoji Station. Its top-floor observation deck gives a stunning 360-degree view of Osaka.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A 300-meter skyscraper right above Tennoji Station. Its top-floor observation deck gives a stunning 360-degree view of Osaka.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">矗立於天王寺站上方的 300 公尺摩天大樓，頂樓展望台可 360 度眺望壯觀的大阪城市全景。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>天王寺駅<rt>てんのうじえき</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>高<rt>たか</rt></ruby>さ300メートルの<ruby>高層<rt>こうそう</rt></ruby>ビルです。<ruby>展望台<rt>てんぼうだい</rt></ruby>から<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>街<rt>まち</rt></ruby>を360<ruby>度<rt>ど</rt></ruby><ruby>見渡<rt>みわた</rt></ruby>せます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;てんのうじえきの うえに ある たかさ さんびゃく メートルの こうそう ビルです。てんぼうだいから おおさかの まちを さんびゃく ろくじゅうど みわたせます。&quot;, 'ja-JP', &quot;てんのうじえきの うえに ある たかさ さんびゃく メートルの こうそう ビルです。てんぼうだいから おおさかの まちを さんびゃく ろくじゅうど みわたせます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#高空展望</span><span class="kw-tag">#摩天大樓</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="zone-city" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">🏙️ 市區延伸</span>
+        <h2 class="section-title">7. 市區延伸地標：大阪城與梅田 (Extended Osaka: Osaka Castle &amp; Umeda)</h2>
+      </div>
+      <p class="section-intro">以道頓堀與心齋橋為據點，搭地鐵 10 至 15 分鐘即可輕鬆串聯的大阪必訪經典歷史與都會地標。</p>
+      <div class="spots-list">
+                <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">36</span>
+              <h3 class="spot-zh-name">大阪城與大阪城公園</h3>
+              <span class="dist-pill">📍 心齋橋搭地鐵約 15 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Osaka Castle &amp; Osaka Castle Park</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka Castle \u0026 Osaka Castle Park&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>大阪城<rt>おおさかじょう</rt></ruby>と<ruby>大阪城公園<rt>おおさかじょうこうえん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかじょう と おおさかじょう こうえん&quot;, 'ja-JP', &quot;おおさかじょう と おおさかじょう こうえん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">One of Japan&#39;s most famous castles, surrounded by a huge green park. It is a top spot for cherry blossoms in spring and colorful leaves in autumn.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;One of Japan\u0027s most famous castles, surrounded by a huge green park. It is a top spot for cherry blossoms in spring and colorful leaves in autumn.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">日本三大名城之一，四周環繞寬廣的大阪城公園，是春季賞櫻與秋季賞楓的絕佳名所。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>日本<rt>にほん</rt></ruby>でとても<ruby>有名<rt>ゆうめい</rt></ruby>なお<ruby>城<rt>しろ</rt></ruby>と<ruby>広<rt>ひろ</rt></ruby>い<ruby>公園<rt>こうえん</rt></ruby>です。<ruby>春<rt>はる</rt></ruby>は<ruby>桜<rt>さくら</rt></ruby>、<ruby>秋<rt>あき</rt></ruby>は<ruby>紅葉<rt>こうよう</rt></ruby>の<ruby>名所<rt>めいしょ</rt></ruby>として<ruby>人気<rt>にんき</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;にほんで とても ゆうめいな おしろと ひろい こうえんです。はるは さくら、あきは こうようの めいしょ として にんきです。&quot;, 'ja-JP', &quot;にほんで とても ゆうめいな おしろと ひろい こうえんです。はるは さくら、あきは こうようの めいしょ として にんきです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#日本名城</span><span class="kw-tag">#賞櫻名所</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">37</span>
+              <h3 class="spot-zh-name">大阪歷史博物館</h3>
+              <span class="dist-pill">📍 大阪城西南側（谷町四丁目站）</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Osaka Museum of History</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Osaka Museum of History&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>大阪<rt>おおさか</rt></ruby><ruby>歴史<rt>れきし</rt></ruby><ruby>博物館<rt>はくぶつかん</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさか れきし はくぶつかん&quot;, 'ja-JP', &quot;おおさか れきし はくぶつかん&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">Located right next to Osaka Castle, this museum shows Osaka&#39;s history with life-size models. The upper floors also overlook Osaka Castle.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Located right next to Osaka Castle, this museum shows Osaka\u0027s history with life-size models. The upper floors also overlook Osaka Castle.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">鄰近大阪城的現代博物館，透過逼真模型呈現從古代難波宮到近代的大阪演變，還能遠眺天守閣。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大阪城<rt>おおさかじょう</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにあり、<ruby>模型<rt>もけい</rt></ruby>で<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>学<rt>まな</rt></ruby>べます。<ruby>窓<rt>まど</rt></ruby>から<ruby>大阪城<rt>おおさかじょう</rt></ruby>も<ruby>見<rt>み</rt></ruby>えます。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさかじょうの ちかくに あり、もけいで おおさかの れきしを わかりやすく まなべます。まどから おおさかじょうも みえます。&quot;, 'ja-JP', &quot;おおさかじょうの ちかくに あり、もけいで おおさかの れきしを わかりやすく まなべます。まどから おおさかじょうも みえます。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#歷史展館</span><span class="kw-tag">#遠眺天守閣</span></div>
+        </article>
+        <article class="spot-card" data-level="N4">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">38</span>
+              <h3 class="spot-zh-name">中之島</h3>
+              <span class="dist-pill">📍 心齋橋搭御堂筋線 2 站（淀屋橋站）</span>
+            </div>
+            <span class="spot-lvl lvl-n4">JP N4 × EN A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Nakanoshima</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Nakanoshima&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>中之島<rt>なかのしま</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;なかのしま&quot;, 'ja-JP', &quot;なかのしま&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A scenic river island between two rivers in central Osaka. It features historic red-brick buildings, art museums, and a lovely rose garden.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A scenic river island between two rivers in central Osaka. It features historic red-brick buildings, art museums, and a lovely rose garden.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">夾在堂島川與土佐堀川之間的都會水岸小島，擁有紅磚中央公會堂、美術館與迷人玫瑰園。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">2つの<ruby>川<rt>かわ</rt></ruby>に<ruby>挟<rt>はさ</rt></ruby>まれた<ruby>美<rt>うつく</rt></ruby>しい<ruby>島<rt>しま</rt></ruby>です。<ruby>赤<rt>あか</rt></ruby>レンガの<ruby>公会堂<rt>こうかいどう</rt></ruby>や<ruby>美術館<rt>びじゅつかん</rt></ruby>、バラ<ruby>園<rt>えん</rt></ruby>があります。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ふたつの かわに はさまれた うつくしい しまです。あかレンガの こうかいどうや びじゅつかん、バラえんが あります。&quot;, 'ja-JP', &quot;ふたつの かわに はさまれた うつくしい しまです。あかレンガの こうかいどうや びじゅつかん、バラえんが あります。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#水岸小島</span><span class="kw-tag">#紅磚建築</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">39</span>
+              <h3 class="spot-zh-name">梅田與大阪站</h3>
+              <span class="dist-pill">📍 心齋橋搭御堂筋線 3 站（約 6 分）</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Umeda &amp; Osaka Station</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Umeda \u0026 Osaka Station&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>梅田<rt>うめだ</rt></ruby>と<ruby>大阪駅<rt>おおさかえき</rt></ruby></span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;うめだ と おおさかえき&quot;, 'ja-JP', &quot;うめだ と おおさかえき&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">The busy business and shopping hub of northern Osaka (Kita). Trains from here easily connect you to Kyoto, Kobe, and Shinsaibashi.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;The busy business and shopping hub of northern Osaka (Kita). Trains from here easily connect you to Kyoto, Kobe, and Shinsaibashi.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">大阪北區（Kita）最繁華的商業與鐵道轉運核心，從這裡前往心齋橋、京都或神戶都極為便利。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc"><ruby>大阪<rt>おおさか</rt></ruby><ruby>北部<rt>ほくぶ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きい<ruby>駅<rt>えき</rt></ruby>とショッピングエリアです。<ruby>京都<rt>きょうと</rt></ruby>や<ruby>神戸<rt>こうべ</rt></ruby>、<ruby>心斎橋<rt>しんさいばし</rt></ruby>へのアクセスがとても<ruby>便利<rt>べんり</rt></ruby>です。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;おおさか ほくぶの おおきい えきと ショッピング エリアです。きょうとや こうべ、しんさいばしへの アクセスが とても べんりです。&quot;, 'ja-JP', &quot;おおさか ほくぶの おおきい えきと ショッピング エリアです。きょうとや こうべ、しんさいばしへの アクセスが とても べんりです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#北區樞紐</span><span class="kw-tag">#關西轉乘</span></div>
+        </article>
+        <article class="spot-card" data-level="N5">
+          <div class="spot-head">
+            <div class="spot-title-wrap">
+              <span class="spot-num">40</span>
+              <h3 class="spot-zh-name">梅田藍天大廈</h3>
+              <span class="dist-pill">📍 大阪站步行 9 分</span>
+            </div>
+            <span class="spot-lvl lvl-n5">JP N5 × EN A1–A2</span>
+          </div>
+
+          <div class="name-grid">
+            <div class="name-box en-col">
+              <span class="mini-label lbl-en">EN 地名</span>
+              <span class="name-en-val">Umeda Sky Building</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;Umeda Sky Building&quot;, 'en-US', null, this)" title="聽英文地名發音">🔊 EN</button>
+            </div>
+            <div class="name-box jp-col">
+              <span class="mini-label lbl-jp">JP 地名</span>
+              <span class="name-jp-val"><ruby>梅田<rt>うめだ</rt></ruby>スカイビル</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;うめだ スカイビル&quot;, 'ja-JP', &quot;うめだ スカイビル&quot;, this)" title="聽日文地名發音">🔊 JP</button>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="lang-row en-row">
+              <span class="tag tag-en">EN 特色</span>
+              <span class="en-desc">A famous twin-tower skyscraper joined at the top by a floating garden observatory. It is one of the best places for sunset and night views.</span>
+              <button class="speak-btn speak-en" onclick="speakText(&quot;A famous twin-tower skyscraper joined at the top by a floating garden observatory. It is one of the best places for sunset and night views.&quot;, 'en-US', null, this)">🔊 英語解說</button>
+            </div>
+            <div class="lang-row zh-row">
+              <span class="tag tag-zh">中文特色</span>
+              <span class="zh-desc">兩棟摩天樓頂端相連而成的獨特地標，360 度開放式空中庭園展望台是看夕陽與夜景的名勝。</span>
+            </div>
+            <div class="lang-row jp-row">
+              <span class="tag tag-jp">JP 特色</span>
+              <span class="jp-desc">2つのビルが<ruby>上<rt>うえ</rt></ruby>でつながった<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>建物<rt>たてもの</rt></ruby>です。<ruby>空中庭園<rt>くうちゅうていえん</rt></ruby>からの<ruby>夕日<rt>ゆうひ</rt></ruby>と<ruby>夜景<rt>やけい</rt></ruby>がとてもきれいです。</span>
+              <button class="speak-btn speak-jp" onclick="speakText(&quot;ふたつの ビルが うえで つながった ゆうめいな たてものです。くうちゅう ていえん からの ゆうひと やけいが とても きれいです。&quot;, 'ja-JP', &quot;ふたつの ビルが うえで つながった ゆうめいな たてものです。くうちゅう ていえん からの ゆうひと やけいが とても きれいです。&quot;, this)">🔊 日語解說</button>
+            </div>
+          </div>
+
+          <div class="spot-foot"><span class="kw-tag">#空中庭園</span><span class="kw-tag">#夕陽夜景</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="source-links" class="zone-section">
+      <div class="zone-header">
+        <span class="zone-dir">🔗 官方來源</span>
+        <h2 class="section-title">日本國家旅遊局（JNTO）官方參考連結</h2>
+      </div>
+      <p class="section-intro">本地名與地標雙語圖鑑以 JNTO 官方網站「道頓堀與心齋橋」為中心向外爬梳整理：</p>
+      <ul class="ref-links"><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/" target="_blank" rel="noopener">JNTO 日本國家旅遊局：道頓堀與心齋橋（繁體中文官方主頁）</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/dotonbori-and-shinsaibashi/)</span></li><li><a href="https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/" target="_blank" rel="noopener">JNTO Official Guide: Dotonbori &amp; Shinsaibashi (English)</a> <span class="url-hint">(https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/)</span></li><li><a href="https://www.japan.travel/tw/destinations/kansai/osaka/" target="_blank" rel="noopener">JNTO 日本國家旅遊局：大阪地區旅遊指南（繁體中文）</a> <span class="url-hint">(https://www.japan.travel/tw/destinations/kansai/osaka/)</span></li><li><a href="https://www.japan.travel/en/destinations/kansai/osaka/" target="_blank" rel="noopener">JNTO Official Guide: Osaka Destinations &amp; Landmarks (English)</a> <span class="url-hint">(https://www.japan.travel/en/destinations/kansai/osaka/)</span></li></ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  let activeBtn = null;
+  let currentLevelFilter = "ALL";
+
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      const hasEn = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (hasJa && hasEn) {
+        statusEl.textContent = "🔊 英日語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 語音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function clearSpeakingHighlight() {
+    if (activeBtn) {
+      activeBtn.classList.remove("speaking");
+      activeBtn = null;
+    }
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeakingHighlight();
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang, kanaFallback, btnEl) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能，請改用 Chrome、Edge 或 Safari。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlight();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const rateSelect = document.getElementById("speechRate");
+    const rate = rateSelect ? parseFloat(rateSelect.value) : 0.88;
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = rate;
+    utter.volume = 1.0;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    if (btnEl) {
+      activeBtn = btnEl;
+      btnEl.classList.add("speaking");
+    }
+    utter.onend = clearSpeakingHighlight;
+    utter.onerror = clearSpeakingHighlight;
+
+    currentUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function setLevelFilter(lvl, btnEl) {
+    currentLevelFilter = lvl;
+    document.querySelectorAll(".lvl-filter-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".spot-card").forEach(card => {
+      const lvl = card.getAttribute("data-level");
+      const lvlOk = (currentLevelFilter === "ALL" || lvl === currentLevelFilter);
+      const qOk = (!q || card.textContent.toLowerCase().includes(q));
+      card.style.display = (lvlOk && qOk) ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
