@@ -1,188 +1,322 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>英日雙語學習手札 | ozawa0912</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
-  <style>
-    :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #2c302e;
-      --muted: #8a8f8c;
-      --border: #eae8e1;
-      --accent: #52796f;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雙語學習手札｜目錄索引</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
 
-    * {
-      box-sizing: border-box;
-    }
+    /* 難易程度配色 */
+    --lv1-bg: #ecfdf5;
+    --lv1-border: #86efac;
+    --lv1-text: #166534;
+    --lv1-pill: #dcfce7;
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+    --lv2-bg: #eff6ff;
+    --lv2-border: #93c5fd;
+    --lv2-text: #1d4ed8;
+    --lv2-pill: #dbeafe;
 
-    .container {
-      max-width: 640px;
-      margin: 64px auto 80px;
-      padding: 0 24px;
-    }
+    --lv3-bg: #fffbeb;
+    --lv3-border: #fcd34d;
+    --lv3-text: #b45309;
+    --lv3-pill: #fef3c7;
 
-    header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
+    --lv4-bg: #f5f3ff;
+    --lv4-border: #c4b5fd;
+    --lv4-text: #6d28d9;
+    --lv4-pill: #ede9fe;
+  }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.65rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--text);
-    }
+  * { box-sizing: border-box; }
 
-    header::after {
-      content: "";
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--accent);
-      margin: 18px auto 0;
-      opacity: 0.55;
-    }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
 
-    section {
-      margin-bottom: 36px;
-    }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+  }
 
-    h2 {
-      margin: 0 0 12px 0;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      padding-left: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+  /* 精簡頂部列 */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
 
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(44, 48, 46, 0.03);
-    }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+  }
+  .brand span {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
 
-    li + li {
-      border-top: 1px solid var(--border);
-    }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
 
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 20px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 1rem;
-      transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
-    }
+  .lv-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lv-btn:hover { opacity: 0.85; }
+  .lv-btn.active { box-shadow: 0 0 0 2px #0f172a; }
+  .lv-btn.l1 { background: var(--lv1-bg); border-color: var(--lv1-border); color: var(--lv1-text); }
+  .lv-btn.l2 { background: var(--lv2-bg); border-color: var(--lv2-border); color: var(--lv2-text); }
+  .lv-btn.l3 { background: var(--lv3-bg); border-color: var(--lv3-border); color: var(--lv3-text); }
+  .lv-btn.l4 { background: var(--lv4-bg); border-color: var(--lv4-border); color: var(--lv4-text); }
 
-    a:hover {
-      background-color: #f4f6f4;
-      color: var(--accent);
-      padding-left: 24px;
-    }
+  /* 分類區塊 */
+  .group {
+    margin-bottom: 28px;
+  }
 
-    .arrow {
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
+  .group-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 12px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .group-count {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
 
-    a:hover .arrow {
-      color: var(--accent);
-      transform: translateX(3px);
-    }
+  /* 三行（三欄）卡片格線 */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
 
-    footer {
-      text-align: center;
-      margin-top: 48px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.14s, box-shadow 0.14s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  }
 
-    @media (max-width: 600px) {
-      .container {
-        margin: 44px auto 60px;
-        padding: 0 18px;
-      }
-      a {
-        padding: 14px 16px;
-        font-size: 0.95rem;
-      }
-    }
-  </style>
+  .card.lv1 { background: var(--lv1-bg); border-color: var(--lv1-border); }
+  .card.lv2 { background: var(--lv2-bg); border-color: var(--lv2-border); }
+  .card.lv3 { background: var(--lv3-bg); border-color: var(--lv3-border); }
+  .card.lv4 { background: var(--lv4-bg); border-color: var(--lv4-border); }
+
+  .card-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .card-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .badge {
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .lv1 .badge { background: var(--lv1-pill); color: var(--lv1-text); }
+  .lv2 .badge { background: var(--lv2-pill); color: var(--lv2-text); }
+  .lv3 .badge { background: var(--lv3-pill); color: var(--lv3-text); }
+  .lv4 .badge { background: var(--lv4-pill); color: var(--lv4-text); }
+
+  @media (max-width: 860px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>英日雙語學習手札</h1>
-    </header>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>雙語學習手札</h1>
+      <span>共 20 篇英日雙語有聲教材 · 點擊色標可篩選程度</span>
+    </div>
+    <div class="legend" aria-label="難易程度篩選">
+      <button class="lv-btn active" onclick="filterLevel('all', this)">全部 (20)</button>
+      <button class="lv-btn l1" onclick="filterLevel('lv1', this)">🟢 入門 N5 · A1</button>
+      <button class="lv-btn l2" onclick="filterLevel('lv2', this)">🔵 基礎 N5–N4 · A2</button>
+      <button class="lv-btn l3" onclick="filterLevel('lv3', this)">🟡 進階 N4 · A2–B1</button>
+      <button class="lv-btn l4" onclick="filterLevel('lv4', this)">🟣 深度 N4–N3 · B1+</button>
+    </div>
+  </header>
 
-    <section>
-      <h2>✈️ 旅遊綜合懶人包</h2>
-      <ul>
-        <li><a href="./旅遊英日雙語完全指南.html"><span>旅遊英日雙語完全指南</span><span class="arrow">→</span></a></li>
-        <li><a href="./旅遊英文_50_Essential_英日對照版.html"><span>旅遊英文 50 Essential 英日對照版</span><span class="arrow">→</span></a></li>
-        <li><a href="./AmazingTalker_旅遊英日雙語懶人包.html"><span>AmazingTalker 旅遊英日雙語懶人包</span><span class="arrow">→</span></a></li>
-      </ul>
-    </section>
+  <!-- 分組一：關西大阪旅遊 (osaka/) -->
+  <section class="group">
+    <h2 class="group-title">🏯 關西與大阪旅遊 <span class="group-count">(osaka · 8 篇)</span></h2>
+    <div class="grid-3">
+      <a class="card lv1" data-lv="lv1" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5_A1).html">
+        <div class="card-title">道頓堀與心齋橋周邊｜地名地標速覽</div>
+        <div class="card-foot"><span class="card-sub">40 景點入門短句・英日連讀</span><span class="badge">N5 · A1</span></div>
+      </a>
+      <a class="card lv1" data-lv="lv1" href="osaka/大阪道頓堀與心齋橋_核心交通與地標巡禮(N5_A1-A2).html">
+        <div class="card-title">道頓堀與心齋橋｜核心交通與地標巡禮</div>
+        <div class="card-foot"><span class="card-sub">地鐵・戎橋・固力果・觀光船</span><span class="badge">N5 · A1–A2</span></div>
+      </a>
+      <a class="card lv2" data-lv="lv2" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5-N4_A1-A2).html">
+        <div class="card-title">道頓堀與心齋橋周邊｜地名地標雙語圖鑑</div>
+        <div class="card-foot"><span class="card-sub">7 大方位 40 地標特色詳覽</span><span class="badge">N5–N4 · A1–A2</span></div>
+      </a>
+      <a class="card lv2" data-lv="lv2" href="osaka/大阪道頓堀美食與黑門市場_吃貨點餐指南(N5-N4_A2).html">
+        <div class="card-title">道頓堀美食與黑門市場｜吃貨點餐指南</div>
+        <div class="card-foot"><span class="card-sub">章魚燒・黑門海鮮・新世界串炸</span><span class="badge">N5–N4 · A2</span></div>
+      </a>
+      <a class="card lv3" data-lv="lv3" href="osaka/大阪心齋橋筋與美國村堀江_購物潮流指南(N4_A2-B1).html">
+        <div class="card-title">心齋橋筋與美國村堀江｜購物潮流指南</div>
+        <div class="card-foot"><span class="card-sub">藥妝退稅・古著・立花通・道具屋筋</span><span class="badge">N4 · A2–B1</span></div>
+      </a>
+      <a class="card lv3" data-lv="lv3" href="osaka/京都宇治旅遊英日雙語學習指南.html">
+        <div class="card-title">京都宇治旅遊｜英日雙語學習指南</div>
+        <div class="card-foot"><span class="card-sub">平等院・宇治川・抹茶老舖</span><span class="badge">N4 · A2–B1</span></div>
+      </a>
+      <a class="card lv4" data-lv="lv4" href="osaka/大阪法善寺橫丁與周邊藝文懷舊_深度漫遊指南(N4-N3_B1).html">
+        <div class="card-title">法善寺橫丁與周邊藝文｜深度漫遊指南</div>
+        <div class="card-foot"><span class="card-sub">法善寺・浮世繪・文樂・大阪城</span><span class="badge">N4–N3 · B1</span></div>
+      </a>
+      <a class="card lv4" data-lv="lv4" href="osaka/神戶旅遊英日雙語指南.html">
+        <div class="card-title">神戶旅遊｜英日雙語完全指南</div>
+        <div class="card-foot"><span class="card-sub">港灣・六甲山・15 大神戶專題</span><span class="badge">N4–N3 · B1</span></div>
+      </a>
+    </div>
+  </section>
 
-    <section>
-      <h2>🚕 交通、餐飲與購物情境</h2>
-      <ul>
-        <li><a href="./機場與計程車Uber英日雙語.html"><span>機場與計程車 Uber 英日雙語</span><span class="arrow">→</span></a></li>
-        <li><a href="./美國租車與加油英日雙語完全指南.html"><span>美國租車與加油英日雙語完全指南</span><span class="arrow">→</span></a></li>
-        <li><a href="./餐廳英日雙語實用教學.html"><span>餐廳英日雙語實用教學</span><span class="arrow">→</span></a></li>
-        <li><a href="./埃森美語_購物雙語教學指南.html"><span>埃森美語 購物雙語教學指南</span><span class="arrow">→</span></a></li>
-      </ul>
-    </section>
+  <!-- 分組二：旅遊與生活會話 (travel/) -->
+  <section class="group">
+    <h2 class="group-title">✈️ 旅遊與生活會話 <span class="group-count">(travel · 9 篇)</span></h2>
+    <div class="grid-3">
+      <a class="card lv1" data-lv="lv1" href="travel/一週七天英日雙語完全指南.html">
+        <div class="card-title">一週七天｜英日雙語完全指南</div>
+        <div class="card-foot"><span class="card-sub">星期單字・語源・基礎會話</span><span class="badge">N5 · A1</span></div>
+      </a>
+      <a class="card lv1" data-lv="lv1" href="travel/旅遊英文_50_Essential_英日對照版.html">
+        <div class="card-title">旅遊必備 50 句｜英日對照版</div>
+        <div class="card-foot"><span class="card-sub">50 Essential 高頻實用短句</span><span class="badge">N5 · A1–A2</span></div>
+      </a>
+      <a class="card lv1" data-lv="lv1" href="travel/AmazingTalker_旅遊英日雙語懶人包.html">
+        <div class="card-title">出國旅遊懶人包｜8 大必備情境</div>
+        <div class="card-foot"><span class="card-sub">機場・海關・住宿・緊急狀況</span><span class="badge">N5 · A1–A2</span></div>
+      </a>
+      <a class="card lv2" data-lv="lv2" href="travel/機場與計程車Uber英日雙語.html">
+        <div class="card-title">機場交通與計程車 Uber 實戰</div>
+        <div class="card-foot"><span class="card-sub">機場快線・巴士・叫車溝通</span><span class="badge">N5–N4 · A2</span></div>
+      </a>
+      <a class="card lv2" data-lv="lv2" href="travel/餐廳英日雙語實用教學.html">
+        <div class="card-title">餐廳點餐與咖啡廳｜實用教學</div>
+        <div class="card-foot"><span class="card-sub">點餐・過敏反映・客製飲品</span><span class="badge">N5–N4 · A2</span></div>
+      </a>
+      <a class="card lv2" data-lv="lv2" href="travel/埃森美語_購物雙語教學指南.html">
+        <div class="card-title">購物雙語教學｜80 單字與 65 句會話</div>
+        <div class="card-foot"><span class="card-sub">詢價・試穿・折扣・退換貨</span><span class="badge">N5–N4 · A2</span></div>
+      </a>
+      <a class="card lv3" data-lv="lv3" href="travel/旅遊英日雙語完全指南.html">
+        <div class="card-title">旅遊英日雙語｜9 大情境完全指南</div>
+        <div class="card-foot"><span class="card-sub">Preply 問答實戰與核心字彙</span><span class="badge">N4 · A2–B1</span></div>
+      </a>
+      <a class="card lv3" data-lv="lv3" href="travel/美國租車與加油英日雙語完全指南.html">
+        <div class="card-title">美國租車與加油｜英日雙語指南</div>
+        <div class="card-foot"><span class="card-sub">櫃檯取車・保險・油量規則</span><span class="badge">N4 · A2–B1</span></div>
+      </a>
+      <a class="card lv4" data-lv="lv4" href="travel/電話英日雙語完全教學指南.html">
+        <div class="card-title">商務與日常電話｜完全教學指南</div>
+        <div class="card-foot"><span class="card-sub">電話片語・訊號排除・商務禮儀</span><span class="badge">N4–N3 · B1</span></div>
+      </a>
+    </div>
+  </section>
 
-    <section>
-      <h2>⛩️ 日本深度旅遊</h2>
-      <ul>
-        <li><a href="./京都宇治旅遊英日雙語學習指南.html"><span>京都宇治旅遊英日雙語學習指南</span><span class="arrow">→</span></a></li>
-        <li><a href="./神戶旅遊英日雙語指南.html"><span>神戶旅遊英日雙語指南</span><span class="arrow">→</span></a></li>
-      </ul>
-    </section>
+  <!-- 分組三：設計美學與文學 (design/) -->
+  <section class="group">
+    <h2 class="group-title">🎨 設計美學與文學 <span class="group-count">(design · 3 篇)</span></h2>
+    <div class="grid-3">
+      <a class="card lv2" data-lv="lv2" href="design/三宅一生設計理念與購衣雙語指南(A1-A2).html">
+        <div class="card-title">三宅一生設計理念與購衣（入門版）</div>
+        <div class="card-foot"><span class="card-sub">一塊布哲學・三大技術・專櫃試穿</span><span class="badge">N5–N4 · A1–A2</span></div>
+      </a>
+      <a class="card lv3" data-lv="lv3" href="design/三宅一生設計理念與購衣雙語指南(A2-B1).html">
+        <div class="card-title">三宅一生設計理念與購衣（進階版）</div>
+        <div class="card-foot"><span class="card-sub">設計美學字彙・十大品牌・退稅</span><span class="badge">N4 · A2–B1</span></div>
+      </a>
+      <a class="card lv4" data-lv="lv4" href="design/小王子_池澤夏樹譯_英日雙語.html">
+        <div class="card-title">小王子（池澤夏樹譯）全章節對照</div>
+        <div class="card-foot"><span class="card-sub">27 章原文英日雙語・文學導讀</span><span class="badge">N3 · B1–B2</span></div>
+      </a>
+    </div>
+  </section>
+</div>
 
-    <section>
-      <h2>🌿 日常會話、設計與文學</h2>
-      <ul>
-        <li><a href="./一週七天英日雙語完全指南.html"><span>一週七天英日雙語完全指南</span><span class="arrow">→</span></a></li>
-        <li><a href="./電話英日雙語完全教學指南.html"><span>電話英日雙語完全教學指南</span><span class="arrow">→</span></a></li>
-        <li><a href="./三宅一生設計理念與購衣雙語指南(A1-A2).html"><span>三宅一生設計理念與購衣雙語指南 (A1–A2)</span><span class="arrow">→</span></a></li>
-        <li><a href="./三宅一生設計理念與購衣雙語指南(A2-B1).html"><span>三宅一生設計理念與購衣雙語指南 (A2–B1)</span><span class="arrow">→</span></a></li>
-        <li><a href="./小王子_池澤夏樹譯_英日雙語.html"><span>小王子（池澤夏樹譯）英日雙語</span><span class="arrow">→</span></a></li>
-      </ul>
-    </section>
-
-    <footer>
-      Bilingual Study Collection
-    </footer>
-  </div>
+<script>
+  function filterLevel(lv, btn) {
+    document.querySelectorAll(".lv-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".card").forEach(c => {
+      c.style.display = (lv === "all" || c.dataset.lv === lv) ? "" : "none";
+    });
+    document.querySelectorAll(".group").forEach(g => {
+      const visible = g.querySelectorAll(".card:not([style*='display: none'])").length;
+      g.style.display = visible > 0 ? "" : "none";
+    });
+  }
+</script>
 </body>
 </html>
