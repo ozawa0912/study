@@ -549,6 +549,136 @@
     .lang-row { flex-direction: column; }
     .hero h1 { font-size: 1.38rem; }
   }
+
+  /* === 美食攝影視覺升級（pic/ramen/ 本地相對路徑） === */
+  .hero {
+    background:
+      linear-gradient(108deg, rgba(88, 12, 34, 0.90) 0%, rgba(136, 19, 55, 0.74) 52%, rgba(120, 53, 15, 0.45) 100%),
+      url("../pic/ramen/00-hero-ramen-koji.jpg") center / cover no-repeat;
+    min-height: 250px;
+  }
+
+  .route-pill {
+    padding: 0;
+    overflow: hidden;
+  }
+  .route-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    background: #f5ebe0;
+    transition: transform 0.25s ease;
+  }
+  .route-pill:hover .route-thumb { transform: scale(1.06); }
+  .route-info {
+    padding: 7px 9px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .shop-showcase {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 14px;
+  }
+  .shop-photo-wrap {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #f0d2b0;
+    background: #1c1917;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(120, 40, 20, 0.12);
+    cursor: zoom-in;
+    position: relative;
+  }
+  .shop-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .shop-photo-wrap:hover img { transform: scale(1.04); }
+  .shop-photo-cap {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #fef3c7;
+    background: linear-gradient(180deg, rgba(28, 25, 23, 0.90), rgba(28, 25, 23, 0.98));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .shop-photo-cap .zoom-hint {
+    font-size: 0.7rem;
+    color: #fde68a;
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+  .shop-showcase .spec-grid { margin-bottom: 0; }
+
+  /* 燈箱放大檢視 */
+  .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .photo-lightbox.open { display: flex; }
+  .photo-lightbox-inner {
+    max-width: 960px;
+    width: 100%;
+    text-align: center;
+    cursor: default;
+  }
+  .photo-lightbox-inner img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    display: block;
+    margin: 0 auto;
+  }
+  .photo-lightbox-cap {
+    margin-top: 12px;
+    color: #fef3c7;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .photo-lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .photo-lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+  @media (max-width: 1060px) {
+    .shop-showcase { grid-template-columns: 1fr; }
+    .shop-photo-wrap img { max-height: 320px; }
+  }
 </style>
 </head>
 <body>
@@ -616,16 +746,16 @@
         </div>
       </div>
       <div class="route-grid">
-      <a class="route-pill" href="#shop-01"><strong>#01 北海道・札幌</strong><span>麺や虎鉄</span></a>
-      <a class="route-pill" href="#shop-02"><strong>#02 山形・酒田</strong><span>ワンタンメンの満月</span></a>
-      <a class="route-pill" href="#shop-03"><strong>#03 富山</strong><span>富山ブラック 麺家いろは</span></a>
-      <a class="route-pill" href="#shop-04"><strong>#04 京都・祇園</strong><span>祗園らぁ～めん京</span></a>
-      <a class="route-pill" href="#shop-05"><strong>#05 京都</strong><span>麺匠 たか松</span></a>
-      <a class="route-pill" href="#shop-06"><strong>#06 京都・祇園發跡</strong><span>UNO RAMEN -Kyoto Station-</span></a>
-      <a class="route-pill" href="#shop-07"><strong>#07 大阪・高槻</strong><span>中村商店</span></a>
-      <a class="route-pill" href="#shop-08"><strong>#08 兵庫・明石</strong><span>ラーメンこがね家</span></a>
-      <a class="route-pill" href="#shop-09"><strong>#09 徳島（四國）</strong><span>ラーメン東大</span></a>
-      <a class="route-pill" href="#shop-10"><strong>#10 福岡・博多（九州）</strong><span>元祖博多だるま</span></a>
+      <a class="route-pill" href="#shop-01"><img class="route-thumb" src="../pic/ramen/01-sapporo-miso.jpg" alt="北海道札幌 麺や虎鉄 熟成味噌拉麵與北海道炸雞ザンギ" loading="lazy"><div class="route-info"><strong>#01 北海道・札幌</strong><span>麺や虎鉄</span></div></a>
+      <a class="route-pill" href="#shop-02"><img class="route-thumb" src="../pic/ramen/02-sakata-wonton.jpg" alt="山形酒田 ワンタンメンの満月 極薄雲吞與煮干し醬油清湯" loading="lazy"><div class="route-info"><strong>#02 山形・酒田</strong><span>ワンタンメンの満月</span></div></a>
+      <a class="route-pill" href="#shop-03"><img class="route-thumb" src="../pic/ramen/03-toyama-black.jpg" alt="富山ブラック 麺家いろは 魚醬黑醬油味玉拉麵" loading="lazy"><div class="route-info"><strong>#03 富山</strong><span>富山ブラック 麺家いろは</span></div></a>
+      <a class="route-pill" href="#shop-04"><img class="route-thumb" src="../pic/ramen/04-gion-tori-paitan.jpg" alt="京都祇園 祗園らぁ～めん京 濃厚雞白湯與九條蔥拉麵" loading="lazy"><div class="route-info"><strong>#04 京都・祇園</strong><span>祗園らぁ～めん京</span></div></a>
+      <a class="route-pill" href="#shop-05"><img class="route-thumb" src="../pic/ramen/05-kyoto-tsukemen.jpg" alt="京都 麺匠たか松 石臼現磨全粒粉沾麵與德島酸橘" loading="lazy"><div class="route-info"><strong>#05 京都</strong><span>麺匠 たか松</span></div></a>
+      <a class="route-pill" href="#shop-06"><img class="route-thumb" src="../pic/ramen/06-kyoto-vegan-soy.jpg" alt="京都 UNO RAMEN 100%純素無麩質豆乳拉麵與京野菜" loading="lazy"><div class="route-info"><strong>#06 京都・祇園發跡</strong><span>UNO RAMEN -Kyoto Station-</span></div></a>
+      <a class="route-pill" href="#shop-07"><img class="route-thumb" src="../pic/ramen/07-osaka-golden-shio.jpg" alt="大阪高槻 中村商店 金之上鹽黃金清湯拉麵" loading="lazy"><div class="route-info"><strong>#07 大阪・高槻</strong><span>中村商店</span></div></a>
+      <a class="route-pill" href="#shop-08"><img class="route-thumb" src="../pic/ramen/08-akashi-tonkotsu.jpg" alt="兵庫明石 ラーメンこがね家 熟成濃厚豚骨與雙種叉燒" loading="lazy"><div class="route-info"><strong>#08 兵庫・明石</strong><span>ラーメンこがね家</span></div></a>
+      <a class="route-pill" href="#shop-09"><img class="route-thumb" src="../pic/ramen/09-tokushima-ramen.jpg" alt="四國德島 ラーメン東大 甘辛五花肉生蛋德島拉麵與白飯" loading="lazy"><div class="route-info"><strong>#09 徳島（四國）</strong><span>ラーメン東大</span></div></a>
+      <a class="route-pill" href="#shop-10"><img class="route-thumb" src="../pic/ramen/10-hakata-daruma.jpg" alt="福岡博多 元祖博多だるま 濃厚博多豚骨全部のせ極細麵" loading="lazy"><div class="route-info"><strong>#10 福岡・博多（九州）</strong><span>元祖博多だるま</span></div></a>
       </div>
     </section>
 
@@ -848,11 +978,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Menya Kotetsu (Sapporo, Hokkaido)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/01-sapporo-miso.jpg&quot;, &quot;札幌熟成味噌拉麵 &#215; 巨大北海道ザンギ（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/01-sapporo-miso.jpg" alt="北海道札幌 麺や虎鉄 熟成味噌拉麵與北海道炸雞ザンギ" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 札幌熟成味噌拉麵 &#215; 巨大北海道ザンギ（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>來自札幌的超人氣排隊名店、西日本首間分店。將多款北海道熟成味噌與蒜香爆炒調和，同時以「比拳頭還大」的現炸北海道ザンギ（醬香炸雞）聞名。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>濃厚熟成味噌湯底（可選定番熟成味噌、芳醇甜蝦海老味噌、辛味噌）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>中太ちぢれ麺（高彈力中粗捲麵，完美巴附濃郁味噌湯）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>厚切叉燒、特製絞肉、清脆炒豆芽與高麗菜、青蔥、味玉、蒜香辣油</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -924,11 +1060,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Wontonmen no Mangetsu (Sakata, Yamagata)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/02-sakata-wonton.jpg&quot;, &quot;酒田極薄絲滑手作雲吞麵 &#215; 小魚乾清湯（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/02-sakata-wonton.jpg" alt="山形酒田 ワンタンメンの満月 極薄雲吞與煮干し醬油清湯" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 酒田極薄絲滑手作雲吞麵 &#215; 小魚乾清湯（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>創業於昭和 35 年（1960 年）的山形酒田老舖、曾勇奪「日本ご当地ラーメン総選挙」全國冠軍！主打號稱「向光能透字」的極薄絲滑手作雲吞與高雅小魚乾醬油清湯。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>煮干し・飛魚・昆布與雞骨慢熬的琥珀色魚介醬油清湯（清爽回甘、毫無油膩感）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>自家製多加水細ちぢれ麺（爽滑帶嚼勁的酒田傳統自家製細捲麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>入口即化的極薄雲吞（內餡為鮮嫩豬絞肉）、瘦肉叉燒、筍乾、海苔、蔥花</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1000,11 +1142,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Toyama Black Menya Iroha (Toyama)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/03-toyama-black.jpg&quot;, &quot;富山黑拉麵 &#215; 魚醬黑湯、黑胡椒與味玉（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/03-toyama-black.jpg" alt="富山ブラック 麺家いろは 魚醬黑醬油味玉拉麵" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 富山黑拉麵 &#215; 魚醬黑湯、黑胡椒與味玉（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>連奪五屆東京拉麵秀冠軍的富山傳奇名店！顛覆「黑湯等於死鹹」的刻板印象，以長時間發酵的秘傳「黒醤油魚醤」融合雞骨與海味，黑亮誘人卻意外溫潤順口。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>秘傳熟成黑醬油＋丸大豆魚醬＋雞骨海鮮高湯（色如墨玉、尾韻甘甜不死鹹）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>中太ちぢれ麺（吸收黑醬油香氣的彈牙中粗麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>入口即化炙燒豚五花叉燒、味玉、粗粒黑胡椒、筍乾、青蔥</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1083,11 +1231,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Gion Ramen Miyako (Gion, Kyoto)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/04-gion-tori-paitan.jpg&quot;, &quot;祇園濃厚雞白湯 &#215; 京都九條蔥（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/04-gion-tori-paitan.jpg" alt="京都祇園 祗園らぁ～めん京 濃厚雞白湯與九條蔥拉麵" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 祇園濃厚雞白湯 &#215; 京都九條蔥（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>發源於京都花街祇園的人氣名店。選用雞骨與大量京都蔬菜慢火久熬出濃郁卻滑順的「鶏白湯（雞白湯）」，並推出京都白味噌與豐富炒飯／餃子定食，老少咸宜。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>地雞＋大量蔬菜熬煮的濃厚雞白湯（另有清雅京都白味噌、中華そば）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>細ストレート麺（能均勻包覆濃稠雞白湯的細直麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>炙燒軟嫩叉燒、京都九條蔥、筍乾、半熟味玉、海苔（可加點京都辣味高菜）</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1159,11 +1313,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Mensho Takamatsu (Kyoto)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/05-kyoto-tsukemen.jpg&quot;, &quot;石臼現磨全粒粉沾麵 &#215; 雞魚介沾汁與酸橘（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/05-kyoto-tsukemen.jpg" alt="京都 麺匠たか松 石臼現磨全粒粉沾麵與德島酸橘" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 石臼現磨全粒粉沾麵 &#215; 雞魚介沾汁與酸橘（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>京都代表性沾麵名店！使用長野產小麥以石臼現磨的「全粒粉細麵」，外觀神似日本蕎麥麵且麥香撲鼻；沾汁為清爽不膩的雞魚介濃郁系，附洋蔥丁、德島酸橘與免費高湯「スープ割り」。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>雞骨與魚介雙重高湯熬製的清爽濃厚沾麵醬汁（可選拉麵湯款）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>石臼挽き全粒粉ストレート麺（極富嚼勁與全麥香氣的細直麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>低溫舒肥豬叉燒、筍乾、青蔥、附贈德島すだち（酸橘）、桌上洋蔥丁・黒七味・あおさ海苔</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1235,11 +1395,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;UNO RAMEN -Kyoto Station- (Kyoto)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/06-kyoto-vegan-soy.jpg&quot;, &quot;100% 純素無麩質濃厚豆乳拉麵 &#215; 京野菜（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/06-kyoto-vegan-soy.jpg" alt="京都 UNO RAMEN 100%純素無麩質豆乳拉麵與京野菜" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 100% 純素無麩質濃厚豆乳拉麵 &#215; 京野菜（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>2025 年 12 月 21 日全新進駐！由京都豆乳甜點師打造的革新派「100% 植物性純素（Vegan）＆無麩質（Gluten-Free）」拉麵專賣店。隨著它的開幕，京都拉麺小路正式達成全館 100% 拉麵專賣店的里程碑！</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>濃厚国産豆乳與蔬菜昆布旨味調和的 100% 植物性奶油濃湯（不含動物性原料與五辛選項可詢）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>米粉等特製グルテンフリー麺（無小麥麩質卻依然滑彈的特製麵條）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>季節京野菜、炙烤杏鮑菇／植物性配料、香草辣油或味噌風味醬、限定豆乳甜點</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1318,11 +1484,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Nakamura Shoten (Takatsuki, Osaka)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/07-osaka-golden-shio.jpg&quot;, &quot;金之上鹽拉麵 &#215; 黃金雞魚介清湯だし（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/07-osaka-golden-shio.jpg" alt="大阪高槻 中村商店 金之上鹽黃金清湯拉麵" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 金之上鹽拉麵 &#215; 黃金雞魚介清湯だし（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>關西拉麵名門「きんせい（金星）」集團旗下招牌品牌！承襲日本傳統「だし（高湯）」文化，將雞骨與柴魚海鮮的鮮味淬鍊成澄澈閃耀的黃金清湯，是關西鹽味拉麵的典範。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>黃金色雞魚介清湯だし（晶瑩透亮卻充滿立體鮮味，入口回甘）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>滑らか自家製ストレート麺（爽滑帶彈性、完美襯托清湯的自家製直麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>薄切低溫柔嫩叉燒、半熟味玉、粗筍乾、白蔥絲、青蔥、水菜</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1394,11 +1566,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Ramen Koganeya (Akashi, Hyogo)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/08-akashi-tonkotsu.jpg&quot;, &quot;明石熟成濃厚豚骨 &#215; 燒豚雙拼與味玉（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/08-akashi-tonkotsu.jpg" alt="兵庫明石 ラーメンこがね家 熟成濃厚豚骨與雙種叉燒" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 明石熟成濃厚豚骨 &#215; 燒豚雙拼與味玉（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>發源於兵庫縣明石市、在關西各大拉麵祭典橫掃大獎的熟成豚骨名店（依季節或企劃輪替出店）。以超高火力精煉出「極濃卻毫無豬腥味」的熟成豚骨湯底與雙重叉燒聞名。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>長時間高火精煉的熟成超濃厚豚骨白湯（乳化綿密、無雜味）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>歯切れの良い極細ストレート麺（口感爽脆彈牙的極細麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>雙種炭香／滷製燒豚叉燒（焼豚2種盛）、半熟味玉、木耳絲、青蔥、海苔</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1459,11 +1637,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Ramen Todai (Tokushima, Shikoku)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/09-tokushima-ramen.jpg&quot;, &quot;德島壽喜燒風豚骨醬油 &#215; 甘辛五花肉、生蛋與白飯（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/09-tokushima-ramen.jpg" alt="四國德島 ラーメン東大 甘辛五花肉生蛋德島拉麵與白飯" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 德島壽喜燒風豚骨醬油 &#215; 甘辛五花肉、生蛋與白飯（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>四國德島拉麵的代名詞！最大特色是以「甜鹹滷豬五花肉（豚バラ肉）」取代傳統圓片叉燒，濃郁豚骨醬油湯頭猶如壽喜燒般下飯，店內更以搭配生雞蛋與白飯的吃法聞名全日本。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>濃厚茶系豚骨醬油湯頭（豚骨濃醇加上德島特調甘辛醬油）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>中細ストレート麺（能均勻沾附蛋液與濃湯的中細直麵）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>甘辛滷製薄片豬五花肉、新鮮生雞蛋、清脆豆芽菜、筍乾、青蔥</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1535,11 +1719,17 @@
       <button class="speak-btn speak-en" onclick="speakText(&quot;Ganso Hakata Daruma (Hakata, Fukuoka)&quot;, &quot;en-US&quot;, null, this)">🔊 English</button>
     </div>
   </div>
+  <div class="shop-showcase">
+    <figure class="shop-photo-wrap" onclick="openPhotoLightbox(&quot;../pic/ramen/10-hakata-daruma.jpg&quot;, &quot;元祖博多豚骨全部のせ &#215; 極細麵與細蔥（示意圖）&quot;)" title="點擊放大檢視拉麵美照">
+      <img src="../pic/ramen/10-hakata-daruma.jpg" alt="福岡博多 元祖博多だるま 濃厚博多豚骨全部のせ極細麵" loading="lazy">
+      <figcaption class="shop-photo-cap"><span>📷 元祖博多豚骨全部のせ &#215; 極細麵與細蔥（示意圖）</span><span class="zoom-hint">🔍 放大</span></figcaption>
+    </figure>
   <div class="spec-grid">
     <div class="spec-box"><span class="spec-k">✨ 產地與名店特色</span><p>創業於昭和 38 年（1963 年）的博多傳奇名店，於 2026 年 6 月 12 日首度進軍關西、強勢入駐京都拉麺小路！以「呼び戻し（接續老湯）」技法熬出極致濃郁且帶迷人背脂香氣的正統博多豚骨，讓老饕為之瘋狂。</p></div>
     <div class="spec-box"><span class="spec-k">🍲 湯頭精髓（スープ）</span><p>傳統羽釜大鍋熬製的極濃熟成博多豚骨白湯（油脂豐厚、濃郁直球對決）</p></div>
     <div class="spec-box"><span class="spec-k">🍜 麵條規格（麺）</span><p>博多極細ストレート麺（可選バリカタ／かため／ふつう／やわめ，必搭替え玉！）</p></div>
     <div class="spec-box"><span class="spec-k">🥚 內容物與配料（具材）</span><p>厚切炙燒叉燒、半熟味玉、木耳絲、大量博多細蔥、海苔（桌附紅薑絲・辛子高菜・白芝麻）</p></div>
+  </div>
   </div>
   <div class="menu-block">
     <div class="block-label">📜 必點招牌菜單（メニュー）</div>
@@ -1741,6 +1931,13 @@
   </main>
 </div>
 
+<div id="photoLightbox" class="photo-lightbox" onclick="closePhotoLightbox()" role="dialog" aria-modal="true" aria-label="拉麵圖片放大檢視">
+  <button class="photo-lightbox-close" type="button" onclick="closePhotoLightbox()">✕ 關閉 (ESC)</button>
+  <div class="photo-lightbox-inner" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="">
+    <div id="lightboxCap" class="photo-lightbox-cap"></div>
+  </div>
+</div>
 <script>
   let currentLevel = "all";
 

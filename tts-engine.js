@@ -332,8 +332,6 @@
 
       const prefix = normalizeLangPrefix(lang);
       const fullLang = normalizeFullLang(lang);
-      const rawSpoken = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
-      const spokenText = cleanSpokenText(rawSpoken, prefix);
 
       function attemptSpeak(useExplicitVoice) {
         if (sessionId !== playSessionId) {
@@ -348,6 +346,9 @@
         } catch (_) {}
 
         const voice = useExplicitVoice ? pickBestVoice(fullLang, preferLocalOnly) : null;
+        // 僅在離線本機模式或系統無日語語音時改用純假名備援；神經網路日語語音直接朗讀自然漢字＋片假名，語調最道地
+        const useKana = (prefix === "ja" && kanaFallback && (preferLocalOnly || !voice));
+        const spokenText = cleanSpokenText(useKana ? kanaFallback : text, prefix);
         const utter = new SpeechSynthesisUtterance();
         utter.lang = fullLang;
         utter.rate = speechRate;
@@ -432,8 +433,8 @@
   function speakSingleItem(text, lang, kanaFallback, sessionId, cancelledPrevSpeech) {
     const prefix = normalizeLangPrefix(lang);
     const tl = prefix === "ja" ? "ja" : (prefix === "zh" ? "zh-TW" : "en");
-    const rawCloudText = (prefix === "ja" && kanaFallback) ? kanaFallback : text;
-    const cloudText = cleanSpokenText(rawCloudText, prefix);
+    // Google 雲端語音原生支援自然日語（漢字＋片假名），直接傳入 text 可獲得最準確的東京腔抑揚頓挫與助詞「は/へ」讀音
+    const cloudText = cleanSpokenText(text, prefix);
 
     if (engineMode === "local") {
       return playWebSpeech(text, lang, kanaFallback, true, sessionId, cancelledPrevSpeech);
