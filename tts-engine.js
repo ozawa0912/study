@@ -567,7 +567,16 @@
       ".tts-top-btn{position:fixed;right:22px;bottom:24px;z-index:9998;display:inline-flex;align-items:center;gap:4px;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,23,42,0.18);background:rgba(15,23,42,0.82);color:#ffffff;font-size:0.84rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.22);opacity:0.78;transition:opacity .2s,transform .2s,background .15s;}" +
       ".tts-top-btn.scrolled{opacity:1;background:rgba(15,23,42,0.94);}" +
       ".tts-top-btn:hover{opacity:1;background:#0f172a;transform:translateY(-2px);}" +
-      "@media print{.tts-home-link,.tts-ctrl-group,.tts-floating-bar,.tts-top-btn{display:none!important;}}";
+      ".a1-row,.n5-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:4px 0 8px 14px;padding:5px 10px;border-radius:7px;border-left:3px solid #22c55e;background:#f0fdf4;}" +
+      ".tag-a1{display:inline-block;padding:1px 7px;border-radius:4px;font-size:0.72rem;font-weight:700;background:#dcfce7;color:#166534;flex-shrink:0;}" +
+      ".tag-n5{display:inline-block;padding:1px 7px;border-radius:4px;font-size:0.72rem;font-weight:700;background:#d1fae5;color:#065f46;flex-shrink:0;}" +
+      ".a1-text{color:#14532d;font-size:0.93rem;font-weight:600;flex:1;}" +
+      ".n5-text{color:#065f46;font-size:0.96rem;flex:1;}" +
+      ".speak-a1,.speak-n5{background:#ffffff;border:1px solid #86efac;color:#166534;border-radius:16px;padding:2px 9px;font-size:0.74rem;cursor:pointer;font-weight:600;transition:all .15s;flex-shrink:0;}" +
+      ".speak-a1:hover,.speak-n5:hover,.speak-a1.speaking,.speak-n5.speaking{background:#15803d;color:#ffffff;border-color:#15803d;}" +
+      "body.hide-jp .n5-row{display:none!important;}" +
+      "body.hide-easy .a1-row,body.hide-easy .n5-row{display:none!important;}" +
+      "@media print{.tts-home-link,.tts-ctrl-group,.tts-floating-bar,.tts-top-btn,.speak-a1,.speak-n5{display:none!important;}}";
     document.head.appendChild(style);
   }
 
@@ -730,6 +739,20 @@
       stopBtn.title = "停止朗讀";
       stopBtn.addEventListener("click", stopAllPlayback);
       group.appendChild(stopBtn);
+    }
+
+    if (document.querySelector(".a1-row, .n5-row")) {
+      const easyBtn = document.createElement("button");
+      easyBtn.type = "button";
+      easyBtn.id = "ttsToggleEasy";
+      easyBtn.className = "tts-select";
+      easyBtn.textContent = "隱藏 A1/N5 例句";
+      easyBtn.title = "顯示或隱藏入門 A1／N5 例句";
+      easyBtn.addEventListener("click", function () {
+        const hidden = document.body.classList.toggle("hide-easy");
+        easyBtn.textContent = hidden ? "顯示 A1/N5 例句" : "隱藏 A1/N5 例句";
+      });
+      group.appendChild(easyBtn);
     }
 
     if (container) {
