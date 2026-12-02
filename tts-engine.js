@@ -489,12 +489,21 @@
     const cleanText = String(text || "").trim();
     if (!cleanText) return;
 
+    // 容錯處理：若呼叫端傳入 3 參數 speakText(text, lang, this)，第 3 參數其實是按鈕元素而非假名字串
+    if (kanaFallback && typeof kanaFallback !== "string") {
+      if (!btnEl && kanaFallback.nodeType === 1) {
+        btnEl = kanaFallback;
+      }
+      kanaFallback = null;
+    }
+    const cleanKana = (typeof kanaFallback === "string" && kanaFallback.trim()) ? kanaFallback.trim() : null;
+
     const targetBtn = resolveButtonEl(btnEl);
     const cancelledPrev = stopAllPlayback();
     const mySession = playSessionId;
     setHighlight(targetBtn);
 
-    speakSingleItem(cleanText, lang || "en-US", kanaFallback, mySession, cancelledPrev)
+    speakSingleItem(cleanText, lang || "en-US", cleanKana, mySession, cancelledPrev)
       .then(function () {
         if (mySession === playSessionId) {
           clearHighlight();
