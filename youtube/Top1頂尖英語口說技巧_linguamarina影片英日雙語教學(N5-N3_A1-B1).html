@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像頂尖 1% 高手說英語｜linguamarina 影音英日雙語教學（EN A1–B1 × JP N5–N3）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f172a;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #dc2626;
+    --jp-color: #7c2d12;
+    --jp-bg: #fff7ed;
+    --vid-h: 265px;
+    --dock-offset: 390px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15.5px;
+  }
+
+  ruby { ruby-align: center; }
+  rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp, body.hide-jp .ch-jp, body.hide-jp td.jp-text { display: none; }
+  body.hide-zh .zh-text { display: none; }
+
+  /* === 固定頂部影音學習區（頁面往下滑、影片永遠固定不動！） === */
+  .sticky-video-dock {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.28);
+    border-bottom: 2px solid #1e293b;
+  }
+
+  /* 頂部工具列（讓 tts-engine.js 自動注入回首頁、語音引擎、語速與 A1/N5 開關） */
+  .toolbar {
+    background: rgba(255, 255, 255, 0.98);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toolbar-title {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 0.96rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .level-pill {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-input {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    width: 170px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .ctrl-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .ctrl-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* 固定影片主舞台 */
+  .video-stage {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .sticky-video-dock.collapsed .video-stage {
+    display: none;
+  }
+
+  .video-frame-wrap {
+    width: calc(var(--vid-h) * 16 / 9);
+    height: var(--vid-h);
+    max-width: 100%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .video-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .video-side {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .video-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .video-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fca5a5;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .video-heading {
+    margin: 2px 0 0 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .size-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .dock-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.14s;
+  }
+  .dock-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .dock-btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .dock-btn.yt-ext { background: rgba(220, 38, 38, 0.85); border-color: #ef4444; color: #fff; }
+  .dock-btn.yt-ext:hover { background: #dc2626; }
+
+  .ch-jump-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .ch-jump-btn {
+    background: rgba(30, 41, 59, 0.9);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .ch-jump-btn:hover, .ch-jump-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .ch-t {
+    color: #93c5fd;
+    font-weight: 800;
+    margin-right: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ch-jump-btn.active .ch-t, .ch-jump-btn:hover .ch-t { color: #fef08a; }
+
+  .embed-note {
+    font-size: 0.72rem;
+    color: #94a3b8;
+  }
+
+  /* 收合影片時的精簡橫條 */
+  .collapsed-bar {
+    display: none;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+  }
+  .sticky-video-dock.collapsed .collapsed-bar {
+    display: flex;
+  }
+
+  /* 快速跳轉導覽條 */
+  .subnav {
+    background: #1e293b;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .subnav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sec-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sec-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .sec-links a:hover { color: #93c5fd; text-decoration: underline; }
+
+  .lv-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .lv-btn {
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: transparent;
+    color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lv-btn.active { background: #ffffff; color: #0f172a; border-color: #ffffff; }
+
+  /* === 下方捲動教材區 === */
+  .content-wrap {
+    max-width: 1120px;
+    margin: 22px auto 68px;
+    padding: 0 18px;
+  }
+
+  .sec-block {
+    margin-bottom: 34px;
+    scroll-margin-top: var(--dock-offset);
+  }
+  .sec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2.5px solid var(--navy);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  .sec-header h2 {
+    margin: 0;
+    font-size: 1.22rem;
+    color: var(--navy);
+  }
+  .sec-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .time-pill {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.14s;
+  }
+  .time-pill:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+  /* 章節總表 */
+  .ch-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ch-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ch-row:last-child { border-bottom: none; }
+  .ch-body { flex: 1; min-width: 0; }
+  .ch-zh { font-size: 0.94rem; color: var(--navy); }
+  .ch-en { font-size: 0.86rem; color: #334155; font-weight: 600; margin-top: 2px; }
+  .ch-jp { font-size: 0.92rem; color: var(--jp-color); margin-top: 2px; }
+
+  /* 生字卡 */
+  .sub-group { margin-bottom: 20px; }
+  .sub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sub-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .vocab-card, .phrase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .v-top, .p-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v-en, .p-en { font-size: 0.98rem; color: #0f172a; }
+  .v-pos { font-size: 0.75rem; color: var(--muted); font-style: italic; }
+  .v-lv {
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 1px 7px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .v-jp, .p-jp { font-size: 0.95rem; color: var(--jp-color); line-height: 1.85; }
+  .v-zh, .p-zh { font-size: 0.85rem; color: #334155; }
+  .p-note { font-size: 0.8rem; color: #64748b; background: #f8fafc; padding: 5px 8px; border-radius: 6px; margin-top: 2px; }
+  .p-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .v-btns { display: flex; gap: 6px; margin-top: 5px; }
+
+  /* 連音實戰表 */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .drill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .drill-table th, .drill-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .drill-table th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .link-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* 經典例句卡 */
+  .sent-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .sent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sent-title { margin: 0; font-size: 1rem; color: var(--navy); }
+  .lv-pill { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .lv-a1 { background: #dcfce7; color: #166534; }
+  .lv-a2 { background: #dbeafe; color: #1d4ed8; }
+  .lv-b1 { background: #fef3c7; color: #92400e; }
+
+  .lang-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+  }
+  .en-row { background: #f8fafc; border: 1px solid #e2e8f0; }
+  .jp-row { background: var(--jp-bg); border: 1px solid #fed7aa; }
+
+  .lang-tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-top: 2px;
+  }
+  .tag-en { background: #0f172a; color: #fff; }
+  .tag-jp { background: #c2410c; color: #fff; }
+
+  .en-text { flex: 1; font-size: 0.96rem; font-weight: 600; color: #0f172a; }
+  .jp-text { flex: 1; font-size: 1rem; color: var(--jp-color); line-height: 1.92; }
+
+  .speak-btn, .mini-speak {
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-speak { padding: 1px 7px; font-size: 0.71rem; margin-left: 4px; }
+  .speak-en { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .speak-en:hover { background: #0f172a; color: #fff; }
+  .speak-jp { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+  .speak-jp:hover { background: #c2410c; color: #fff; }
+
+  .zh-row { font-size: 0.9rem; color: #334155; padding: 3px 2px; }
+  .tip-box {
+    margin-top: 7px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 0.84rem;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .video-stage { grid-template-columns: 1fr; gap: 10px; }
+    .video-frame-wrap { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: var(--vid-h); }
+    .vocab-grid, .phrase-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .lang-row { flex-direction: column; }
+    .ch-jump-grid { max-height: 66px; overflow-y: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 固定頂部影音學習區：內文往下捲動時，影片永遠固定在最上方！ -->
+<div class="sticky-video-dock" id="videoDock">
+  <header class="toolbar">
+    <div class="toolbar-title">
+      <span>🎬 影音精讀｜像頂尖 1% 高手說英語（linguamarina）</span>
+      <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    </div>
+    <div class="toolbar-controls">
+      <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、片語、例句..." oninput="applyFilters()">
+      <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+      <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+      <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+    </div>
+  </header>
+
+  <div class="video-stage">
+    <div class="video-frame-wrap">
+      <iframe
+        id="ytPlayer"
+        src="https://www.youtube.com/embed/QgV_ItrhCXY?rel=0&modestbranding=1"
+        title="Speak like the top 1% (even as a non-native speaker) - linguamarina"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="video-side">
+      <div class="video-meta-top">
+        <div>
+          <div class="video-kicker">📌 固定頂部播放 · 邊看影片邊捲動查閱下方筆記</div>
+          <h1 class="video-heading">Speak like the top 1% (even as a non-native speaker)</h1>
+        </div>
+        <div class="size-controls">
+          <button class="dock-btn" type="button" onclick="setVideoSize(185, this)">精簡</button>
+          <button class="dock-btn active" type="button" onclick="setVideoSize(265, this)">標準</button>
+          <button class="dock-btn" type="button" onclick="setVideoSize(370, this)">大畫面</button>
+          <button class="dock-btn" type="button" onclick="toggleCollapse(true)">收合影片</button>
+          <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=QgV_ItrhCXY" target="_blank" rel="noopener">▶ YouTube 原片</a>
+        </div>
+      </div>
+
+      <div class="ch-jump-grid" aria-label="影片章節時間戳記快跳">
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(0, this)"><span class="ch-t">00:00</span> 開場：如何流利說英語並聽懂母語者</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(66, this)"><span class="ch-t">01:06</span> 英語的音樂性</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(160, this)"><span class="ch-t">02:40</span> 語調高低</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(234, this)"><span class="ch-t">03:54</span> 連音與語流連結</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(372, this)"><span class="ch-t">06:12</span> 策略性停頓</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(476, this)"><span class="ch-t">07:56</span> 全面提升英語口說層次</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(562, this)"><span class="ch-t">09:22</span> 重音計時節奏</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(597, this)"><span class="ch-t">09:57</span> 適度誇張表達</button>
+        <button class="ch-jump-btn" type="button" onclick="seekVideo(645, this)"><span class="ch-t">10:45</span> 肢體語言</button>
+      </div>
+      <div class="embed-note">💡 點擊任一時間戳記可立刻跳轉影片片段；若本機直接開啟（file://）受 YouTube 內嵌限制，部署至 GitHub Pages 或點右上「▶ YouTube 原片」即可完整播放。</div>
+    </div>
+  </div>
+
+  <div class="collapsed-bar">
+    <span>🎬 已暫時收合影片：<strong>Speak like the top 1% (linguamarina)</strong></span>
+    <div>
+      <button class="dock-btn active" type="button" onclick="toggleCollapse(false)">📺 展開固定影片</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=QgV_ItrhCXY" target="_blank" rel="noopener">▶ YouTube 原片</a>
+    </div>
+  </div>
+
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <div class="sec-links">
+        <a href="#sec-chapters">1️⃣ 9 大章節總覽</a>
+        <a href="#sec-vocab">2️⃣ 24 核心生字</a>
+        <a href="#sec-phrases">3️⃣ 連音實戰與 10 大片語</a>
+        <a href="#sec-sentences">4️⃣ 12 組經典例句</a>
+        <a href="#sec-practice">5️⃣ 3 步驟跟讀法</a>
+      </div>
+      <div class="lv-filter">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">入門 A1·N5</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">基礎 A2·N4</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">進階 B1·N3</button>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- 可自由捲動的英日雙語學習內文區 -->
+<main class="content-wrap">
+
+  <!-- Section 1: Chapters -->
+  <section class="sec-block" id="sec-chapters">
+    <div class="sec-header">
+      <h2>1️⃣ 影片 9 大章節時間軸總覽（點擊時間直接跳轉播放）</h2>
+      <span class="sec-sub">來源：linguamarina · 共 11 分鐘核心口說精華</span>
+    </div>
+    <div class="ch-list">
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(0)" title="點擊跳轉上方固定影片至此章節">▶ 00:00</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>開場：如何流利說英語並聽懂母語者</strong></div>
+          <div class="ch-en">How to speak English fast and understand native speakers <button class="mini-speak speak-en" onclick="speakText(&quot;How to speak English fast and understand native speakers&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>英語<rt>えいご</rt></ruby>を<ruby>流暢<rt>りゅうちょう</rt></ruby>に<ruby>話<rt>はな</rt></ruby>し、ネイティブを<ruby>聞<rt>き</rt></ruby>き<ruby>取<rt>と</rt></ruby>るコツ <button class="mini-speak speak-jp" onclick="speakText(&quot;英語を流暢に話し、ネイティブを聞き取るコツ&quot;, &quot;ja-JP&quot;, &quot;えいごをりゅうちょうにはなし、ネイティブをききとるコツ&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(66)" title="點擊跳轉上方固定影片至此章節">▶ 01:06</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>英語的音樂性（告別機器人語調）</strong></div>
+          <div class="ch-en">The music of English <button class="mini-speak speak-en" onclick="speakText(&quot;The music of English&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>英語<rt>えいご</rt></ruby>の<ruby>音楽性<rt>おんがくせい</rt></ruby>とリズム<ruby>感<rt>かん</rt></ruby> <button class="mini-speak speak-jp" onclick="speakText(&quot;英語の音楽性とリズム感&quot;, &quot;ja-JP&quot;, &quot;えいごのおんがくせいとリズムかん&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(160)" title="點擊跳轉上方固定影片至此章節">▶ 02:40</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>語調高低（上揚・下降・避開平調）</strong></div>
+          <div class="ch-en">Intonation: upward, falling, and avoiding flat pitch <button class="mini-speak speak-en" onclick="speakText(&quot;Intonation: upward, falling, and avoiding flat pitch&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text">イントネーション（<ruby>上<rt>あ</rt></ruby>げ<ruby>調子<rt>ちょうし</rt></ruby>・<ruby>下<rt>さ</rt></ruby>げ<ruby>調子<rt>ちょうし</rt></ruby>・<ruby>平坦<rt>へいたん</rt></ruby>を<ruby>避<rt>さ</rt></ruby>ける） <button class="mini-speak speak-jp" onclick="speakText(&quot;イントネーション、上げ調子、下げ調子、平坦を避ける&quot;, &quot;ja-JP&quot;, &quot;イントネーション、あげちょうし、さげちょうし、へいたんをさける&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(234)" title="點擊跳轉上方固定影片至此章節">▶ 03:54</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>連音與語流連結（自然流暢關鍵）</strong></div>
+          <div class="ch-en">Linking and connected speech <button class="mini-speak speak-en" onclick="speakText(&quot;Linking and connected speech&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>音<rt>おと</rt></ruby>の<ruby>連結<rt>れんけつ</rt></ruby>とつながり（リンキング） <button class="mini-speak speak-jp" onclick="speakText(&quot;音の連結とつながり、リンキング&quot;, &quot;ja-JP&quot;, &quot;おとのれんけつとつながり、リンキング&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(372)" title="點擊跳轉上方固定影片至此章節">▶ 06:12</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>策略性停頓（展現自信與張力）</strong></div>
+          <div class="ch-en">Strategic pauses for confidence and suspense <button class="mini-speak speak-en" onclick="speakText(&quot;Strategic pauses for confidence and suspense&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>戦略的<rt>せんりゃくてき</rt></ruby>な「<ruby>間<rt>ま</rt></ruby>」の<ruby>取<rt>と</rt></ruby>り<ruby>方<rt>かた</rt></ruby> <button class="mini-speak speak-jp" onclick="speakText(&quot;戦略的なまの取り方&quot;, &quot;ja-JP&quot;, &quot;せんりゃくてきなまのとりかた&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(476)" title="點擊跳轉上方固定影片至此章節">▶ 07:56</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>全面提升英語口說層次</strong></div>
+          <div class="ch-en">How to level up your English <button class="mini-speak speak-en" onclick="speakText(&quot;How to level up your English&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>英語力<rt>えいごりょく</rt></ruby>を<ruby>一段<rt>いちだん</rt></ruby><ruby>引<rt>ひ</rt></ruby>き<ruby>上<rt>あ</rt></ruby>げる<ruby>方法<rt>ほうほう</rt></ruby> <button class="mini-speak speak-jp" onclick="speakText(&quot;英語力を一段引き上げる方法&quot;, &quot;ja-JP&quot;, &quot;えいごりょくをいちだんひきあげるほうほう&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(562)" title="點擊跳轉上方固定影片至此章節">▶ 09:22</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>重音計時節奏（內容詞重讀・虛詞壓縮）</strong></div>
+          <div class="ch-en">Stress-timed rhythm <button class="mini-speak speak-en" onclick="speakText(&quot;Stress-timed rhythm&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>強勢<rt>きょうせい</rt></ruby><ruby>拍<rt>はく</rt></ruby>リズム（<ruby>重要語<rt>じゅうようご</rt></ruby>を<ruby>際立<rt>きわだ</rt></ruby>たせる） <button class="mini-speak speak-jp" onclick="speakText(&quot;きょうせいはくリズム、重要語を際立たせる&quot;, &quot;ja-JP&quot;, &quot;きょうせいはくリズム、じゅうようごをきわだたせる&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(597)" title="點擊跳轉上方固定影片至此章節">▶ 09:57</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>適度誇張表達（用高能量詞彙取代平淡字）</strong></div>
+          <div class="ch-en">Exaggeration and energetic word choice <button class="mini-speak speak-en" onclick="speakText(&quot;Exaggeration and energetic word choice&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>豊<rt>ゆた</rt></ruby>かな<ruby>感情<rt>かんじょう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>とメリハリ <button class="mini-speak speak-jp" onclick="speakText(&quot;豊かな感情表現とメリハリ&quot;, &quot;ja-JP&quot;, &quot;ゆたかなかんじょうひょうげんとメリハリ&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+      <div class="ch-row searchable" data-lv="A2-N4">
+        <button class="time-pill" type="button" onclick="seekVideo(645)" title="點擊跳轉上方固定影片至此章節">▶ 10:45</button>
+        <div class="ch-body">
+          <div class="ch-zh zh-text"><strong>肢體語言（眼神・姿勢・自然手勢）</strong></div>
+          <div class="ch-en">Body language, posture, and gestures <button class="mini-speak speak-en" onclick="speakText(&quot;Body language, posture, and gestures&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></div>
+          <div class="ch-jp jp-text"><ruby>姿勢<rt>しせい</rt></ruby>・アイコンタクト・<ruby>身振<rt>みぶ</rt></ruby>り<ruby>手振<rt>てぶ</rt></ruby>り <button class="mini-speak speak-jp" onclick="speakText(&quot;姿勢、アイコンタクト、身振り手振り&quot;, &quot;ja-JP&quot;, &quot;しせい、アイコンタクト、みぶりてぶり&quot;, this)">🔊 JP</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Vocabulary -->
+  <section class="sec-block" id="sec-vocab">
+    <div class="sec-header">
+      <h2>2️⃣ 核心生字辭典（Core Vocabulary · 24 個必背口說關鍵字）</h2>
+      <span class="sec-sub">英日雙語自然發音 · 涵蓋語調、連音、停頓、誇張與肢體語言</span>
+    </div>
+    <div class="sub-group">
+      <div class="sub-head"><h3>🎵 一、語音、音高與語調（Pronunciation &amp; Melody）</h3><button class="time-pill" type="button" onclick="seekVideo(160)">▶ 跳至 02:40</button></div>
+      <div class="vocab-grid">
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">intonation</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>抑揚<rt>よくよう</rt></ruby>・イントネーション</div>
+          <div class="v-zh zh-text">語調、抑揚頓挫（聲音高低起伏）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;intonation&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;抑揚、イントネーション&quot;, &quot;ja-JP&quot;, &quot;よくよう、イントネーション&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">pitch</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text"><ruby>声<rt>こえ</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さ・<ruby>音程<rt>おんてい</rt></ruby></div>
+          <div class="v-zh zh-text">音高、聲調高低</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;pitch&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;声の高さ、音程&quot;, &quot;ja-JP&quot;, &quot;こえのたかさ、おんてい&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">monotone</strong> <span class="v-pos">adj./n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>単調<rt>たんちょう</rt></ruby>な<ruby>口調<rt>くちょう</rt></ruby>・<ruby>棒読<rt>ぼうよ</rt></ruby>み</div>
+          <div class="v-zh zh-text">單調平淡的（沒有高低起伏）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;monotone&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;単調な口調、棒読み&quot;, &quot;ja-JP&quot;, &quot;たんちょうなくちょう、ぼうよみ&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">robotic</strong> <span class="v-pos">adj.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text"><ruby>機械的<rt>きかいてき</rt></ruby>な・ロボットのような</div>
+          <div class="v-zh zh-text">像機器人般生硬的（每個字一樣重）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;robotic&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;機械的な、ロボットのような&quot;, &quot;ja-JP&quot;, &quot;きかいてきな、ロボットのような&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">syllable</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>音節<rt>おんせつ</rt></ruby></div>
+          <div class="v-zh zh-text">音節（字詞的發音單位）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;syllable&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;音節&quot;, &quot;ja-JP&quot;, &quot;おんせつ&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">consonant</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>子音<rt>しいん</rt></ruby></div>
+          <div class="v-zh zh-text">子音／輔音（如 t, d, s, n）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;consonant&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;子音&quot;, &quot;ja-JP&quot;, &quot;しいん&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">vowel</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>母音<rt>ぼいん</rt></ruby></div>
+          <div class="v-zh zh-text">母音／元音（如 a, e, i, o, u）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;vowel&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;母音&quot;, &quot;ja-JP&quot;, &quot;ぼいん&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">cadence</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>話<rt>はな</rt></ruby>しの<ruby>調子<rt>ちょうし</rt></ruby>・リズムの<ruby>流<rt>なが</rt></ruby>れ</div>
+          <div class="v-zh zh-text">說話的節奏感與語流韻律</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;cadence&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;話しの調子、リズムの流れ&quot;, &quot;ja-JP&quot;, &quot;はなしのちょうし、リズムのながれ&quot;, this)">🔊 日語</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-group">
+      <div class="sub-head"><h3>🔗 二、連音、停頓與重音節奏（Connected Speech &amp; Rhythm）</h3><button class="time-pill" type="button" onclick="seekVideo(234)">▶ 跳至 03:54</button></div>
+      <div class="vocab-grid">
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">linking</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text"><ruby>音<rt>おと</rt></ruby>の<ruby>連結<rt>れんけつ</rt></ruby>・リンキング</div>
+          <div class="v-zh zh-text">連音（把相鄰字詞自然連在一起唸）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;linking&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;音の連結、リンキング&quot;, &quot;ja-JP&quot;, &quot;おとのれんけつ、リンキング&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">connected speech</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>自然<rt>しぜん</rt></ruby>な<ruby>音<rt>おと</rt></ruby>のつながり</div>
+          <div class="v-zh zh-text">連貫語流（母語者自然說話時的音變）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;connected speech&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;自然な音のつながり&quot;, &quot;ja-JP&quot;, &quot;しぜんなおとのつながり&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">elision</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>音<rt>おと</rt></ruby>の<ruby>脱落<rt>だつらく</rt></ruby>・<ruby>省略<rt>しょうりゃく</rt></ruby></div>
+          <div class="v-zh zh-text">消音／省略發音（如 next door 省去 t）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;elision&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;音の脱落、省略&quot;, &quot;ja-JP&quot;, &quot;おとのだつらく、しょうりゃく&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">stress-timed</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>強勢<rt>きょうせい</rt></ruby><ruby>拍<rt>はく</rt></ruby>の・<ruby>強弱<rt>きょうじゃく</rt></ruby>リズムの</div>
+          <div class="v-zh zh-text">重音計時的（英語以重音為節拍核心）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;stress-timed&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;きょうせいはくの、強弱リズムの&quot;, &quot;ja-JP&quot;, &quot;きょうせいはくの、きょうじゃくリズムの&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">compress</strong> <span class="v-pos">v.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>短<rt>みじか</rt></ruby>くまとめる・<ruby>圧縮<rt>あっしゅく</rt></ruby>する</div>
+          <div class="v-zh zh-text">壓縮、加速帶過（輕讀小介系詞與冠詞）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;compress&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;短くまとめる、圧縮する&quot;, &quot;ja-JP&quot;, &quot;みじかくまとめる、あっしゅくする&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">filler word</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text">つなぎ<ruby>言葉<rt>ことば</rt></ruby>・えーと<ruby>等<rt>など</rt></ruby>の<ruby>口癖<rt>くちぐせ</rt></ruby></div>
+          <div class="v-zh zh-text">語氣贅詞（如 um, uh, like）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;filler word&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;つなぎ言葉、えーと等の口癖&quot;, &quot;ja-JP&quot;, &quot;つなぎことば、えーとなどのくちぐせ&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A1-N5">
+          <div class="v-top"><div><strong class="v-en">pause</strong> <span class="v-pos">n./v.</span></div><span class="v-lv">A1&#183;N5</span></div>
+          <div class="v-jp jp-text"><ruby>間<rt>ま</rt></ruby>・<ruby>一息<rt>ひといき</rt></ruby><ruby>置<rt>お</rt></ruby>く</div>
+          <div class="v-zh zh-text">停頓、留白（比填滿贅詞更有力量）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;pause&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;ま、ひといきおく&quot;, &quot;ja-JP&quot;, &quot;ま、ひといきおく&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">suspense</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>期待感<rt>きたいかん</rt></ruby>・ドキドキ<ruby>感<rt>かん</rt></ruby></div>
+          <div class="v-zh zh-text">懸念、期待感（停頓前吸引聽眾專注）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;suspense&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;期待感、ドキドキ感&quot;, &quot;ja-JP&quot;, &quot;きたいかん、ドキドキかん&quot;, this)">🔊 日語</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-group">
+      <div class="sub-head"><h3>🎭 三、誇張表現力與肢體語言（Delivery &amp; Body Language）</h3><button class="time-pill" type="button" onclick="seekVideo(597)">▶ 跳至 09:57</button></div>
+      <div class="vocab-grid">
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">exaggeration</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>大<rt>おお</rt></ruby>げさな<ruby>表現<rt>ひょうげん</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby></div>
+          <div class="v-zh zh-text">誇張表達（拉長母音、放大情緒能量）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;exaggeration&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;大げさな表現、強調&quot;, &quot;ja-JP&quot;, &quot;おおげさなひょうげん、きょうちょう&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">understatement</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>控<rt>ひか</rt></ruby>えめすぎる<ruby>表現<rt>ひょうげん</rt></ruby></div>
+          <div class="v-zh zh-text">輕描淡寫、過度保守的說法</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;understatement&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;控えめすぎる表現&quot;, &quot;ja-JP&quot;, &quot;ひかえめすぎるひょうげん&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">enthusiasm</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>熱意<rt>ねつい</rt></ruby>・<ruby>積極的<rt>せっきょくてき</rt></ruby>な<ruby>気持<rt>きも</rt></ruby>ち</div>
+          <div class="v-zh zh-text">熱情、高昂的興致</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;enthusiasm&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;熱意、積極的な気持ち&quot;, &quot;ja-JP&quot;, &quot;ねつい、せっきょくてきなきもち&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">indifference</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>無関心<rt>むかんしん</rt></ruby>・そっけなさ</div>
+          <div class="v-zh zh-text">冷淡、漠不關心（平調容易讓人誤解）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;indifference&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;無関心、そっけなさ&quot;, &quot;ja-JP&quot;, &quot;むかんしん、そっけなさ&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">posture</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text"><ruby>姿勢<rt>しせい</rt></ruby></div>
+          <div class="v-zh zh-text">姿勢、體態（挺胸展開肩膀讓聲音宏亮）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;posture&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;姿勢&quot;, &quot;ja-JP&quot;, &quot;しせい&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A2-N4">
+          <div class="v-top"><div><strong class="v-en">gesture</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+          <div class="v-jp jp-text"><ruby>身振<rt>みぶ</rt></ruby>り<ruby>手振<rt>てぶ</rt></ruby>り</div>
+          <div class="v-zh zh-text">手勢、肢體動作</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;gesture&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;身振り手振り&quot;, &quot;ja-JP&quot;, &quot;みぶりてぶり&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="A1-N5">
+          <div class="v-top"><div><strong class="v-en">eye contact</strong> <span class="v-pos">n.</span></div><span class="v-lv">A1&#183;N5</span></div>
+          <div class="v-jp jp-text"><ruby>目<rt>め</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせること・アイコンタクト</div>
+          <div class="v-zh zh-text">眼神接觸（建立信任與誠懇感）</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;eye contact&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;目を合わせること、アイコンタクト&quot;, &quot;ja-JP&quot;, &quot;めをあわせること、アイコンタクト&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="vocab-card searchable" data-lv="B1-N3">
+          <div class="v-top"><div><strong class="v-en">authority</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+          <div class="v-jp jp-text"><ruby>説得力<rt>せっとくりょく</rt></ruby>・<ruby>堂々<rt>どうどう</rt></ruby>とした<ruby>雰囲気<rt>ふんいき</rt></ruby></div>
+          <div class="v-zh zh-text">說服力、專業氣場與權威感</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;authority&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;説得力、堂々とした雰囲気&quot;, &quot;ja-JP&quot;, &quot;せっとくりょく、どうどうとしたふんいき&quot;, this)">🔊 日語</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Linking & Phrases -->
+  <section class="sec-block" id="sec-phrases">
+    <div class="sec-header">
+      <h2>3️⃣ 連音實戰對照表＆Top 1% 必背片語（Linking &amp; Key Phrases）</h2>
+      <span class="sec-sub">對應影片 03:54 連音特訓 ＋ 10 組高頻地道片語</span>
+    </div>
+
+    <div class="sub-head">
+      <h3>🔗 影片 8 組必練連音實戰（Connected Speech Drills）</h3>
+      <button class="time-pill" type="button" onclick="seekVideo(234)">▶ 跳至 03:54 連音片段</button>
+    </div>
+    <div class="table-wrap">
+      <table class="drill-table">
+        <thead>
+          <tr>
+            <th>原字詞 (Written)</th>
+            <th>母語者連讀音 (Linked)</th>
+            <th>連音規則</th>
+            <th>道地日語對照</th>
+            <th>中文意思</th>
+            <th>雙語發音</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>what time</strong></td>
+          <td><span class="link-badge">wha-time</span></td>
+          <td class="zh-text">同音延長（t + t 合併）</td>
+          <td class="jp-text"><ruby>何時<rt>なんじ</rt></ruby>ですか</td>
+          <td class="zh-text">幾點鐘？</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;what time&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;何時ですか&quot;, &quot;ja-JP&quot;, &quot;なんじですか&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>bad dog</strong></td>
+          <td><span class="link-badge">ba-dog</span></td>
+          <td class="zh-text">同音延長（d + d 合併）</td>
+          <td class="jp-text">いたずらな<ruby>犬<rt>いぬ</rt></ruby></td>
+          <td class="zh-text">調皮的狗</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;bad dog&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;いたずらな犬&quot;, &quot;ja-JP&quot;, &quot;いたずらないぬ&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>gas station</strong></td>
+          <td><span class="link-badge">ga-station</span></td>
+          <td class="zh-text">同音延長（s + s 合併）</td>
+          <td class="jp-text">ガソリンスタンド</td>
+          <td class="zh-text">加油站</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;gas station&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;ガソリンスタンド&quot;, &quot;ja-JP&quot;, &quot;ガソリンスタンド&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>an apple</strong></td>
+          <td><span class="link-badge">a-napple</span></td>
+          <td class="zh-text">子音接母音連音（n → a）</td>
+          <td class="jp-text">りんごを<ruby>一<rt>ひと</rt></ruby>つ</td>
+          <td class="zh-text">一顆蘋果</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;an apple&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;りんごを一つ&quot;, &quot;ja-JP&quot;, &quot;りんごをひとつ&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>turn off</strong></td>
+          <td><span class="link-badge">tur-noff</span></td>
+          <td class="zh-text">子音接母音連音（n → o）</td>
+          <td class="jp-text"><ruby>電源<rt>でんげん</rt></ruby>を<ruby>切<rt>き</rt></ruby>る・<ruby>消<rt>け</rt></ruby>す</td>
+          <td class="zh-text">關掉（電源／燈）</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;turn off&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;電源を切る、消す&quot;, &quot;ja-JP&quot;, &quot;でんげんをきる、けす&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>not at all</strong></td>
+          <td><span class="link-badge">no-ta-tall</span></td>
+          <td class="zh-text">連續子母音彈舌連音</td>
+          <td class="jp-text">どういたしまして・<ruby>全<rt>まった</rt></ruby>く〜ない</td>
+          <td class="zh-text">一點也不／不客氣</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;not at all&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;どういたしまして、全くない&quot;, &quot;ja-JP&quot;, &quot;どういたしまして、まったくない&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>that orange</strong></td>
+          <td><span class="link-badge">tha-dorange</span></td>
+          <td class="zh-text">美式音變（T 夾在母音間轉輕 D）</td>
+          <td class="jp-text">あのオレンジ</td>
+          <td class="zh-text">那顆柳橙</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;that orange&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;あのオレンジ&quot;, &quot;ja-JP&quot;, &quot;あのオレンジ&quot;, this)">🔊 JP</button></td>
+        </tr>
+        <tr class="searchable" data-lv="A2-N4">
+          <td><strong>next door</strong></td>
+          <td><span class="link-badge">nex-door</span></td>
+          <td class="zh-text">消音 Elision（省去 t 音更順口）</td>
+          <td class="jp-text"><ruby>隣<rt>となり</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>・お<ruby>隣<rt>となり</rt></ruby></td>
+          <td class="zh-text">就在隔壁</td>
+          <td><button class="mini-speak speak-en" onclick="speakText(&quot;next door&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button> <button class="mini-speak speak-jp" onclick="speakText(&quot;隣の部屋、お隣&quot;, &quot;ja-JP&quot;, &quot;となりのへや、おとなり&quot;, this)">🔊 JP</button></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head">
+      <h3>💬 影片 10 大頂尖口說核心片語（Key Phrases）</h3>
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-card searchable" data-lv="A2-N4">
+        <div class="p-head"><strong class="p-en">speak like the top 1%</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(0)">▶ 00:00</button><span class="v-lv">A2&#183;N4</span></div></div>
+        <div class="p-jp jp-text">トップ1%のように<ruby>話<rt>はな</rt></ruby>す</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>像頂尖 1% 的高手一樣說話</div>
+        <div class="p-note zh-text">💡 影片標題核心片語，強調的不只是文法正確，而是整體口說氣場。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;speak like the top 1%&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;トップいちパーセントのように話す&quot;, &quot;ja-JP&quot;, &quot;トップいちパーセントのようにはなす&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">give equal weight to every word</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(66)">▶ 01:06</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text">すべての<ruby>単語<rt>たんご</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>強<rt>つよ</rt></ruby>さで<ruby>読<rt>よ</rt></ruby>む</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>把每個字都唸得一樣重</div>
+        <div class="p-note zh-text">💡 非母語者容易聽起來像機器人的最大原因，應改為有輕重緩急。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;give equal weight to every word&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;すべての単語を同じ強さで読む&quot;, &quot;ja-JP&quot;, &quot;すべてのたんごをおなじつよさでよむ&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">in isolation</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(234)">▶ 03:54</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text"><ruby>単語<rt>たんご</rt></ruby>を<ruby>単独<rt>たんどく</rt></ruby>で・<ruby>切<rt>き</rt></ruby>り<ruby>離<rt>はな</rt></ruby>して</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>單獨地、孤立地（一個字一個字分開唸）</div>
+        <div class="p-note zh-text">💡 Native speakers rarely pronounce words in isolation.</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;in isolation&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;単語を単独で、切り離して&quot;, &quot;ja-JP&quot;, &quot;たんごをたんどくで、きりはなして&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">gather your thoughts</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text"><ruby>考<rt>かんが</rt></ruby>えをまとめる</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>整理思緒、想好下一句要說什麼</div>
+        <div class="p-note zh-text">💡 善用 1 秒停頓來 gather your thoughts，比說「um... uh...」專業十倍！</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;gather your thoughts&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;考えをまとめる&quot;, &quot;ja-JP&quot;, &quot;かんがえをまとめる&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">build suspense</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text"><ruby>期待感<rt>きたいかん</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>營造懸念與期待感</div>
+        <div class="p-note zh-text">💡 在宣布好消息或重點前停頓一秒，讓聽眾自然專注傾聽。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;build suspense&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;期待感を高める&quot;, &quot;ja-JP&quot;, &quot;きたいかんをたかめる&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="A2-N4">
+        <div class="p-head"><strong class="p-en">lean in</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="v-lv">A2&#183;N4</span></div></div>
+        <div class="p-jp jp-text"><ruby>身<rt>み</rt></ruby>を<ruby>乗<rt>の</rt></ruby>り<ruby>出<rt>だ</rt></ruby>して<ruby>聞<rt>き</rt></ruby>く</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>身體前傾（專注投入地聆聽）</div>
+        <div class="p-note zh-text">💡 好的停頓會讓聽眾不自覺 lean in 等待你的重點。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;lean in&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;身を乗り出して聞く&quot;, &quot;ja-JP&quot;, &quot;みをのりだしてきく&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="A2-N4">
+        <div class="p-head"><strong class="p-en">level up your English</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(476)">▶ 07:56</button><span class="v-lv">A2&#183;N4</span></div></div>
+        <div class="p-jp jp-text"><ruby>英語力<rt>えいごりょく</rt></ruby>を<ruby>一段<rt>いちだん</rt></ruby><ruby>引<rt>ひ</rt></ruby>き<ruby>上<rt>あ</rt></ruby>げる</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>讓你的英語能力升級一個檔次</div>
+        <div class="p-note zh-text">💡 口語超常見片語，比 improve 更有「破關升級」的畫面感。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;level up your English&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;英語力を一段引き上げる&quot;, &quot;ja-JP&quot;, &quot;えいごりょくをいちだんひきあげる&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">project confidence</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(645)">▶ 10:45</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text"><ruby>自信<rt>じしん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す・<ruby>堂々<rt>どうどう</rt></ruby>と<ruby>見<rt>み</rt></ruby>せる</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>展現自信、散發從容氣場</div>
+        <div class="p-note zh-text">💡 動詞 project 在此指「向外傳達出某種形象或氣場」。</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;project confidence&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;自信を表す、堂々と見せる&quot;, &quot;ja-JP&quot;, &quot;じしんをあらわす、どうどうとみせる&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="B1-N3">
+        <div class="p-head"><strong class="p-en">come across as ...</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(160)">▶ 02:40</button><span class="v-lv">B1&#183;N3</span></div></div>
+        <div class="p-jp jp-text">〜という<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>給人……的印象、聽起來顯得……</div>
+        <div class="p-note zh-text">💡 例：A flat voice can come across as bored.（平淡語調會顯得很無聊。）</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;come across as ...&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;という印象を与える&quot;, &quot;ja-JP&quot;, &quot;といういんしょうをあたえる&quot;, this)">🔊 日語</button></div>
+      </div>
+      <div class="phrase-card searchable" data-lv="A1-N5">
+        <div class="p-head"><strong class="p-en">That&#39;s awesome / incredible / fantastic!</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(597)">▶ 09:57</button><span class="v-lv">A1&#183;N5</span></div></div>
+        <div class="p-jp jp-text">すごいですね！<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>素晴<rt>すば</rt></ruby>らしいです！</div>
+        <div class="p-zh zh-text"><strong>中文：</strong>太棒了／太不可思議了！（取代平淡的 It&#39;s good）</div>
+        <div class="p-note zh-text">💡 美式溝通必備的高能量正面詞彙，記得稍微拉長母音！</div>
+        <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;That\u0027s awesome / incredible / fantastic!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;すごいですね！本当に素晴らしいです！&quot;, &quot;ja-JP&quot;, &quot;すごいですね！ほんとうにすばらしいです！&quot;, this)">🔊 日語</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Key Sentences -->
+  <section class="sec-block" id="sec-sentences">
+    <div class="sec-header">
+      <h2>4️⃣ 影片經典例句深度解析（12 組 EN A1–B1 × JP N5–N3 對照）</h2>
+      <span class="sec-sub">所有 B1/N3 進階句皆附綠色入門 A1/N5 例句與獨立發音</span>
+    </div>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">英語的音樂性｜為什麼非母語者常聽起來像機器人？</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(66)">▶ 01:06</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">Non-native speakers often sound robotic because they give equal weight to every single word instead of following the natural music of English.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Non-native speakers often sound robotic because they give equal weight to every single word instead of following the natural music of English.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Do not say every word the same way. English has high and low sounds like music.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Do not say every word the same way. English has high and low sounds like music.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>非<rt>ひ</rt></ruby>ネイティブの<ruby>話<rt>はな</rt></ruby>し<ruby>方<rt>かた</rt></ruby>が<ruby>機械的<rt>きかいてき</rt></ruby>に<ruby>聞<rt>き</rt></ruby>こえがちなのは、<ruby>英語<rt>えいご</rt></ruby><ruby>本来<rt>ほんらい</rt></ruby>のリズムではなく、すべての<ruby>単語<rt>たんご</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>強<rt>つよ</rt></ruby>さで<ruby>話<rt>はな</rt></ruby>してしまうからです。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;ひネイティブの話し方が機械的に聞こえがちなのは、英語本来のリズムではなく、すべての単語を同じ強さで話してしまうからです。&quot;, &quot;ja-JP&quot;, &quot;ひネイティブのはなしかたがきかいてきにきこえがちなのは、えいごほんらいのリズムではなく、すべてのたんごをおなじつよさではなしてしまうからです。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>英語<rt>えいご</rt></ruby>は<ruby>音楽<rt>おんがく</rt></ruby>のようです。<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>声<rt>こえ</rt></ruby>で<ruby>言<rt>い</rt></ruby>わないで、リズムをつけて<ruby>話<rt>はな</rt></ruby>しましょう。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;英語は音楽のようです。全部の言葉を同じ声で言わないで、リズムをつけて話しましょう。&quot;, &quot;ja-JP&quot;, &quot;えいごはおんがくのようです。ぜんぶのことばをおなじこえでいわないで、リズムをつけてはなしましょう。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>非母語者之所以常聽起來像機器人，是因為把每個字都唸得一樣重，而沒有順著英語天生的音樂韻律說話。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>聽影片 01:06 段時，試著只哼出講者的「高低旋律」不唸字，馬上就能抓到英語的節奏感！</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A1-N5">
+      <div class="sent-head"><h3 class="sent-title">上揚語調（Upward Intonation）｜表達驚喜、興奮或疑問</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(160)">▶ 02:40</button><span class="lv-pill lv-a1">入門 A1 &#183; N5</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A1</span><div class="en-text">You got the job?! That is amazing!</div><button class="speak-btn speak-en" onclick="speakText(&quot;You got the job?! That is amazing!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N5</span><div class="jp-text">その<ruby>仕事<rt>しごと</rt></ruby>に<ruby>受<rt>う</rt></ruby>かったんですか！？すごいですね！</div><button class="speak-btn speak-jp" onclick="speakText(&quot;その仕事に受かったんですか！？すごいですね！&quot;, &quot;ja-JP&quot;, &quot;そのしごとにうかったんですか！？すごいですね！&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>你錄取那份工作了嗎？！太厲害了！</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>影片原句範例！句尾 job 明顯往上揚，立刻傳遞真誠的驚喜與祝賀。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A1-N5">
+      <div class="sent-head"><h3 class="sent-title">下降語調（Falling Intonation）｜表達確定、自信與句點</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(160)">▶ 02:40</button><span class="lv-pill lv-a1">入門 A1 &#183; N5</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A1</span><div class="en-text">I&#39;m from California. I&#39;m really glad to meet you.</div><button class="speak-btn speak-en" onclick="speakText(&quot;I\u0027m from California. I\u0027m really glad to meet you.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N5</span><div class="jp-text"><ruby>私<rt>わたし</rt></ruby>はカリフォルニア<ruby>出身<rt>しゅっしん</rt></ruby>です。お<ruby>会<rt>あ</rt></ruby>いできてとても<ruby>嬉<rt>うれ</rt></ruby>しいです。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;私はカリフォルニア出身です。お会いできてとても嬉しいです。&quot;, &quot;ja-JP&quot;, &quot;わたしはカリフォルニアしゅっしんです。おあいできてとてもうれしいです。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>我來自加州，很高興認識你。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>影片原句範例！陳述事實時在 California 尾音穩穩下降，聽起來從容又篤定（若句尾上揚反而顯得不確定）。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">避免平調（Flat Intonation）｜平淡無起伏容易被誤解為冷淡</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(160)">▶ 02:40</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">If your pitch stays completely flat, native speakers may think you feel bored or uninterested, and they might not even realize you are asking a question.</div><button class="speak-btn speak-en" onclick="speakText(&quot;If your pitch stays completely flat, native speakers may think you feel bored or uninterested, and they might not even realize you are asking a question.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">If your voice is too flat, people may think you are bored or not asking a question.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;If your voice is too flat, people may think you are bored or not asking a question.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>声<rt>こえ</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さがずっと<ruby>平坦<rt>へいたん</rt></ruby>だと、<ruby>相手<rt>あいて</rt></ruby>に<ruby>退屈<rt>たいくつ</rt></ruby>しているように<ruby>見<rt>み</rt></ruby>えたり、<ruby>質問<rt>しつもん</rt></ruby>していることに<ruby>気<rt>き</rt></ruby>づかれなかったりします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;声の高さがずっと平坦だと、相手に退屈しているように見えたり、質問していることに気づかれなかったりします。&quot;, &quot;ja-JP&quot;, &quot;こえのたかさがずっとへいたんだと、あいてにたいくつしているようにみえたり、しつもんしていることにきづかれなかったりします。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>声<rt>こえ</rt></ruby>に<ruby>高<rt>たか</rt></ruby>い・<ruby>低<rt>ひく</rt></ruby>いがないと、<ruby>相手<rt>あいて</rt></ruby>は「<ruby>楽<rt>たの</rt></ruby>しくないのかな」と<ruby>思<rt>おも</rt></ruby>うことがあります。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;声に高い、低いがないと、相手は楽しくないのかなと思うことがあります。&quot;, &quot;ja-JP&quot;, &quot;こえにたかい、ひくいがないと、あいてはたのしくないのかなとおもうことがあります。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>如果音高從頭到尾完全平坦，母語者可能會以為你感到無聊或沒興趣，甚至沒聽出你正在提問。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>關鍵句型：come across as bored / uninterested。練習把疑問句與情緒關鍵字做出明顯高低差！</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title">連音綜合實戰（Linking）｜把子音與母音順暢黏起來</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(234)">▶ 03:54</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">What time should we turn off the lights? Not at all—the gas station is right next door.</div><button class="speak-btn speak-en" onclick="speakText(&quot;What time should we turn off the lights? Not at all—the gas station is right next door.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text"><ruby>何時<rt>なんじ</rt></ruby>に<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>しましょうか。お<ruby>気<rt>き</rt></ruby>になさらず、ガソリンスタンドはすぐ<ruby>隣<rt>となり</rt></ruby>ですよ。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;何時に電気を消しましょうか。お気になさらず、ガソリンスタンドはすぐ隣ですよ。&quot;, &quot;ja-JP&quot;, &quot;なんじにでんきをけしましょうか。おきになさらず、ガソリンスタンドはすぐとなりですよ。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>我們幾點該關燈呢？一點也不麻煩——加油站就在隔壁喔。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>一句涵蓋 5 組影片連音：wha-time / tur-noff / no-ta-tall / ga-station / nex-door，大聲連讀 5 遍超有感！</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title">策略性停頓（好消息懸念）｜一秒留白抓住全場注意力</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">I have something to tell you... I got into Stanford!</div><button class="speak-btn speak-en" onclick="speakText(&quot;I have something to tell you... I got into Stanford!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text"><ruby>伝<rt>つた</rt></ruby>えたいことがあるんです……スタンフォード<ruby>大学<rt>だいがく</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>しました！</div><button class="speak-btn speak-jp" onclick="speakText(&quot;伝えたいことがあるんです、スタンフォード大学に合格しました！&quot;, &quot;ja-JP&quot;, &quot;つたえたいことがあるんです、スタンフォードだいがくにごうかくしました！&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>我有件事要告訴你……（停頓一秒）……我考上史丹佛大學了！</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>影片經典原句！不要急著一口氣唸完，在「...」處停頓 1 秒並看著對方眼睛，張力與自信瞬間拉滿。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">策略性停頓（嚴肅職場溝通）｜冷靜傳達關鍵決定</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">I need to be honest with you... this project isn&#39;t working, so let&#39;s rethink our approach.</div><button class="speak-btn speak-en" onclick="speakText(&quot;I need to be honest with you... this project isn\u0027t working, so let\u0027s rethink our approach.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">I must be honest with you... this plan is not working. Let&#39;s try a new way.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;I must be honest with you... this plan is not working. Let\u0027s try a new way.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>正直<rt>しょうじき</rt></ruby>にお<ruby>伝<rt>つた</rt></ruby>えします……このプロジェクトはうまくいっていないので、<ruby>進<rt>すす</rt></ruby>め<ruby>方<rt>かた</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>しましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;正直にお伝えします、このプロジェクトはうまくいっていないので、進め方を見直しましょう。&quot;, &quot;ja-JP&quot;, &quot;しょうじきにおつたえします、このプロジェクトはうまくいっていないので、すすめかたをみなおしましょう。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>本当<rt>ほんとう</rt></ruby>のことを<ruby>言<rt>い</rt></ruby>います……この<ruby>計画<rt>けいかく</rt></ruby>はうまくいきません。<ruby>別<rt>べつ</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えましょう。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;本当のことを言います、この計画はうまくいきません。別の方法を考えましょう。&quot;, &quot;ja-JP&quot;, &quot;ほんとうのことをいいます、このけいかくはうまくいきません。べつのほうほうをかんがえましょう。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>我必須對你說實話……（停頓）……這個專案行不通，我們重新調整做法吧。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>影片原句延伸！在職場報告壞消息時，用沉穩停頓取代緊張語速，聽起來極具領導力。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">告別贅詞（um / uh）｜用「靜音思考」取代緊張填白</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(372)">▶ 06:12</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">Instead of filling every silence with filler words like &#39;um&#39; or &#39;ah,&#39; confident speakers take a brief pause to gather their thoughts and let the listener process the message.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Instead of filling every silence with filler words like \u0027um\u0027 or \u0027ah,\u0027 confident speakers take a brief pause to gather their thoughts and let the listener process the message.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Do not say &#39;um&#39; or &#39;ah&#39; all the time. Stop for one second, think, and then speak.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Do not say \u0027um\u0027 or \u0027ah\u0027 all the time. Stop for one second, think, and then speak.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">「えーと」などのつなぎ<ruby>言葉<rt>ことば</rt></ruby>で<ruby>沈黙<rt>ちんもく</rt></ruby>を<ruby>埋<rt>う</rt></ruby>めるのではなく、<ruby>自信<rt>じしん</rt></ruby>のある<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>い<ruby>間<rt>ま</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて<ruby>考<rt>かんが</rt></ruby>えをまとめます。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;えーとなどのつなぎ言葉で沈黙を埋めるのではなく、自信のある話し手はみじかいまを置いて考えをまとめます。&quot;, &quot;ja-JP&quot;, &quot;えーとなどのつなぎことばでちんもくをうめるのではなく、じしんのあるはなしてはみじかいまをおいてかんがえをまとめます。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text">「えーと」とたくさん<ruby>言<rt>い</rt></ruby>わないでください。1<ruby>秒<rt>びょう</rt></ruby><ruby>止<rt>と</rt></ruby>まって<ruby>考<rt>かんが</rt></ruby>えてから<ruby>話<rt>はな</rt></ruby>すと、<ruby>上手<rt>じょうず</rt></ruby>に<ruby>聞<rt>き</rt></ruby>こえます。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;えーととたくさん言わないでください。いちびょう止まって考えてから話すと、上手に聞こえます。&quot;, &quot;ja-JP&quot;, &quot;えーととたくさんいわないでください。いちびょうとまってかんがえてからはなすと、じょうずにきこえます。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>與其用「um / uh」等贅詞填滿每個空白，自信的講者會刻意停頓一秒整理思緒，也讓聽眾有時間消化訊息。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>練習技巧：想說「um」時直接閉嘴吸一口氣，這 1 秒停頓在對方耳裡其實非常自然且沉穩。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title">重音計時節奏（Stress-Timed Rhythm）｜長短句竟花相同時間！</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(562)">▶ 09:22</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">I&#39;m TIRED. — I&#39;m actually just really TIRED.</div><button class="speak-btn speak-en" onclick="speakText(&quot;I\u0027m TIRED. — I\u0027m actually just really TIRED.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text"><ruby>疲<rt>つか</rt></ruby>れました。――<ruby>実<rt>じつ</rt></ruby>はちょっと<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>疲<rt>つか</rt></ruby>れているんです。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;疲れました。、実はちょっと本当に疲れているんです。&quot;, &quot;ja-JP&quot;, &quot;つかれました。、じつはちょっとほんとうにつかれているんです。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>我累了。——我其實真的好累。（兩句節拍時長幾乎一樣！）</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>影片經典鼓點示範！重音只落在開頭與 TIRED，中間的 actually just really 快速輕輕帶過，立刻聽出母語者節奏！</div>
+    </article>
+    <article class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title">高能量誇張表達（Exaggeration）｜告別平淡的 fine / good</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(597)">▶ 09:57</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Things are going great! The presentation was absolutely incredible!</div><button class="speak-btn speak-en" onclick="speakText(&quot;Things are going great! The presentation was absolutely incredible!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text">とても<ruby>順調<rt>じゅんちょう</rt></ruby>ですよ！あのプレゼンは<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>素晴<rt>すば</rt></ruby>らしかったです！</div><button class="speak-btn speak-jp" onclick="speakText(&quot;とても順調ですよ！あのプレゼンは本当に素晴らしかったです！&quot;, &quot;ja-JP&quot;, &quot;とてもじゅんちょうですよ！あのプレゼンはほんとうにすばらしかったです！&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>一切都很棒！那場簡報簡直太精采了！</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>在英語文化中只說「It&#39;s fine / I&#39;m okay」常聽起來興致缺缺；把母音微微拉長說「sooo good / ab-so-lute-ly incredible」立刻充滿溫度與活力。</div>
+    </article>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">文化差異與高能量詞彙｜避免過度保守造成冷淡誤會</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(597)">▶ 09:57</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">In global business communication, relying on flat words like &#39;fine&#39; or &#39;okay&#39; can accidentally signal indifference, whereas energetic adjectives show warmth and active engagement.</div><button class="speak-btn speak-en" onclick="speakText(&quot;In global business communication, relying on flat words like \u0027fine\u0027 or \u0027okay\u0027 can accidentally signal indifference, whereas energetic adjectives show warmth and active engagement.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Words like &#39;fine&#39; can sound cold. Use bright words like &#39;great&#39; or &#39;awesome&#39; to sound warm.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Words like \u0027fine\u0027 can sound cold. Use bright words like \u0027great\u0027 or \u0027awesome\u0027 to sound warm.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>国際的<rt>こくさいてき</rt></ruby>なビジネスの<ruby>場<rt>ば</rt></ruby>では、「まあまあ」のような<ruby>控<rt>ひか</rt></ruby>えめすぎる<ruby>表現<rt>ひょうげん</rt></ruby>は<ruby>無関心<rt>むかんしん</rt></ruby>に<ruby>見<rt>み</rt></ruby>られがちですが、<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うと<ruby>温<rt>あたた</rt></ruby>かみと<ruby>意欲<rt>いよく</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わります。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;国際的なビジネスの場では、まあまあのような控えめすぎる表現は無関心に見られがちですが、豊かな表現を使うと温かみと意欲が伝わります。&quot;, &quot;ja-JP&quot;, &quot;こくさいてきなビジネスのばでは、まあまあのようなひかえめすぎるひょうげんはむかんしんにみられがちですが、ゆたかなひょうげんをつかうとあたたかみといよくがつたわります。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text">「まあまあです」だけだと、<ruby>冷<rt>つめ</rt></ruby>たく<ruby>聞<rt>き</rt></ruby>こえることがあります。「とてもいいです！」と<ruby>元気<rt>げんき</rt></ruby>に<ruby>言<rt>い</rt></ruby>いましょう。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;まあまあですだけだと、冷たく聞こえることがあります。とてもいいです！と元気に言いましょう。&quot;, &quot;ja-JP&quot;, &quot;まあまあですだけだと、つめたくきこえることがあります。とてもいいです！とげんきにいいましょう。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>在國際商務溝通中，只用「fine / okay」這類平淡詞彙容易讓人誤以為你很冷淡，改用有活力的形容詞更能展現熱情與投入。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>下次被問「How are you?」或「How was the movie?」，試著改答「Things are great!」或「It was fantastic!」</div>
+    </article>
+    <article class="sent-card searchable" data-lv="B1-N3">
+      <div class="sent-head"><h3 class="sent-title">肢體語言與聲音氣場｜挺直姿勢讓聲音自然更有力</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(645)">▶ 10:45</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">Maintaining an open posture, steady eye contact, and intentional hand gestures not only makes your voice stronger but also anchors your authority as a speaker.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Maintaining an open posture, steady eye contact, and intentional hand gestures not only makes your voice stronger but also anchors your authority as a speaker.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Sit or stand straight, look at the listener, and move your hands naturally when you talk.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Sit or stand straight, look at the listener, and move your hands naturally when you talk.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>背筋<rt>せすじ</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばした<ruby>開放的<rt>かいほうてき</rt></ruby>な<ruby>姿勢<rt>しせい</rt></ruby>としっかりしたアイコンタクト、そして<ruby>自然<rt>しぜん</rt></ruby>な<ruby>手<rt>て</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きは、<ruby>声<rt>こえ</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>与<rt>あた</rt></ruby>え<ruby>説得力<rt>せっとくりょく</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めます。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;背筋を伸ばした開放的な姿勢としっかりしたアイコンタクト、そして自然な手の動きは、声に力を与え説得力を高めます。&quot;, &quot;ja-JP&quot;, &quot;せすじをのばしたかいほうてきなしせいとしっかりしたアイコンタクト、そしてしぜんなてのうごきは、こえにちからをあたえせっとくりょくをたかめます。&quot;, this)">🔊 日語</button></div>
+      <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>姿勢<rt>しせい</rt></ruby>をよくして、<ruby>相手<rt>あいて</rt></ruby>の<ruby>目<rt>め</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>手<rt>て</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かして<ruby>話<rt>はな</rt></ruby>しましょう。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;姿勢をよくして、相手の目を見て、手も自然に動かして話しましょう。&quot;, &quot;ja-JP&quot;, &quot;しせいをよくして、あいてのめをみて、てもしぜんにうごかしてはなしましょう。&quot;, this)">🔊 N5 日語</button></div>
+      <div class="zh-row zh-text"><strong>中文翻譯：</strong>保持舒展挺直的開放姿勢、穩定眼神接觸與恰到好處的手勢，不只讓發聲更宏亮，更能牢牢撐起講者的說服力與氣場。</div>
+      <div class="tip-box zh-text"><strong>🎯 口說要領：</strong>駝背或雙手交叉會壓迫橫膈膜讓聲音變細弱；開口前先將肩膀往後微展，聲音立刻渾厚許多！</div>
+    </article>
+  </section>
+
+  <!-- Section 5: Shadowing Practice -->
+  <section class="sec-block" id="sec-practice">
+    <div class="sec-header">
+      <h2>5️⃣ 邊看影片邊練：3 步驟每日跟讀法（Shadowing Routine）</h2>
+      <span class="sec-sub">搭配上方固定影片反覆練習，把知識真正內化成口說肌肉記憶</span>
+    </div>
+    <div class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 1</span> 聽旋律抓重音（不急著背單字）</h3></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Listen to a 30-second clip and tap the stressed beats on your desk like a drum.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Listen to a 30-second clip and tap the stressed beats on your desk like a drum.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">30<ruby>秒<rt>びょう</rt></ruby>だけ<ruby>動画<rt>どうが</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>強<rt>つよ</rt></ruby>く<ruby>読<rt>よ</rt></ruby>むリズムを<ruby>机<rt>つくえ</rt></ruby>でトントンと<ruby>叩<rt>たた</rt></ruby>いてみましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;さんじゅうびょうだけ動画を聞いて、強く読むリズムを机でトントンと叩いてみましょう。&quot;, &quot;ja-JP&quot;, &quot;さんじゅうびょうだけどうがをきいて、つよくよむリズムをつくえでトントンとたたいてみましょう。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>練習重點：</strong>先播一段 30 秒影片，像打鼓一樣在桌上拍出重音節拍，體會重音計時（Stress-timed）的律動。</div>
+    </div>
+    <div class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 2</span> 刻意放大 120% 語調跟讀（Shadowing）</h3></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Shadow Marina&#39;s voice while slightly exaggerating the pitch rises, linking, and one-second pauses.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Shadow Marina\u0027s voice while slightly exaggerating the pitch rises, linking, and one-second pauses.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">マリーナの<ruby>声<rt>こえ</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、<ruby>抑揚<rt>よくよう</rt></ruby>や<ruby>音<rt>おと</rt></ruby>のつながり、1<ruby>秒<rt>びょう</rt></ruby>の<ruby>間<rt>ま</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>げさにまねして<ruby>音読<rt>おんどく</rt></ruby>します。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;マリーナの声に合わせて、抑揚や音のつながり、いちびょうのまを少し大げさにまねして音読します。&quot;, &quot;ja-JP&quot;, &quot;マリーナのこえにあわせて、よくようやおとのつながり、いちびょうのまをすこしおおげさにまねしておんどくします。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>練習重點：</strong>跟著 Marina 同步跟讀，刻意把高低音調、連音和 1 秒停頓放大到 120%，實際開口時就會剛好自然流暢。</div>
+    </div>
+    <div class="sent-card searchable" data-lv="A2-N4">
+      <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 3</span> 挺胸搭配手勢錄音 1 分鐘</h3></div>
+      <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Stand up with open posture, use natural hand gestures, and record yourself speaking for one minute.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Stand up with open posture, use natural hand gestures, and record yourself speaking for one minute.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+      <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text"><ruby>背筋<rt>せすじ</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばして<ruby>手<rt>て</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かしながら、1<ruby>分間<rt>ぷんかん</rt></ruby>スマホに<ruby>録音<rt>ろくおん</rt></ruby>して<ruby>聞<rt>き</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>してみましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;背筋を伸ばして手を動かしながら、いっぷんかんスマホに録音して聞き返してみましょう。&quot;, &quot;ja-JP&quot;, &quot;せすじをのばしててをうごかしながら、いっぷんかんスマホにろくおんしてききかえしてみましょう。&quot;, this)">🔊 日語</button></div>
+      <div class="zh-row zh-text"><strong>練習重點：</strong>站起來挺胸、自然搭配手勢，用手機錄下 1 分鐘自己的英文口說再回聽，進步速度最快！</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const YT_VIDEO_ID = "QgV_ItrhCXY";
+  let currentLevel = "all";
+
+  function updateDockOffset() {
+    const dock = document.getElementById("videoDock");
+    if (dock) {
+      document.documentElement.style.setProperty("--dock-offset", (dock.offsetHeight + 14) + "px");
+    }
+  }
+
+  function setVideoSize(px, btn) {
+    document.getElementById("videoDock").classList.remove("collapsed");
+    document.documentElement.style.setProperty("--vid-h", px + "px");
+    document.querySelectorAll(".size-controls .dock-btn").forEach(function (b) {
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+    setTimeout(updateDockOffset, 30);
+  }
+
+  function toggleCollapse(collapse) {
+    document.getElementById("videoDock").classList.toggle("collapsed", collapse);
+    setTimeout(updateDockOffset, 30);
+  }
+
+  function seekVideo(seconds, btn) {
+    const dock = document.getElementById("videoDock");
+    if (dock.classList.contains("collapsed")) {
+      dock.classList.remove("collapsed");
+      setTimeout(updateDockOffset, 30);
+    }
+    const iframe = document.getElementById("ytPlayer");
+    if (iframe) {
+      iframe.src = "https://www.youtube.com/embed/" + YT_VIDEO_ID + "?start=" + seconds + "&autoplay=1&rel=0&modestbranding=1";
+    }
+    if (btn && btn.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+  }
+
+  function toggleBodyClass(cls, btn, labelOff, labelOn) {
+    const active = document.body.classList.toggle(cls);
+    btn.classList.toggle("active", active);
+    btn.textContent = active ? labelOn : labelOff;
+  }
+
+  function setLevelFilter(lv, btn) {
+    currentLevel = lv;
+    document.querySelectorAll(".lv-btn").forEach(function (b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+    document.querySelectorAll(".searchable").forEach(function (el) {
+      const lv = el.getAttribute("data-lv") || "";
+      const matchLv = (currentLevel === "all") || (lv === currentLevel);
+      const matchQ = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.style.display = (matchLv && matchQ) ? "" : "none";
+    });
+  }
+
+  function speakText(text, lang) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || "en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  window.addEventListener("load", updateDockOffset);
+  window.addEventListener("resize", updateDockOffset);
+</script>
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+</body>
+</html>
