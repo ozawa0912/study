@@ -11,7 +11,7 @@
      ```bash
      git add -A && git commit -m "update" && git push
      ```
-   - 若系統 PATH 無全域 `git`，改用 GitHub Desktop 內建路徑（`$env:LOCALAPPDATA\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`）。
+   - 若環境 PATH 尚未載入全域 `git`，可直接使用 `"C:\Program Files\Git\cmd\git.exe"`（已透過 Git Credential Manager 完成授權）。
    - 確認推送成功後於回覆中告知使用者。
 
 ---
