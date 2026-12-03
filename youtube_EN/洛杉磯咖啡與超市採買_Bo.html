@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洛杉磯咖啡與超市採買 Vlog｜Bo&#39;s Slow English（EN A1–B1+ &#215; JP N5–N3）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f172a;
+    --primary: #15803d;
+    --primary-soft: #f0fdf4;
+    --jp-color: #7c2d12;
+    --jp-bg: #fff7ed;
+    --pane-w: 430px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+  }
+
+  ruby { ruby-align: center; }
+  rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display: none; }
+  body.hide-zh .zh-text { display: none; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  }
+  .toolbar-title { font-weight: 800; color: var(--navy); font-size: 0.94rem; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .level-pill { background: var(--primary-soft); color: var(--primary); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .search-input { padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.81rem; width: 165px; outline: none; }
+  .search-input:focus { border-color: var(--primary); }
+  .ctrl-btn { background: #fff; border: 1px solid #cbd5e1; color: var(--text); padding: 4px 8px; border-radius: 5px; font-size: 0.77rem; cursor: pointer; font-weight: 600; }
+  .ctrl-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* 左右雙欄：左上方固定影片 ＋ 右側大視野內文 */
+  .split-layout {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 14px 18px 64px;
+    display: grid;
+    grid-template-columns: var(--pane-w) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr; }
+
+  .video-pane {
+    position: sticky;
+    top: 56px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .split-layout.video-hidden .video-pane { display: none; }
+
+  .video-frame-wrap { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; }
+  .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .video-title-row { display: flex; flex-direction: column; gap: 2px; }
+  .video-kicker { font-size: 0.7rem; font-weight: 800; color: #86efac; letter-spacing: 0.04em; }
+  .video-heading { margin: 0; font-size: 0.93rem; font-weight: 800; color: #ffffff; line-height: 1.32; }
+  .video-channel { font-size: 0.75rem; color: #cbd5e1; }
+  .video-desc { font-size: 0.77rem; color: #e2e8f0; background: rgba(255,255,255,0.06); padding: 7px 9px; border-radius: 6px; line-height: 1.5; }
+
+  .pane-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 3px 8px; font-size: 0.73rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .dock-btn:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .dock-btn.active { background: #15803d; border-color: #4ade80; color: #fff; }
+  .dock-btn.yt-ext { background: rgba(220,38,38,0.88); border-color: #ef4444; color: #fff; }
+  .dock-btn.yt-ext:hover { background: #dc2626; }
+
+  .pane-section-label { font-size: 0.72rem; font-weight: 800; color: #86efac; letter-spacing: 0.04em; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 7px; }
+  .ch-jump-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ch-jump-btn { background: rgba(30,41,59,0.95); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); border-radius: 5px; padding: 3px 7px; font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: left; }
+  .ch-jump-btn:hover, .ch-jump-btn.active { background: #15803d; border-color: #4ade80; color: #fff; }
+  .ch-t { color: #86efac; font-weight: 800; margin-right: 3px; font-variant-numeric: tabular-nums; }
+  .ch-jump-btn:hover .ch-t, .ch-jump-btn.active .ch-t { color: #fef08a; }
+
+  .sec-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sec-links a { background: rgba(255,255,255,0.08); color: #e2e8f0; text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; }
+  .sec-links a:hover { background: #15803d; color: #fff; }
+  .embed-note { font-size: 0.7rem; color: #94a3b8; line-height: 1.45; }
+
+  /* 右側大視野內文區 */
+  .content-wrap { min-width: 0; }
+  .content-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .show-video-btn { display: none; background: var(--navy); color: #fff; border: none; border-radius: 6px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .split-layout.video-hidden .show-video-btn { display: inline-flex; }
+
+  .lv-filter { display: flex; flex-wrap: wrap; gap: 5px; }
+  .lv-btn { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 3px 10px; border-radius: 14px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+  .lv-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .sec-block { margin-bottom: 30px; scroll-margin-top: 64px; }
+  .sec-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 2.5px solid var(--primary); padding-bottom: 5px; margin-bottom: 13px; }
+  .sec-header h2 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+  .sec-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .time-pill { background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 999px; padding: 2px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .time-pill:hover { background: #15803d; color: #fff; border-color: #15803d; }
+
+  .sub-group { margin-bottom: 18px; }
+  .sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sub-head h3 { margin: 0; font-size: 0.97rem; color: var(--primary); }
+
+  .vocab-grid, .phrase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .vocab-card, .phrase-card { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+  .v-top, .p-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .v-en, .p-en { font-size: 0.96rem; color: #0f172a; }
+  .v-pos { font-size: 0.74rem; color: var(--muted); font-style: italic; }
+  .v-lv { font-size: 0.69rem; font-weight: 700; background: #f1f5f9; color: #475569; padding: 1px 7px; border-radius: 9px; white-space: nowrap; }
+  .v-jp, .p-jp { font-size: 0.94rem; color: var(--jp-color); line-height: 1.82; }
+  .v-zh, .p-zh { font-size: 0.84rem; color: #334155; }
+  .p-note { font-size: 0.79rem; color: #64748b; background: #f8fafc; padding: 5px 8px; border-radius: 6px; margin-top: 2px; }
+  .p-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .v-btns { display: flex; gap: 6px; margin-top: 4px; }
+
+  .sent-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 9px; padding: 13px 15px; margin-bottom: 12px; }
+  .sent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sent-title { margin: 0; font-size: 0.98rem; color: var(--navy); }
+  .lv-pill { font-size: 0.71rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .lv-a1 { background: #dcfce7; color: #166534; }
+  .lv-a2 { background: #dbeafe; color: #1d4ed8; }
+  .lv-b1 { background: #fef3c7; color: #92400e; }
+
+  .lang-row { display: flex; align-items: flex-start; gap: 9px; padding: 7px 10px; border-radius: 7px; margin-bottom: 6px; }
+  .en-row { background: #f8fafc; border: 1px solid #e2e8f0; }
+  .jp-row { background: var(--jp-bg); border: 1px solid #fed7aa; }
+  .lang-tag { flex-shrink: 0; font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-top: 2px; }
+  .tag-en { background: #0f172a; color: #fff; }
+  .tag-jp { background: #c2410c; color: #fff; }
+  .en-text { flex: 1; font-size: 0.94rem; font-weight: 600; color: #0f172a; }
+  .jp-text { flex: 1; font-size: 0.98rem; color: var(--jp-color); line-height: 1.9; }
+
+  .speak-btn { flex-shrink: 0; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .speak-en { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .speak-en:hover { background: #0f172a; color: #fff; }
+  .speak-jp { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+  .speak-jp:hover { background: #c2410c; color: #fff; }
+
+  .zh-row { font-size: 0.88rem; color: #334155; padding: 3px 2px; }
+  .tip-box { margin-top: 6px; background: #fefce8; border: 1px solid #fde047; color: #854d0e; border-radius: 7px; padding: 6px 10px; font-size: 0.82rem; }
+  .step-tag { display: inline-block; background: var(--primary); color: #fff; font-size: 0.73rem; padding: 2px 7px; border-radius: 5px; margin-right: 5px; }
+
+  @media (max-width: 1020px) {
+    .split-layout { grid-template-columns: 1fr; padding: 10px 14px 56px; }
+    .video-pane { top: 52px; z-index: 100; max-height: none; }
+    .video-frame-wrap { max-height: 220px; }
+    .sec-block { scroll-margin-top: 340px; }
+  }
+  @media (max-width: 680px) {
+    .vocab-grid, .phrase-grid { grid-template-columns: 1fr; }
+    .lang-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>🥑 洛杉磯咖啡與超市採買（Bo）</span>
+    <span class="level-pill">EN A1–B1+ × JP N5–N3</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、片語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout" id="splitLayout">
+
+  <!-- 左上方固定影片區：內文往下捲動時，影片永遠固定在左上方！ -->
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap">
+      <iframe
+        id="ytPlayer"
+        src="https://www.youtube.com/embed/bBETmIYTRXg?rel=0&modestbranding=1"
+        title="Coffee and Grocery Shopping in Los Angeles | Slow English Vlog (B1-C1)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="video-title-row">
+      <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱內文</span>
+      <h1 class="video-heading">Coffee and Grocery Shopping in Los Angeles | Slow English Vlog (B1-C1)</h1>
+      <span class="video-channel">頻道：Speak English with Bo&#39;s Slow English</span>
+    </div>
+
+    <div class="video-desc">跟著 Bo 和先生 Gabriel 在洛杉磯度過週日休假：開車進 Intelligentsia 精品咖啡得來速、去 Whole Foods 辦 Amazon QR 退貨、採買高麗菜捲食材與家用品，最後雨天探訪聖塔莫尼卡烘焙坊！融合慢速清晰解說與真實美式日常對話。</div>
+
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=bBETmIYTRXg" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+
+    <div class="pane-section-label">⏱ 影片章節快跳（點擊跳播）</div>
+    <div class="ch-jump-grid">
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(0, this)"><span class="ch-t">00:00</span> 早晨日常與咖啡介紹</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(114, this)"><span class="ch-t">01:54</span> 得來速點咖啡實境</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(501, this)"><span class="ch-t">08:21</span> 抵達 Whole Foods 與退貨</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(607, this)"><span class="ch-t">10:07</span> 超市生鮮與日用品採買</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1185, this)"><span class="ch-t">19:45</span> 雨天烘焙坊與車程閒聊</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1397, this)"><span class="ch-t">23:17</span> 回家備料與結語</button>
+    </div>
+
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-vocab">1️⃣ 24 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 12 道地片語</a>
+      <a href="#sec-sentences">3️⃣ 10 組實境例句</a>
+      <a href="#sec-practice">4️⃣ 聽力與自言自語練習</a>
+    </nav>
+
+    <div class="embed-note">💡 點任一時間鈕即刻跳播該片段；若本機 file:// 受 YouTube 內嵌限制，部署至 GitHub Pages 或點「▶ 原片」即可完整播放。</div>
+  </aside>
+
+  <!-- 右側寬幅捲動教材區 -->
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 A1·N5</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 A2·N4</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 B1·N3</button>
+      </div>
+    </div>
+
+    <section class="sec-block" id="sec-vocab">
+      <div class="sec-header">
+        <h2>1️⃣ 核心生字辭典（24 個影片高頻生活單字）</h2>
+        <span class="sec-sub">全取自影片逐字稿 · 日語採用真正日本道地用語</span>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>☕ 一、休假早晨、天氣與精品咖啡（00:00 – 08:20）</h3><button class="time-pill" type="button" onclick="seekVideo(0)">▶ 跳至 00:00</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="A1-N5">
+            <div class="v-top"><div><strong class="v-en">day off</strong> <span class="v-pos">n.</span></div><span class="v-lv">A1&#183;N5</span></div>
+            <div class="v-jp jp-text"><ruby>休日<rt>きゅうじつ</rt></ruby>・<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby></div>
+            <div class="v-zh zh-text">休假日、放假日</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;day off&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;休日、休みの日&quot;, &quot;ja-JP&quot;, &quot;きゅうじつ、やすみのひ&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">errands</strong> <span class="v-pos">n. (pl.)</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>用事<rt>ようじ</rt></ruby>・<ruby>雑用<rt>ざつよう</rt></ruby></div>
+            <div class="v-zh zh-text">日常外出要辦的雜事（領貨、買菜、退貨）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;errands&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;用事、雑用&quot;, &quot;ja-JP&quot;, &quot;ようじ、ざつよう&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">gloomy</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>どんより<rt>どんより</rt></ruby>した・<ruby>曇<rt>くも</rt></ruby>り<ruby>空<rt>ぞら</rt></ruby>の</div>
+            <div class="v-zh zh-text">陰沉沉的、灰濛濛的（天氣）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;gloomy&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;どんよりした、曇り空の&quot;, &quot;ja-JP&quot;, &quot;どんよりした、くもりぞらの&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">excruciatingly hot</strong> <span class="v-pos">adj. phr.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>耐<rt>た</rt></ruby>えられないほど<ruby>暑<rt>あつ</rt></ruby>い</div>
+            <div class="v-zh zh-text">熱到難以忍受的、酷熱無比的</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;excruciatingly hot&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;耐えられないほど暑い&quot;, &quot;ja-JP&quot;, &quot;たえられないほどあつい&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">half-caf</strong> <span class="v-pos">adj./n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text">カフェイン<ruby>半分<rt>はんぶん</rt></ruby>（ハーフカフェ）</div>
+            <div class="v-zh zh-text">半咖啡因（濃縮一半正常、一半低因）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;half-caf&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;カフェイン半分、ハーフカフェ&quot;, &quot;ja-JP&quot;, &quot;カフェインはんぶん、ハーフカフェ&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><div><strong class="v-en">decaf</strong> <span class="v-pos">adj./n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+            <div class="v-jp jp-text">カフェインレス（デカフェ）</div>
+            <div class="v-zh zh-text">無咖啡因／低咖啡因咖啡</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;decaf&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;カフェインレス、デカフェ&quot;, &quot;ja-JP&quot;, &quot;カフェインレス、デカフェ&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">flavorful</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>風味<rt>ふうみ</rt></ruby><ruby>豊<rt>ゆた</rt></ruby>かな・<ruby>味<rt>あじ</rt></ruby>わい<ruby>深<rt>ぶか</rt></ruby>い</div>
+            <div class="v-zh zh-text">風味豐富濃郁的、很香醇的</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;flavorful&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;風味豊かな、味わい深い&quot;, &quot;ja-JP&quot;, &quot;ふうみゆたかな、あじわいぶかい&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">boutique shop</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text">セレクトショップ・おしゃれな<ruby>個人店<rt>こじんてん</rt></ruby></div>
+            <div class="v-zh zh-text">特色選物小店、精品小舖</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;boutique shop&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;セレクトショップ、おしゃれな個人店&quot;, &quot;ja-JP&quot;, &quot;セレクトショップ、おしゃれなこじんてん&quot;, this)">🔊 日語</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>🥑 二、超市生鮮挑選與料理食材（10:07 – 16:30）</h3><button class="time-pill" type="button" onclick="seekVideo(607)">▶ 跳至 10:07</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">mold</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text">カビ</div>
+            <div class="v-zh zh-text">發霉（買莓果前必檢查 check for mold）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;mold&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;カビ&quot;, &quot;ja-JP&quot;, &quot;カビ&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">unripe / partially ripe</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>未熟<rt>みじゅく</rt></ruby>な・<ruby>少<rt>すこ</rt></ruby>し<ruby>熟<rt>じゅく</rt></ruby>した</div>
+            <div class="v-zh zh-text">未熟的／半熟的（挑選酪梨必用）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;unripe / partially ripe&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;未熟な、少し熟した&quot;, &quot;ja-JP&quot;, &quot;みじゅくな、すこしじゅくした&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><div><strong class="v-en">head of cabbage</strong> <span class="v-pos">n. phr.</span></div><span class="v-lv">A2&#183;N4</span></div>
+            <div class="v-jp jp-text">キャベツ1<ruby>玉<rt>たま</rt></ruby></div>
+            <div class="v-zh zh-text">一顆高麗菜（量詞用 head）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;head of cabbage&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;キャベツひとたま&quot;, &quot;ja-JP&quot;, &quot;キャベツひとたま&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">lean ground beef</strong> <span class="v-pos">n. phr.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>赤身<rt>あかみ</rt></ruby><ruby>多<rt>おお</rt></ruby>めの<ruby>牛<rt>ぎゅう</rt></ruby>ひき<ruby>肉<rt>にく</rt></ruby></div>
+            <div class="v-zh zh-text">低脂牛絞肉（如 93% 瘦肉、7% 油脂）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;lean ground beef&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;あかみおおめの牛ひき肉&quot;, &quot;ja-JP&quot;, &quot;あかみおおめのぎゅうひきにく&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><div><strong class="v-en">leftovers</strong> <span class="v-pos">n. (pl.)</span></div><span class="v-lv">A2&#183;N4</span></div>
+            <div class="v-jp jp-text"><ruby>残<rt>のこ</rt></ruby>り<ruby>物<rt>もの</rt></ruby>・<ruby>余<rt>あま</rt></ruby>ったおかず</div>
+            <div class="v-zh zh-text">吃剩的菜餚（隔天加熱 reheat）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;leftovers&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;残り物、余ったおかず&quot;, &quot;ja-JP&quot;, &quot;のこりもの、あまったおかず&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">consistency</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>食感<rt>しょっかん</rt></ruby>・<ruby>生地<rt>きじ</rt></ruby>の<ruby>質感<rt>しつかん</rt></ruby></div>
+            <div class="v-zh zh-text">口感質地、濃稠度（餅皮軟硬口感）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;consistency&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;食感、生地の質感&quot;, &quot;ja-JP&quot;, &quot;しょっかん、きじのしつかん&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">bone broth</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text">ボーンブロス（<ruby>骨<rt>ほね</rt></ruby>だしスープ）</div>
+            <div class="v-zh zh-text">大骨熬製高湯</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;bone broth&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;ボーンブロス、骨だしスープ&quot;, &quot;ja-JP&quot;, &quot;ボーンブロス、ほねだしスープ&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">garnish</strong> <span class="v-pos">n./v.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>添<rt>そ</rt></ruby>え<ruby>物<rt>もの</rt></ruby>・<ruby>彩<rt>いろど</rt></ruby>りの<ruby>飾<rt>かざ</rt></ruby>り</div>
+            <div class="v-zh zh-text">擺盤點綴香草（如新鮮巴西里）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;garnish&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;添え物、彩りの飾り&quot;, &quot;ja-JP&quot;, &quot;そえもの、いろどりのかざり&quot;, this)">🔊 日語</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>🧻 三、家庭日用品、採買禮儀與返家（16:30 – 23:17）</h3><button class="time-pill" type="button" onclick="seekVideo(1000)">▶ 跳至 16:40</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><div><strong class="v-en">paper towels (two-ply)</strong> <span class="v-pos">n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+            <div class="v-jp jp-text">キッチンペーパー（2<ruby>枚重<rt>まいかさ</rt></ruby>ね）</div>
+            <div class="v-zh zh-text">廚房紙巾（雙層加厚 two-ply）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;paper towels (two-ply)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;キッチンペーパー、にまいかさね&quot;, &quot;ja-JP&quot;, &quot;キッチンペーパー、にまいかさね&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">parchment paper</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text">クッキングシート</div>
+            <div class="v-zh zh-text">烘焙紙（進小烤箱必鋪）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;parchment paper&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;クッキングシート&quot;, &quot;ja-JP&quot;, &quot;クッキングシート&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">unscented laundry detergent</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>無香料<rt>むこうりょう</rt></ruby>の<ruby>洗濯<rt>せんたく</rt></ruby><ruby>洗剤<rt>せんざい</rt></ruby></div>
+            <div class="v-zh zh-text">無香味洗衣精</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;unscented laundry detergent&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;むこうりょうの洗濯洗剤&quot;, &quot;ja-JP&quot;, &quot;むこうりょうのせんたくせんざい&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">fabric softener</strong> <span class="v-pos">n.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>柔軟剤<rt>じゅうなんざい</rt></ruby></div>
+            <div class="v-zh zh-text">衣物柔軟精</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;fabric softener&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;柔軟剤&quot;, &quot;ja-JP&quot;, &quot;じゅうなんざい&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">disposable</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>使<rt>つか</rt></ruby>い<ruby>捨<rt>す</rt></ruby>ての</div>
+            <div class="v-zh zh-text">免洗的、用完即丟的（如免洗叉匙）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;disposable&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;使い捨ての&quot;, &quot;ja-JP&quot;, &quot;つかいすての&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">courteous</strong> <span class="v-pos">adj.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>礼儀正<rt>れいぎただ</rt></ruby>しい・<ruby>気配<rt>きくば</rt></ruby>りのできる</div>
+            <div class="v-zh zh-text">有禮貌的、體貼周到的（歸還推車）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;courteous&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;礼儀正しい、きくばりのできる&quot;, &quot;ja-JP&quot;, &quot;れいぎただしい、きくばりのできる&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><div><strong class="v-en">unload</strong> <span class="v-pos">v.</span></div><span class="v-lv">B1&#183;N3</span></div>
+            <div class="v-jp jp-text"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ろす・<ruby>片<rt>かた</rt></ruby>づける</div>
+            <div class="v-zh zh-text">把採買物品從車上／袋中卸下歸位</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;unload&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;荷物を降ろす、片づける&quot;, &quot;ja-JP&quot;, &quot;にもつをおろす、かたづける&quot;, this)">🔊 日語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><div><strong class="v-en">prep</strong> <span class="v-pos">v./n.</span></div><span class="v-lv">A2&#183;N4</span></div>
+            <div class="v-jp jp-text"><ruby>下準備<rt>したじゅんび</rt></ruby>をする・<ruby>仕込<rt>しこ</rt></ruby>み</div>
+            <div class="v-zh zh-text">備料、事前準備（prepare 的口語簡稱）</div>
+            <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;prep&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;したじゅんびをする、仕込み&quot;, &quot;ja-JP&quot;, &quot;したじゅんびをする、しこみ&quot;, this)">🔊 日語</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-phrases">
+      <div class="sec-header">
+        <h2>2️⃣ 影片 12 大母語者超愛用片語（Key Idioms &amp; Phrases）</h2>
+        <span class="sec-sub">點擊時間鈕直接聽 Bo 在影片中的真實語境</span>
+      </div>
+      <div class="phrase-grid">
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">have a lot of errands to run</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(21)">▶ 00:21</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text"><ruby>片<rt>かた</rt></ruby>づけたい<ruby>用事<rt>ようじ</rt></ruby>がたくさんある</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>有一堆日常雜事要出門辦</div>
+          <div class="p-note zh-text">💡 搭配動詞固定用 run（run errands），是美式生活出現率最高的片語之一！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;have a lot of errands to run&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;片づけたい用事がたくさんある&quot;, &quot;ja-JP&quot;, &quot;かたづけたいようじがたくさんある&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">grow to love ...</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(58)">▶ 00:58</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text">だんだん<ruby>好<rt>す</rt></ruby>きになる</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>漸漸愛上……（原本還好、後來越來越喜歡）</div>
+          <div class="p-note zh-text">💡 例：I&#39;ve grown to love this cappuccino at Intelligentsia.</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;grow to love ...&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;だんだん好きになる&quot;, &quot;ja-JP&quot;, &quot;だんだんすきになる&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">put a little spin on it</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(141)">▶ 02:21</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text">ちょっとアレンジを<ruby>加<rt>くわ</rt></ruby>える</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>加入一點巧思改良（讓傳統做法更有變化）</div>
+          <div class="p-note zh-text">💡 Bo 請 ChatGPT 依飲食限制幫傳統高麗菜捲食譜 put a little spin on it！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;put a little spin on it&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;ちょっとアレンジを加える&quot;, &quot;ja-JP&quot;, &quot;ちょっとアレンジをくわえる&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">a nice change of pace</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(188)">▶ 03:08</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text">いい<ruby>気分転換<rt>きぶんてんかん</rt></ruby></div>
+          <div class="p-zh zh-text"><strong>中文：</strong>很棒的節奏轉換／令人耳目一新的變化</div>
+          <div class="p-note zh-text">💡 悶熱了好幾週終於迎來涼爽秋日，用這句形容超道地！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;a nice change of pace&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;いい気分転換&quot;, &quot;ja-JP&quot;, &quot;いいきぶんてんかん&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-en">check that off (the list)</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(675)">▶ 11:15</button><span class="v-lv">A2&#183;N4</span></div></div>
+          <div class="p-jp jp-text"><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>リストにチェックを<ruby>入<rt>い</rt></ruby>れる</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>把清單上的項目劃掉（確認已有或已買）</div>
+          <div class="p-note zh-text">💡 照著購物清單採買或工作完成待辦時必用！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;check that off (the list)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;買い物リストにチェックを入れる&quot;, &quot;ja-JP&quot;, &quot;かいものリストにチェックをいれる&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">The recipe calls for ...</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(750)">▶ 12:30</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text">レシピでは〜が<ruby>必要<rt>ひつよう</rt></ruby>になっている</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>食譜上寫需要……（材料與份量）</div>
+          <div class="p-note zh-text">💡 動詞片語 call for 在食譜語境中就是「需要、要求某食材」，母語者超愛用。</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;The recipe calls for ...&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;レシピではが必要になっている&quot;, &quot;ja-JP&quot;, &quot;レシピではがひつようになっている&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">have a mind of its own</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(766)">▶ 12:46</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text"><ruby>言<rt>い</rt></ruby>うことを<ruby>聞<rt>き</rt></ruby>かない・<ruby>勝手<rt>かって</rt></ruby>に<ruby>動<rt>うご</rt></ruby>く</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>有自己的主見、完全不受控制（指推車輪子卡歪亂跑！）</div>
+          <div class="p-note zh-text">💡 幽默擬人片語！超市推車、手機或吹亂的頭髮都可以這樣形容。</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;have a mind of its own&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;言うことを聞かない、勝手に動く&quot;, &quot;ja-JP&quot;, &quot;いうことをきかない、かってにうごく&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">decision fatigue</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(939)">▶ 15:39</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text"><ruby>選択肢<rt>せんたくし</rt></ruby>が<ruby>多<rt>おお</rt></ruby>すぎて<ruby>迷<rt>まよ</rt></ruby>い<ruby>疲<rt>つか</rt></ruby>れること</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>選擇疲勞（商品種類太多讓人挑到累）</div>
+          <div class="p-note zh-text">💡 美國超市光番茄罐頭就一整面牆，逛超市瞬間懂什麼叫 decision fatigue！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;decision fatigue&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;選択肢が多すぎて迷い疲れること&quot;, &quot;ja-JP&quot;, &quot;せんたくしがおおすぎてまよいつかれること&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-en">go crazy over ...</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1112)">▶ 18:32</button><span class="v-lv">A2&#183;N4</span></div></div>
+          <div class="p-jp jp-text">〜に<ruby>目<rt>め</rt></ruby>がない・<ruby>夢中<rt>むちゅう</rt></ruby>になる</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>對……愛不釋手、為之瘋狂</div>
+          <div class="p-note zh-text">💡 Bo 說愛犬 Nari 對雞肉乾零食 goes crazy over this chicken jerky treat！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;go crazy over ...&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;に目がない、夢中になる&quot;, &quot;ja-JP&quot;, &quot;にめがない、むちゅうになる&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-en">Sunday Funday</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1222)">▶ 20:22</button><span class="v-lv">A2&#183;N4</span></div></div>
+          <div class="p-jp jp-text"><ruby>休日<rt>きゅうじつ</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>切<rt>き</rt></ruby>り<ruby>楽<rt>たの</rt></ruby>しむ<ruby>日曜日<rt>にちようび</rt></ruby></div>
+          <div class="p-zh zh-text"><strong>中文：</strong>週日歡樂日（美國人形容週日出門放鬆玩樂的押韻俗語）</div>
+          <div class="p-note zh-text">💡 週末跟朋友聊天約出門時，說 Happy Sunday Funday! 超親切自然。</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;Sunday Funday&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;休日を思い切り楽しむ日曜日&quot;, &quot;ja-JP&quot;, &quot;きゅうじつをおもいきりたのしむにちようび&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">more of my vibe</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1273)">▶ 21:13</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>に<ruby>合<rt>あ</rt></ruby>っている</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>更符合我的調性、比較像我的風格</div>
+          <div class="p-note zh-text">💡 Bo 聊起雖然住在洛杉磯多年，但東岸城市其實更符合自己的氣息（East Coast is more of my vibe）。</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;more of my vibe&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;自分の雰囲気に合っている&quot;, &quot;ja-JP&quot;, &quot;じぶんのふんいきにあっている&quot;, this)">🔊 日語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-en">up and raring to go</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1363)">▶ 22:43</button><span class="v-lv">B1&#183;N3</span></div></div>
+          <div class="p-jp jp-text"><ruby>朝<rt>あさ</rt></ruby>から<ruby>元気<rt>げんき</rt></ruby>いっぱいでやる<ruby>気<rt>き</rt></ruby><ruby>満々<rt>まんまん</rt></ruby></div>
+          <div class="p-zh zh-text"><strong>中文：</strong>一早就精神抖擻、躍躍欲試準備出動</div>
+          <div class="p-note zh-text">💡 早上 9 點半烘焙坊外已經大排長龍，用來形容大家活力滿滿非常生動！</div>
+          <div class="v-btns"><button class="speak-btn speak-en" onclick="speakText(&quot;up and raring to go&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button><button class="speak-btn speak-jp" onclick="speakText(&quot;朝から元気いっぱいでやる気満々&quot;, &quot;ja-JP&quot;, &quot;あさからげんきいっぱいでやるきまんまん&quot;, this)">🔊 日語</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-sentences">
+      <div class="sec-header">
+        <h2>3️⃣ 影片實境例句與真實對話解析（10 大生活場景）</h2>
+        <span class="sec-sub">所有 B1／N3 進階句均附綠色入門 A1／N5 例句與獨立發音</span>
+      </div>
+      <article class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title">休假早晨出發｜辦雜事之前先買杯咖啡</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(13)">▶ 00:13</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Today is my day off and I have a lot of errands to run, so we are heading to get coffee first.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Today is my day off and I have a lot of errands to run, so we are heading to get coffee first.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text"><ruby>今日<rt>きょう</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>で<ruby>用事<rt>ようじ</rt></ruby>がたくさんあるので、まずはコーヒーを<ruby>買<rt>か</rt></ruby>いに<ruby>向<rt>む</rt></ruby>かっています。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;今日は休みの日で用事がたくさんあるので、まずはコーヒーを買いに向かっています。&quot;, &quot;ja-JP&quot;, &quot;きょうはやすみのひでようじがたくさんあるので、まずはコーヒーをかいにむかっています。&quot;, this)">🔊 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>今天是我休假日，有一堆雜事要辦，所以我們先開車去買杯咖啡。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>head to + 地點／動作（動身前往……）是日常口語最常取代 go to 的自然表達。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">聊秋天天氣｜終於結束酷暑迎來涼爽陰天</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(154)">▶ 02:34</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">It&#39;s a little gloomy outside today, and after being excruciatingly hot up until yesterday, cooler weather is a really nice change of pace.</div><button class="speak-btn speak-en" onclick="speakText(&quot;It\u0027s a little gloomy outside today, and after being excruciatingly hot up until yesterday, cooler weather is a really nice change of pace.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Today is cloudy and cool. It was very hot yesterday, so the cool air feels nice.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Today is cloudy and cool. It was very hot yesterday, so the cool air feels nice.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>今日<rt>きょう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>曇<rt>くも</rt></ruby>っていますが、<ruby>昨日<rt>きのう</rt></ruby>まで<ruby>耐<rt>た</rt></ruby>えられないほど<ruby>暑<rt>あつ</rt></ruby>かったので、<ruby>涼<rt>すず</rt></ruby>しい<ruby>陽気<rt>ようき</rt></ruby>はいい<ruby>気分転換<rt>きぶんてんかん</rt></ruby>になります。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;今日の外は少し曇っていますが、昨日まで耐えられないほど暑かったので、涼しい陽気はいい気分転換になります。&quot;, &quot;ja-JP&quot;, &quot;きょうのそとはすこしくもっていますが、きのうまでたえられないほどあつかったので、すずしいようきはいいきぶんてんかんになります。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>今日<rt>きょう</rt></ruby>は<ruby>曇<rt>くも</rt></ruby>りで<ruby>涼<rt>すず</rt></ruby>しいです。<ruby>昨日<rt>きのう</rt></ruby>はとても<ruby>暑<rt>あつ</rt></ruby>かったので、とても<ruby>気持<rt>きも</rt></ruby>ちがいいです。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;今日は曇りで涼しいです。昨日はとても暑かったので、とても気持ちがいいです。&quot;, &quot;ja-JP&quot;, &quot;きょうはくもりですずしいです。きのうはとてもあつかったので、とてもきもちがいいです。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>今天外面有點陰沉，但昨天以前都熱到讓人受不了，能迎來涼爽天氣真是很棒的轉換。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>Bo 提到美國人日常幾乎都說 fall 而不常說 autumn（英式較常用 autumn）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title">Intelligentsia 得來速實境｜Gabriel 點半低因燕麥卡布＆無因美式</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(396)">▶ 06:36</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Morning! Could I order a half-caf cappuccino with oat milk, and a twelve-ounce hot decaf Americano? No cream or sugar needed—that&#39;s it!</div><button class="speak-btn speak-en" onclick="speakText(&quot;Morning! Could I order a half-caf cappuccino with oat milk, and a twelve-ounce hot decaf Americano? No cream or sugar needed—that\u0027s it!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text">おはようございます。カフェイン<ruby>半分<rt>はんぶん</rt></ruby>のオーツミルク・カプチーノと、12オンスのホット・デカフェアメリカーノをお<ruby>願<rt>ねが</rt></ruby>いします。ミルクも<ruby>砂糖<rt>さとう</rt></ruby>も<ruby>不要<rt>ふよう</rt></ruby>で、<ruby>以上<rt>いじょう</rt></ruby>です。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;おはようございます。カフェイン半分のオーツミルク、カプチーノと、じゅうにオンスのホット、デカフェアメリカーノをお願いします。ミルクも砂糖も不要で、以上です。&quot;, &quot;ja-JP&quot;, &quot;おはようございます。カフェインはんぶんのオーツミルク、カプチーノと、じゅうにオンスのホット、デカフェアメリカーノをおねがいします。ミルクもさとうもふようで、いじょうです。&quot;, this)">🔊 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>早安！請問我要一杯半低因燕麥奶卡布奇諾，還有一杯 12 盎司的熱無咖啡因美式。不用奶精也不用糖，就這些！</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>影片真實錄音！店員回覆超道地：Gotcha（收到）、That&#39;s ten even today（總共剛好 10 塊整）、We&#39;ll have it out for you shortly（馬上為您送上）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title">Whole Foods 辦理 Amazon 退貨｜掃 QR 碼免紙箱</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(566)">▶ 09:26</button><span class="lv-pill lv-a2">基礎 A2 &#183; N4</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Hi there! I have two Amazon returns—here are my QR codes, and I don&#39;t need the box. Thank you!</div><button class="speak-btn speak-en" onclick="speakText(&quot;Hi there! I have two Amazon returns—here are my QR codes, and I don\u0027t need the box. Thank you!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text">こんにちは。アマゾンの<ruby>返品<rt>へんぴん</rt></ruby>が2<ruby>点<rt>てん</rt></ruby>あります。こちらがQRコードで、<ruby>箱<rt>はこ</rt></ruby>は<ruby>不要<rt>ふよう</rt></ruby>です。ありがとうございます。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;こんにちは。アマゾンの返品がにてんあります。こちらがキューアールコードで、箱は不要です。ありがとうございます。&quot;, &quot;ja-JP&quot;, &quot;こんにちは。アマゾンのへんぴんがにてんあります。こちらがキューアールコードで、はこはふようです。ありがとうございます。&quot;, this)">🔊 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>你好！我有兩件 Amazon 退貨——這是我的 QR 碼，原本的紙箱我不需要了，謝謝！</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>美國超方便的文化：在 Whole Foods 櫃檯掃 QR 碼就能直接退 Amazon 貨，15 分鐘內會收到確認信（email confirmation）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">挑選生鮮水果｜檢查黑莓發霉與挑不同熟度酪梨</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(626)">▶ 10:26</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">I always check the blackberries for mold, and since four avocados for five dollars is a great deal, I&#39;ll grab two unripe ones and two partially ripe ones.</div><button class="speak-btn speak-en" onclick="speakText(&quot;I always check the blackberries for mold, and since four avocados for five dollars is a great deal, I\u0027ll grab two unripe ones and two partially ripe ones.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">I check the berries to make sure they are fresh. Four avocados for $5 is cheap, so I&#39;ll take two green ones and two riper ones.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;I check the berries to make sure they are fresh. Four avocados for $5 is cheap, so I\u0027ll take two green ones and two riper ones.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">ブラックベリーにカビがないか<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>します。アボカド4つで5ドルはお<ruby>買<rt>か</rt></ruby>い<ruby>得<rt>どく</rt></ruby>なので、<ruby>未熟<rt>みじゅく</rt></ruby>なものを2つと<ruby>少<rt>すこ</rt></ruby>し<ruby>熟<rt>じゅく</rt></ruby>したものを2つ<ruby>買<rt>か</rt></ruby>います。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;ブラックベリーにカビがないか必ず確認します。アボカドよっつでごドルはお買い得なので、未熟なものをふたつと少し熟したものをふたつ買います。&quot;, &quot;ja-JP&quot;, &quot;ブラックベリーにカビがないかかならずかくにんします。アボカドよっつでごドルはおかいどくなので、みじゅくなものをふたつとすこしじゅくしたものをふたつかいます。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text">ベリーが<ruby>新<rt>あたら</rt></ruby>しいか<ruby>見<rt>み</rt></ruby>ます。アボカドが<ruby>安<rt>やす</rt></ruby>いので、かたいのを2つと<ruby>少<rt>すこ</rt></ruby>し<ruby>柔<rt>やわ</rt></ruby>らかいのを2つ<ruby>買<rt>か</rt></ruby>います。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;ベリーが新しいか見ます。アボカドが安いので、かたいのをふたつと少し柔らかいのをふたつ買います。&quot;, &quot;ja-JP&quot;, &quot;ベリーがあたらしいかみます。アボカドがやすいので、かたいのをふたつとすこしやわらかいのをふたつかいます。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>我買黑莓前一定會檢查有沒有發霉；而且酪梨 4 顆 5 美元超划算，所以我挑兩顆還沒熟的跟兩顆半熟的。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>美國超市特價常用「數字 + for + 金額」：two for $7（兩盒 7 美元）、four for $5（四顆 5 美元）！</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">採買絞肉與幽默吐槽推車｜食譜份量與剩菜規劃</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(750)">▶ 12:30</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">The recipe calls for one and a half pounds of lean ground beef, so I&#39;ll just get two pounds and reheat the leftovers tomorrow. Also, this shopping cart has a mind of its own!</div><button class="speak-btn speak-en" onclick="speakText(&quot;The recipe calls for one and a half pounds of lean ground beef, so I\u0027ll just get two pounds and reheat the leftovers tomorrow. Also, this shopping cart has a mind of its own!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">I need 1.5 pounds of beef, so I&#39;ll buy 2 pounds and eat the rest tomorrow. This cart is hard to push!</div><button class="speak-btn speak-a1" onclick="speakText(&quot;I need 1.5 pounds of beef, so I\u0027ll buy 2 pounds and eat the rest tomorrow. This cart is hard to push!&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">レシピでは<ruby>赤身<rt>あかみ</rt></ruby>の<ruby>牛<rt>ぎゅう</rt></ruby>ひき<ruby>肉<rt>にく</rt></ruby>が1.5ポンド<ruby>必要<rt>ひつよう</rt></ruby>なので、2ポンド<ruby>買<rt>か</rt></ruby>って<ruby>残<rt>のこ</rt></ruby>りは<ruby>明日<rt>あした</rt></ruby><ruby>温<rt>あたた</rt></ruby>め<ruby>直<rt>なお</rt></ruby>します。それにしても、このカート<ruby>勝手<rt>かって</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がって<ruby>言<rt>い</rt></ruby>うことを<ruby>聞<rt>き</rt></ruby>きません！</div><button class="speak-btn speak-jp" onclick="speakText(&quot;レシピでは赤身の牛ひき肉がいってんごポンド必要なので、にポンド買って残りは明日温め直します。それにしても、このカート勝手に曲がって言うことを聞きません！&quot;, &quot;ja-JP&quot;, &quot;レシピではあかみのぎゅうひきにくがいってんごポンドひつようなので、にポンドかってのこりはあしたあたためなおします。それにしても、このカートかってにまがっていうことをききません！&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>牛肉<rt>ぎゅうにく</rt></ruby>を2ポンド<ruby>買<rt>か</rt></ruby>って、<ruby>残<rt>のこ</rt></ruby>りは<ruby>明日<rt>あした</rt></ruby><ruby>食<rt>た</rt></ruby>べます。このカートは<ruby>押<rt>お</rt></ruby>しにくいです。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;牛肉をにポンド買って、残りは明日食べます。このカートは押しにくいです。&quot;, &quot;ja-JP&quot;, &quot;ぎゅうにくをにポンドかって、のこりはあしたたべます。このカートはおしにくいです。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>食譜需要 1.5 磅瘦牛絞肉，那我乾脆買 2 磅，剩下的明天再加熱來吃。還有，這台購物車怎麼完全不受控制亂跑啊！</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>一舉學會兩個超生活化片語：The recipe calls for...（食譜需要）＋ has a mind of its own（自己亂跑不聽使喚）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">買雞蛋小撇步｜輕提檢查蛋殼是否破裂黏盒</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(801)">▶ 13:21</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">It&#39;s important to check for cracks in the eggs—if an egg doesn&#39;t lift easily from the carton, that means it cracked open and got stuck.</div><button class="speak-btn speak-en" onclick="speakText(&quot;It\u0027s important to check for cracks in the eggs—if an egg doesn\u0027t lift easily from the carton, that means it cracked open and got stuck.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Check the eggs for cracks. Try to lift each egg slightly to make sure it is not stuck.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Check the eggs for cracks. Try to lift each egg slightly to make sure it is not stuck.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>卵<rt>たまご</rt></ruby>にひびがないか<ruby>確<rt>たし</rt></ruby>かめることが<ruby>大切<rt>たいせつ</rt></ruby>です。パックからすっと<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がらないときは、<ruby>割<rt>わ</rt></ruby>れてくっついている<ruby>証拠<rt>しょうこ</rt></ruby>です。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;卵にひびがないか確かめることが大切です。パックからすっと持ち上がらないときは、割れてくっついている証拠です。&quot;, &quot;ja-JP&quot;, &quot;たまごにひびがないかたしかめることがたいせつです。パックからすっともちあがらないときは、われてくっついているしょうこです。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>卵<rt>たまご</rt></ruby>が<ruby>割<rt>わ</rt></ruby>れていないか<ruby>見<rt>み</rt></ruby>ます。<ruby>少<rt>すこ</rt></ruby>し<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げて<ruby>確<rt>たし</rt></ruby>かめます。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;卵が割れていないか見ます。少し持ち上げて確かめます。&quot;, &quot;ja-JP&quot;, &quot;たまごがわれていないかみます。すこしもちあげてたしかめます。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>買雞蛋時檢查有沒有裂痕很重要——如果某顆蛋沒辦法從紙盒裡輕鬆提起，就代表底殼破掉黏住了。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>美國超市紙蛋盒叫 egg carton，這招輕提檢查法在台灣、日本、美國買蛋都超實用！</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">超市選擇疲勞與比價｜28 盎司番茄罐頭與紙巾張數</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(935)">▶ 15:35</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">I&#39;m having decision fatigue because there are so many brands of crushed tomatoes! And for paper towels, this roll has 120 two-ply sheets for half the price.</div><button class="speak-btn speak-en" onclick="speakText(&quot;I\u0027m having decision fatigue because there are so many brands of crushed tomatoes! And for paper towels, this roll has 120 two-ply sheets for half the price.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">There are too many choices, so it is hard to choose! This paper towel roll is half the price and has more sheets.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;There are too many choices, so it is hard to choose! This paper towel roll is half the price and has more sheets.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">トマト<ruby>缶<rt>かん</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>すぎて<ruby>迷<rt>まよ</rt></ruby>い<ruby>疲<rt>つか</rt></ruby>れてしまいます。キッチンペーパーは、こちらのほうが<ruby>半額<rt>はんがく</rt></ruby>で2<ruby>枚重<rt>まいかさ</rt></ruby>ね120カット<ruby>入<rt>い</rt></ruby>りでお<ruby>得<rt>とく</rt></ruby>です。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;トマト缶の種類が多すぎて迷い疲れてしまいます。キッチンペーパーは、こちらのほうが半額でにまいかさねひゃくにじゅっカット入りでお得です。&quot;, &quot;ja-JP&quot;, &quot;トマトかんのしゅるいがおおすぎてまよいつかれてしまいます。キッチンペーパーは、こちらのほうがはんがくでにまいかさねひゃくにじゅっカットいりでおとくです。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>種類<rt>しゅるい</rt></ruby>がとても<ruby>多<rt>おお</rt></ruby>くて<ruby>迷<rt>まよ</rt></ruby>います。このキッチンペーパーは<ruby>安<rt>やす</rt></ruby>くてたくさん<ruby>入<rt>はい</rt></ruby>っています。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;種類がとても多くて迷います。このキッチンペーパーは安くてたくさん入っています。&quot;, &quot;ja-JP&quot;, &quot;しゅるいがとてもおおくてまよいます。このキッチンペーパーはやすくてたくさんはいっています。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>碎番茄罐頭品牌多到我都要選擇疲勞了！至於廚房紙巾，這捲半價又有 120 張雙層，划算多了。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>比較衛生紙或紙巾時常看「張數（sheets）」與「層數（two-ply 雙層）」，日文則稱 2枚重ね（にまいかさね）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">歸還購物車與暖心收銀員｜hold it from the bottom</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1157)">▶ 19:17</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">It&#39;s only single-bagged and pretty heavy, so I need to hold it from the bottom. The cashier was so thoughtful—she walked around and put the bag into my cart for me.</div><button class="speak-btn speak-en" onclick="speakText(&quot;It\u0027s only single-bagged and pretty heavy, so I need to hold it from the bottom. The cashier was so thoughtful—she walked around and put the bag into my cart for me.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">The bag is heavy, so I hold it from the bottom. The cashier was very kind and helped put it in my cart.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;The bag is heavy, so I hold it from the bottom. The cashier was very kind and helped put it in my cart.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>紙袋<rt>かみぶくろ</rt></ruby>が1<ruby>枚<rt>まい</rt></ruby>だけで<ruby>重<rt>おも</rt></ruby>いので、<ruby>底<rt>そこ</rt></ruby>から<ruby>支<rt>ささ</rt></ruby>えて<ruby>持<rt>も</rt></ruby>ちます。レジの<ruby>店員<rt>てんいん</rt></ruby>さんがわざわざ<ruby>回<rt>まわ</rt></ruby>ってきてカートに<ruby>入<rt>い</rt></ruby>れてくれて、とても<ruby>親切<rt>しんせつ</rt></ruby>でした。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;紙袋がいちまいだけで重いので、底から支えて持ちます。レジの店員さんがわざわざ回ってきてカートに入れてくれて、とても親切でした。&quot;, &quot;ja-JP&quot;, &quot;かみぶくろがいちまいだけでおもいので、そこからささえてもちます。レジのてんいんさんがわざわざまわってきてカートにいれてくれて、とてもしんせつでした。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>袋<rt>ふくろ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>いので<ruby>下<rt>した</rt></ruby>から<ruby>持<rt>も</rt></ruby>ちます。<ruby>店員<rt>てんいん</rt></ruby>さんがとても<ruby>優<rt>やさ</rt></ruby>しかったです。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;袋が重いので下から持ちます。店員さんがとても優しかったです。&quot;, &quot;ja-JP&quot;, &quot;ふくろがおもいのでしたからもちます。てんいんさんがとてもやさしかったです。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>只裝了一層紙袋而且蠻重的，所以我得從底部托著拿。剛才收銀員人超好，特別繞出來幫我把袋子放進推車裡。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>美國超市紙袋若太重常會請店員 double-bag it（套兩層袋子），否則真的容易破底！</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">烘焙坊大排長龍＆結語｜回家卸貨開始備料</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1350)">▶ 22:30</button><span class="lv-pill lv-b1">進階 B1 &#183; N3</span></div></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">It&#39;s only 9:30 a.m. and everyone is up and raring to go—that line is way too long! Let&#39;s head home, unload the groceries, and start to prep for lunch.</div><button class="speak-btn speak-en" onclick="speakText(&quot;It\u0027s only 9:30 a.m. and everyone is up and raring to go—that line is way too long! Let\u0027s head home, unload the groceries, and start to prep for lunch.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">The line is too long this morning! Let&#39;s go home, put away the food, and cook lunch.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;The line is too long this morning! Let\u0027s go home, put away the food, and cook lunch.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>朝<rt>あさ</rt></ruby>9<ruby>時半<rt>じはん</rt></ruby>なのにもうみんな<ruby>元気<rt>げんき</rt></ruby>いっぱいで、<ruby>行列<rt>ぎょうれつ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>すぎます！<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って<ruby>買<rt>か</rt></ruby>ったものを<ruby>片<rt>かた</rt></ruby>づけて、お<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>の<ruby>下準備<rt>したじゅんび</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;あさくじはんなのにもうみんな元気いっぱいで、行列が長すぎます！家に帰って買ったものを片づけて、お昼ご飯のしたじゅんびを始めましょう。&quot;, &quot;ja-JP&quot;, &quot;あさくじはんなのにもうみんなげんきいっぱいで、ぎょうれつがながすぎます！いえにかえってかったものをかたづけて、おひるごはんのしたじゅんびをはじめましょう。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>並<rt>なら</rt></ruby>んでいる<ruby>人<rt>ひと</rt></ruby>がとても<ruby>多<rt>おお</rt></ruby>いです。<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って、お<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りましょう。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;並んでいる人がとても多いです。家に帰って、お昼ご飯を作りましょう。&quot;, &quot;ja-JP&quot;, &quot;ならんでいるひとがとてもおおいです。いえにかえって、おひるごはんをつくりましょう。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>才早上 9 點半大家就都精神抖擻出門了，那條排隊人龍實在太長啦！我們先回家把食材收好，開始準備午餐吧。</div>
+        <div class="tip-box zh-text"><strong>🛒 美式生活筆記：</strong>道地說法：way too long（實在太長了）、unload the groceries（把買回來的食材拿進廚房歸位）。</div>
+      </article>
+    </section>
+
+    <section class="sec-block" id="sec-practice">
+      <div class="sec-header">
+        <h2>4️⃣ 邊看 Vlog 邊練聽說：2 步驟實用訓練</h2>
+        <span class="sec-sub">從慢速理解到自然日常語速的聽說橋樑</span>
+      </div>
+      <div class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 1</span> 精聽正常語速的咖啡得來速實境對話</h3><button class="time-pill" type="button" onclick="seekVideo(388)">▶ 跳至 06:28</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Jump to 06:28 and listen to Gabriel ordering at Intelligentsia—notice natural native replies like &#39;Gotcha&#39; and &#39;ten even&#39;.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Jump to 06:28 and listen to Gabriel ordering at Intelligentsia—notice natural native replies like \u0027Gotcha\u0027 and \u0027ten even\u0027.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">6<ruby>分<rt>ぷん</rt></ruby>28<ruby>秒<rt>びょう</rt></ruby>のドライブスルー<ruby>会話<rt>かいわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、「Gotcha」や「ten even」などの<ruby>自然<rt>しぜん</rt></ruby>な<ruby>返事<rt>へんじ</rt></ruby>に<ruby>耳<rt>みみ</rt></ruby>を<ruby>慣<rt>な</rt></ruby>らしましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;ろっぷんにじゅうはちびょうのドライブスルー会話を聞いて、Gotchaやten evenなどの自然な返事に耳を慣らしましょう。&quot;, &quot;ja-JP&quot;, &quot;ろっぷんにじゅうはちびょうのドライブスルーかいわをきいて、Gotchaやten evenなどのしぜんなへんじにみみをならしましょう。&quot;, this)">🔊 日語</button></div>
+        <div class="zh-row zh-text"><strong>練習方式：</strong>Bo 的影片最大特色是結合「慢速清晰旁白」與「正常語速真實對話」，反覆聽 06:28 得來速與 09:26 退貨段最能練出真實聽力！</div>
+      </div>
+      <div class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 2</span> 下次逛超市在腦中用英文自言自語</h3><button class="time-pill" type="button" onclick="seekVideo(607)">▶ 跳至 10:07</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Next time you go grocery shopping, narrate your choices in English: &#39;Check that off&#39;, &#39;This is a great deal&#39;, &#39;I&#39;m having decision fatigue!&#39;</div><button class="speak-btn speak-en" onclick="speakText(&quot;Next time you go grocery shopping, narrate your choices in English: \u0027Check that off\u0027, \u0027This is a great deal\u0027, \u0027I\u0027m having decision fatigue!\u0027&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text"><ruby>次<rt>つぎ</rt></ruby>にスーパーへ<ruby>行<rt>い</rt></ruby>くとき、<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>英語<rt>えいご</rt></ruby>や<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>独<rt>ひと</rt></ruby>り<ruby>言<rt>ごと</rt></ruby>をしながら<ruby>選<rt>えら</rt></ruby>ぶと<ruby>定着<rt>ていちゃく</rt></ruby>が<ruby>早<rt>はや</rt></ruby>まります。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;次にスーパーへ行くとき、頭の中で英語や日本語の独り言をしながら選ぶと定着が早まります。&quot;, &quot;ja-JP&quot;, &quot;つぎにスーパーへいくとき、あたまのなかでえいごやにほんごのひとりごとをしながらえらぶとていちゃくがはやまります。&quot;, this)">🔊 日語</button></div>
+        <div class="zh-row zh-text"><strong>練習方式：</strong>模仿 Bo 的 Vlog 方式，平常去超市買菜時在心裡用英文自言自語（檢查雞蛋、挑熟度、看特價），口說會突飛猛進！</div>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  const YT_VIDEO_ID = "bBETmIYTRXg";
+  let currentLevel = "all";
+
+  function setPaneWidth(px, btn) {
+    document.getElementById("splitLayout").classList.remove("video-hidden");
+    document.documentElement.style.setProperty("--pane-w", px + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function (b) {
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  }
+
+  function toggleVideoPane(hide) {
+    document.getElementById("splitLayout").classList.toggle("video-hidden", hide);
+  }
+
+  function seekVideo(seconds, btn) {
+    document.getElementById("splitLayout").classList.remove("video-hidden");
+    const iframe = document.getElementById("ytPlayer");
+    if (iframe) {
+      iframe.src = "https://www.youtube.com/embed/" + YT_VIDEO_ID + "?start=" + seconds + "&autoplay=1&rel=0&modestbranding=1";
+    }
+    if (btn && btn.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+  }
+
+  function toggleBodyClass(cls, btn, labelOff, labelOn) {
+    const active = document.body.classList.toggle(cls);
+    btn.classList.toggle("active", active);
+    btn.textContent = active ? labelOn : labelOff;
+  }
+
+  function setLevelFilter(lv, btn) {
+    currentLevel = lv;
+    document.querySelectorAll(".lv-btn").forEach(function (b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+    document.querySelectorAll(".searchable").forEach(function (el) {
+      const lv = el.getAttribute("data-lv") || "";
+      const matchLv = (currentLevel === "all") || (lv === currentLevel);
+      const matchQ = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.style.display = (matchLv && matchQ) ? "" : "none";
+    });
+  }
+
+  function speakText(text, lang) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || "en-US";
+    window.speechSynthesis.speak(u);
+  }
+</script>
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+</body>
+</html>
