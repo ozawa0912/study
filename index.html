@@ -184,6 +184,17 @@
   .sec-head.video-head h2 {
     color: #991b1b;
   }
+  .sec-head.video-jp-head {
+    border-top-color: #c2410c;
+  }
+  .sec-head.video-jp-head h2 {
+    color: #9a3412;
+  }
+  .empty-slot {
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 8px 2px;
+  }
   .sec-count {
     font-size: 0.72rem;
     font-weight: 700;
@@ -534,11 +545,11 @@
       </section>
     </div>
 
-    <!-- 第 4 欄：影音區（YouTube 專欄 · 5 篇） -->
+    <!-- 第 4 欄：影音區（英）＋ 影音區（日） -->
     <div class="news-col">
       <section class="sec-block">
         <div class="sec-head video-head">
-          <h2>影音區（YouTube）</h2>
+          <h2>影音區（英）</h2>
           <span class="sec-count">5 篇</span>
         </div>
 
@@ -546,7 +557,7 @@
           <div class="unit-label">點餐實戰系列</div>
           <ul class="headline-list">
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube/點披薩英語_Vanessa.html">
+              <a class="inline-feature" href="youtube_EN/點披薩英語_Vanessa.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/iv1LdBvvQck/hqdefault.jpg" alt="點披薩英語 Vanessa" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
                   <span class="h-main"><span class="dot dot-2"></span><span class="h-title">點披薩英語（Vanessa）</span></span>
@@ -555,7 +566,7 @@
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube/餐廳點餐英語_Vanessa.html">
+              <a class="inline-feature" href="youtube_EN/餐廳點餐英語_Vanessa.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/a8hsKlzc01A/hqdefault.jpg" alt="餐廳點餐英語 Vanessa" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
                   <span class="h-main"><span class="dot dot-2"></span><span class="h-title">餐廳點餐英語（Vanessa）</span></span>
@@ -564,7 +575,7 @@
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube/點餐常用片語_Ariannita.html">
+              <a class="inline-feature" href="youtube_EN/點餐常用片語_Ariannita.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/pN0ZUIuRcEU/hqdefault.jpg" alt="點餐常用片語 Ariannita" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
                   <span class="h-main"><span class="dot dot-2"></span><span class="h-title">點餐常用片語（Ariannita）</span></span>
@@ -573,7 +584,7 @@
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube/得來速點餐英語_Bob.html">
+              <a class="inline-feature" href="youtube_EN/得來速點餐英語_Bob.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M7BWHPtV1qM/hqdefault.jpg" alt="得來速點餐英語 Bob" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
                   <span class="h-main"><span class="dot dot-2"></span><span class="h-title">得來速點餐英語（Bob）</span></span>
@@ -588,7 +599,7 @@
           <div class="unit-label">英語口說進階</div>
           <ul class="headline-list">
             <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube/Top1頂尖英語口說技巧_linguamarina.html">
+              <a class="inline-feature" href="youtube_EN/Top1頂尖英語口說技巧_linguamarina.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/QgV_ItrhCXY/hqdefault.jpg" alt="Top 1% 頂尖英語口說技巧 linguamarina" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
                   <span class="h-main"><span class="dot dot-3"></span><span class="h-title">Top 1% 英語口說技巧（linguamarina）</span></span>
@@ -598,6 +609,14 @@
             </li>
           </ul>
         </div>
+      </section>
+
+      <section class="sec-block" data-placeholder="true">
+        <div class="sec-head video-jp-head">
+          <h2>影音區（日）</h2>
+          <span class="sec-count">0 篇</span>
+        </div>
+        <div class="empty-slot">尚無日語發音影音教材（收錄目錄：youtube_JP/）</div>
       </section>
     </div>
 
@@ -643,6 +662,10 @@
     });
 
     document.querySelectorAll(".sec-block").forEach(function (sb) {
+      if (sb.dataset.placeholder === "true") {
+        sb.style.display = (activeLevel === "all" && !q) ? "" : "none";
+        return;
+      }
       const hasVisible = sb.querySelectorAll(".dir-item:not([style*='display: none'])").length > 0;
       sb.style.display = hasVisible ? "" : "none";
     });
