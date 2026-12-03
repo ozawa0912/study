@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本租車實用日語｜かなまとぺ（JP N5–N3 &#215; EN A1–B1）</title>
+<style>
+  :root {
+    --bg: #fffaf5;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #fed7aa;
+    --navy: #0f172a;
+    --primary: #c2410c;
+    --primary-soft: #fff7ed;
+    --jp-color: #7c2d12;
+    --jp-bg: #fff7ed;
+    --pane-w: 430px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+  }
+
+  ruby { ruby-align: center; }
+  rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp, body.hide-jp td.jp-text { display: none; }
+  body.hide-zh .zh-text { display: none; }
+
+  /* 精簡單行頂部工具列 */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  }
+  .toolbar-title {
+    font-weight: 800;
+    color: var(--jp-color);
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .level-pill {
+    background: #ffedd5;
+    color: #9a3412;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .search-input {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.81rem;
+    width: 165px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .ctrl-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.77rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .ctrl-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* 左右雙欄：左上方固定影片 ＋ 右側大視野內文 */
+  .split-layout {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 14px 18px 64px;
+    display: grid;
+    grid-template-columns: var(--pane-w) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr; }
+
+  .video-pane {
+    position: sticky;
+    top: 56px;
+    background: #1c1917;
+    color: #fafaf9;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.22);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .split-layout.video-hidden .video-pane { display: none; }
+
+  .video-frame-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .video-title-row { display: flex; flex-direction: column; gap: 2px; }
+  .video-kicker { font-size: 0.7rem; font-weight: 800; color: #fdba74; letter-spacing: 0.04em; }
+  .video-heading { margin: 0; font-size: 0.93rem; font-weight: 800; color: #ffffff; line-height: 1.32; }
+  .video-channel { font-size: 0.75rem; color: #d6d3d1; }
+  .video-desc { font-size: 0.77rem; color: #e7e5e4; background: rgba(255, 255, 255, 0.07); padding: 7px 9px; border-radius: 6px; line-height: 1.5; }
+
+  .pane-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e7e5e4;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dock-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .dock-btn.active { background: #c2410c; border-color: #fb923c; color: #fff; }
+  .dock-btn.yt-ext { background: rgba(220, 38, 38, 0.88); border-color: #ef4444; color: #fff; }
+  .dock-btn.yt-ext:hover { background: #dc2626; }
+
+  .pane-section-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fdba74;
+    letter-spacing: 0.04em;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 7px;
+  }
+
+  .ch-jump-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ch-jump-btn {
+    background: rgba(41, 37, 36, 0.95);
+    color: #e7e5e4;
+    border: 1px solid rgba(214, 211, 209, 0.25);
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ch-jump-btn:hover, .ch-jump-btn.active { background: #c2410c; border-color: #fb923c; color: #ffffff; }
+  .ch-t { color: #fdba74; font-weight: 800; margin-right: 3px; font-variant-numeric: tabular-nums; }
+  .ch-jump-btn:hover .ch-t, .ch-jump-btn.active .ch-t { color: #fef08a; }
+
+  .sec-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sec-links a {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e7e5e4;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .sec-links a:hover { background: #c2410c; color: #fff; }
+  .embed-note { font-size: 0.7rem; color: #a8a29e; line-height: 1.45; }
+
+  /* 右側大視野內文區 */
+  .content-wrap { min-width: 0; }
+  .content-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .show-video-btn {
+    display: none;
+    background: #1c1917;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .split-layout.video-hidden .show-video-btn { display: inline-flex; }
+
+  .lv-filter { display: flex; flex-wrap: wrap; gap: 5px; }
+  .lv-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lv-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .sec-block { margin-bottom: 30px; scroll-margin-top: 64px; }
+  .sec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2.5px solid var(--primary);
+    padding-bottom: 5px;
+    margin-bottom: 13px;
+  }
+  .sec-header h2 { margin: 0; font-size: 1.15rem; color: var(--jp-color); }
+  .sec-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .time-pill {
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-pill:hover { background: #c2410c; color: #fff; border-color: #c2410c; }
+
+  .sub-group { margin-bottom: 18px; }
+  .sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sub-head h3 { margin: 0; font-size: 0.97rem; color: var(--primary); }
+
+  .vocab-grid, .phrase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .vocab-card, .phrase-card {
+    background: var(--surface);
+    border: 1px solid #f3d5b5;
+    border-radius: 9px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .v-top, .p-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .v-jp, .p-jp { font-size: 1rem; color: var(--jp-color); line-height: 1.85; }
+  .v-en, .p-en { font-size: 0.88rem; font-weight: 600; color: #0f172a; }
+  .v-pos { font-size: 0.74rem; color: var(--muted); font-style: italic; font-weight: 400; }
+  .v-lv { font-size: 0.69rem; font-weight: 700; background: #f1f5f9; color: #475569; padding: 1px 7px; border-radius: 9px; white-space: nowrap; }
+  .v-zh, .p-zh { font-size: 0.84rem; color: #334155; }
+  .p-note { font-size: 0.79rem; color: #64748b; background: #fffbf5; padding: 5px 8px; border-radius: 6px; margin-top: 2px; border: 1px solid #fde68a; }
+  .p-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .v-btns { display: flex; gap: 6px; margin-top: 4px; }
+
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid #f3d5b5; border-radius: 9px; margin-bottom: 14px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .ref-table th, .ref-table td { padding: 8px 11px; border-bottom: 1px solid #f5ebe0; text-align: left; vertical-align: middle; }
+  .ref-table th { background: #fff7ed; color: var(--jp-color); font-weight: 800; font-size: 0.81rem; }
+
+  .sent-card {
+    background: var(--surface);
+    border: 1px solid #f3d5b5;
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+  }
+  .sent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sent-title { margin: 0; font-size: 0.98rem; color: var(--navy); }
+  .lv-pill { font-size: 0.71rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .lv-a1 { background: #dcfce7; color: #166534; }
+  .lv-a2 { background: #dbeafe; color: #1d4ed8; }
+  .lv-b1 { background: #fef3c7; color: #92400e; }
+
+  .lang-row { display: flex; align-items: flex-start; gap: 9px; padding: 7px 10px; border-radius: 7px; margin-bottom: 6px; }
+  .en-row { background: #f8fafc; border: 1px solid #e2e8f0; }
+  .jp-row { background: var(--jp-bg); border: 1px solid #fed7aa; }
+  .lang-tag { flex-shrink: 0; font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-top: 2px; }
+  .tag-en { background: #0f172a; color: #fff; }
+  .tag-jp { background: #c2410c; color: #fff; }
+  .en-text { flex: 1; font-size: 0.93rem; font-weight: 600; color: #0f172a; }
+  .jp-text { flex: 1; font-size: 0.99rem; color: var(--jp-color); line-height: 1.92; }
+
+  .speak-btn, .mini-speak {
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-speak { padding: 1px 6px; font-size: 0.7rem; }
+  .speak-en { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .speak-en:hover { background: #0f172a; color: #fff; }
+  .speak-jp { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+  .speak-jp:hover { background: #c2410c; color: #fff; }
+
+  .zh-row { font-size: 0.88rem; color: #334155; padding: 3px 2px; }
+  .tip-box { margin-top: 6px; background: #fefce8; border: 1px solid #fde047; color: #854d0e; border-radius: 7px; padding: 6px 10px; font-size: 0.82rem; }
+  .step-tag { display: inline-block; background: var(--primary); color: #fff; font-size: 0.73rem; padding: 2px 7px; border-radius: 5px; margin-right: 5px; }
+
+  @media (max-width: 1020px) {
+    .split-layout { grid-template-columns: 1fr; padding: 10px 14px 56px; }
+    .video-pane { top: 52px; z-index: 100; max-height: none; }
+    .video-frame-wrap { max-height: 220px; }
+    .ch-jump-grid { max-height: 60px; overflow-y: auto; }
+    .sec-block { scroll-margin-top: 340px; }
+  }
+  @media (max-width: 680px) {
+    .vocab-grid, .phrase-grid { grid-template-columns: 1fr; }
+    .lang-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>🚗 日本租車實用日語（かなまとぺ）</span>
+    <span class="level-pill">日語發音 · JP N5–N3 × EN A1–B1</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、敬語、保險、ETC..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout" id="splitLayout">
+
+  <!-- 左上方固定影片區：內文往下捲動時，影片永遠固定在左上方！ -->
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap">
+      <iframe
+        id="ytPlayer"
+        src="https://www.youtube.com/embed/SsoVXNw-_zc?rel=0&modestbranding=1"
+        title="#12 Real Japanese for Rent a Car【Hard / 上級】| Role Play Practice"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="video-title-row">
+      <span class="video-kicker">🇯🇵 日語發音實境教學 · 固定左上方播放</span>
+      <h1 class="video-heading">#12 Real Japanese for Rent a Car【Hard / 上級】| Role Play Practice</h1>
+      <span class="video-channel">頻道：かなまとぺ (Kanamatope)｜日本語チューター カナ</span>
+    </div>
+
+    <div class="video-desc">全日語實境角色扮演！改編自京都與北海道真實租車經驗，完整拆解預約報到、護照與國際駕照（或台灣駕照日文譯本）、保險與 NOC 休業補償、滿油還車三色油槍、ETC 高速公路清算與出發前手續。</div>
+
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=SsoVXNw-_zc" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+
+    <div class="pane-section-label">⏱ 影片章節快跳（點擊跳播）</div>
+    <div class="ch-jump-grid">
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(0, this)"><span class="ch-t">00:00</span> 開場與課程架構</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(88, this)"><span class="ch-t">01:28</span> 租車完整對話（日文字幕）</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(292, this)"><span class="ch-t">04:52</span> 解說 1：入店・預約・證件</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(730, this)"><span class="ch-t">12:10</span> 解說 2：保險與 NOC 補償</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1156, this)"><span class="ch-t">19:16</span> 解說 3：滿油還車與油槍</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1516, this)"><span class="ch-t">25:16</span> 解說 4：高速公路與 ETC</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1679, this)"><span class="ch-t">27:59</span> 解說 5：同意書與結帳出發</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(1818, this)"><span class="ch-t">30:18</span> 角色扮演 Step 1（日文字幕）</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(2027, this)"><span class="ch-t">33:47</span> 角色扮演 Step 2（英譯字幕）</button>
+      <button class="ch-jump-btn" type="button" onclick="seekVideo(2236, this)"><span class="ch-t">37:16</span> 角色扮演 Step 3（無字幕挑戰）</button>
+    </div>
+
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-vocab">1️⃣ 24 核心生字</a>
+      <a href="#sec-tables">2️⃣ 油槍＆保險速查</a>
+      <a href="#sec-phrases">3️⃣ 12 道地片語</a>
+      <a href="#sec-sentences">4️⃣ 8 組實境例句</a>
+      <a href="#sec-practice">5️⃣ 3 階角色扮演</a>
+    </nav>
+
+    <div class="embed-note">💡 點任一時間鈕即刻跳播該片段；若本機 file:// 受 YouTube 內嵌限制，部署至 GitHub Pages 或點「▶ 原片」即可完整播放。</div>
+  </aside>
+
+  <!-- 右側寬幅捲動教材區 -->
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="sec-block" id="sec-vocab">
+      <div class="sec-header">
+        <h2>1️⃣ 核心生字辭典（24 個日本租車必備道地用語）</h2>
+        <span class="sec-sub">全取自影片實境對話與解說 · 漢字 100% 附振假名</span>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>🛂 一、入店・預約・證件確認（04:52 解說 1）</h3><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 跳至 04:52</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="A1-N5">
+            <div class="v-top"><strong class="v-jp jp-text">レンタカー</strong><span class="v-lv">N5&#183;A1</span></div>
+            <div class="v-en">rental car <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">租賃車、租車</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;レンタカー&quot;, &quot;ja-JP&quot;, &quot;レンタカー&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;rental car&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>国際<rt>こくさい</rt></ruby><ruby>運転<rt>うんてん</rt></ruby><ruby>免許証<rt>めんきょしょう</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">international driving permit (IDP) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">國際駕照（台灣旅客則是：本國駕照正本＋公式日本語翻訳文）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;国際運転免許証&quot;, &quot;ja-JP&quot;, &quot;こくさいうんてんめんきょしょう&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;international driving permit (IDP)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>公式<rt>こうしき</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby><ruby>翻訳文<rt>ほんやくぶん</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">official Japanese translation of a driver&#39;s license <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">官方駕照日文譯本（台灣・瑞士・德・法等國旅客必備）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;公式な日本語翻訳文&quot;, &quot;ja-JP&quot;, &quot;こうしきなにほんごほんやくぶん&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;official Japanese translation of a driver\u0027s license&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text">ご<ruby>提示<rt>ていじ</rt></ruby>（<ruby>提示<rt>ていじ</rt></ruby>する）</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">presentation / showing an ID (formal) <span class="v-pos">n./v.</span></div>
+            <div class="v-zh zh-text">出示證件（「見せる」的正式敬語表現）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ごていじ、提示する&quot;, &quot;ja-JP&quot;, &quot;ごていじ、ていじする&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;presentation / showing an ID (formal)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>運転者<rt>うんてんしゃ</rt></ruby><ruby>様<rt>さま</rt></ruby></strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">driver (very polite) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">駕駛人（店員對顧客的尊稱）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;うんてんしゃさま&quot;, &quot;ja-JP&quot;, &quot;うんてんしゃさま&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;driver (very polite)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text">ご<ruby>返却<rt>へんきゃく</rt></ruby>（<ruby>返却<rt>へんきゃく</rt></ruby>する）</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">return of a rental vehicle (formal) <span class="v-pos">n./v.</span></div>
+            <div class="v-zh zh-text">歸還車輛（「返す」的正式說法；顧客說時不加「ご」）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ごへんきゃく、へんきゃくする&quot;, &quot;ja-JP&quot;, &quot;ごへんきゃく、へんきゃくする&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;return of a rental vehicle (formal)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>延長<rt>えんちょう</rt></ruby>（<ruby>延長<rt>えんちょう</rt></ruby>する）</strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">extension / extending rental time <span class="v-pos">n./v.</span></div>
+            <div class="v-zh zh-text">延長租車時間（若恐超時務必提前致電告知）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;延長、延長する&quot;, &quot;ja-JP&quot;, &quot;えんちょう、えんちょうする&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;extension / extending rental time&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text">ペナルティ<ruby>料金<rt>りょうきん</rt></ruby></strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">late penalty fee <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">逾時違約罰金（未事前聯絡遲還常被收雙倍費率）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ペナルティ料金&quot;, &quot;ja-JP&quot;, &quot;ペナルティりょうきん&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;late penalty fee&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>🛡️ 二、日本租車保險與 NOC 休業補償（12:10 解說 2）</h3><button class="time-pill" type="button" onclick="seekVideo(730)">▶ 跳至 12:10</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>保険<rt>ほけん</rt></ruby>と<ruby>補償<rt>ほしょう</rt></ruby><ruby>制度<rt>せいど</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">insurance and coverage system <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">保險與理賠補償制度</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;保険と補償制度&quot;, &quot;ja-JP&quot;, &quot;ほけんとほしょうせいど&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;insurance and coverage system&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>休業<rt>きゅうぎょう</rt></ruby><ruby>補償<rt>ほしょう</rt></ruby>（NOC）</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">Non-Operation Charge (NOC) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">營業損失賠償（車損維修期間無法出租的賠償金）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;きゅうぎょうほしょう、エヌオーシー&quot;, &quot;ja-JP&quot;, &quot;きゅうぎょうほしょう、エヌオーシー&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Non-Operation Charge (NOC)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text">ご<ruby>負担金<rt>ふたんきん</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">out-of-pocket cost / deductible <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">自付額（事故時顧客須自行負擔的費用）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ごふたんきん&quot;, &quot;ja-JP&quot;, &quot;ごふたんきん&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;out-of-pocket cost / deductible&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>自走<rt>じそう</rt></ruby><ruby>可能<rt>かのう</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">drivable (vehicle can still be driven back) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">可自行開回門市（NOC 通常為 2 萬日圓）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;じそうかのう&quot;, &quot;ja-JP&quot;, &quot;じそうかのう&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;drivable (vehicle can still be driven back)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>自走<rt>じそう</rt></ruby><ruby>不能<rt>ふのう</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">undrivable (requires towing) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">無法自行行駛須拖吊（NOC 通常為 5 萬日圓）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;じそうふのう&quot;, &quot;ja-JP&quot;, &quot;じそうふのう&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;undrivable (requires towing)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text">フルサポートプラン</strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">full coverage / zero-deductible plan <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">全額免責安心方案（連 NOC 都免自付，影片例每日 +550 円）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;フルサポートプラン&quot;, &quot;ja-JP&quot;, &quot;フルサポートプラン&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;full coverage / zero-deductible plan&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>万<rt>まん</rt></ruby>が<ruby>一<rt>いち</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">in the unlikely event / just in case <span class="v-pos">adv.</span></div>
+            <div class="v-zh zh-text">萬一、以防萬一（解說事故條款必聽見的副詞）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;まんがいち&quot;, &quot;ja-JP&quot;, &quot;まんがいち&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;in the unlikely event / just in case&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>修理<rt>しゅうり</rt></ruby></strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">repair <span class="v-pos">n./v.</span></div>
+            <div class="v-zh zh-text">維修、修理</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;修理&quot;, &quot;ja-JP&quot;, &quot;しゅうり&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;repair&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-group">
+        <div class="sub-head"><h3>⛽ 三、滿油還車・油槍顏色・ETC 與結帳（19:16 – 27:59）</h3><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 跳至 19:16</button></div>
+        <div class="vocab-grid">
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>満<rt>まん</rt></ruby>タン</strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">full tank (of gas) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">加滿油（満＋タンク；日本租車原則上採滿油還車）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;まんたん&quot;, &quot;ja-JP&quot;, &quot;まんタン&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;full tank (of gas)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>給油<rt>きゅうゆ</rt></ruby>（<ruby>給油<rt>きゅうゆ</rt></ruby>する）</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">refueling / filling up with gas <span class="v-pos">n./v.</span></div>
+            <div class="v-zh zh-text">加油（比「ガソリンを入れる」更正式的書面與店員用語）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;給油、給油する&quot;, &quot;ja-JP&quot;, &quot;きゅうゆ、きゅうゆする&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;refueling / filling up with gas&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="A2-N4">
+            <div class="v-top"><strong class="v-jp jp-text">レギュラー・ハイオク・<ruby>軽油<rt>けいゆ</rt></ruby></strong><span class="v-lv">N4&#183;A2</span></div>
+            <div class="v-en">regular / high-octane / diesel <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">紅槍一般汽油／黃槍高級汽油／綠槍柴油（切勿加錯！）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;レギュラー、ハイオク、けいゆ&quot;, &quot;ja-JP&quot;, &quot;レギュラー、ハイオク、けいゆ&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;regular / high-octane / diesel&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>車検証<rt>しゃけんしょう</rt></ruby>ブック</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">vehicle inspection certificate folder <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">行照資料夾（放於車門置物槽，內附附近加油站地圖）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;しゃけんしょうブック&quot;, &quot;ja-JP&quot;, &quot;しゃけんしょうブック&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;vehicle inspection certificate folder&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>近隣<rt>きんりん</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">nearby / neighboring area (formal) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">鄰近、附近（「近く」的正式說法）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;きんりん&quot;, &quot;ja-JP&quot;, &quot;きんりん&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;nearby / neighboring area (formal)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>満<rt>まん</rt></ruby>タン<ruby>証明<rt>しょうめい</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">proof of a full tank (fuel receipt) <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">滿油證明（還車時須出示最後一次加油的收據）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;まんたんしょうめい&quot;, &quot;ja-JP&quot;, &quot;まんタンしょうめい&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;proof of a full tank (fuel receipt)&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text">ETC<ruby>車載器<rt>しゃさいき</rt></ruby>・<ruby>通行券<rt>つうこうけん</rt></ruby></strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">ETC onboard reader / highway toll ticket <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">車內 ETC 感應機／一般車道通行券</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;イーティーシーしゃさいき、通行券&quot;, &quot;ja-JP&quot;, &quot;イーティーシーしゃさいき、つうこうけん&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;ETC onboard reader / highway toll ticket&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+          <div class="vocab-card searchable" data-lv="B1-N3">
+            <div class="v-top"><strong class="v-jp jp-text"><ruby>同意書<rt>どういしょ</rt></ruby>・お<ruby>控<rt>ひか</rt></ruby>え</strong><span class="v-lv">N3&#183;B1</span></div>
+            <div class="v-en">consent agreement / customer copy <span class="v-pos">n.</span></div>
+            <div class="v-zh zh-text">同意書／顧客收執聯（結帳收據與合約副本）</div>
+            <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;同意書、おひかえ&quot;, &quot;ja-JP&quot;, &quot;どういしょ、おひかえ&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;consent agreement / customer copy&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-tables">
+      <div class="sec-header">
+        <h2>2️⃣ 日本自駕防呆速查表（三色油槍 ＆ 三階保險 NOC 制度）</h2>
+        <span class="sec-sub">對應影片 12:10 保險解說 ＆ 19:16 加油解說</span>
+      </div>
+
+      <div class="sub-head"><h3>⛽ 日本加油站三色油槍對照（切勿加錯！）</h3><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 跳至 19:16</button></div>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>油槍顏色</th><th>日本道地名稱</th><th>英文對照</th><th>適用車款提醒</th><th>雙語發音</th></tr></thead>
+          <tbody>
+        <tr><td><strong>🔴 紅色油槍（赤のノズル）</strong></td><td class="jp-text">レギュラー</td><td>Regular Gasoline</td><td class="zh-text">絕大多數日本一般租賃轎車／輕自動車使用</td><td><button class="mini-speak speak-jp" onclick="speakText(&quot;レギュラー&quot;, &quot;ja-JP&quot;, &quot;レギュラー&quot;, this)">🔊 JP</button> <button class="mini-speak speak-en" onclick="speakText(&quot;Regular Gasoline&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></td></tr>
+        <tr><td><strong>🟡 黃色油槍（黄色のノズル）</strong></td><td class="jp-text">ハイオク</td><td>High-Octane (Premium)</td><td class="zh-text">進口歐洲車、跑車或高級轎車專用</td><td><button class="mini-speak speak-jp" onclick="speakText(&quot;ハイオク&quot;, &quot;ja-JP&quot;, &quot;ハイオク&quot;, this)">🔊 JP</button> <button class="mini-speak speak-en" onclick="speakText(&quot;High-Octane (Premium)&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></td></tr>
+        <tr><td><strong>🟢 綠色油槍（緑のノズル）</strong></td><td class="jp-text"><ruby>軽油<rt>けいゆ</rt></ruby>（ディーゼル）</td><td>Diesel Fuel</td><td class="zh-text">貨車、柴油 SUV 專用（切勿誤以為是輕自動車油！）</td><td><button class="mini-speak speak-jp" onclick="speakText(&quot;けいゆ、ディーゼル&quot;, &quot;ja-JP&quot;, &quot;けいゆ、ディーゼル&quot;, this)">🔊 JP</button> <button class="mini-speak speak-en" onclick="speakText(&quot;Diesel Fuel&quot;, &quot;en-US&quot;, null, this)">🔊 EN</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-head"><h3>🛡️ 日本租車三階保險方案比較（NOC 休業補償）</h3><button class="time-pill" type="button" onclick="seekVideo(730)">▶ 跳至 12:10</button></div>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>方案名稱</th><th>加購費用（影片例）</th><th>事故時顧客自付額（ご負担金）說明</th></tr></thead>
+          <tbody>
+        <tr><td><strong>ライトプラン（基本方案）</strong></td><td>含於租車費（0 円）</td><td class="zh-text">最高自付可達 25 萬円（修車免責 5 萬＋他車 5 萬＋NOC 等）</td></tr>
+        <tr><td><strong>スタンダードプラン（標準方案）</strong></td><td>例：+1,650 円／日</td><td class="zh-text">免除對物／車損免責額，但事故仍須付 NOC（自走可能 2 萬／不能 5 萬）</td></tr>
+        <tr><td><strong>フルサポートプラン（全額安心）</strong></td><td>例：再 +550 円／日</td><td class="zh-text">ご負担金 0 円！連 NOC 休業補償都全額免除，自駕最推薦</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-phrases">
+      <div class="sec-header">
+        <h2>3️⃣ 影片必背 12 組道地日語片語與櫃檯敬語</h2>
+        <span class="sec-sub">掌握店員敬語聽力 ＋ 顧客最自然有禮的日語回應</span>
+      </div>
+      <div class="phrase-grid">
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-jp jp-text">6<ruby>時半<rt>じはん</rt></ruby>から<ruby>予約<rt>よやく</rt></ruby>してたキムラなんですけど…</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N4&#183;A2</span></div></div>
+          <div class="p-en">Hi, I&#39;m Kimura—I have a reservation for 6:30.</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>您好，我是預約 6 點半的木村……</div>
+          <div class="p-note zh-text">💡 日本進店報預約最道地的一句！餐廳、居酒屋、飯店、租車店通通適用。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ろくじはんから予約してたキムラなんですけど…&quot;, &quot;ja-JP&quot;, &quot;ろくじはんからよやくしてたキムラなんですけど…&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Hi, I\u0027m Kimura—I have a reservation for 6:30.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text">パスポートと<ruby>国際<rt>こくさい</rt></ruby><ruby>運転<rt>うんてん</rt></ruby><ruby>免許証<rt>めんきょしょう</rt></ruby>のご<ruby>提示<rt>ていじ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いいたします</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">Could I please see your passport and international driving permit?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>麻煩請出示您的護照與國際駕照。</div>
+          <div class="p-note zh-text">💡 遞出證件時說「はい、お願いします（好的，麻煩您）」最自然有禮。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;パスポートと国際運転免許証のごていじをお願いいたします&quot;, &quot;ja-JP&quot;, &quot;パスポートとこくさいうんてんめんきょしょうのごていじをおねがいいたします&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Could I please see your passport and international driving permit?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text"><ruby>運転者<rt>うんてんしゃ</rt></ruby><ruby>様<rt>さま</rt></ruby>はおひとりで、お<ruby>間違<rt>まちが</rt></ruby>いないですか</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">Is it correct that there will only be one driver?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問駕駛人只有您一位，沒錯嗎？</div>
+          <div class="p-note zh-text">💡 「お間違いないですか（沒錯嗎？）」是日本櫃檯確認資料的超高頻敬語。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;うんてんしゃさまはおひとりで、お間違いないですか&quot;, &quot;ja-JP&quot;, &quot;うんてんしゃさまはおひとりで、おまちがいないですか&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Is it correct that there will only be one driver?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-jp jp-text">もうひとり<ruby>運転者<rt>うんてんしゃ</rt></ruby>を<ruby>追加<rt>ついか</rt></ruby>してもいいですか</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N4&#183;A2</span></div></div>
+          <div class="p-en">May I add one more driver to the rental?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問可以再增加一位駕駛人嗎？</div>
+          <div class="p-note zh-text">💡 多人輪流開車時務必事先登記，每位駕駛都要出示護照與駕照！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;もうひとり運転者を追加してもいいですか&quot;, &quot;ja-JP&quot;, &quot;もうひとりうんてんしゃをついかしてもいいですか&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;May I add one more driver to the rental?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text">コピーをとらせていただいてもよろしいですか</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">May I make a copy of your passport and license?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問方便讓我影印您的護照與駕照嗎？</div>
+          <div class="p-note zh-text">💡 「〜させていただいてもよろしいですか」是請求顧客許可的超禮貌敬語。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;コピーをとらせていただいてもよろしいですか&quot;, &quot;ja-JP&quot;, &quot;コピーをとらせていただいてもよろしいですか&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;May I make a copy of your passport and license?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text">2<ruby>時間<rt>じかん</rt></ruby><ruby>延長<rt>えんちょう</rt></ruby>ってできますか？どのくらいかかりますかね？</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">Could I extend it by two hours? Roughly how much would that cost?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問可以延長 2 小時嗎？大概要加多少錢呢？</div>
+          <div class="p-note zh-text">💡 句尾加「〜かね？」帶有客氣試探、不好意思麻煩對方的柔和語氣，超像日本人！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;にじかん延長ってできますか？どのくらいかかりますかね？&quot;, &quot;ja-JP&quot;, &quot;にじかんえんちょうってできますか？どのくらいかかりますかね？&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Could I extend it by two hours? Roughly how much would that cost?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-jp jp-text">じゃあ、このフルサポートプランでお<ruby>願<rt>ねが</rt></ruby>いします</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(730)">▶ 12:10</button><span class="v-lv">N4&#183;A2</span></div></div>
+          <div class="p-en">Alright, I&#39;ll go with the full support plan, please.</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>那請幫我換成這個全額安心保險方案。</div>
+          <div class="p-note zh-text">💡 若不想加購升級，只需回答「スタンダードプランで大丈夫です（維持標準方案就可以了）」。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;じゃあ、このフルサポートプランでお願いします&quot;, &quot;ja-JP&quot;, &quot;じゃあ、このフルサポートプランでおねがいします&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Alright, I\u0027ll go with the full support plan, please.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text"><ruby>満<rt>まん</rt></ruby>タンでご<ruby>返却<rt>へんきゃく</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いしております</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 19:16</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">Please return the car with a full tank of gas.</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>還車時請務必加滿油歸還。</div>
+          <div class="p-note zh-text">💡 若未加滿就還車，租車公司依里程代收油費通常比自己去加油站貴很多！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;まんたんでごへんきゃくをお願いしております&quot;, &quot;ja-JP&quot;, &quot;まんタンでごへんきゃくをおねがいしております&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Please return the car with a full tank of gas.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text">レシートのお<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りだけお<ruby>願<rt>ねが</rt></ruby>いいたします</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 19:16</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">Please be sure to bring the fuel receipt back with you.</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請務必將加油收據帶回來給我們確認。</div>
+          <div class="p-note zh-text">💡 重要陷阱！這裡的「お持ち帰り」不是外帶，而是「帶回門市作滿油證明」，千萬別把收據丟掉！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;レシートのおもちかえりだけお願いいたします&quot;, &quot;ja-JP&quot;, &quot;レシートのおもちかえりだけおねがいいたします&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Please be sure to bring the fuel receipt back with you.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A2-N4">
+          <div class="p-head"><strong class="p-jp jp-text">ETCのレンタルってできますか</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1516)">▶ 25:16</button><span class="v-lv">N4&#183;A2</span></div></div>
+          <div class="p-en">Is it possible to rent an ETC card?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問這裡可以租借 ETC 卡嗎？</div>
+          <div class="p-note zh-text">💡 沒有 ETC 時上高速公路要走「一般」車道抽通行券，出口精算機只收現金或信用卡（不收簽帳金融卡／預付卡）。</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;イーティーシーのレンタルってできますか&quot;, &quot;ja-JP&quot;, &quot;イーティーシーのレンタルってできますか&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Is it possible to rent an ETC card?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="A1-N5">
+          <div class="p-head"><strong class="p-jp jp-text">ここにサインしますか？</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1679)">▶ 27:59</button><span class="v-lv">N5&#183;A1</span></div></div>
+          <div class="p-en">Do I sign right here?</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>請問是簽在這裡嗎？</div>
+          <div class="p-note zh-text">💡 文件格子太多不確定簽哪裡時，指著空格問這句最萬用！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;ここにサインしますか？&quot;, &quot;ja-JP&quot;, &quot;ここにサインしますか？&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;Do I sign right here?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+        <div class="phrase-card searchable" data-lv="B1-N3">
+          <div class="p-head"><strong class="p-jp jp-text"><ruby>出発<rt>しゅっぱつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>のお<ruby>手続<rt>てつづ</rt></ruby>きは<ruby>以上<rt>いじょう</rt></ruby>になります</strong><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1679)">▶ 27:59</button><span class="v-lv">N3&#183;B1</span></div></div>
+          <div class="p-en">That completes all the pre-departure procedures.</div>
+          <div class="p-zh zh-text"><strong>中文：</strong>出發前的手續就全部完成了。</div>
+          <div class="p-note zh-text">💡 聽到「以上になります」代表全部辦理完畢，接下來店員會帶您去驗車牽車！</div>
+          <div class="v-btns"><button class="speak-btn speak-jp" onclick="speakText(&quot;出発前のお手続きは以上になります&quot;, &quot;ja-JP&quot;, &quot;しゅっぱつまえのおてつづきはいじょうになります&quot;, this)">🔊 日語</button><button class="speak-btn speak-en" onclick="speakText(&quot;That completes all the pre-departure procedures.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-sentences">
+      <div class="sec-header">
+        <h2>4️⃣ 影片原汁原味實境例句解析（8 大核心情境）</h2>
+        <span class="sec-sub">N3／B1 進階實戰句均附綠色入門 N5／A1 例句與獨立發音</span>
+      </div>
+      <article class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title">入店報到與出示證件（店員與顧客實境對白）</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="lv-pill lv-a2">基礎 N4 &#183; A2</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text">あ、6<ruby>時半<rt>じはん</rt></ruby>から<ruby>予約<rt>よやく</rt></ruby>してたキムラなんですけど……パスポートと<ruby>国際<rt>こくさい</rt></ruby><ruby>運転<rt>うんてん</rt></ruby><ruby>免許証<rt>めんきょしょう</rt></ruby>ですね。はい、お<ruby>願<rt>ねが</rt></ruby>いします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;あ、ろくじはんから予約してたキムラなんですけど、パスポートと国際運転免許証ですね。はい、お願いします。&quot;, &quot;ja-JP&quot;, &quot;あ、ろくじはんからよやくしてたキムラなんですけど、パスポートとこくさいうんてんめんきょしょうですね。はい、おねがいします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Hi, I&#39;m Kimura—I have a reservation for 6:30. My passport and international driving permit? Sure, here you go.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Hi, I\u0027m Kimura—I have a reservation for 6:30. My passport and international driving permit? Sure, here you go.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>您好，我是預約 6 點半的木村……護照跟國際駕照對吧？好的，麻煩您了。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>台灣旅客自駕時，記得把「護照＋台灣駕照正本＋公式日文譯本」三樣一起裝在透明夾裡遞給店員最俐落！</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">確認還車時間與臨時想延長 2 小時</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(292)">▶ 04:52</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">ご<ruby>返却<rt>へんきゃく</rt></ruby>は2<ruby>日後<rt>ふつかご</rt></ruby>の3<ruby>月<rt>がつ</rt></ruby>16<ruby>日<rt>にち</rt></ruby>の18<ruby>時半<rt>じはん</rt></ruby>でよろしいですか。――すみません、2<ruby>時間<rt>じかん</rt></ruby><ruby>延長<rt>えんちょう</rt></ruby>ってできますか。いくらくらいになりますかね？</div><button class="speak-btn speak-jp" onclick="speakText(&quot;ごへんきゃくはふつかごのさんがつじゅうろくにちのじゅうはちじはんでよろしいですか。、すみません、にじかん延長ってできますか。いくらくらいになりますかね？&quot;, &quot;ja-JP&quot;, &quot;ごへんきゃくはふつかごのさんがつじゅうろくにちのじゅうはちじはんでよろしいですか。、すみません、にじかんえんちょうってできますか。いくらくらいになりますかね？&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>車<rt>くるま</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>す<ruby>時間<rt>じかん</rt></ruby>を2<ruby>時間<rt>じかん</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くできますか。いくらになりますか。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;車を返す時間をにじかん遅くできますか。いくらになりますか。&quot;, &quot;ja-JP&quot;, &quot;くるまをかえすじかんをにじかんおそくできますか。いくらになりますか。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">Will you be returning the car in two days on March 16th at 6:30 p.m.? — Excuse me, could I extend it by two hours? Roughly how much would that cost?</div><button class="speak-btn speak-en" onclick="speakText(&quot;Will you be returning the car in two days on March 16th at 6:30 p.m.? — Excuse me, could I extend it by two hours? Roughly how much would that cost?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Can I return the car two hours later? How much will it cost?</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Can I return the car two hours later? How much will it cost?&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>（店員）請問您是兩天後的 3 月 16 日晚上 6 點半還車沒錯嗎？——（顧客）不好意思，可以延長 2 小時嗎？大概要加多少錢呢？</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>Kana 強烈提醒：如果擔心回程塞車趕不上還車，不如一開始就在櫃檯先延長，千萬別沒聯絡就遲到，否則會被收高額違約金！</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">聽懂店員說明 NOC 休業補償（自走可能 2 萬／不能 5 萬）</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(730)">▶ 12:10</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>万<rt>まん</rt></ruby>が<ruby>一<rt>いち</rt></ruby>、<ruby>事故<rt>じこ</rt></ruby>があった<ruby>場合<rt>ばあい</rt></ruby>なんですが、<ruby>自走<rt>じそう</rt></ruby>ができる<ruby>事故<rt>じこ</rt></ruby>で2<ruby>万円<rt>まんえん</rt></ruby>、<ruby>自走<rt>じそう</rt></ruby>ができない<ruby>事故<rt>じこ</rt></ruby>で5<ruby>万円<rt>まんえん</rt></ruby>のご<ruby>負担金<rt>ふたんきん</rt></ruby>が<ruby>出<rt>で</rt></ruby>てきてしまいます。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;まんがいち、事故があった場合なんですが、じそうができる事故でにまんえん、じそうができない事故でごまんえんのごふたんきんが出てきてしまいます。&quot;, &quot;ja-JP&quot;, &quot;まんがいち、じこがあったばあいなんですが、じそうができるじこでにまんえん、じそうができないじこでごまんえんのごふたんきんがでてきてしまいます。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>事故<rt>じこ</rt></ruby>があったとき、<ruby>車<rt>くるま</rt></ruby>が<ruby>動<rt>うご</rt></ruby>けば2<ruby>万円<rt>まんえん</rt></ruby>、<ruby>動<rt>うご</rt></ruby>かなければ5<ruby>万円<rt>まんえん</rt></ruby>を<ruby>払<rt>はら</rt></ruby>います。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;事故があったとき、車が動けばにまんえん、動かなければごまんえんを払います。&quot;, &quot;ja-JP&quot;, &quot;じこがあったとき、くるまがうごけばにまんえん、うごかなければごまんえんをはらいます。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">In the unlikely event of an accident, you would have an out-of-pocket fee of 20,000 yen if the car is still drivable, or 50,000 yen if it cannot be driven.</div><button class="speak-btn speak-en" onclick="speakText(&quot;In the unlikely event of an accident, you would have an out-of-pocket fee of 20,000 yen if the car is still drivable, or 50,000 yen if it cannot be driven.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">If there is an accident, you pay 20,000 yen if the car can move, or 50,000 yen if it cannot.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;If there is an accident, you pay 20,000 yen if the car can move, or 50,000 yen if it cannot.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>萬一發生事故，車輛仍可自行開回時須自付 2 萬日圓，無法自行行駛時則須負擔 5 萬日圓（休業補償 NOC）。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>這是日本租車櫃檯最容易讓外國旅客聽得一頭霧水的一段！記住「自走可能＝2萬、自走不能＝5萬」就能秒懂。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">決定加購全額免責保險（フルサポートプラン）</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(730)">▶ 12:10</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">1<ruby>日<rt>にち</rt></ruby>あたり550<ruby>円<rt>えん</rt></ruby>プラスしていただくと、ご<ruby>負担金<rt>ふたんきん</rt></ruby>が<ruby>全<rt>まった</rt></ruby>くないフルサポートプランに<ruby>変更<rt>へんこう</rt></ruby>できますが、いかがされますか。――じゃあ、このフルサポートプランでお<ruby>願<rt>ねが</rt></ruby>いします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;いちにちあたりごひゃくごじゅうえんプラスしていただくと、ごふたんきんが全くないフルサポートプランに変更できますが、いかがされますか。、じゃあ、このフルサポートプランでお願いします。&quot;, &quot;ja-JP&quot;, &quot;いちにちあたりごひゃくごじゅうえんプラスしていただくと、ごふたんきんがまったくないフルサポートプランにへんこうできますが、いかがされますか。、じゃあ、このフルサポートプランでおねがいします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text">1<ruby>日<rt>にち</rt></ruby>550<ruby>円<rt>えん</rt></ruby><ruby>足<rt>た</rt></ruby>すと、<ruby>安心<rt>あんしん</rt></ruby>なプランに<ruby>変<rt>か</rt></ruby>えられます。――じゃあ、そのプランでお<ruby>願<rt>ねが</rt></ruby>いします。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;いちにちごひゃくごじゅうえん足すと、安心なプランに変えられます。、じゃあ、そのプランでお願いします。&quot;, &quot;ja-JP&quot;, &quot;いちにちごひゃくごじゅうえんたすと、あんしんなプランにかえられます。、じゃあ、そのプランでおねがいします。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">For an extra 550 yen per day, you can upgrade to our Full Support Plan with zero out-of-pocket costs. Would you like to do that? — Yes, I&#39;ll go with the Full Support Plan, please.</div><button class="speak-btn speak-en" onclick="speakText(&quot;For an extra 550 yen per day, you can upgrade to our Full Support Plan with zero out-of-pocket costs. Would you like to do that? — Yes, I\u0027ll go with the Full Support Plan, please.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Pay 550 yen more per day for full insurance with no extra cost. — Yes, please give me that plan.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Pay 550 yen more per day for full insurance with no extra cost. — Yes, please give me that plan.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>（店員）每天只要加價 550 日圓，就能升級為完全免自付額的全額安心方案，您要升級嗎？——（顧客）那請幫我換成這個全額安心方案。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>Kana 分享親身慘痛經驗：曾在歐洲租車被撞破後照鏡，沒買全險賠超多！出國自駕每天多花幾百日圓買全險最安心。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">滿油還車與紅槍一般汽油（レギュラー）確認</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 19:16</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text">お<ruby>戻<rt>もど</rt></ruby>りいただく<ruby>際<rt>さい</rt></ruby>なんですが、ガソリンは<ruby>満<rt>まん</rt></ruby>タンでご<ruby>返却<rt>へんきゃく</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いしております。<ruby>赤<rt>あか</rt></ruby>のノズルですので、お<ruby>間違<rt>まちが</rt></ruby>いのないように<ruby>給油<rt>きゅうゆ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いいたします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;お戻りいただく際なんですが、ガソリンはまんたんでごへんきゃくをお願いしております。赤のノズルですので、お間違いのないように給油をお願いいたします。&quot;, &quot;ja-JP&quot;, &quot;おもどりいただくさいなんですが、ガソリンはまんタンでごへんきゃくをおねがいしております。あかのノズルですので、おまちがいのないようにきゅうゆをおねがいいたします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>車<rt>くるま</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>す<ruby>前<rt>まえ</rt></ruby>に、ガソリンをいっぱいにしてください。<ruby>赤<rt>あか</rt></ruby>いノズルで<ruby>入<rt>い</rt></ruby>れてください。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;車を返す前に、ガソリンをいっぱいにしてください。赤いノズルで入れてください。&quot;, &quot;ja-JP&quot;, &quot;くるまをかえすまえに、ガソリンをいっぱいにしてください。あかいノズルでいれてください。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">When returning the car, we ask that you bring it back with a full tank. It takes regular gas—the red nozzle—so please make sure to use the right one.</div><button class="speak-btn speak-en" onclick="speakText(&quot;When returning the car, we ask that you bring it back with a full tank. It takes regular gas—the red nozzle—so please make sure to use the right one.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">Please fill the gas tank before returning the car. Use the red gas nozzle.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;Please fill the gas tank before returning the car. Use the red gas nozzle.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>還車時請務必將油加滿歸還。這台車使用紅色油槍（一般無鉛汽油），加油時請留意別加錯喔。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>日本加油站顏色鐵律：🔴 紅＝レギュラー（一般汽油）、🟡 黃＝ハイオク（高辛烷值）、🟢 綠＝軽油（柴油）。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">行照夾位置與滿油收據證明（満タン証明）</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1156)">▶ 19:16</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>車検証<rt>しゃけんしょう</rt></ruby>ブックに<ruby>近隣<rt>きんりん</rt></ruby>のガソリンスタンドの<ruby>地図<rt>ちず</rt></ruby>を<ruby>入<rt>い</rt></ruby>れております。<ruby>最後<rt>さいご</rt></ruby>、<ruby>満<rt>まん</rt></ruby>タン<ruby>証明<rt>しょうめい</rt></ruby>としてレシートを<ruby>確認<rt>かくにん</rt></ruby>させていただくので、レシートのお<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りだけお<ruby>願<rt>ねが</rt></ruby>いいたします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;しゃけんしょうブックにきんりんのガソリンスタンドの地図を入れております。最後、まんたんしょうめいとしてレシートを確認させていただくので、レシートのおもちかえりだけお願いいたします。&quot;, &quot;ja-JP&quot;, &quot;しゃけんしょうブックにきんりんのガソリンスタンドのちずをいれております。さいご、まんタンしょうめいとしてレシートをかくにんさせていただくので、レシートのおもちかえりだけおねがいいたします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>近<rt>ちか</rt></ruby>くのガソリンスタンドの<ruby>地図<rt>ちず</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っています。ガソリンを<ruby>入<rt>い</rt></ruby>れたレシートを<ruby>必<rt>かなら</rt></ruby>ず<ruby>持<rt>も</rt></ruby>ってきてください。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;近くのガソリンスタンドの地図が入っています。ガソリンを入れたレシートを必ず持ってきてください。&quot;, &quot;ja-JP&quot;, &quot;ちかくのガソリンスタンドのちずがはいっています。ガソリンをいれたレシートをかならずもってきてください。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">We&#39;ve placed a map of nearby gas stations in the registration folder. Finally, since we check the receipt as proof of a full tank, please make sure to bring the fuel receipt back with you.</div><button class="speak-btn speak-en" onclick="speakText(&quot;We\u0027ve placed a map of nearby gas stations in the registration folder. Finally, since we check the receipt as proof of a full tank, please make sure to bring the fuel receipt back with you.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">A map of nearby gas stations is inside the folder. Please keep your gas receipt and show it to us.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;A map of nearby gas stations is inside the folder. Please keep your gas receipt and show it to us.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>我們在行照資料夾裡放了附近加油站的地圖。最後我們會檢查收據作為滿油證明，請務必把加油收據帶回來。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>加完油千萬別順手把收據丟進加油站垃圾桶！店員會核對收據上的加油時間與鄰近站點。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="B1-N3">
+        <div class="sent-head"><h3 class="sent-title">高速公路 ETC 過路費清算與同意書簽名</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1516)">▶ 25:16</button><span class="lv-pill lv-b1">進階 N3 &#183; B1</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N3</span><div class="jp-text"><ruby>高速<rt>こうそく</rt></ruby><ruby>道路<rt>どうろ</rt></ruby>、ETCの<ruby>使用<rt>しよう</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>は<ruby>使<rt>つか</rt></ruby>った<ruby>分<rt>ぶん</rt></ruby>だけの<ruby>清算<rt>せいさん</rt></ruby>を<ruby>帰<rt>かえ</rt></ruby>ったときにさせていただきます。こちらがETCの<ruby>同意書<rt>どういしょ</rt></ruby>ですので、4か<ruby>所<rt>しょ</rt></ruby>チェックとサインをお<ruby>願<rt>ねが</rt></ruby>いします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;高速道路、イーティーシーの使用料金は使った分だけの清算を帰ったときにさせていただきます。こちらがイーティーシーの同意書ですので、よんかしょチェックとサインをお願いします。&quot;, &quot;ja-JP&quot;, &quot;こうそくどうろ、イーティーシーのしようりょうきんはつかったぶんだけのせいさんをかえったときにさせていただきます。こちらがイーティーシーのどういしょですので、よんかしょチェックとサインをおねがいします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text"><ruby>高速<rt>こうそく</rt></ruby><ruby>道路<rt>どうろ</rt></ruby>のETCの<ruby>お金<rt>かね</rt></ruby>は、<ruby>車<rt>くるま</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>すときに<ruby>払<rt>はら</rt></ruby>います。この<ruby>紙<rt>かみ</rt></ruby>にチェックとサインをしてください。</div><button class="speak-btn speak-n5" onclick="speakText(&quot;高速道路のイーティーシーのお金は、車を返すときに払います。この紙にチェックとサインをしてください。&quot;, &quot;ja-JP&quot;, &quot;こうそくどうろのイーティーシーのかねは、くるまをかえすときにはらいます。このかみにチェックとサインをしてください。&quot;, this)">🔊 N5 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN B1</span><div class="en-text">As for expressway ETC tolls, we will settle the exact amount you used when you return the car. Here is the ETC agreement—could you please check four boxes and sign?</div><button class="speak-btn speak-en" onclick="speakText(&quot;As for expressway ETC tolls, we will settle the exact amount you used when you return the car. Here is the ETC agreement—could you please check four boxes and sign?&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">You will pay the highway ETC tolls when you return the car. Please check four boxes and sign this paper.</div><button class="speak-btn speak-a1" onclick="speakText(&quot;You will pay the highway ETC tolls when you return the car. Please check four boxes and sign this paper.&quot;, &quot;en-US&quot;, null, this)">🔊 A1 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>高速公路 ETC 過路費會在您還車時依實際使用金額結算。這份是 ETC 同意書，請在 4 處方框打勾並簽名。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>沒租 ETC 卡時切記走「一般」車道！出口精算機不接受簽帳金融卡與預付卡，若無信用卡一定要備妥日圓現金。</div>
+      </article>
+      <article class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title">確認簽名位置、感應付款與引導牽車出發</h3><div class="p-meta"><button class="time-pill" type="button" onclick="seekVideo(1679)">▶ 27:59</button><span class="lv-pill lv-a2">基礎 N4 &#183; A2</span></div></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP N4</span><div class="jp-text">ここにサインしますか？――はい、こちらでお<ruby>願<rt>ねが</rt></ruby>いします。それではカードでタッチをお<ruby>願<rt>ねが</rt></ruby>いいたします。<ruby>出発<rt>しゅっぱつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>のお<ruby>手続<rt>てつづ</rt></ruby>きは<ruby>以上<rt>いじょう</rt></ruby>になりますので、お<ruby>車<rt>くるま</rt></ruby>のほうにご<ruby>案内<rt>あんない</rt></ruby>いたします。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;ここにサインしますか？、はい、こちらでお願いします。それではカードでタッチをお願いいたします。出発前のお手続きは以上になりますので、お車のほうにご案内いたします。&quot;, &quot;ja-JP&quot;, &quot;ここにサインしますか？、はい、こちらでおねがいします。それではカードでタッチをおねがいいたします。しゅっぱつまえのおてつづきはいじょうになりますので、おくるまのほうにごあんないいたします。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN A2</span><div class="en-text">Do I sign right here? — Yes, right there, please. Now please tap your card. That completes all pre-departure procedures, so I&#39;ll show you to your car.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Do I sign right here? — Yes, right there, please. Now please tap your card. That completes all pre-departure procedures, so I\u0027ll show you to your car.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="zh-row zh-text"><strong>中文翻譯：</strong>（顧客）請問是簽在這裡嗎？——（店員）是的，簽這裡即可。那麼請感應刷卡。出發前的手續就全部完成了，我帶您前往取車。</div>
+        <div class="tip-box zh-text"><strong>🚗 日本自駕提醒：</strong>拿回「お客様のお控え（顧客收執聯）」收好，接著店員會帶您繞車檢查既有刮痕並說明導航操作！</div>
+      </article>
+    </section>
+
+    <section class="sec-block" id="sec-practice">
+      <div class="sec-header">
+        <h2>5️⃣ 跟著影片 3 步驟角色扮演實戰（Role-Play Practice）</h2>
+        <span class="sec-sub">點擊時間鈕直接跳至影片 30:18 / 33:47 / 37:16 開口練說</span>
+      </div>
+      <div class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 1</span> 角色扮演 Step 1：看著日文字幕練習應答</h3><button class="time-pill" type="button" onclick="seekVideo(1818)">▶ 跳至 30:18</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text"><ruby>最初<rt>さいしょ</rt></ruby>は30<ruby>分<rt>ぷん</rt></ruby>18<ruby>秒<rt>びょう</rt></ruby>から<ruby>日本語<rt>にほんご</rt></ruby><ruby>字幕<rt>じまく</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら、<ruby>店員<rt>てんいん</rt></ruby>さんの<ruby>質問<rt>しつもん</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>答<rt>こた</rt></ruby>えましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;最初はさんじゅっぷんじゅうはちびょうから日本語字幕を見ながら、店員さんの質問に声を出して答えましょう。&quot;, &quot;ja-JP&quot;, &quot;さいしょはさんじゅっぷんじゅうはちびょうからにほんごじまくをみながら、てんいんさんのしつもんにこえをだしてこたえましょう。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">Start at 30:18 with Japanese subtitles on and answer each counter staff question out loud.</div><button class="speak-btn speak-en" onclick="speakText(&quot;Start at 30:18 with Japanese subtitles on and answer each counter staff question out loud.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="zh-row zh-text"><strong>練習方式：</strong>點擊左側「30:18 Step 1」看著日文字幕扮演顧客，熟悉租車櫃檯敬語節奏。</div>
+      </div>
+      <div class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 2</span> 角色扮演 Step 2：英譯提示實戰練習</h3><button class="time-pill" type="button" onclick="seekVideo(2027)">▶ 跳至 33:47</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">33<ruby>分<rt>ぷん</rt></ruby>47<ruby>秒<rt>びょう</rt></ruby>からは<ruby>英語<rt>えいご</rt></ruby><ruby>訳<rt>やく</rt></ruby>だけをヒントに、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>返事<rt>へんじ</rt></ruby>してみます。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;さんじゅうさんぷんよんじゅうななびょうからは英語訳だけをヒントに、自然な日本語で返事してみます。&quot;, &quot;ja-JP&quot;, &quot;さんじゅうさんぷんよんじゅうななびょうからはえいごやくだけをヒントに、しぜんなにほんごでへんじしてみます。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">From 33:47, use only the English cues to respond naturally in Japanese.</div><button class="speak-btn speak-en" onclick="speakText(&quot;From 33:47, use only the English cues to respond naturally in Japanese.&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="zh-row zh-text"><strong>練習方式：</strong>跳到 33:47 僅靠英文提示用道地日語即席應答，檢驗自己是否真的吸收！</div>
+      </div>
+      <div class="sent-card searchable" data-lv="A2-N4">
+        <div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP 3</span> 角色扮演 Step 3：無字幕全速實境挑戰</h3><button class="time-pill" type="button" onclick="seekVideo(2236)">▶ 跳至 37:16</button></div>
+        <div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">37<ruby>分<rt>ぷん</rt></ruby>16<ruby>秒<rt>びょう</rt></ruby>は<ruby>字幕<rt>じまく</rt></ruby>なしの<ruby>本番<rt>ほんばん</rt></ruby>チャレンジ！<ruby>実際<rt>じっさい</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>のカウンターにいる<ruby>気分<rt>きぶん</rt></ruby>で<ruby>話<rt>はな</rt></ruby>しましょう。</div><button class="speak-btn speak-jp" onclick="speakText(&quot;さんじゅうななふんじゅうろくびょうは字幕なしの本番チャレンジ！実際に日本のカウンターにいる気分で話しましょう。&quot;, &quot;ja-JP&quot;, &quot;さんじゅうななふんじゅうろくびょうはじまくなしのほんばんチャレンジ！じっさいににほんのカウンターにいるきぶんではなしましょう。&quot;, this)">🔊 日語</button></div>
+        <div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">At 37:16, take the no-subtitle real-speed challenge as if you are standing right at a rental counter in Japan!</div><button class="speak-btn speak-en" onclick="speakText(&quot;At 37:16, take the no-subtitle real-speed challenge as if you are standing right at a rental counter in Japan!&quot;, &quot;en-US&quot;, null, this)">🔊 英語</button></div>
+        <div class="zh-row zh-text"><strong>練習方式：</strong>最後挑戰 37:16 無字幕原速模式，順利走完一遍，下次去日本租車自駕絕對從容滿分！</div>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  const YT_VIDEO_ID = "SsoVXNw-_zc";
+  let currentLevel = "all";
+
+  function setPaneWidth(px, btn) {
+    document.getElementById("splitLayout").classList.remove("video-hidden");
+    document.documentElement.style.setProperty("--pane-w", px + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function (b) {
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  }
+
+  function toggleVideoPane(hide) {
+    document.getElementById("splitLayout").classList.toggle("video-hidden", hide);
+  }
+
+  function seekVideo(seconds, btn) {
+    document.getElementById("splitLayout").classList.remove("video-hidden");
+    const iframe = document.getElementById("ytPlayer");
+    if (iframe) {
+      iframe.src = "https://www.youtube.com/embed/" + YT_VIDEO_ID + "?start=" + seconds + "&autoplay=1&rel=0&modestbranding=1";
+    }
+    if (btn && btn.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+  }
+
+  function toggleBodyClass(cls, btn, labelOff, labelOn) {
+    const active = document.body.classList.toggle(cls);
+    btn.classList.toggle("active", active);
+    btn.textContent = active ? labelOn : labelOff;
+  }
+
+  function setLevelFilter(lv, btn) {
+    currentLevel = lv;
+    document.querySelectorAll(".lv-btn").forEach(function (b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+    document.querySelectorAll(".searchable").forEach(function (el) {
+      const lv = el.getAttribute("data-lv") || "";
+      const matchLv = (currentLevel === "all") || (lv === currentLevel);
+      const matchQ = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.style.display = (matchLv && matchQ) ? "" : "none";
+    });
+  }
+
+  function speakText(text, lang) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || "en-US";
+    window.speechSynthesis.speak(u);
+  }
+</script>
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+</body>
+</html>
