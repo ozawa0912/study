@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本旅遊必備 12 款 App｜12 Japan Apps（EN A1–B1 × JP N5–N3）</title>
+<style>
+  :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --navy:#0f172a; --primary:#b91c1c; --primary-soft:#fef2f2; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:var(--primary-soft); color:var(--primary); font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.16); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.14); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fca5a5; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.32; }
+  .video-channel { font-size:.75rem; color:#cbd5e1; }
+  .video-desc { font-size:.78rem; color:#cbd5e1; background:rgba(255,255,255,.06); padding:7px 9px; border-radius:6px; line-height:1.5; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#2563eb; border-color:#60a5fa; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#93c5fd; letter-spacing:.04em; border-top:1px solid rgba(148,163,184,.2); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:6px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#e2e8f0; text-decoration:none; font-size:.75rem; font-weight:700; padding:4px 9px; border-radius:5px; }
+  .sec-links a:hover { background:#2563eb; color:#fff; }
+  .embed-note { font-size:.7rem; color:#94a3b8; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  .sec-block { margin-bottom:30px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.15rem; color:var(--navy); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.97rem; color:var(--primary); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-en, .p-en { font-size:.96rem; color:#0f172a; }
+  .v-pos { font-size:.74rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#f1f5f9; color:#475569; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-jp, .p-jp { font-size:.93rem; color:var(--jp-color); line-height:1.82; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#f8fafc; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .a1-row, .n5-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-a1, .tag-n5 { background:#16a34a; color:#fff; }
+  .en-text { flex:1; font-size:.94rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.92rem; color:#166534; font-weight:600; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; }
+  .n5-text { color:#166534; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover { background:#0f172a; color:#fff; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover { background:#c2410c; color:#fff; }
+  .speak-a1, .speak-n5 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-n5:hover { background:#16a34a; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .video-frame-wrap { max-height:220px; }
+    .sec-block { scroll-margin-top:320px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>🎬 日本旅遊必備 12 款 App（Kensho Quest）</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、片語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout" id="splitLayout">
+
+  <!-- 左上方固定影片區：內文往下捲動時，影片固定不動 -->
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap">
+      <iframe id="ytPlayer" src="https://www.youtube.com/embed/M1KlbhqiNC0?rel=0&modestbranding=1&enablejsapi=1" title="Missing These 12 Japan Apps? Big Mistake!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱內文</span>
+      <h1 class="video-heading">Missing These 12 Japan Apps? Big Mistake!</h1>
+      <span class="video-channel">頻道：Kensho Quest</span>
+    </div>
+    <div class="video-desc">赴日自由行 12 款必備 App 與隱藏技巧：Payke、翻譯、Tabelog、ChargeSpot、GO 叫車、7-11 列印、手機 IC 卡、SmartEX、Klook、ecbo cloak 與 NHK 防災警報。</div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=M1KlbhqiNC0" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 口說練習</a>
+    </nav>
+    <div class="embed-note">💡 若本機 file:// 開啟受 YouTube 內嵌限制，部署至 GitHub Pages 或點「▶ 原片」即可完整播放。</div>
+  </aside>
+
+  <!-- 右側寬幅捲動教材區（由下方資料自動產生） -->
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 A1·N5</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 A2·N4</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 B1·N3</button>
+      </div>
+    </div>
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<script>
+/* 日文標記：{漢字|かな} → ruby 振假名；朗讀主音軌＝去標記只留漢字，備援＝全假名 */
+const LV = { "A1-N5":"A1·N5", "A2-N4":"A2·N4", "B1-N3":"B1·N3" };
+
+const CHAPTERS = [
+  [0,"1 Payke 掃條碼"],[36,"2 翻譯 App"],[75,"3 Tabelog 找餐廳"],[139,"4 Ubigi eSIM"],[222,"5 ChargeSpot 借電"],[284,"6 GO 叫車"],[332,"7 7-11 雲端列印"],[381,"8 手機 IC 卡"],[455,"9 餘額讀卡 App"],[485,"10 SmartEX 新幹線"],[534,"11 Klook 門票"],[574,"12 ecbo cloak 寄物"],[607,"13 NHK 防災警報"]
+];
+
+const VOCAB = [
+  { group:"📱 一、購物、翻譯與美食（Shopping, Translation & Dining）", items:[
+    ["scan a barcode","phr.","A1-N5","バーコードを{読|よ}み{取|と}る","掃描條碼"],
+    ["drugstore","n.","A1-N5","ドラッグストア・{薬局|やっきょく}","藥妝店"],
+    ["language pack","n.","A2-N4","{言語|げんご}パック（オフライン{翻訳|ほんやく}）","離線語言包"],
+    ["works offline","phr.","A2-N4","オフラインで{使|つか}える","離線也能使用"],
+    ["hidden gem","n.","B1-N3","{隠|かく}れた{名店|めいてん}・{穴場|あなば}","隱藏版名店／私房好去處"],
+    ["hours of operation","n.","A2-N4","{営業|えいぎょう}{時間|じかん}","營業時間"],
+    ["tough critic","n.","B1-N3","{評価|ひょうか}が{厳|きび}しい{人|ひと}","標準嚴格的評論者"]
+  ]},
+  { group:"🔋 二、電力、叫車與便利商店（Power, Taxi & Convenience）", items:[
+    ["portable power bank","n.","A2-N4","モバイルバッテリー","行動電源"],
+    ["built-in cable","n.","A2-N4","ケーブル{内蔵|ないぞう}","內建充電線"],
+    ["confirmation number","n.","A2-N4","{確認|かくにん}{番号|ばんごう}・{迎車|げいしゃ}{番号|ばんごう}","確認編號（叫車核對用）"],
+    ["passport photo","n.","A1-N5","{証明|しょうめい}{写真|しゃしん}","證件照"],
+    ["multifunction copier","n.","B1-N3","マルチコピー{機|き}","超商多功能事務機"],
+    ["boarding pass","n.","A2-N4","{搭乗券|とうじょうけん}","登機證"]
+  ]},
+  { group:"🚄 三、交通、寄物與防災（Transit, Luggage & Safety）", items:[
+    ["top up / charge","v.","A2-N4","チャージする","加值（交通卡）"],
+    ["check the balance","phr.","A2-N4","{残高|ざんだか}を{確認|かくにん}する","查詢餘額"],
+    ["ticketless boarding","n.","B1-N3","チケットレス{乗車|じょうしゃ}","無票乘車（綁定 IC 卡直接刷進站）"],
+    ["oversized baggage area","n.","B1-N3","{特大|とくだい}{荷物|にもつ}スペースつき{座席|ざせき}","特大行李放置處附帶座位"],
+    ["coin locker","n.","A1-N5","コインロッカー","投幣式置物櫃"],
+    ["luggage storage","n.","A2-N4","{手荷物|てにもつ}{預|あず}かりサービス","行李寄放服務"],
+    ["push notification","n.","B1-N3","プッシュ{通知|つうち}","推播通知"],
+    ["earthquake / tsunami alert","n.","B1-N3","{緊急|きんきゅう}{地震|じしん}{速報|そくほう}・{津波|つなみ}{警報|けいほう}","地震速報／海嘯警報"]
+  ]}
+];
+
+const PHRASES = [
+  ["All you have to do is scan the barcode.","A2-N4","バーコードを{読|よ}み{取|と}るだけです。","你只要掃描條碼就好。","All you have to do is + 原形動詞＝「你只需要……」，超實用口語句型。"],
+  ["Download the Japanese language pack before you leave home.","A2-N4","{出発|しゅっぱつ}{前|まえ}に{日本語|にほんご}パックをダウンロードしておきましょう。","出國前先把日文離線語言包下載好。","就算沒網路也能照常翻譯菜單、洗髮精或洗衣機按鍵。"],
+  ["Anything over a 3.5 is exceptional.","B1-N3","3.5{以上|いじょう}ならかなりの{高評価|こうひょうか}です。","在 Tabelog 只要超過 3.5 分就非常厲害了。","日本食評網站給分普遍偏嚴，3.5 以上就算名店等級。"],
+  ["You don't need to return it to the same location.","A2-N4","{同|おな}じ{場所|ばしょ}に{返|かえ}さなくても{大丈夫|だいじょうぶ}です。","不用還回原本借的地點。","ChargeSpot 支援甲租乙還，全國超商、飯店或車站都能歸還。"],
+  ["Just show your phone to confirm the right driver.","A2-N4","スマホの{画面|がめん}を{見|み}せるだけで、{車|くるま}を{確認|かくにん}できます。","只要出示手機畫面就能確認沒搭錯車。","搭 GO 叫車時，司機通常只會核對 App 上的確認編號，不用講日文。"],
+  ["Just tap and go.","A1-N5","タッチするだけで{乗|の}れます。","感應一下就能進站。","交通 IC 卡（Suica／PASMO）進站與超商結帳都只要「ピッ」一聲。"],
+  ["Top up ahead of time so you won't get stuck at the train gate.","B1-N3","{改札|かいさつ}で{止|と}まらないように、{事前|じぜん}にチャージしておきましょう。","提前加值，才不會卡在驗票閘門前。","get stuck at the gate＝在閘門被擋住；先用讀卡 App 查餘額最安心。"],
+  ["The earlier you book, the more you save.","B1-N3","{早|はや}く{予約|よやく}するほど、お{得|とく}になります。","越早訂省越多。","The + 比較級 ..., the + 比較級 ...＝「越……就越……」；SmartEX 早鳥票最晚提前 21 天。"],
+  ["Tickets are no longer sold at the gate.","A2-N4","{当日券|とうじつけん}は{窓口|まどぐち}では{買|か}えません。","現場入口已經不再販售門票。","東京迪士尼與環球影城皆需事先線上購票。"],
+  ["Set earthquake alerts to lower five and above.","B1-N3","{地震|じしん}{通知|つうち}は{震度|しんど}5{弱|じゃく}{以上|いじょう}に{設定|せってい}しましょう。","把地震通知設在震度 5 弱以上。","日本震度分 5 弱（lower five）與 5 強（upper five）。"]
+];
+
+/* 例句：[標題, 級別, EN, JP, ZH, 提醒, A1英, N5日, 影片秒數] */
+const SENTS = [
+  ["藥妝店掃條碼｜看懂成分","A1-N5","I have a bad headache, and I can't read the box. Let's scan the barcode with Payke.","ひどい{頭痛|ずつう}なのに{箱|はこ}が{読|よ}めません。Paykeでバーコードを{読|よ}み{取|と}ってみましょう。","我頭好痛卻看不懂包裝，用 Payke 掃一下條碼吧。","Payke 掃過的商品離線也能查紀錄，還有唐吉訶德與 Bic Camera 優惠券。",null,null,0],
+  ["翻譯日常小物｜洗衣機與菜單","A2-N4","Google Translate helps with menus, shampoo bottles, and even a washing machine at 2 a.m.","Google{翻訳|ほんやく}はメニューだけでなく、シャンプーや{深夜|しんや}2{時|じ}の{洗濯機|せんたくき}にも{役立|やくだ}ちます。","Google 翻譯不只翻菜單，連洗髮精瓶身和半夜兩點的洗衣機都能派上用場。","出發前先下載日文離線包，iPhone 內建的 Apple 翻譯也一樣好用。",null,null,36],
+  ["找在地美食｜Tabelog 訂位費","B1-N3","I use Tabelog to find hidden gems, but I avoid booking through it because they charge 440 yen per guest.","{隠|かく}れた{名店|めいてん}を{探|さが}すのに{食|た}べログを{使|つか}いますが、1{人|ひとり}440{円|えん}の{手数料|てすうりょう}がかかるので、{予約|よやく}は{別|べつ}の{方法|ほうほう}にします。","我用 Tabelog 找私房名店，但會避開在上面訂位，因為每位客人會收 440 日圓手續費。","想省訂位費可改用 TableCheck，或直接聯絡餐廳。","I use Tabelog to find good shops. I do not book there because it costs extra money.","おいしいお{店|みせ}を{探|さが}すのに{食|た}べログを{使|つか}います。お{金|かね}がかかるので、そこでは{予約|よやく}しません。",110],
+  ["借行動電源｜甲租乙還","A2-N4","My battery is at three percent. Let's rent a power bank at ChargeSpot and return it later at any store.","{充電|じゅうでん}が{残|のこ}り3パーセントです。ChargeSpotでモバイルバッテリーを{借|か}りて、あとで{別|べつ}のお{店|みせ}に{返|かえ}しましょう。","我手機只剩 3% 電了。去 ChargeSpot 借一顆行動電源，晚點在別家店還吧。","內建 USB-C、Lightning 與 Micro USB 線；30 分鐘 165 日圓起，24 小時 640 日圓。",null,null,222],
+  ["手機 IC 卡｜沒電也能感應","B1-N3","Even if your iPhone battery hits zero, your digital IC card still works as long as you don't manually power it off.","iPhoneの{充電|じゅうでん}が0になっても、{自分|じぶん}で{電源|でんげん}を{切|き}らない{限|かぎ}り、モバイルSuicaは{使|つか}えます。","就算 iPhone 電量歸零，只要沒有手動關機，手機 Suica 還是能刷過閘門。","Apple 錢包會預留備用電量供感應；實體卡則建議裝讀卡 App 每天出發前查餘額。","Your phone IC card still works when the battery is zero. Just do not turn it off.","スマホの{充電|じゅうでん}がなくなっても、ICカードは{使|つか}えます。{電源|でんげん}は{切|き}らないでください。",440],
+  ["新幹線訂票｜早鳥與大行李","B1-N3","If you book a Hayatoku ticket on SmartEX up to 21 days in advance and link your IC card, you can board ticketless.","SmartEXで21{日|にち}{前|まえ}までに「{早特|はやとく}」を{予約|よやく}してICカードと{連携|れんけい}すれば、チケットレスで{新幹線|しんかんせん}に{乗|の}れます。","在 SmartEX 提前最多 21 天買「早特」優惠票並綁定 IC 卡，就能免取票直接搭新幹線。","若需要「特大行李座位（oversized baggage area）」非常搶手，務必提早訂。","Book early on SmartEX to save money. Link your IC card, and you do not need a paper ticket.","SmartEXで{早|はや}く{予約|よやく}すると{安|やす}くなります。ICカードを{登録|とうろく}すれば、{切符|きっぷ}はいりません。",500],
+  ["寄放行李與防災｜營業時間與警報","B1-N3","Check the store's hours of operation when using ecbo cloak, and enable earthquake and tsunami alerts on NHK World before your trip.","ecbo cloakを{使|つか}うときは{営業|えいぎょう}{時間|じかん}を{確認|かくにん}し、{旅行|りょこう}{前|まえ}にNHKワールドの{地震|じしん}・{津波|つなみ}{警報|けいほう}をオンにしておきましょう。","用 ecbo cloak 寄放行李時要注意店家營業時間；行前也務必開啟 NHK World 的地震與海嘯警報。","ecbo cloak 提袋約 500 日圓、行李箱約 800 日圓；NHK World 支援 11 種語言推播。","Check the shop hours before you leave your bag. Turn on earthquake alerts before your trip.","{荷物|にもつ}を{預|あず}ける{前|まえ}に、お{店|みせ}の{時間|じかん}を{見|み}てください。{旅行|りょこう}の{前|まえ}に{地震|じしん}の{通知|つうち}をオンにしてください。",607]
+];
+
+const TIPS = [
+  ["出發前一次裝好設定完","A2-N4","Download the apps, add your home phone number to GO, grab the offline language pack, and set up NHK alerts before you fly.","{出発|しゅっぱつ}{前|まえ}にアプリを{入|い}れ、GOに{電話|でんわ}{番号|ばんごう}を{登録|とうろく}し、オフライン{翻訳|ほんやく}とNHKの{通知|つうち}を{設定|せってい}しておきましょう。","練習重點：依照影片結尾提醒，用英文複誦「行前必做 4 件設定」。"],
+  ["搭配章節按鈕分段跟讀","A2-N4","Click a chapter button for the app you need most, listen to the power tip, and repeat it out loud.","{気|き}になるアプリの{章|しょう}ボタンを{押|お}して、コツの{部分|ぶぶん}を{声|こえ}に{出|だ}して{練習|れんしゅう}しましょう。","練習重點：點選左側 13 個章節按鈕，針對最實用的 App 反覆聽 Power Tip 並跟讀。"]
+];
+
+/* ---------- 工具函式 ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 A1 · N5":lv.startsWith("A2")?"基礎 A2 · N4":"進階 B1 · N3"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function enBtn(cls,label){ return '<button class="speak-btn '+cls+'" type="button" data-speak="en">'+label+'</button>'; }
+function jpBtn(cls,label){ return '<button class="speak-btn '+cls+'" type="button" data-speak="jp">'+label+'</button>'; }
+
+/* 每個按鈕以 data-* 帶入文字，避免 onclick 引號語法錯誤 */
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+function render(){
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+fmtT(c[0])+' '+esc(c[1])+'</a>').join("");
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+VOCAB.reduce((n,g)=>n+g.items.length,0)+' 個影片必背關鍵字）</h2><span class="sec-sub">日文採日本旅遊與生活道地用語（附雙語自然發音）</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div><strong class="v-en">'+esc(v[0])+'</strong> <span class="v-pos">'+v[1]+'</span></div><span class="v-lv">'+LV[v[2]]+'</span></div>'
+        + '<div class="v-jp jp-text">'+ruby(v[3])+'</div>'
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+enB(v[0])+jpB(v[3])+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 影片必學 '+PHRASES.length+' 大道地片語（Key Phrases）</h2><span class="sec-sub">赴日旅遊最常用的真實口語表達</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><strong class="p-en">'+esc(p[0])+'</strong><span class="v-lv">'+LV[p[1]]+'</span></div>'
+      + '<div class="p-jp jp-text">'+ruby(p[2])+'</div>'
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>'
+      + '<div class="v-btns">'+enB(p[0])+jpB(p[2])+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>3️⃣ 實戰情境例句解析（EN A1–B1 × JP N5–N3）</h2><span class="sec-sub">B1／N3 進階句均附綠色入門 A1／N5 例句與獨立發音</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = s[1].split("-");
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>'
+      + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+lvTxt[0]+'</span><div class="en-text">'+esc(s[2])+'</div>'+enB(s[2])+'</div>';
+    if (s[6]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[6])+'</div>'+enB(s[6],"speak-a1","🔊 A1 英語")+'</div>';
+    h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+lvTxt[1]+'</span><div class="jp-text">'+ruby(s[3])+'</div>'+jpB(s[3])+'</div>';
+    if (s[7]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text jp-text">'+ruby(s[7])+'</div>'+jpB(s[7],"speak-n5","🔊 N5 日語")+'</div>';
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + '<div class="tip-box zh-text"><strong>🎯 實用提醒：</strong>'+esc(s[5])+'</div></article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>4️⃣ 邊看影片邊開口：實戰練習建議</h2><span class="sec-sub">搭配左上方固定影片反覆跟讀練習</span></div>';
+  TIPS.forEach((t,i)=>{
+    h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+      + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[2])+'</div>'+enB(t[2])+'</div>'
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[3])+'</div>'+jpB(t[3])+'</div>'
+      + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+  });
+  document.getElementById("sec-practice").innerHTML = h;
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+</body>
+</html>

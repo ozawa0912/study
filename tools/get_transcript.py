@@ -17,8 +17,8 @@ if lang:
     pick = tl.find_transcript([lang])
 else:
     # 原始語言：優先人工字幕，其次自動產生字幕；同級依 en > ja > zh 排序
-    order = {'en': 0, 'ja': 1, 'zh-TW': 2, 'zh-Hant': 2}
-    pick = sorted(tracks, key=lambda t: (t.is_generated, order.get(t.language_code, 9)))[0]
+    order = {'en': 0, 'ja': 1, 'zh': 2}
+    pick = sorted(tracks, key=lambda t: (t.is_generated, order.get(t.language_code.split('-')[0], 9)))[0]
 fetched = pick.fetch()
 text = ' '.join(s.text.replace('\n', ' ').strip() for s in fetched)
 text = re.sub(r'\[(?:music|Music|音樂)\]', '', text)
