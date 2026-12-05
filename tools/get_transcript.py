@@ -26,4 +26,15 @@ text = re.sub(r'\s+', ' ', text).strip()
 out = pathlib.Path(__file__).resolve().parent.parent / 'transcripts'
 out.mkdir(exist_ok=True)
 (out / f'{name}.txt').write_text(text, encoding='utf-8')
-print(f'採用={pick.language_code} 字數={len(text)} -> transcripts/{name}.txt')
+# 同時輸出帶時間版（供章節跳轉與例句時間按鈕使用），每約 15 秒合併為一行
+lines, buf, start = [], [], 0
+for s in fetched:
+    if not buf:
+        start = int(s.start)
+    buf.append(s.text.replace('\n', ' ').strip())
+    if s.start + s.duration - start >= 15:
+        lines.append(f'[{start // 60}:{start % 60:02d}] ' + ' '.join(buf)); buf = []
+if buf:
+    lines.append(f'[{start // 60}:{start % 60:02d}] ' + ' '.join(buf))
+(out / f'{name}.timed.txt').write_text('\n'.join(lines), encoding='utf-8')
+print(f'採用={pick.language_code} 字數={len(text)} -> transcripts/{name}.txt 與 {name}.timed.txt')
