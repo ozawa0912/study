@@ -36,3 +36,8 @@
   - 所有子目錄 HTML 底部統一引用 `<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>`，日語按鈕採 `speakText(自然日語主音軌, "ja-JP", 純假名備援, this)` 雙軌參數，且確保 `onclick` 零語法錯誤。
 - **YouTube 教材版面**：
   - 影片固定於**左上方**（`position: sticky`），內文位於右側寬幅區；向下捲動內文時影片保持固定不動，並提供寬度調整與時間戳記快跳。
+
+---
+
+## 4. index 更新時間
+- 每次更新 `study/index.html` 時，必須同步修改頁首 `<span id="lastUpdated">` 內的「最後更新：YYYY-MM-DD HH:mm」為當下日期與時間（台北時間）。
