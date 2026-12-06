@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日語越說越地道｜第 1 冊（第 1–50 句）｜JP N5–N3 × EN A1–B1 雙語有聲教材</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f172a;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #f0fdfa;
+    --jp-color: #7c2d12;
+    --jp-bg: #fff7ed;
+    --jp-bd: #fed7aa;
+    --en-bg: #f8fafc;
+    --en-bd: #e2e8f0;
+    --accent: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+  }
+  ruby { ruby-align: center; }
+  rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  body.hide-en .en-row, body.hide-en .dl-en { display: none; }
+  body.hide-zh .zh-text { display: none; }
+  body.collapse-scenes .scenes-grid { display: none; }
+
+  /* === 頂部固定工具列 === */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  }
+  .toolbar-title {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .level-pill {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #99f6e4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .search-input {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.81rem;
+    width: 175px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .ctrl-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.77rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.14s;
+  }
+  .ctrl-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* === 主容器 === */
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 16px 18px 72px;
+  }
+
+  /* === 導讀橫幅 === */
+  .hero-box {
+    background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hero-main h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
+  .hero-main p { margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.86); line-height: 1.55; }
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .prog-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; }
+  .prog-track { height: 8px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: #5eead4; border-radius: 999px; transition: width 0.25s; }
+
+  /* === 篩選與快速分組導覽 === */
+  .nav-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .lv-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .lv-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .lv-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .jump-pill {
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #e2e8f0;
+  }
+  .jump-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rand-btn {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .rand-btn:hover { background: #d97706; color: #fff; border-color: #d97706; }
+  .count-badge { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+  /* === 分區標題 === */
+  .group-banner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2.5px solid var(--primary);
+    padding: 6px 2px 5px;
+    margin: 26px 0 12px;
+    scroll-margin-top: 66px;
+  }
+  .group-banner:first-of-type { margin-top: 6px; }
+  .group-banner h2 { margin: 0; font-size: 1.08rem; color: var(--navy); }
+  .group-banner span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+  /* === 單元卡片 === */
+  .unit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    scroll-margin-top: 72px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .unit-card.mastered { background: #fbfffd; border-color: #86efac; }
+  .unit-card.flash-focus { box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.45); border-left-color: #d97706; }
+
+  .u-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .u-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .u-num {
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .u-zh-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--navy); }
+  .u-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lv-pill { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .lv-a1 { background: #dcfce7; color: #166534; }
+  .lv-a2 { background: #dbeafe; color: #1d4ed8; }
+  .lv-b1 { background: #fef3c7; color: #92400e; }
+  .mini-act {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #64748b;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-act:hover { border-color: var(--primary); color: var(--primary); }
+  .mini-act.star-on { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+  .mini-act.done-on { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+  /* === 核心句列 === */
+  .lang-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    margin-bottom: 6px;
+  }
+  .jp-row { background: var(--jp-bg); border: 1px solid var(--jp-bd); }
+  .en-row { background: var(--en-bg); border: 1px solid var(--en-bd); }
+  .lang-tag {
+    flex-shrink: 0;
+    font-size: 0.69rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-top: 3px;
+  }
+  .tag-jp { background: #c2410c; color: #fff; }
+  .tag-en { background: #0f172a; color: #fff; }
+  .jp-text { flex: 1; font-size: 1.04rem; color: var(--jp-color); line-height: 1.95; font-weight: 600; }
+  .en-text { flex: 1; font-size: 0.94rem; color: #0f172a; font-weight: 600; padding-top: 1px; }
+
+  .speak-btn {
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .speak-jp { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background: #c2410c; color: #fff; border-color: #c2410c; }
+  .speak-en { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .speak-sm { padding: 1px 6px; font-size: 0.69rem; }
+
+  .tip-box {
+    margin: 6px 0 10px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+
+  /* === 原書場景一／二 雙欄對話 === */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .scenes-grid.single-scene { grid-template-columns: 1fr; }
+  .scene-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .scene-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .scene-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border: 1px solid #99f6e4;
+    padding: 1px 8px;
+    border-radius: 5px;
+  }
+  .dl-line {
+    padding: 6px 0;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .dl-line:last-child { border-bottom: none; padding-bottom: 0; }
+  .dl-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .spk {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .spk-a { background: #dbeafe; color: #1d4ed8; }
+  .spk-b { background: #fce7f3; color: #be185d; }
+  .dl-body { flex: 1; min-width: 0; }
+  .dl-jp { font-size: 0.94rem; color: var(--jp-color); line-height: 1.88; font-weight: 600; }
+  .dl-en { font-size: 0.82rem; color: #1e293b; font-weight: 500; margin-top: 1px; }
+  .dl-zh { font-size: 0.8rem; color: #475569; margin-top: 1px; }
+  .dl-btns { display: flex; gap: 4px; flex-shrink: 0; margin-top: 3px; }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  @media (max-width: 860px) {
+    .scenes-grid { grid-template-columns: 1fr; }
+    .lang-row { flex-direction: column; gap: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>📖 日語越說越地道｜第 1 冊（1–50 句）</span>
+    <span class="level-pill">JP N5–N3 × EN A1–B1</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋編號、日文、英文、中文..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-en', this, '隱藏英文', '顯示英文')">隱藏英文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('collapse-scenes', this, '收合對話', '展開對話')">收合對話</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-box">
+    <div class="hero-main">
+      <h1>《日語越說越地道》雙語有聲教材｜第 1 冊（第 1～50 句）</h1>
+      <p>逐頁完整還原原書第 1～50 句核心日語口語與場景一／場景二真實對話，搭配道地美式口語英文對照、100% 漢字振假名，以及 N3／B1 進階句專屬綠色 N5／A1 入門輔助句。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="prog-row">
+        <span>🎯 本冊掌握進度</span>
+        <span id="progText">0 / 50 句 (0%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-row" style="font-size:.72rem;opacity:.85;">
+        <span id="starCountText">⭐ 已收藏 0 句</span>
+        <span>全書共 389 句 · 本冊 1–50</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav-panel" aria-label="篩選與快速導覽">
+    <div class="nav-row">
+      <div class="pill-group">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部 (50)</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1 (6)</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2 (24)</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1 (20)</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('starred', this)">⭐ 只看收藏</button>
+      </div>
+      <span class="count-badge" id="countStatus">顯示 50 / 50 句</span>
+    </div>
+    <div class="nav-row">
+      <div class="pill-group">
+        <span style="font-size:.74rem;color:var(--muted);font-weight:700;">快速跳轉：</span>
+        <a class="jump-pill" href="#grp-1">01–10</a>
+        <a class="jump-pill" href="#grp-2">11–20</a>
+        <a class="jump-pill" href="#grp-3">21–30</a>
+        <a class="jump-pill" href="#grp-4">31–40</a>
+        <a class="jump-pill" href="#grp-5">41–50</a>
+      </div>
+      <button class="rand-btn" type="button" onclick="jumpRandom()">🎲 隨機抽考一題</button>
+    </div>
+  </nav>
+
+  <div id="unitsContainer"></div>
+  <div id="emptyState" class="empty-state">找不到符合條件的單元，請清除搜尋關鍵字或切換篩選條件。</div>
+</main>
+
+<script>
+const UNITS = [{"num":1,"lv":"B1-N3","jp":"そんなに{悲観的|ひかんてき}になることはない。","en":"There's no need to be so pessimistic.","zh":"不至於這麼悲觀吧。","a1":"Don't think everything is bad.","n5":"そんなに{悪|わる}く{考|かんが}えないで。","tip":"「～ことはない」表示「沒必要～、不至於～」，常用來安慰對方別太往壞處想。","s1":[["A","みんなが{私|わたし}のことをバカにする。","Everyone looks down on me.","我覺得大家都看不起我。"],["B","そんなに{悲観的|ひかんてき}になることはないよ。","There's no need to be so pessimistic.","不至於這麼悲觀吧。"],["A","そんなことあるよ。{目|め}つきからわかるんだ。","Yes there is. I can tell from the way they look at me.","怎麼不至於。從他們的眼神裡可以看出來。"]],"s2":[["A","{生|い}きていてもおもしろくない。","Life just isn't interesting anymore.","我覺得人活著沒什麼意思。"],["B","そんなに{悲観的|ひかんてき}にならないで。","Don't be so pessimistic.","不至於這麼悲觀吧。"],["A","{本当|ほんとう}だよ。{本当|ほんとう}につまらない。","I mean it. It's really boring.","真的，沒意思極了。"]]},{"num":2,"lv":"A1-N5","jp":"ゆっくり。","en":"Take it one step at a time.","zh":"一步步來吧。","a1":null,"n5":null,"tip":"「ゆっくり」原意是「慢慢地」，在口語中單獨使用時常用來安撫對方別急、一步步慢慢來。","s1":[["A","{何|なに}をあわてているの？","What's the rush?","你這麼急幹嘛？"],["B","{急|いそ}ぎの{用事|ようじ}があるんだ。","I've got something urgent to take care of.","我得趕快把它做完。"],["A","あせらないで。ゆっくりしなよ。","Don't panic. Take it one step at a time.","別著急，一步步來吧。"]],"s2":[["A","どうしてどうがんばってもできないのか。","Why can't I do this no matter how hard I try?","我怎麼就學不會啊。"],["B","あせらないで。ゆっくり。","Don't rush. Take it slow.","別著急，一步步來吧。"],["A","{私|わたし}は{本当|ほんとう}に{頭|あたま}が{悪|わる}い。","I'm really slow.","我覺得我真笨。"]]},{"num":3,"lv":"A2-N4","jp":"その{時|とき}になってから{考|かんが}えよう。","en":"We'll cross that bridge when we come to it.","zh":"走一步算一步吧。","a1":null,"n5":null,"tip":"「その時になってから」意為「等到那時候再…」，搭配意向形「考えよう」，表達順其自然、走一步算一步的心態。","s1":[["A","{今|いま}、{夫婦|ふうふ}の{関係|かんけい}はどうなんだい？","How are things between you and your wife right now?","現在你和你妻子的關係怎麼樣？"],["B","どうだって。どうにもならないよ。","How do you think? It's hopeless.","還能怎麼樣？不死不活的。"],["A","どうするつもりだ。","So what are you planning to do?","那你準備怎麼辦？"],["B","その{時|とき}になってから{考|かんが}えよう。","I'll cross that bridge when I come to it.","走一步算一步吧。"]],"s2":[["A","{今|いま}の{仕事|しごと}は{順調|じゅんちょう}なんでしょう？","Your current job is going pretty well, right?","你現在的工作還不錯吧？"],["B","まあまあ。その{時|とき}になってから{考|かんが}えよう。","So-so. I'll figure things out as I go.","還行，走一步算一步吧。"]]},{"num":4,"lv":"A2-N4","jp":"その{時|とき}になればうまくいく。","en":"Everything will work out when the time comes.","zh":"車到山前必有路。","a1":null,"n5":null,"tip":"「～になれば」是假定形「到了…的時候」，「うまくいく」表示「進展順利」，合起來安慰對方事情到時候自然會迎刃而解。","s1":[["A","このことをどうやって{彼女|かのじょ}に{言|い}えばいいんだろう。","How on earth am I supposed to tell her about this?","這事叫我怎麼對她說呀。"],["B","{落|お}ち{着|つ}いて。その{時|とき}になればうまくいくよ。","Calm down. It'll work itself out when the time comes.","別急，車到山前必有路。"]],"s2":[["A","そんなにがっかりしないで。","Don't get so discouraged.","沒必要這麼垂頭喪氣的。"],["B","{仕事|しごと}がなくなって、これからどうやって{暮|く}らしていけばいいんだよ。","Now that I've lost my job, how am I supposed to get by from here on out?","沒工作了，今後的日子可怎麼過呀。"],["A","{心配|しんぱい}しないで。その{時|とき}になればうまくいくよ。","Don't worry. Everything will work out when the time comes.","別擔心！車到山前必有路。"]]},{"num":5,"lv":"B1-N3","jp":"{勝手|かって}なことを{言|い}うな。","en":"Stop jumping to conclusions.","zh":"別在這兒瞎猜了。","a1":"Don't guess like that.","n5":"そんなことを{言|い}わないで。","tip":"「勝手な」指「隨便、自以為是」，動詞原形加「な」表示強烈的禁止語氣，常見於男性或熟人間的口語。","s1":[["A","あの{子|こ}はあなたの{彼女|かのじょ}でしょう。","That girl is your girlfriend, right?","那個女孩是你的女朋友吧。"],["B","{違|ちが}うよ。","No, she's not.","不是。"],["A","{本当|ほんとう}すごい{美人|びじん}だね。{見|み}たところ、クラスメートでもないな。","She's really gorgeous. Judging by how she looks, she doesn't seem like a classmate either.","真夠漂亮的。看樣子又不太像你的同學。"],["B","{勝手|かって}なこと{言|い}うなよ。{姉|あね}だよ。","Stop jumping to conclusions. She's my older sister.","別在這兒瞎猜了。是我姊姊。"]],"s2":[]},{"num":6,"lv":"A1-N5","jp":"いい{夢|ゆめ}を。","en":"Sweet dreams.","zh":"做個好夢吧。","a1":null,"n5":null,"tip":"「いい夢を」是「いい夢を見てね（祝你做個好夢）」的口語省略說法，晚上道別時常簡潔地這樣說。","s1":[["A","この{件|けん}についてはこれで{決|き}まりだ。","Then it's settled as far as this matter goes.","這事就這麼定了。"],["B","{分|わ}かった。じゃあまた。","Got it. See you later.","好的，再見。"],["A","また{明日|あした}。いい{夢|ゆめ}を。","See you tomorrow. Sweet dreams.","明天見，做個好夢吧。"]],"s2":[["A","もう{遅|おそ}いし、{話|はなし}があるなら{明日|あした}にして。","It's already late, so if you have something to talk about, let's leave it for tomorrow.","天不早了，有話明天說吧。"],["B","{分|わ}かったよ。じゃあまた。","Alright. See you tomorrow.","好的，明天見。"],["A","バイバイ。いい{夢|ゆめ}を{見|み}てね。","Bye-bye. Have sweet dreams.","拜拜，做個好夢吧。"]]},{"num":7,"lv":"B1-N3","jp":"お{金|かね}は{災|わざわ}いを{招|まね}く。","en":"Money only brings trouble.","zh":"破財免災嘛。","a1":"Money can bring bad luck.","n5":"お{金|かね}がなくなっても{大丈夫|だいじょうぶ}だよ。","tip":"「災いを招く」直譯為「招來災禍」，在這裡用來自我解嘲或安慰別人「破財免災」。","s1":[["A","ついてない。{今日|きょう}、バスでスリに200{元|げん}{盗|ぬす}まれた。","Just my luck. A pickpocket stole 200 yuan from me on the bus today.","真倒楣，今天在公車上被小偷偷了200塊錢。"],["B","{怒|おこ}るなよ。お{金|かね}は{災|わざわ}いを{招|まね}くものだ。","Don't get mad. Money only invites trouble anyway.","別生氣，破財免災嘛。"],["A","ああ、そうやって{自分|じぶん}を{慰|なぐさ}めることしかできない。","Sigh, I guess that's the only way to comfort myself.","唉，只能這樣安慰自己了。"]],"s2":[["A","{今日|きょう}、{自転車|じてんしゃ}をなくしちゃった。","I lost my bike today.","今天我的腳踏車丟了。"],["B","もう{一台|いちだい}{買|か}いなよ。{財産|ざいさん}は{災|わざわ}いを{招|まね}く。","Just buy another one. Wealth only brings trouble.","再買一輛，破財免災嘛。"],["A","どこにそんなお{金|かね}があるの。","Where am I supposed to get that kind of money?","哪來的錢啊。"]]},{"num":8,"lv":"B1-N3","jp":"なりゆきにまかせる。","en":"Leave it to chance.","zh":"聽天由命吧。","a1":"Let's just see what happens.","n5":"どうなるか{見|み}てみよう。","tip":"「なりゆき（成り行き）」指事情自然發展的結果，「～にまかせる」是交給…決定，合起來表示「順其自然、聽天由命」。","s1":[["A","もうすぐテストだ。{復習|ふくしゅう}{終|お}わった？","The test is coming up soon. Did you finish reviewing?","快考試了，你複習得怎麼樣？"],["B","ダメだ。もうなりゆきにまかせよう。","No good. I'll just leave it up to fate.","不怎麼樣，聽天由命吧。"]],"s2":[["A","{合格|ごうかく}できそう？","Do you think you'll pass?","你能考及格嗎？"],["B","{全然|ぜんぜん}{自信|じしん}がない。","I have zero confidence.","我心裡一點底都沒有。"],["A","なら、なりゆきにまかせるしかない。","Then all you can do is leave it to fate.","那就聽天由命吧。"]]},{"num":9,"lv":"A2-N4","jp":"あなたの{言|い}うとおりにする。","en":"I'll do as you say.","zh":"就照你說的辦吧。","a1":null,"n5":null,"tip":"「～とおりにする」表示「按照…去做」，用於表達同意並完全遵照對方的提議或指示。","s1":[["A","お{金|かね}が{貯|た}まったら、{家|いえ}を{買|か}うことにしよう。","Once we've saved up enough money, let's buy a house.","等我們有了足夠的錢再買房子吧。"],["B","{言|い}うとおりにするわ。","I'll do just as you say.","就照你說的辦吧。"]],"s2":[["A","{今後|こんご}{何|なに}かとお{金|かね}が{必要|ひつよう}になるだろうから、{節約|せつやく}しよう。","We'll probably need money for all sorts of things going forward, so let's save up.","以後用錢的地方多著呢，省著點吧。"],["B","{言|い}うとおりにするよ。","I'll do as you say.","就照你說的辦吧。"],["A","またそのうち{旅行|りょこう}にでも{行|い}こう。","Let's take a trip sometime soon too.","有機會我們去旅遊吧。"]]},{"num":10,"lv":"B1-N3","jp":"{善意|ぜんい}がむくわれない。","en":"No good deed goes unpunished.","zh":"好心不得好報。","a1":"I tried to help, but they didn't like it.","n5":"いいことをしたのに、わかってもらえない。","tip":"「善意」指好意，「むくわれない（報われない）」是「得不到回報」，用來感嘆好心被誤解或不被領情。","s1":[["A","{車|くるま}で{送|おく}るよ。","I'll give you a ride.","讓我開車送送你吧。"],["B","どういう{意味|いみ}？","What do you mean by that?","你什麼意思啊？"],["A","まったく、{本当|ほんとう}に{善意|ぜんい}はむくわれない。","Honestly, no good deed goes unpunished.","唉，真是好心不得好報。"]],"s2":[["A","{寒|さむ}くなってきたから、{外出|がいしゅつ}するときはもっと{着|き}なよ。","It's getting cold, so wear more layers when you go out.","天涼了，出門多穿點。"],["B","{関係|かんけい}ない。{自分|じぶん}の{面倒|めんどう}は{自分|じぶん}で{見|み}られるよ。","Mind your own business. I can take care of myself.","不用你管，我會照顧自己的。"],["A","{善意|ぜんい}がむくわれない。","No good deed goes unpunished.","真是好心不得好報。"]]},{"num":11,"lv":"A2-N4","jp":"{喜|よろこ}ぶのは{早|はや}すぎる。","en":"Don't celebrate too soon!","zh":"別高興得太早了！","a1":null,"n5":null,"tip":"「動詞原形＋のは早すぎる」表示「現在就做某事還太早了」，口語常用來提醒對方事情還沒定案。","s1":[["A","{週末|しゅうまつ}{遊|あそ}びに{行|い}こうよ。","Let's go hang out this weekend.","週末我們出去玩玩吧。"],["B","{喜|よろこ}ぶのは{早|はや}すぎる。{休日出勤|きゅうじつしゅっきん}があるかも。","Don't celebrate too soon. We might have to work on our day off.","別高興得太早了。說不定要加班。"],["A","{興|きょう}ざめだ。","What a buzzkill.","真掃興。"]],"s2":[["A","{論文|ろんぶん}を{発表|はっぴょう}した。","I published my paper.","我的論文發表了。"],["B","{喜|よろこ}ぶのは{早|はや}すぎるよ。","Don't celebrate too soon.","別高興得太早了。"],["A","まだ{問題|もんだい}があるってこと？","You mean there are still problems with it?","你的意思是還會招來不少麻煩？"]]},{"num":12,"lv":"B1-N3","jp":"{過去|かこ}のことは{忘|わす}れよう。","en":"Let's put the past behind us.","zh":"過去的事就讓它過去吧。","a1":"Let's forget the past.","n5":"{前|まえ}のことは{忘|わす}れましょう。","tip":"意志形「忘れよう」用來溫和提議「我們一起忘掉吧」，加上助詞「よ」或改用禮貌形「忘れましょう」可依親疏調整語氣。","s1":[["A","あのことは{本当|ほんとう}にごめんなさい。","I'm really sorry about what happened.","那件事我總覺得挺對不起你的。"],["B","{過去|かこ}のことは{忘|わす}れようよ。","Come on, let's put the past behind us.","過去的事就讓它過去吧。"],["A","でも、{思|おも}い{出|だ}すたびに{申|もう}し{訳|わけ}ない{気持|きも}ちでいっぱいになる。","Still, every time I think about it, I'm filled with guilt.","可我一想起來就感到十分愧疚難受。"]],"s2":[["A","すべて{僕|ぼく}のせいだ。{許|ゆる}してくれる？","It's all my fault. Can you forgive me?","都是我不好，你能原諒我嗎？"],["B","{過去|かこ}のことは{忘|わす}れましょう。","Let's leave the past behind.","過去的事就讓它過去吧。"],["A","{君|きみ}の{寛容|かんよう}さには、{感心|かんしん}するよ。","I really admire how forgiving you are.","你的寬容真讓我感動。"]]},{"num":13,"lv":"A2-N4","jp":"{考|かんが}えすぎだよ。","en":"You're overthinking it.","zh":"別想那麼多了。","a1":null,"n5":null,"tip":"「動詞ます形＋すぎ（だ）」表示動作過度，加上終助詞「よ」帶有安撫、勸對方放寬心的口語語氣。","s1":[["A","{復習|ふくしゅう}はできてる？","Have you finished reviewing?","你複習得怎麼樣了？"],["B","ダメ。{明日|あした}のテストは{絶対|ぜったい}{不合格|ふごうかく}だよ。","No way. I'm definitely going to fail tomorrow's test.","不行，明天考試肯定不及格。"],["A","{考|かんが}えすぎだよ。なるようになるよ。","You're overthinking it. Whatever happens, happens.","別想那麼多了。隨它去吧。"]],"s2":[["A","このことをどうやって{彼|かれ}に{言|い}えばいいんだろう。","How on earth am I supposed to tell him about this?","這事叫我怎麼對他說才好。"],["B","{考|かんが}えすぎだよ。{早|はや}く{寝|ね}な。","You're overthinking it. Go get some sleep.","別想那麼多了。趕快睡覺。"]]},{"num":14,"lv":"A1-N5","jp":"また{会|あ}おう。","en":"See you again soon.","zh":"後會有期。","a1":null,"n5":null,"tip":"「また＋動詞意志形」是親友道別時常用的口語，表達「下次再見吧」，比「さようなら」更自然親切。","s1":[["A","{車|くるま}が{来|き}た。{行|い}かないと。","My ride is here. I've got to go.","車來了，我得走了。"],["B","うん、また{会|あ}おうね。","Okay, let's see each other again soon.","好的，後會有期。"],["A","またね。{連絡|れんらく}するよ。","See ya. I'll keep in touch.","後會有期，保持聯繫。"]],"s2":[["A","もう{遅|おそ}いから、{行|い}かないと。","It's getting late, so I have to head out.","時間不早了，我得走了。"],["B","{気|き}をつけて。","Take care on your way home.","一路小心。"],["A","ありがとう。またね。","Thanks. See you later.","謝謝，後會有期。"]]},{"num":15,"lv":"B1-N3","jp":"その{時|とき}になればうまくいく。","en":"Everything will work out when the time comes.","zh":"船到橋頭自然直。","a1":"It will be okay later.","n5":"きっと{大丈夫|だいじょうぶ}ですよ。","tip":"「その時になれば／くれば」搭配慣用語「うまくいく（進展順利）」，表達「到時候自然會有辦法」的樂觀態度。","s1":[["A","{日本語|にほんご}ができないのに、{日本|にほん}についたらどうするんだ？","What are you going to do when you get to Japan if you don't speak Japanese?","你不會日語，到了日本怎麼辦？"],["B","その{時|とき}になればうまくいくよ。","Everything will work out when the time comes.","船到橋頭自然直嘛。"],["A","まったく、{本当|ほんとう}に{前向|まえむ}きだな。","Honestly, you're way too optimistic.","你倒是真想得開。"]],"s2":[["A","またクビになったのか。しょうがないやつだ。","You got fired again? You're hopeless.","你又被解僱了，真不爭氣。"],["B","その{時|とき}がくればうまくいくさ。","Things will work themselves out when the time comes.","船到橋頭自然直。"],["A","{今|いま}はそんな{話|はなし}するなよ。","Don't talk like that right now.","現在別說這種話，聽了就生氣。"]]},{"num":16,"lv":"B1-N3","jp":"ありえない。","en":"That's ridiculous!","zh":"這簡直太離譜了！","a1":"That is impossible!","n5":"それは{無理|むり}ですよ。","tip":"由「あり得る（有可能）」的否定形演變而來，口語常用來表達對荒謬或不合理事情的震驚與難以置信。","s1":[["A","このタイプの{車|くるま}は、{今後|こんご}{運転|うんてん}してはいけない。","This type of car is no longer allowed to be driven from now on.","這種型號的車以後不准開了。"],["B","どうして？","Why?","為什麼？"],["A","エネルギー{節約|せつやく}のためだそうだ。","I heard it's to save energy.","聽說是為了節約能源。"],["B","ありえないよ。","That's ridiculous!","這簡直太離譜了！"]],"s2":[["A","{来学期|らいがっき}の{学費|がくひ}はまた{上|あ}がることになった。","Tuition is going up again next semester.","下學期的學費又要漲了。"],["B","そんなこと、ありえない。","No way—that's outrageous!","這種事簡直太離譜了！"]]},{"num":17,"lv":"A2-N4","jp":"あまり{変|か}わりがない。","en":"Not much has changed.","zh":"也好不了多少。","a1":null,"n5":null,"tip":"「あまり～ない」搭配「変わりがない（沒有變化）」，委婉表達現況跟以前差不多、沒有太大起色。","s1":[["A","{前|まえ}よりもだいぶ{元気|げんき}になったでしょう。","You must be feeling much better than before, right?","你身體比以前好多了吧。"],["B","あまり{変|か}わりがありません。{今|いま}もよく{病院|びょういん}に{通|かよ}っています。","Not much has changed. I still go to the hospital pretty often.","也好不了多少，現在也經常跑醫院。"],["A","{年|とし}をとったら、{健康|けんこう}が{何|なに}よりも{大切|たいせつ}ですよね。","Once you get older, health is more important than anything else.","人老了，健康可比什麼都重要。"]],"s2":[["A","{以前|いぜん}よりも{楽|らく}になったんじゃない？","Things have gotten easier for you than before, haven't they?","你比以前省心多了吧？"],["B","あまり{変|か}わりがないわ。{家事|かじ}まで{手|て}が{回|まわ}らない。","Not really much different. I can't even keep up with the housework.","也好不了多少，有做不完的家務。"],["A","{家政婦|かせいふ}を{探|さが}したら。","Why don't you hire a housekeeper?","最好找個幫傭。"]]},{"num":18,"lv":"A2-N4","jp":"そんなこと、どうだっていい。","en":"Who cares about that right now!","zh":"哪來那麼多事！","a1":null,"n5":null,"tip":"「どうだっていい」比「どうでもいい」語氣更強烈、不耐煩，常用於趕時間時嫌對方在意無關緊要的小事。","s1":[["A","ちょっと{待|ま}って。トイレに{行|い}きたい。","Hold on a second. I need to use the restroom.","等一下，我去上個廁所。"],["B","そんなこと、どうだっていいだろ。","Come on, that doesn't matter right now!","哪來那麼多事！"],["A","もうちょっと{待|ま}って、{着替|きが}えるから。","Wait just a little longer—I'm going to change my clothes.","再等一下，我換件衣服。"]],"s2":[["A","ぐずぐずするな、{遅|おく}れるよ。","Quit dragging your feet, we're going to be late.","別磨蹭了，要遲到了。"],["B","{待|ま}って、{髪|かみ}をとかすから。","Wait, let me brush my hair first.","等一下，我把頭髮再梳一下。"],["A","そんなことどうだっていいよ。","Never mind that, it doesn't matter!","哪來那麼多事！"]]},{"num":19,"lv":"A2-N4","jp":"{新|あたら}しさがない。","en":"There's nothing new about it.","zh":"沒什麼新鮮的。","a1":null,"n5":null,"tip":"形容詞去掉「い」加「さ」可名詞化表示程度或性質，「新しさ／新鮮さがない」即「缺乏新意、毫無新鮮感」。","s1":[["A","{春節|しゅんせつ}の{番組|ばんぐみ}はどうだった？","How was the Spring Festival TV special?","你覺得春節的聯歡晚會怎麼樣？"],["B","{新|あたら}しさがなかったよ。","There was nothing fresh about it.","沒什麼新鮮的。"],["A","まだ{変|か}わりないのか。","Still the same old thing, huh?","還是老樣子啊。"]],"s2":[["A","このチャンネルの{番組|ばんぐみ}、どう{思|おも}う？","What do you think of the shows on this channel?","你覺得這個頻道的節目好嗎？"],["B","{新鮮|しんせん}さがない。","Nothing feels fresh anymore.","沒什麼新鮮的。"],["A","{最近|さいきん}は{面白|おもしろ}い{番組|ばんぐみ}が{少|すく}ないね。","There aren't many interesting shows lately, are there?","現在好節目不多了。"]]},{"num":20,"lv":"A2-N4","jp":"もう{子供|こども}じゃないんだから。","en":"You're not a kid anymore.","zh":"別像個孩子似的。","a1":null,"n5":null,"tip":"「～んだから」放在句尾省略後半句，常用來帶點責備或叮嚀地提醒對方理所當然的道理。","s1":[["A","すごく{眠|ねむ}たい。{今日|きょう}は{行|い}きたくない。","I'm so sleepy. I don't want to go today.","我太睏了，今天不想去了。"],["B","もう{子供|こども}じゃないんだから、とにかく{行|い}かないと。","You're not a kid anymore—you have to go anyway.","別像個孩子似的，怎麼說不去就不去呢。"],["A","どうせ、そんなに{重要|じゅうよう}じゃないでしょ。","It's not that important anyway, is it?","反正又不重要。"]],"s2":[["A","{新|あたら}しい{時計|とけい}がほしい。{前|まえ}のはあきたよ。","I want a new watch. I'm tired of my old one.","我想再買隻手錶，以前那個我已經膩了。"],["B","もう{子供|こども}じゃないんだから。{買|か}ったばかりでしょ。","You're not a kid anymore. You literally just bought that one.","別像個孩子似的，還沒買幾天呢就要換。"],["A","お{願|ねが}い。","Please!","求求您了。"]]},{"num":21,"lv":"A1-N5","jp":"またチャンスがある。","en":"There'll be another chance.","zh":"機會還是有的。","a1":null,"n5":null,"tip":"「また」表示「再次、還有」，搭配外來語「チャンス（chance）」，是日常最常用的安慰與鼓勵說法。","s1":[["A","ああ、コンサートのチケットは{売|う}り{切|き}れたって。","Ugh, they say the concert tickets are sold out.","唉，聽說演唱會的票賣光了。"],["B","{落|お}ち{込|こ}まないで。またチャンスがあるよ。{来年|らいねん}もまた{来|く}るらしいよ。","Don't feel down. There'll be another chance. I heard they're coming back next year too.","別難過，機會還是有的。聽說明年他們還會再來喔。"],["A","その{時|とき}も{今回|こんかい}と{同|おな}じだよ。","Next time will just be the same as this time.","到時候還不是跟這次一樣。"]],"s2":[["A","どうしたの？なんで{落|お}ち{込|こ}んでるの？","What's wrong? Why are you looking so down?","你怎麼了？為什麼悶悶不樂的？"],["B","{今回|こんかい}の{党員選挙|とういんせんきょ}もまた{選|えら}ばれなかった。","I didn't get picked in the party member election again this time.","這次的黨員選舉我又沒被選上。"],["A","しっかりアピールしておけば、チャンスはまたあるよ。","As long as you put yourself out there, you'll get another chance.","只要好好表現自己，機會還是有的。"]]},{"num":22,"lv":"A2-N4","jp":"{先|さき}はまだ{長|なが}い。","en":"There's still a long road ahead.","zh":"來日方長嘛。","a1":null,"n5":null,"tip":"「先（さき）」指未來、前途，字面為「前方的路還很長」，用來安慰他人一時受挫時不必氣餒，相當於「來日方長」。","s1":[["A","{今回|こんかい}の{試合|しあい}は、{銅|どう}メダルしかとれなかった。","I only managed to win a bronze medal in this match.","這次比賽我只拿到銅牌。"],["B","がっかりするなよ。{先|さき}はまだ{長|なが}い。","Don't be disappointed. There's still a long road ahead.","別灰心啦，來日方長嘛。"],["A","そのとおりだ。もっといい{成績|せいせき}をとるためにも、さらに{厳|きび}しいトレーニングを{積|つ}まないと。","You're right. To get better results, I need to put in even harder training.","說得對，為了取得更好的成績，我還要累積更嚴格的訓練才行。"]],"s2":[["A","{今回|こんかい}のテストはまたダメだった。{合|あ}わせる{顔|かお}がない。","I bombed the test again this time. I'm too embarrassed to show my face.","這次考試又沒考好，真沒臉見人了。"],["B","がっかりするな。まだまだ{先|さき}は{長|なが}い。","Don't lose heart. You still have a long way to go.","別灰心，來日方長嘛。"],["A","またがんばって、{次|つぎ}こそは{合格|ごうかく}する。","I'll work hard again and pass next time for sure.","我會再努力，下次一定要及格。"]]},{"num":23,"lv":"A2-N4","jp":"{一度|いちど}にしようとするな。","en":"Don't try to do it all at once.","zh":"別想一口吃成胖子。","a1":null,"n5":null,"tip":"「〜ようとする」表示「試圖做某事」，句尾接「な」表禁止，合起來指「別想一次全部做完」，用來勸人循序漸進。","s1":[["A","{英語|えいご}の{単語|たんご}、いくつ{覚|おぼ}えた？","How many English words have you memorized?","英文單字背了幾個了？"],["B","まだ{覚|おぼ}えてないよ。どうしよう。","I haven't memorized them yet. What should I do?","都還沒背起來呢，該怎麼辦呀。"],["A","ゆっくりしなよ。{一度|いちど}にしようとしないで。","Take it easy. Don't try to do it all at once.","慢慢來嘛，別想一口吃成胖子。"]],"s2":[["A","{今日|きょう}{教|おし}えた{内容|ないよう}、{全部|ぜんぶ}{覚|おぼ}えましたか？","Did you remember everything I taught you today?","今天教的內容，你都記住了嗎？"],["B","{簡単|かんたん}すぎるよ。{明日|あした}はもっと{教|おし}えて。","That's way too easy. Teach me more tomorrow.","太簡單了啦，明天多教我一點。"],["A","{一度|いちど}にしようとしないの。","Don't try to do everything all at once.","別想一口吃成胖子喔。"]]},{"num":24,"lv":"B1-N3","jp":"{役立|やくた}たず。","en":"Good-for-nothing.","zh":"成事不足，敗事有餘。","a1":"You can't do anything right.","n5":"{何|なに}もできませんね。","tip":"「役（やく）に立（た）つ（有用）」的否定名詞化形式「〜ず」，直接用來責罵人「沒用、不中用」，口氣相當強烈。","s1":[["A","{先月|せんげつ}{頼|たの}んだことはどうなってる？","What happened to the thing I asked you to do last month?","我上個月拜託你辦的那件事怎麼樣了？"],["B","{何|なん}のこと？{忘|わす}れたよ。","What thing? I forgot.","什麼事？我給忘了。"],["A","この{役立|やくた}たず。","You good-for-nothing!","真是成事不足，敗事有餘。"]],"s2":[["A","{私|わたし}が{昨日|きのう}あげたものは？","Where's the thing I gave you yesterday?","我昨天給你的東西呢？"],["B","{昨日|きのう}の{夜|よる}{飲|の}みすぎて、なくしちゃったよ。","I drank too much last night and lost it.","昨晚喝太多，弄丟了。"],["A","{君|きみ}は{何|なん}にもできない、{役立|やくた}たずだ。","You can't do a single thing right—you're completely useless.","你這人什麼都做不好，真是成事不足，敗事有餘。"]]},{"num":25,"lv":"A2-N4","jp":"そのうち{慣|な}れる。","en":"You'll get used to it soon enough.","zh":"慢慢就會習慣了。","a1":null,"n5":null,"tip":"「そのうち」指「不久之後、早晚」，搭配動詞「慣れる（習慣）」，常用來安慰剛進入新環境或剛開始新工作的人。","s1":[["A","{最近|さいきん}、{仕事|しごと}はどう？","How's work going lately?","最近工作感覺怎麼樣？"],["B","ストレスが{多|おお}くて、まだ{慣|な}れていない。","There's a lot of stress, so I'm still not used to it.","壓力挺大的，還有點不適應。"],["A","{大丈夫|だいじょうぶ}だよ。そのうち{慣|な}れる。","It's okay. You'll get used to it before long.","沒關係的，慢慢就會習慣了。"]],"s2":[["A","{新|あたら}しい{数学|すうがく}の{先生|せんせい}の{教|おし}え{方|かた}はいい？","Is the new math teacher good at teaching?","新來的數學老師教得好嗎？"],["B","すごくいいよ。すこし{方言|ほうげん}があるけど。","Really good, though they have a bit of an accent.","很不錯喔，就是帶點口音。"],["A","{関係|かんけい}ないよ。そのうち{慣|な}れるよ。","That doesn't matter. You'll get used to it soon enough.","沒關係的，慢慢就會習慣的。"]]},{"num":26,"lv":"B1-N3","jp":"ないよりはまし。","en":"Better than nothing.","zh":"總比什麼都沒有好。","a1":"Something is better than nothing.","n5":"ないよりいいです。","tip":"「〜よりはまし」為 N3 常見句型，表示雖然不盡理想但「總比〜好一點」，「ないよりはまし」即「聊勝於無、總比沒有好」。","s1":[["A","{宝|たから}くじが{当|あ}たったらしいね。","I heard you won the lottery!","聽說你買彩券中獎了呢。"],["B","はぁ、{商品|しょうひん}はただのタオル{一枚|いちまい}だよ。","Sigh, the prize is just a single towel.","唉，獎品就只是一條毛巾而已。"],["A","ないよりはましだよ。","Hey, it's better than nothing.","總比什麼都沒有好啦。"]],"s2":[["A","{会社|かいしゃ}から{春節|しゅんせつ}に{何|なに}をもらった？","What did you get from your company for Lunar New Year?","你們公司過年發了什麼東西？"],["B","{映画|えいが}のチケット、10{枚|まい}だけ。","Just ten movie tickets.","就發了 10 張電影票。"],["A","ないよりはましだね。","Well, it's better than nothing.","總比什麼都沒有好嘛。"]]},{"num":27,"lv":"A2-N4","jp":"なんでそんなに{厳|きび}しいの。","en":"Why are you being so harsh?","zh":"幹嘛那麼嚴厲？","a1":null,"n5":null,"tip":"「なんで」是「どうして」的口語說法，句尾用「の」帶出質問或抱怨語氣，用來反問對方為何如此嚴苛或兇巴巴。","s1":[["A","なんでまた{名前|なまえ}を{書|か}き{忘|わす}れたの？いつまでたっても{覚|おぼ}えない。","Why did you forget to write your name again? You never learn!","你怎麼又忘了寫名字？都講多少次了還記不住！"],["B","{次|つぎ}からは{気|き}をつけるからいいでしょ。なんでそんなに{厳|きび}しいの。","I'll be careful from next time, okay? Why are you being so harsh?","我下次會注意不就好了，幹嘛那麼嚴厲？"],["A","{君|きみ}は{忘|わす}れっぽい。","You're just so forgetful!","你就是這麼健忘！"]],"s2":[["A","すみません。さっきぼうっとしていて、パソコンのデータを{消|け}してしまいました。","I'm sorry. I zoned out a moment ago and accidentally deleted the computer data.","對不起，我剛才一時分心，不小心把電腦裡的資料刪掉了。"],["B","{何|なん}だって？なんてそそっかしいんだ。","What?! How could you be so careless!","什麼？你怎麼這麼粗心大意啊！"],["A","{私|わたし}のミスです。そんなに{厳|きび}しく{言|い}わないでください。","It's my mistake. Please don't be so hard on me.","是我的錯，請別說得那麼嚴厲嘛。"]]},{"num":28,"lv":"A2-N4","jp":"{誰|だれ}にでも{間違|まちが}いはある。","en":"Everyone makes mistakes.","zh":"誰都有出錯的時候。","a1":null,"n5":null,"tip":"「疑問詞＋にでも」表示「無論是誰都〜」，這句話字面為「每個人都會有犯錯的時候」，是安慰他人犯錯時的經典用語。","s1":[["A","どうしてそんなに{機嫌|きげん}が{悪|わる}いんだ？","Why are you in such a bad mood?","你為什麼那麼不高興呀？"],["B","さっき{社長|しゃちょう}に{怒|おこ}られたんだよ。","I just got scolded by the boss.","我剛才被社長罵了一頓。"],["A","{気|き}にするなよ。{誰|だれ}にでも{間違|まちが}いはある。","Don't let it get to you. Everyone makes mistakes.","別在意啦，誰都有出錯的時候。"]],"s2":[["A","いつも{受取人欄|うけとりにんらん}にサインするのを{忘|わす}れちゃう。{今日|きょう}もまた{忘|わす}れた。","I always forget to sign the recipient box. I forgot again today.","我老是忘記要在收件人欄簽名，今天又忘了。"],["B","{気|き}にすることないよ。{誰|だれ}にでも{間違|まちが}いはある。","No need to worry about it. Everyone makes mistakes.","沒事的，誰都有出錯的時候。"],["A","{今|いま}は{小|ちい}さなミスだけど、そのうち{大|おお}きなミスをしてしまうと{面倒|めんどう}だわ。","It's just a small mistake now, but it'll be a real headache if I end up making a big one sooner or later.","現在只是犯小錯，等哪天犯了大錯就麻煩了。"]]},{"num":29,"lv":"B1-N3","jp":"{好意|こうい}を{無|む}にされた。","en":"My kindness was thrown back in my face.","zh":"好心被當成驢肝肺。","a1":"I tried to be nice, but they didn't want it.","n5":"{親切|しんせつ}にしましたが、その{人|ひと}は「いらない」と{言|い}いました。","tip":"「〜を無（む）にする」是慣用語，意為「白費、糟蹋」，搭配被動形「された」，表示自己的善意遭到忽視或辜負。","s1":[["A","どうかしたの？","Is something wrong?","你怎麼了？"],["B","{明|みん}ちゃんに{他|ほか}の{人|ひと}の{宿題|しゅくだい}を{写|うつ}さないように{言|い}ったんだけど、{余計|よけい}なことだと{言|い}われたんだ。","I told Ming not to copy other people's homework, and he told me to mind my own business.","我剛才勸小明不要抄別人的作業，他反而說我多管閒事。"],["A","{好意|こうい}を{無|む}にされたね。","He really threw your good intentions back in your face.","那你真是好心被當成驢肝肺了。"]],"s2":[["A","{車|くるま}を{拭|ふ}くのを{手伝|てつだ}うよ。","I'll help you wipe down the car.","我幫你擦車吧。"],["B","その{必要|ひつよう}はない。あなたがすると、{車|くるま}にキズがつきそうだ。","No need. If you do it, you'll probably scratch the car.","用不著，你來擦的話，我怕會把我車給刮花了。"],["A","{好意|こうい}を{無|む}にされた。","So much for trying to be nice.","我真是好心被當成驢肝肺了。"]]},{"num":30,"lv":"B1-N3","jp":"{根|ね}っからの{悪|あく}だ。","en":"He's rotten to the core.","zh":"本性難移。","a1":"He is a really bad person.","n5":"ほんとうに{悪|わる}い{人|ひと}です。","tip":"「根（ね）っから」意為「打從骨子裡、天生地」，後接名詞修飾本質，形容某人的壞毛病或本性根深蒂固、難以改變。","s1":[["A","{剛|がん}ちゃんは{根|ね}っからの{悪|あく}だ。","Xiao Gang is rotten to the core.","我看小剛真是本性難移。"],["B","{彼|かれ}がどうかしたの？","What did he do?","他怎麼了？"],["A","また{人|ひと}から200{元|げん}{盗|ぬす}んだんだって。","I heard he stole 200 yuan from someone again.","聽說他又偷了別人 200 塊錢。"]],"s2":[["A","{最近|さいきん}{王磊|おうらい}さんの{様子|ようす}はどう？","How has Wang Lei been doing lately?","王磊最近的表現怎麼樣？"],["B","{朝|あさ}から{晩|ばん}まで{遊|あそ}んでばかりで、{勉強|べんきょう}してないよ。","He's been doing nothing but playing from morning till night—no studying at all.","一天到晚光顧著玩，都不讀書。"],["A","{根|ね}っからの{怠|なま}けものだね。","He's a born slacker through and through.","真是打從骨子裡就懶，本性難移啊。"]]},{"num":31,"lv":"B1-N3","jp":"{見|み}くびらないで。","en":"Don't underestimate me.","zh":"你可別小看我。","a1":"Don't think I can't do it.","n5":"{私|わたし}にもできますよ。","tip":"「見くびる」意為「小看、輕視」，「～ないで」是口語請求或禁止，常用來自信地反駁對方。","s1":[["A","この{文書|ぶんしょ}を{一日|いちにち}で{打|う}ち{込|こ}んでくれる？","Can you type up this document in a day?","這份文件你一天能打完嗎？"],["B","{私|わたし}を{見|み}くびらないでよ。","Don't underestimate me.","你可別小看我。"],["A","よかった。{明日|あした}の{朝|あさ}、{事務室|じむしつ}まで{持|も}って{来|き}て。","Great. Bring it to the office tomorrow morning.","那好，明天早上給我送辦公室去。"]],"s2":[["A","{一度|いちど}に{蒸|む}しパン5つは{食|た}べられるよ。","I can eat five steamed buns in one sitting.","我一頓飯能吃5個饅頭。"],["B","ウソつかないでよ。","Stop lying to me.","你騙人吧。"],["A","{見|み}くびるなよ。","Don't underestimate me.","你可別小看我。"]]},{"num":32,"lv":"A1-N5","jp":"{気|き}をつけて。","en":"Have a safe trip.","zh":"祝你一路順風。","a1":null,"n5":null,"tip":"「気をつける」原意為「小心、注意」，在送行或道別時說「気をつけて」，表示「路上小心、一路順風」。","s1":[["A","{明日|あした}{上海|しゃんはい}に{戻|もど}るんでしょう。","You're heading back to Shanghai tomorrow, right?","明天你就回上海了吧。"],["B","そうです。","That's right.","是啊。"],["A","{気|き}をつけてね。","Have a safe trip.","祝你一路順風。"]],"s2":[["A","もうすぐアメリカに{留学|りゅうがく}することになりました。","I'll be going to study in the US soon.","過幾天我就要去美國留學了。"],["B","そうなの？{気|き}をつけて{行|い}ってきて。","Really? Have a safe trip.","是嗎？祝你一路順風。"],["A","ありがとう。","Thank you.","謝謝你。"]]},{"num":33,"lv":"B1-N3","jp":"{気|き}が{狂|くる}いそう。","en":"It's driving me crazy.","zh":"簡直要把我逼瘋了。","a1":"This is really too much for me.","n5":"{本当|ほんとう}に{大変|たいへん}です。","tip":"「気が狂う」是「發瘋」，接「～そう」表示「快要……」，常用來誇張形容壓力大或煩躁到快崩潰。","s1":[["A","{今日|きょう}の{宿題|しゅくだい}は{多|おお}すぎる。","There's way too much homework today.","今天的作業太多了！"],["B","そうだよ。{絶対|ぜったい}に{終|お}わらない。","I know! There's no way we can finish it.","是呀！根本寫不完。"],["A","{気|き}が{狂|くる}いそうだよ。","It's driving me crazy.","簡直要把我逼瘋了。"]],"s2":[["A","{気|き}が{狂|くる}いそう。","I'm about to lose my mind.","簡直要把我逼瘋了。"],["B","どうかした？","What's wrong?","你怎麼了？"],["A","この{文書|ぶんしょ}の{翻訳|ほんやく}は{難|むずか}しすぎる。","This document is way too hard to translate.","這個要翻譯的文件太難了。"]]},{"num":34,"lv":"B1-N3","jp":"{救|すく}いようがない。","en":"Completely hopeless.","zh":"真是不可救藥。","a1":"There is no way to fix this.","n5":"もうだめです。","tip":"「動詞ます形＋ようがない」表示「沒有辦法……」，「救いようがない」意為「無藥可救、沒救了」。","s1":[["A","{王磊|おうらい}は{今回|こんかい}の{数学|すうがく}のテスト、また{不合格|ふごうかく}だよ。","Wang Lei failed the math test again this time.","王磊這回數學考試又不及格。"],["B","まったく{救|すく}いようがない。","He's completely hopeless.","真是不可救藥。"],["A","そうだよ。{人|ひと}に{心配|しんぱい}ばかりかけて。","Yeah, he does nothing but make people worry.","是呀，真讓人著急。"]],"s2":[["A","もうどうしようもない。","I'm completely hopeless.","我真是不可救藥了。"],["B","どうしたの？","What happened?","怎麼了？"],["A","また{同|おな}じミスをしてしまった。","I made the same mistake again.","我又犯了同樣的錯誤。"]]},{"num":35,"lv":"B1-N3","jp":"あれこれ{文句|もんく}をつける。","en":"Nitpicking over everything.","zh":"雞蛋裡面挑骨頭。","a1":"Always complaining about small things.","n5":"いつもいろいろ{言|い}います。","tip":"「文句をつける」意為「挑毛病、找碴」，加上「あれこれ（這個那個）」表示處處挑剔、雞蛋裡挑骨頭。","s1":[["A","どうして{不機嫌|ふきげん}なの？","Why are you in such a bad mood?","你為什麼不高興？"],["B","{編集長|へんしゅうちょう}に{句読点|くとうてん}の{使|つか}い{方|かた}が{間違|まちが}っているって{注意|ちゅうい}されたんだ。","The chief editor scolded me for using punctuation wrong.","主編說我有的標點用得不準確。"],["A","{彼|かれ}は{何|なに}かと{文句|もんく}をつけたがるのよ。","He just loves nitpicking over everything.","他真是雞蛋裡面挑骨頭。"]],"s2":[["A","{張濤|ちょうとう}さんはどんな{人|ひと}？","What's Zhang Tao like?","張濤這個人怎麼樣？"],["B","いっつも{文句|もんく}をつけてばかりだよ。","He's always finding fault with everything.","他專門愛雞蛋裡面挑骨頭。"],["A","{予想外|よそうがい}だ。","I didn't expect that!","真沒看出來！"]]},{"num":36,"lv":"A2-N4","jp":"{一緒|いっしょ}に{行|い}けない。","en":"I can't join you.","zh":"不能奉陪了。","a1":null,"n5":null,"tip":"「行けない」是「行く」的可能形否定，搭配「一緒に」用於婉拒同行或表示沒辦法奉陪。","s1":[["A","お{先|さき}に{失礼|しつれい}します。","Excuse me, I have to head out first.","我不能奉陪了。"],["B","{何|なに}か{用事|ようじ}？","Do you have something to do?","你有事呀？"],["A","もう{遅|おそ}いので、{家|いえ}に{帰|かえ}らないと。","It's already late, so I need to get home.","太晚了，我要回家了。"]],"s2":[["A","{今日|きょう}の{夜|よる}、カラオケに{行|い}くこと{忘|わす}れないでね。","Don't forget we're going to karaoke tonight.","別忘了，今天晚上咱們一起去KTV唱歌。"],["B","ごめん、{一緒|いっしょ}に{行|い}けないかも。","Sorry, I might not be able to make it with you.","對不起，我恐怕不能奉陪了。"],["A","{残念|ざんねん}。","That's a shame.","真讓人遺憾。"]]},{"num":37,"lv":"A2-N4","jp":"{気|き}にしすぎ。","en":"You're overreacting.","zh":"別大驚小怪了。","a1":null,"n5":null,"tip":"「気にする」是「在意、擔心」，接「～すぎ（過度）」表示「想太多、太小題大作了」。","s1":[["A","{病気|びょうき}なんだから、ゆっくりしてて。","You're sick, so just take it easy.","你生病了，千萬別累著。"],["B","{気|き}にしすぎだよ。ただの{風邪|かぜ}かもしれないし。","You're overreacting. It's probably just a cold.","別大驚小怪了，只是感冒而已。"],["A","だったら{自分|じぶん}でも{注意|ちゅうい}してよね。","Well, make sure you take care of yourself then.","那你自己也一定要注意。"]],"s2":[["A","これはもうすぐ{悪|わる}いことが{起|お}こる{前兆|ぜんちょう}かもしれないわ。","This might be a sign that something bad is about to happen.","這是即將出事的前兆。"],["B","{気|き}にしすぎだよ。","You're making a big deal out of nothing.","別大驚小怪的了。"],["A","{私|わたし}のカンはあたるのよ。","My intuition is always right.","我的直覺一直很靈的。"]]},{"num":38,"lv":"A2-N4","jp":"いつも{困|こま}らせる。","en":"Always giving me a hard time.","zh":"別老跟我過不去。","a1":null,"n5":null,"tip":"「困らせる」是「困る（為難）」的使役形，意為「讓人為難、找人麻煩」，常用於埋怨對方故意刁難。","s1":[["A","タバコ{吸|す}ってもいい？","Mind if I smoke?","我想抽菸，可以嗎？"],["B","だめ、{外|そと}で{吸|す}って。","No, go smoke outside.","不行，去外面抽。"],["A","どうしていつも{僕|ぼく}を{困|こま}らせるんだよ。","Why do you always have to give me a hard time?","你就別老跟我過不去了。"]],"s2":[["A","{私|わたし}を{困|こま}らせないでくれる？","Could you stop giving me a hard time?","你能別老跟我過不去行嗎？"],["B","{手伝|てつだ}ってるんだよ。","I'm just trying to help you!","可我是在幫你。"],["A","{必要|ひつよう}ない。","I don't need it.","我用不著。"]]},{"num":39,"lv":"A2-N4","jp":"いつもうるさく{言|い}わないで。","en":"Stop nagging me all the time.","zh":"別老是婆婆媽媽的。","a1":null,"n5":null,"tip":"「うるさく言う」指「囉唆地念叨、嘮叨不停」，搭配「～ないで」用來抱怨對方愛碎念。","s1":[["A","いつもうるさく{言|い}わないで。","Stop nagging me all the time.","你別老是婆婆媽媽的。"],["B","ちょっと{言|い}っておきたいだけだよ。","I just wanted to give you a heads-up.","我只是想提醒你。"],["A","うっとうしいの。","It's really annoying.","可我感覺很煩。"]],"s2":[["A","{食|た}べながら{本|ほん}を{読|よ}むのはやめなさい。","Stop reading while you eat.","不要邊吃飯邊看書。"],["B","いつもうるさく{言|い}わないで。","Stop nagging me all the time.","你別老是婆婆媽媽的。"],["A","あなたのために{言|い}ってるの。","I'm saying this for your own good.","我是為了你好。"]]},{"num":40,"lv":"B1-N3","jp":"{皮肉|ひにく}を{言|い}わないで。","en":"Don't be sarcastic with me.","zh":"別在這兒挖苦我了。","a1":"Don't make fun of me.","n5":"{私|わたし}を{笑|わら}わないで。","tip":"「皮肉」意為「諷刺、挖苦、說反話」，「皮肉を言う」即「冷嘲熱諷、酸言酸語」。","s1":[["A","この{文章|ぶんしょう}はとてもよく{書|か}けている。","This essay is really well written.","你這篇文章寫得真好。"],["B","{皮肉|ひにく}を{言|い}わないでくれる。","Could you stop being sarcastic?","別在這兒挖苦我了。"],["A","{本当|ほんとう}にそう{思|おも}っているんだ。","I genuinely mean it.","我說的是真心話。"]],"s2":[["A","{今日|きょう}のテストはできなかった。","I didn't do well on today's test.","今天的考試考得不好。"],["B","それでも、{毎回|まいかい}トップじゃん。","Even so, you still get first place every time.","那你每次也是第一。"],["A","{皮肉|ひにく}を{言|い}わないでよ。","Don't be sarcastic with me.","別在這兒挖苦我了。"]]},{"num":41,"lv":"A2-N4","jp":"{次|つぎ}はいつ{会|あ}えるかわからない。","en":"I don't know when we'll see each other again.","zh":"不知何時才能再見面了。","a1":null,"n5":null,"tip":"「いつ〜かわからない」表示「不知道什麼時候會……」，搭配可能形「会える」，常用於離別時表達不捨。","s1":[["A","{明日|あした}{帰国|きこく}するんだ。","I'm heading back to my home country tomorrow.","我明天就要回國了。"],["B","{次|つぎ}はいつ{会|あ}えるかわからないね。","I don't know when we'll see each other again.","這回不知何時才能再見面了。"],["A","いつか{絶対|ぜったい}また{来|く}るよ。","I'll definitely come back to visit someday.","有機會我一定會再來看你的。"]],"s2":[["A","いつニューヨークで{仕事|しごと}を{始|はじ}めるの？","When are you starting your job in New York?","你什麼時候去紐約開始工作呀？"],["B","{週末|しゅうまつ}には{出発|しゅっぱつ}しないと。","I have to leave by this weekend.","這週末就得動身了。"],["A","{次|つぎ}はいつ{会|あ}えるかわからないね。","I guess we won't know when we'll meet again.","我們不知何時才能再見面了。"]]},{"num":42,"lv":"A1-N5","jp":"{失礼|しつれい}します。","en":"Excuse me, I have to get going.","zh":"失陪了。","a1":null,"n5":null,"tip":"「失礼します」在日語中用途廣泛，常用於告辭（失陪了）、進出房間或打擾對方時表達禮貌。","s1":[["A","{今|いま}{何時|なんじ}ですか？","What time is it right now?","現在幾點了？"],["B","5{時半|じはん}です。{何|なに}か{用事|ようじ}ですか？","It's 5:30. Do you have something to take care of?","五點半了，有什麼事嗎？"],["A","{家|いえ}に{帰|かえ}らないと。{失礼|しつれい}します。","I need to head home. Please excuse me.","我得回家了，失陪了。"]],"s2":[["A","{会議|かいぎ}があるので。お{先|さき}に{失礼|しつれい}します。","I have a meeting, so please excuse me for leaving first.","我還有個會，先失陪了。"],["B","わかりました。{行|い}ってください。","Got it. Go right ahead.","好的，你去忙吧。"],["A","{本当|ほんとう}に{申|もう}し{訳|わけ}ありません。","I'm really sorry about that.","真是不好意思。"]]},{"num":43,"lv":"A2-N4","jp":"これも{仕方|しかた}ないことだ。","en":"I have no choice in this either.","zh":"我這也是不得已呀！","a1":null,"n5":null,"tip":"「仕方（が）ない」意為「沒辦法、無可奈何」，加上「これも〜ことだ」語氣更無奈，常用於解釋自己身不由己。","s1":[["A","どうして{今月|こんげつ}、1000{元|げん}{引|ひ}いたの？","Why did you deduct 1,000 yuan from my pay this month?","為什麼這個月扣了我1000塊錢啊？"],["B","{社長|しゃちょう}の{決定|けってい}なんだ。これも{仕方|しかた}がないことだ。","It's the boss's decision. My hands are tied too.","這是老闆的決定，我這也是不得已呀！"],["A","だったら、{社長|しゃちょう}を{探|さが}してはっきり{聞|き}かないと。","In that case, I'll have to find the boss and ask him straight out.","那我一定要去找他問個清楚。"]],"s2":[["A","{今日|きょう}{残業|ざんぎょう}してでもこの{文書|ぶんしょ}を{完成|かんせい}させておいてくれ。","Even if you have to work overtime today, make sure you get this document finished.","你今天就算加班，也一定要把這份文件完成。"],["B","どうしてですか？{今夜|こんや}は{用事|ようじ}があるんです。","Why? I have plans tonight.","為什麼？我今晚還有事呢。"],["A","{明日|あした}の{朝|あさ}{必要|ひつよう}なんだ。これも{仕方|しかた}ないことだ。","We need it tomorrow morning. There's really no helping it.","明早就要用，我這也是不得已呀！"]]},{"num":44,"lv":"A2-N4","jp":"どういう{意味|いみ}？","en":"What do you mean by that?","zh":"你這是什麼意思？","a1":null,"n5":null,"tip":"「どういう意味？」用於追問對方話裡的含義，口氣較直接，帶點疑惑或質問的語氣。","s1":[["A","それどういう{意味|いみ}？","What's that supposed to mean?","你這是什麼意思？"],["B","なんでもない。","It's nothing.","沒什麼意思。"],["A","なんでもないのに、こんなに{聞|き}いてどうするつもり？","If it's nothing, why are you asking so many questions?","沒什麼的話，你問這麼多做什麼！"]],"s2":[["A","{人|ひと}のうわさは{怖|こわ}いよ。","People's gossip can be scary, you know.","人言可畏呀！"],["B","どういう{意味|いみ}？","What do you mean?","你這是什麼意思？"],["A","ただ{注意|ちゅうい}しときたかったんだ。","I just wanted to give you a heads-up.","我只是想提醒你一下。"]]},{"num":45,"lv":"B1-N3","jp":"{賛成|さんせい}できない。","en":"I can't agree with that.","zh":"我不敢苟同。","a1":"I don't agree.","n5":"そう{思|おも}いません。","tip":"「賛成できない」直譯為「無法贊成」，語氣明確而理性，用來表達不同意對方的觀點或做法。","s1":[["A","ツインズのコンサートは{良|よ}かったらしいね。","I heard the Twins concert was pretty good.","聽說 Twins 的演唱會很不錯啊。"],["B","そうかな。{私|わたし}は{賛成|さんせい}できない。","Really? I can't agree with that.","是嗎？我不敢苟同。"],["A","じゃあ、{誰|だれ}のコンサートが{好|す}きなの？","Then whose concerts do you like?","那你喜歡看誰的演唱會？"]],"s2":[["A","{今年|ことし}の{株式市場|かぶしきしじょう}は{景気|けいき}がよくないってみんな{言|い}ってるよ。","Everyone's saying the stock market won't be doing well this year.","大家都說今年的股市景氣不好。"],["B","{賛成|さんせい}できない。{人|ひと}の{言|い}うことばかり{気|き}にしないの。","I don't buy that. Stop paying so much attention to what other people say.","我不敢苟同，你別老是人云亦云。"],["A","じゃあ、あなたの{考|かんが}えを{聞|き}かせてくれる？","Then could you tell me what you think?","那你可以跟我說說你的看法嗎？"]]},{"num":46,"lv":"A2-N4","jp":"{覚|おぼ}えておく／{忘|わす}れない。","en":"I'll remember this. / I won't forget you.","zh":"我會記住你的。","a1":null,"n5":null,"tip":"「覚えておく（口語常說覚えてろよ）」常帶警告或記恨語氣（「你給我記住」），而「忘れない」則多用於溫馨道別（「不會忘記你」）。","s1":[["A","お{金|かね}がないんだったら、{向|む}こうへ{行|い}ってよ。{邪魔|じゃま}しないで。","If you don't have money, go somewhere else. Don't get in the way.","你要是沒錢就快走開，別在這裡礙事。"],["B","{汚|きたな}いやつ。{覚|おぼ}えてろよ。","You slimy jerk. You'll pay for this!","你這個卑鄙小人，我會記住你的！"],["A","{勝手|かって}にすれば。","Do whatever you want.","隨你的便。"]],"s2":[["A","{出会|であ}ったばかりだけど、{一緒|いっしょ}に{遊|あそ}べて{楽|たの}しかった。","We just met, but I had a great time hanging out with you.","雖然我們才剛認識，但和你一起玩得很開心。"],["B","{私|わたし}も。{残念|ざんねん}だけど、もう{行|い}かないと。","Me too. It's a shame, but I have to go now.","我也是，可惜馬上就得走了。"],["A","そうだね。{君|きみ}のこと{忘|わす}れないよ。","Yeah. I won't forget you.","是呀，我會記住你的。"]]},{"num":47,"lv":"B1-N3","jp":"そんな{言|い}い{方|かた}はない。","en":"That's no way to put it.","zh":"我不同意這種說法。","a1":"I don't like what you said.","n5":"そう{言|い}わないでください。","tip":"「そんな言い方はない（よ／でしょ）」意為「哪有這樣說的」，用來抗議或反駁對方過分、偏頗的言論。","s1":[["A","{何|なん}のために{中国人|ちゅうごくじん}が{英語|えいご}を{勉強|べんきょう}するんだ。","Why on earth are Chinese people studying English?","中國人學什麼英語呀！"],["B","そんな{言|い}い{方|かた}はないよ。","Hey, that's no way to put it.","我不同意這種說法。"],["A","そんなに{言|い}うなら、{君|きみ}の{英語|えいご}はかなりのものなんだろうね。","If you say so, your English must be pretty impressive then.","既然你這麼說，看來你的英語一定很厲害囉。"]],"s2":[["A","{引|ひ}き{続|つづ}き{博士課程|はくしかてい}で{勉強|べんきょう}したいんですけど。","I'd like to continue my studies in a doctoral program.","我想繼續攻讀博士。"],["B","{女|おんな}は{学歴|がくれき}が{高|たか}すぎないほうがいいんじゃない。","Don't you think it's better for women not to have too high a degree?","我覺得女孩子的學歷最好不要太高吧。"],["A","そんな{言|い}い{方|かた}はないでしょ。","You shouldn't say something like that!","我不同意這種說法。"]]},{"num":48,"lv":"B1-N3","jp":"{自|みずか}ら{招|まね}いた{苦労|くろう}だ。","en":"You brought that trouble on yourself.","zh":"真是自討苦吃。","a1":"It's your own fault.","n5":"{自分|じぶん}で{大変|たいへん}なことをしましたね。","tip":"「自ら苦労を招く」直譯為「自己招來辛苦」，相當於中文成語「自討苦吃」，語氣略帶書面或調侃。","s1":[["A","{疲|つか}れているみたいだね。","You look pretty exhausted.","你看起來很疲憊呢。"],["B","{新築|しんちく}の{塗装|とそう}を{自分|じぶん}でしているんだ。","I've been painting my new house myself.","我正在自己粉刷裝修新家。"],["A","{自|みずか}ら{招|まね}いた{苦労|くろう}だ。","You really brought that on yourself.","你可真是自討苦吃。"]],"s2":[["A","{辞職|じしょく}して、タクシードライバーになりたい。","I want to quit my job and become a taxi driver.","我想辭職去開計程車。"],["B","{自|みずか}ら{苦労|くろう}を{招|まね}くのか。","Are you asking for trouble?","你真是自討苦吃。"],["A","{仕方|しかた}ないよ。{会社|かいしゃ}が{不景気|ふけいき}なんだ。","I have no choice. Business is bad at my company.","沒辦法，公司不景氣嘛。"]]},{"num":49,"lv":"A2-N4","jp":"そんなことしてもまったく{意味|いみ}がないよ。","en":"Doing that is completely pointless.","zh":"這樣做毫無意義！","a1":null,"n5":null,"tip":"「まったく〜ない」表示「完全不……」，搭配「〜しても意味がない」強調做某件事徒勞無功。","s1":[["A","{学校|がっこう}やめて、{商売|しょうばい}がしたい。","I want to drop out of school and start a business.","我想退學去做生意。"],["B","おかしくなったの？そんなことしてもまったく{意味|いみ}がないよ。","Have you lost your mind? Doing that is completely pointless!","你瘋了嗎？這樣做毫無意義！"],["A","{自分|じぶん}で{決|き}めたんだ。","It's my own decision.","這是我自己的選擇。"]],"s2":[["A","もうすぐテストなのに、どうして{復習|ふくしゅう}しないの？","The test is coming up soon—why aren't you reviewing?","快考試了，你怎麼還不複習？"],["B","{大丈夫|だいじょうぶ}だよ。カンニングすればいいんだよ。","Don't worry. I can just cheat.","沒事，到時候作弊抄別人的就行了。"],["A","そんなんじゃまったく{意味|いみ}がないよ。{知識|ちしき}が{自分|じぶん}のものになってない。","There's zero point in doing that. You're not actually learning anything.","那樣做毫無意義，知識根本沒學到手。"]]},{"num":50,"lv":"A2-N4","jp":"あなたみたいな{人|ひと}に{会|あ}ったことがない。","en":"I've never met anyone like you.","zh":"沒見過你這樣的人。","a1":null,"n5":null,"tip":"「〜みたいな」是口語的「像……一樣」，搭配「会ったことがない（從沒見過）」，常用來表達對某人言行的無奈或驚訝。","s1":[["A","また200{元|げん}{貸|か}して。","Lend me another 200 yuan.","你再借我200塊錢。"],["B","お{金|かね}を{返|かえ}さずに{借|か}りてばかり。{君|きみ}みたいな{人|ひと}には{会|あ}ったことがないよ。","You keep borrowing money without ever paying it back. I've never met anyone like you.","不還錢還老是借，沒見過你這樣的人。"],["A","いつもお{金|かね}がないんだ。","I'm always short on cash.","我這不是一直手頭緊嘛。"]],"s2":[["A","まだ{切符|きっぷ}を{買|か}ってないの？","Haven't you bought a ticket yet?","你還不趕緊買票？"],["B","{細|こま}かいお{金|かね}がなくて、100{元札|げんさつ}しかない。","I don't have any small change—only a 100-yuan bill.","我這沒零錢了，只有100元鈔票。"],["A","あなたみたいな{人|ひと}{会|あ}ったことがないよ。{小銭|こぜに}を{持|も}たずにバスに{乗|の}るなんて。","I've never met anyone like you—getting on a bus without any change!","沒見過你這樣的人，坐公車也不帶零錢。"]]}];
+
+const GROUPS = [
+  { id: "grp-1", range: [1, 10],  title: "第一單元｜第 01–10 句：樂觀安慰、一步步來與順其自然" },
+  { id: "grp-2", range: [11, 20], title: "第二單元｜第 11–20 句：放寬心態、離譜吐槽與冷靜看待" },
+  { id: "grp-3", range: [21, 30], title: "第三單元｜第 21–30 句：把握機會、漸入佳境與人際評論" },
+  { id: "grp-4", range: [31, 40], title: "第四單元｜第 31–40 句：情緒宣洩、臨別叮嚀與口語反擊" },
+  { id: "grp-5", range: [41, 50], title: "第五單元｜第 41–50 句：禮貌告辭、釐清意思與直言表態" }
+];
+
+const KEY_DONE = "jp_idiom_vol1_done_v1";
+const KEY_STAR = "jp_idiom_vol1_star_v1";
+let doneSet = new Set(loadJson(KEY_DONE, []));
+let starSet = new Set(loadJson(KEY_STAR, []));
+let currentLevel = "all";
+
+function loadJson(key, fb) {
+  try { const v = JSON.parse(localStorage.getItem(key) || "null"); return Array.isArray(v) ? v : fb; } catch (_) { return fb; }
+}
+function saveJson(key, setObj) {
+  try { localStorage.setItem(key, JSON.stringify([...setObj])); } catch (_) {}
+}
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s) { return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s) { return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "$1"); }
+function jpKana(s) { return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "$2"); }
+
+function mkBtn(lang, cls, label, text, kana) {
+  const k = kana ? ' data-kana="' + esc(kana) + '"' : "";
+  return '<button class="speak-btn ' + cls + '" type="button" data-lang="' + lang + '" data-text="' + esc(text) + '"' + k + '>' + label + '</button>';
+}
+function jpB(s, cls, label) { return mkBtn("ja-JP", cls || "speak-jp", label || "🔊 日語", jpMain(s), jpKana(s)); }
+function enB(s, cls, label) { return mkBtn("en-US", cls || "speak-en", label || "🔊 英語", s); }
+
+function lvPill(lv) {
+  const cls = lv.startsWith("A1") ? "lv-a1" : (lv.startsWith("A2") ? "lv-a2" : "lv-b1");
+  const txt = lv.startsWith("A1") ? "入門 N5 · A1" : (lv.startsWith("A2") ? "基礎 N4 · A2" : "進階 N3 · B1");
+  return '<span class="lv-pill ' + cls + '">' + txt + '</span>';
+}
+
+function renderScene(title, lines) {
+  if (!lines || !lines.length) return "";
+  const fullJpMain = lines.map(l => jpMain(l[1])).join(" ");
+  const fullJpKana = lines.map(l => jpKana(l[1])).join(" ");
+  let h = '<div class="scene-box">' +
+    '<div class="scene-head"><span class="scene-label">' + esc(title) + '</span>' +
+    mkBtn("ja-JP", "speak-jp speak-sm", "▶ 整段日語", fullJpMain, fullJpKana) +
+    '</div>';
+  lines.forEach(l => {
+    const spk = l[0] === "A" ? "spk-a" : "spk-b";
+    h += '<div class="dl-line">' +
+      '<div class="dl-top">' +
+        '<span class="spk ' + spk + '">' + esc(l[0]) + '</span>' +
+        '<div class="dl-body">' +
+          '<div class="dl-jp">' + ruby(l[1]) + '</div>' +
+          '<div class="dl-en">' + esc(l[2]) + '</div>' +
+          '<div class="dl-zh zh-text">' + esc(l[3]) + '</div>' +
+        '</div>' +
+        '<div class="dl-btns">' +
+          jpB(l[1], "speak-jp speak-sm", "🔊 日") +
+          enB(l[2], "speak-en speak-sm", "🔊 英") +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function renderUnits() {
+  let html = "";
+  GROUPS.forEach(g => {
+    const list = UNITS.filter(u => u.num >= g.range[0] && u.num <= g.range[1]);
+    html += '<section class="group-section" id="' + g.id + '">' +
+      '<div class="group-banner"><h2>' + esc(g.title) + '</h2><span>' + list.length + ' 句</span></div>';
+
+    list.forEach(u => {
+      const numStr = String(u.num).padStart(2, "0");
+      const lvParts = u.lv.split("-");
+      const isDone = doneSet.has(u.num);
+      const isStar = starSet.has(u.num);
+      const hasS2 = u.s2 && u.s2.length > 0;
+
+      html += '<article class="unit-card' + (isDone ? " mastered" : "") + '" id="u-' + u.num + '" data-num="' + u.num + '" data-lv="' + u.lv + '">' +
+        '<div class="u-head">' +
+          '<div class="u-title-wrap">' +
+            '<span class="u-num">#' + numStr + '</span>' +
+            '<h3 class="u-zh-title zh-text">' + esc(u.zh) + '</h3>' +
+          '</div>' +
+          '<div class="u-actions">' +
+            lvPill(u.lv) +
+            '<button class="mini-act' + (isStar ? " star-on" : "") + '" type="button" data-star="' + u.num + '">' + (isStar ? "★ 已收藏" : "☆ 收藏") + '</button>' +
+            '<button class="mini-act' + (isDone ? " done-on" : "") + '" type="button" data-done="' + u.num + '">' + (isDone ? "✓ 已掌握" : "☐ 掌握") + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP ' + lvParts[1] + '</span><div class="jp-text">' + ruby(u.jp) + '</div>' + jpB(u.jp) + '</div>';
+
+      if (u.n5) {
+        html += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">' + ruby(u.n5) + '</div>' + jpB(u.n5, "speak-n5", "🔊 N5 日語") + '</div>';
+      }
+
+      html += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN ' + lvParts[0] + '</span><div class="en-text">' + esc(u.en) + '</div>' + enB(u.en) + '</div>';
+
+      if (u.a1) {
+        html += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">' + esc(u.a1) + '</div>' + enB(u.a1, "speak-a1", "🔊 A1 英語") + '</div>';
+      }
+
+      html += '<div class="tip-box zh-text"><strong>💡 道地語氣與句型：</strong>' + esc(u.tip) + '</div>' +
+        '<div class="scenes-grid' + (hasS2 ? "" : " single-scene") + '">' +
+          renderScene("場景一", u.s1) +
+          (hasS2 ? renderScene("場景二", u.s2) : "") +
+        '</div>' +
+      '</article>';
+    });
+
+    html += '</section>';
+  });
+  document.getElementById("unitsContainer").innerHTML = html;
+}
+
+function updateProgress() {
+  const done = doneSet.size;
+  const pct = Math.round((done / UNITS.length) * 100);
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("progText").textContent = done + " / " + UNITS.length + " 句 (" + pct + "%)";
+  document.getElementById("starCountText").textContent = "⭐ 已收藏 " + starSet.size + " 句";
+}
+
+function setLevelFilter(lv, btn) {
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".unit-card").forEach(card => {
+    const num = Number(card.getAttribute("data-num"));
+    const lv = card.getAttribute("data-lv");
+    const matchLv = currentLevel === "all"
+      || (currentLevel === "starred" && starSet.has(num))
+      || lv === currentLevel;
+    const matchQ = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+    const ok = matchLv && matchQ;
+    card.style.display = ok ? "" : "none";
+    if (ok) visible++;
+  });
+  document.querySelectorAll(".group-section").forEach(sec => {
+    const anyVis = sec.querySelectorAll(".unit-card:not([style*='display: none'])").length > 0;
+    sec.style.display = anyVis ? "" : "none";
+  });
+  document.getElementById("countStatus").textContent = "顯示 " + visible + " / " + UNITS.length + " 句";
+  document.getElementById("emptyState").style.display = visible === 0 ? "block" : "none";
+}
+
+function toggleBodyClass(cls, btn, labelOff, labelOn) {
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+
+function jumpRandom() {
+  const visibleCards = [...document.querySelectorAll(".unit-card")].filter(c => c.style.display !== "none");
+  if (!visibleCards.length) return;
+  const pick = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+  document.querySelectorAll(".unit-card.flash-focus").forEach(c => c.classList.remove("flash-focus"));
+  pick.classList.add("flash-focus");
+  pick.scrollIntoView({ behavior: "smooth", block: "center" });
+  const jpBtn = pick.querySelector(".jp-row .speak-jp");
+  if (jpBtn && typeof speakText === "function") {
+    speakText(jpBtn.getAttribute("data-text"), "ja-JP", jpBtn.getAttribute("data-kana"), jpBtn);
+  }
+}
+
+renderUnits();
+updateProgress();
+
+document.addEventListener("click", function(e) {
+  const starBtn = e.target.closest("[data-star]");
+  if (starBtn) {
+    const num = Number(starBtn.getAttribute("data-star"));
+    if (starSet.has(num)) {
+      starSet.delete(num);
+      starBtn.classList.remove("star-on");
+      starBtn.textContent = "☆ 收藏";
+    } else {
+      starSet.add(num);
+      starBtn.classList.add("star-on");
+      starBtn.textContent = "★ 已收藏";
+    }
+    saveJson(KEY_STAR, starSet);
+    updateProgress();
+    if (currentLevel === "starred") applyFilters();
+    return;
+  }
+
+  const doneBtn = e.target.closest("[data-done]");
+  if (doneBtn) {
+    const num = Number(doneBtn.getAttribute("data-done"));
+    const card = doneBtn.closest(".unit-card");
+    if (doneSet.has(num)) {
+      doneSet.delete(num);
+      doneBtn.classList.remove("done-on");
+      doneBtn.textContent = "☐ 掌握";
+      if (card) card.classList.remove("mastered");
+    } else {
+      doneSet.add(num);
+      doneBtn.classList.add("done-on");
+      doneBtn.textContent = "✓ 已掌握";
+      if (card) card.classList.add("mastered");
+    }
+    saveJson(KEY_DONE, doneSet);
+    updateProgress();
+    return;
+  }
+
+  const b = e.target.closest("button[data-lang]");
+  if (b && typeof speakText === "function") {
+    speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+  }
+});
+</script>
+<script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
+</body>
+</html>
