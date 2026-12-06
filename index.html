@@ -180,6 +180,7 @@
   .theme-talk   { --tb:#f0fdf4; --tbd:#bbf7d0; --tc:#15803d; }
   .theme-design { --tb:#f1f5f9; --tbd:#cbd5e1; --tc:#334155; }
   .theme-kr     { --tb:#eef2ff; --tbd:#c7d2fe; --tc:#4338ca; }
+  .theme-jpbook { --tb:#ecfeff; --tbd:#a5f3fc; --tc:#0e7490; }
 
   .sec-head {
     display: flex;
@@ -437,96 +438,24 @@
   .acc-all-btn:hover { background: #e2e8f0; }
   body.accordion-mode .acc-all-btn { display: inline-flex; }
 
-  /* === 獨立專輯專區（不與一般教材混排） === */
-  .album-shelf {
-    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
-    border: 1.5px solid #99f6e4;
-    border-left: 5px solid #0f766e;
-    border-radius: 9px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .album-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .album-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-  .album-badge {
-    background: #0f766e;
-    color: #ffffff;
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
-  .album-title {
-    margin: 0;
-    font-size: 1.02rem;
-    font-weight: 800;
-    color: #0f172a;
-  }
-  .album-meta {
-    font-size: 0.76rem;
-    color: #475569;
-    font-weight: 600;
-  }
-  .album-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .album-select {
-    padding: 4px 10px;
-    border: 1px solid #5eead4;
+  /* === 獨立專輯模塊內精簡選冊下拉 === */
+  .album-mini-select {
+    width: 100%;
+    margin: 4px 0 6px;
+    padding: 4px 8px;
+    border: 1px solid #67e8f9;
     border-radius: 5px;
     background: #ffffff;
-    color: #115e59;
-    font-size: 0.78rem;
+    color: #0e7490;
+    font-size: 0.77rem;
     font-weight: 700;
     cursor: pointer;
     outline: none;
   }
-  .album-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .album-vol-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background: #ffffff;
-    border: 1px solid #99f6e4;
-    text-decoration: none;
-    color: #0f172a;
-    font-size: 0.84rem;
-    font-weight: 700;
-    transition: all 0.14s;
-  }
-  .album-vol-link:hover {
-    background: #0f766e;
-    border-color: #0f766e;
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-  .album-vol-link:hover .h-lv { color: #ccfbf1; }
-  .album-vol-pending {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 11px;
-    border-radius: 7px;
-    border: 1px dashed #94a3b8;
-    color: #64748b;
-    font-size: 0.76rem;
-    font-weight: 600;
+  .album-mini-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 4px 2px 0;
   }
 
   /* === 下拉折疊（手風琴）模式 === */
@@ -566,7 +495,9 @@
   body.accordion-mode .unit-group.ug-collapsed .unit-label::after {
     content: "▸";
   }
-  body.accordion-mode .unit-group.ug-collapsed .headline-list {
+  body.accordion-mode .unit-group.ug-collapsed .headline-list,
+  body.accordion-mode .unit-group.ug-collapsed .album-mini-select,
+  body.accordion-mode .unit-group.ug-collapsed .album-mini-note {
     display: none !important;
   }
   body.topic-focus .news-grid {
@@ -618,7 +549,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N3 · KR 入門 · 39 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 00:39</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N3 · KR 入門 · 40 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 00:55</span></span>
     </div>
     <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
   </div>
@@ -627,7 +558,7 @@
 <nav class="filter-bar" aria-label="難易程度與檢視篩選">
   <div class="filter-inner">
     <div class="filter-pills">
-      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (39)</button>
+      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (40)</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv1', this)"><span class="dot dot-1"></span>入門 N5·A1</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv2', this)"><span class="dot dot-2"></span>基礎 N5–N4·A2</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv3', this)"><span class="dot dot-3"></span>進階 N4·A2–B1</button>
@@ -636,7 +567,7 @@
     <div class="filter-right">
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
-        <option value="album-jpbook">📚 獨立專輯：日語越說越地道 (2)</option>
+        <option value="album-jpbook">📚 獨立專輯：日語越說越地道 (3)</option>
         <option value="kansai">🗺️ 關西與大阪旅遊 (9)</option>
         <option value="car">🚗 租車與駕駛 (5)</option>
         <option value="travel">✈️ 旅遊基礎與交通 (7)</option>
@@ -651,52 +582,40 @@
         <button id="viewAccordionBtn" class="view-btn" type="button" onclick="setViewMode('accordion')">📂 下拉折疊</button>
       </div>
       <button id="accToggleAllBtn" class="acc-all-btn" type="button" onclick="toggleAllAccordions()">全部展開</button>
-      <span id="countStatus" class="count-status">顯示 39 / 39 篇</span>
+      <span id="countStatus" class="count-status">顯示 40 / 40 篇</span>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
-  <!-- 獨立連載專輯專區：與一般主題教材分開呈現 -->
-  <section class="album-shelf" id="albumJpBook" data-topic="album-jpbook" aria-label="獨立專輯：日語越說越地道">
-    <div class="album-top">
-      <div class="album-info">
-        <span class="album-badge">獨立專輯</span>
-        <h2 class="album-title">《日語越說越地道》雙語有聲全集</h2>
-        <span class="album-meta">全書 389 句 · 已收錄 2 冊（第 1–100 句）· 完整場景對話＋100% 振假名＋英文對照</span>
-      </div>
-      <div class="album-actions">
-        <select class="album-select" aria-label="快速跳轉《日語越說越地道》冊數" onchange="if(this.value){window.location.href=this.value;}">
-          <option value="">📖 下拉快速選冊...</option>
-          <option value="book/日語越說越地道_第1冊_1-50句.html">第 1 冊（第 1–50 句）</option>
-          <option value="book/日語越說越地道_第2冊_51-100句.html">第 2 冊（第 51–100 句）</option>
-        </select>
-      </div>
-    </div>
-    <ul class="album-list">
-      <li class="dir-item" data-lv="lv3" data-topic="album-jpbook">
-        <a class="album-vol-link" href="book/日語越說越地道_第1冊_1-50句.html">
-          <span class="dot dot-3"></span>
-          <span>📖 第 1 冊（第 1–50 句）</span>
-          <span class="h-lv">N5–N3·A1–B1</span>
-        </a>
-      </li>
-      <li class="dir-item" data-lv="lv3" data-topic="album-jpbook">
-        <a class="album-vol-link" href="book/日語越說越地道_第2冊_51-100句.html">
-          <span class="dot dot-3"></span>
-          <span>📖 第 2 冊（第 51–100 句）</span>
-          <span class="h-lv">N5–N3·A1–B1</span>
-        </a>
-      </li>
-      <li><span class="album-vol-pending">⏳ 第 3～8 冊（101–389 句）陸續製作中</span></li>
-    </ul>
-  </section>
-
   <!-- 四欄 CNBC 風格高密度文字目錄（無框框、同單元整合） -->
   <div class="news-grid" id="directoryGrid">
 
-    <!-- 第 1 欄：關西與大阪旅遊 (9 篇) -->
+    <!-- 第 1 欄：日語越說越地道（獨立專輯）＋ 關西與大阪旅遊 (12 篇) -->
     <div class="news-col">
+      <section class="sec-block theme-jpbook" data-topic="album-jpbook">
+        <div class="sec-head">
+          <h2>日語越說越地道</h2>
+          <span class="sec-count">獨立專輯 · 3 / 8 冊</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">全書 389 句雙語有聲全集</div>
+          <select class="album-mini-select" aria-label="快速跳轉冊數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">📖 下拉快速選冊...</option>
+            <option value="book/日語越說越地道_第1冊_1-50句.html">第 1 冊（第 1–50 句）</option>
+            <option value="book/日語越說越地道_第2冊_51-100句.html">第 2 冊（第 51–100 句）</option>
+            <option value="book/日語越說越地道_第3冊_101-150句.html">第 3 冊（第 101–150 句）</option>
+          </select>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第1冊_1-50句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 1 冊（第 1–50 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第2冊_51-100句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 2 冊（第 51–100 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第3冊_101-150句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 3 冊（第 101–150 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+          </ul>
+          <div class="album-mini-note">⏳ 第 4～8 冊（151–389 句）陸續製作中</div>
+        </div>
+      </section>
+
       <section class="sec-block theme-kansai" data-topic="kansai">
         <div class="sec-head">
           <h2>關西與大阪旅遊</h2>
@@ -1115,19 +1034,13 @@
       col.style.display = hasVisible ? "" : "none";
     });
 
-    const album = document.getElementById("albumJpBook");
-    if (album) {
-      const hasVisible = album.querySelectorAll(".dir-item:not([style*='display: none'])").length > 0;
-      album.style.display = hasVisible ? "" : "none";
-    }
-
     const grid = document.getElementById("directoryGrid");
     if (grid) {
       const gridHasVisible = grid.querySelectorAll(".sec-block:not([style*='display: none'])").length > 0;
       grid.style.display = gridHasVisible ? "" : "none";
     }
 
-    document.body.classList.toggle("topic-focus", topic !== "all" && topic !== "album-jpbook");
+    document.body.classList.toggle("topic-focus", topic !== "all");
     document.getElementById("countStatus").textContent = "顯示 " + visibleCount + " / " + items.length + " 篇";
     document.getElementById("emptyState").style.display = visibleCount === 0 ? "block" : "none";
     updateAccAllButtonLabel();
