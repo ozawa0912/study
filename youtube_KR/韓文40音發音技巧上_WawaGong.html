@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓文 40 音｜發音技巧大公開（上）｜零基礎互動入門（Wawa Gong）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f172a;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-soft: #eef2ff;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --pane-w: 430px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+  }
+  .kr { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  body.hide-rom .rom-txt { display: none; }
+  body.hide-hint .hint-txt { display: none; }
+
+  /* === 頂部固定工具列 === */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  }
+  .toolbar-title {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .level-pill {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .search-input {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.81rem;
+    width: 165px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .ctrl-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.77rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.14s;
+  }
+  .ctrl-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* === 左右雙欄：左上固定影片 ＋ 右側捲動教材 === */
+  .split-layout {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 14px 18px 72px;
+    display: grid;
+    grid-template-columns: var(--pane-w) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr; }
+
+  .video-pane {
+    position: sticky;
+    top: 56px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .split-layout.video-hidden .video-pane { display: none; }
+  .video-frame-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-title-row { display: flex; flex-direction: column; gap: 3px; }
+  .video-kicker { font-size: 0.7rem; font-weight: 800; color: #a5b4fc; letter-spacing: 0.04em; }
+  .video-heading { margin: 0; font-size: 0.95rem; font-weight: 800; color: #fff; line-height: 1.35; }
+  .video-channel { font-size: 0.75rem; color: #cbd5e1; }
+  .video-desc {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 7px 9px;
+    border-radius: 6px;
+    line-height: 1.5;
+  }
+  .pane-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dock-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .dock-btn.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
+  .dock-btn.yt-ext { background: rgba(220, 38, 38, 0.88); border-color: #ef4444; color: #fff; }
+  .pane-section-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #93c5fd;
+    letter-spacing: 0.04em;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding-top: 8px;
+  }
+  .sec-links { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sec-links a {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 5px;
+    transition: background 0.12s;
+  }
+  .sec-links a:hover { background: #4f46e5; color: #fff; }
+  .embed-note { font-size: 0.7rem; color: #94a3b8; line-height: 1.45; }
+
+  /* === 右側主內容區 === */
+  .content-wrap { min-width: 0; }
+  .content-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .show-video-btn {
+    display: none;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .split-layout.video-hidden .show-video-btn { display: inline-flex; }
+  .progress-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+  .progress-label { font-size: 0.8rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .progress-track {
+    flex: 1;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 90px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-pct { font-size: 0.78rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+  /* === 區塊標題 === */
+  .sec-block { margin-bottom: 32px; scroll-margin-top: 66px; }
+  .sec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2.5px solid var(--primary);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  .sec-header h2 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+  .sec-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sec-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .jump-btn {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .jump-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* === 零基礎核心觀念卡片 === */
+  .hero-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .hero-banner h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--primary-dark); }
+  .hero-banner p { margin: 0 0 10px; font-size: 0.89rem; color: #334155; }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .formula-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .formula-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .ft-blue { background: #e0e7ff; color: #3730a3; }
+  .ft-teal { background: #ccfbf1; color: #0f766e; }
+  .ft-rose { background: #ffe4e6; color: #be123c; }
+  .formula-demo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .box-c { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; border: 1px solid #fcd34d; }
+  .box-v { background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; border: 1px solid #93c5fd; }
+  .box-r { background: #dcfce7; color: #166534; padding: 2px 10px; border-radius: 6px; border: 1px solid #86efac; }
+  .formula-note { font-size: 0.8rem; color: #475569; line-height: 1.5; }
+
+  /* === 字母學習卡片 === */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .jamo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .jamo-card:hover { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+  .jamo-card.type-vowel { border-left-color: #2563eb; }
+  .jamo-card.type-plain { border-left-color: #d97706; }
+  .jamo-card.type-nasal { border-left-color: #0d9488; }
+  .jamo-card.type-ext { border-left-color: #9333ea; }
+  .jamo-card.learned { background: #f8fffb; border-color: #86efac; }
+
+  .jamo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .jamo-left { display: flex; align-items: center; gap: 11px; }
+  .jamo-glyph {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1px solid #c7d2fe;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .jamo-glyph:hover { transform: scale(1.05); background: #e0e7ff; }
+  .type-plain .jamo-glyph { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .type-nasal .jamo-glyph { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+  .type-ext .jamo-glyph { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+  .jamo-syll-sub { font-size: 0.68rem; font-weight: 700; opacity: 0.8; margin-top: 2px; }
+
+  .jamo-meta { display: flex; flex-direction: column; gap: 2px; }
+  .jamo-sound-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .rom-badge {
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.03em;
+  }
+  .zh-approx { font-size: 0.9rem; font-weight: 800; color: #1e293b; }
+  .jamo-name { font-size: 0.75rem; color: var(--muted); }
+
+  .jamo-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid #c7d2fe;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .speak-btn:hover, .speak-btn.speaking { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .check-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #64748b;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .check-btn.done { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+  .tip-line {
+    font-size: 0.83rem;
+    color: #334155;
+    background: #f8fafc;
+    border-radius: 7px;
+    padding: 7px 10px;
+    border: 1px solid #eef2f6;
+  }
+  .tip-line strong { color: var(--navy); }
+  .mnemonic-pill {
+    display: inline-block;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .mini-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .mini-syll {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    transition: all 0.12s;
+  }
+  .mini-syll:hover, .mini-syll.speaking { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-syll small { font-size: 0.68rem; font-weight: 600; opacity: 0.75; }
+
+  /* === 易混淆對比盒 === */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .vs-box {
+    background: var(--rose-soft);
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .vs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .vs-title { font-weight: 800; font-size: 0.88rem; color: #9f1239; }
+  .vs-body { font-size: 0.82rem; color: #475569; line-height: 1.55; }
+  .vs-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+
+  /* === 互動拼字實驗室（樂高組字機） === */
+  .builder-card {
+    background: var(--surface);
+    border: 2px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.06);
+  }
+  .builder-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .picker-title { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 7px; }
+  .picker-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick-btn {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    transition: all 0.12s;
+  }
+  .pick-btn small { font-size: 0.62rem; font-weight: 700; color: var(--muted); }
+  .pick-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .pick-btn.active-c { background: #d97706; border-color: #b45309; color: #fff; }
+  .pick-btn.active-c small { color: #fef3c7; }
+  .pick-btn.active-v { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .pick-btn.active-v small { color: #dbeafe; }
+
+  .builder-stage {
+    background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+    border: 1.5px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .stage-formula { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .stage-syllable {
+    font-size: 3.4rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    line-height: 1.18;
+    margin: 4px 0;
+    cursor: pointer;
+  }
+  .stage-rom { font-size: 0.95rem; font-weight: 800; color: var(--navy); }
+  .stage-layout { font-size: 0.74rem; color: var(--teal); font-weight: 700; margin: 4px 0 9px; }
+
+  /* === 9x10 結合總表 === */
+  .matrix-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .matrix-readout {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .matrix-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .syll-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    min-width: 560px;
+  }
+  .syll-table th, .syll-table td {
+    border: 1px solid #e2e8f0;
+    padding: 5px 4px;
+  }
+  .syll-table thead th {
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 8px 4px;
+  }
+  .syll-table thead th small { display: block; font-size: 0.67rem; font-weight: 600; color: #93c5fd; }
+  .syll-table tbody th {
+    background: #f8fafc;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 6px 8px;
+  }
+  .syll-table tbody th small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 600; }
+  .cell-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 6px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.12s, color 0.12s;
+  }
+  .cell-btn .c-kr { font-size: 1.15rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .cell-btn .c-rom { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+  .cell-btn:hover { background: var(--primary-soft); }
+  .cell-btn.active-cell, .cell-btn.speaking { background: var(--primary); color: #fff; }
+  .cell-btn.active-cell .c-kr, .cell-btn.active-cell .c-rom,
+  .cell-btn.speaking .c-kr, .cell-btn.speaking .c-rom { color: #fff; }
+  .row-play-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 3px;
+  }
+  .row-play-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* === 16 個實戰入門單字 === */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .word-card:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+  .w-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .w-kr { font-size: 1.35rem; font-weight: 900; color: var(--navy); }
+  .w-zh { font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); }
+  .w-rom { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .w-split { font-size: 0.72rem; color: var(--teal); background: var(--teal-soft); padding: 2px 6px; border-radius: 5px; align-self: flex-start; font-weight: 600; }
+
+  /* === 互動聽力小測驗 === */
+  .quiz-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .quiz-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .quiz-score {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid #bbf7d0;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .quiz-prompt-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quiz-play-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .quiz-play-btn:hover { background: var(--primary-dark); }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 8px;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .quiz-feedback {
+    margin-top: 11px;
+    min-height: 24px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* === 延伸路線卡片 === */
+  .roadmap-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-top: 18px;
+  }
+  .roadmap-card h3 { margin: 0 0 8px; font-size: 0.94rem; color: var(--navy); }
+  .roadmap-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .roadmap-links a {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .roadmap-links a:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  @media (max-width: 1120px) {
+    .builder-grid { grid-template-columns: 1fr; }
+    .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1020px) {
+    .split-layout { grid-template-columns: 1fr; padding: 10px 14px 64px; }
+    .video-pane { top: 52px; z-index: 100; max-height: none; }
+    .video-frame-wrap { max-height: 220px; }
+    .sec-block { scroll-margin-top: 320px; }
+    .formula-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .card-grid, .vs-grid { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>🇰🇷 韓文 40 音｜發音技巧大公開（上）</span>
+    <span class="level-pill">零基礎入門 · Wawa Gong</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋字母、拼音、單字..." oninput="applySearch()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rom', this, '隱藏羅馬拼音', '顯示羅馬拼音')">隱藏羅馬拼音</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-hint', this, '隱藏中文諧音', '顯示中文諧音')">隱藏中文諧音</button>
+  </div>
+</header>
+
+<div class="split-layout" id="splitLayout">
+
+  <!-- 左上方固定影片區 -->
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap">
+      <iframe id="ytPlayer" src="https://www.youtube.com/embed/YAS3k8FYOsA?rel=0&modestbranding=1&enablejsapi=1" title="韓文40音｜發音技巧大公開(上)｜說出一口道地韓文腔" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">📌 固定左上方播放 · 右側邊聽邊點字母跟讀</span>
+      <h1 class="video-heading">韓文40音｜發音技巧大公開(上)｜說出一口道地韓文腔</h1>
+      <span class="video-channel">頻道：Wawa Gong 와와공（片長 11:11）</span>
+    </div>
+    <div class="video-desc">專為完全零基礎設計：先認識 10 個單母音與 9 個基礎子音（平聲＋鼻音＋流音），看懂韓文拼字規則，馬上就能唸出真實韓文單字！</div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=YAS3k8FYOsA" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 零基礎 6 關學習路徑</div>
+    <nav class="sec-links">
+      <a href="#sec-intro">0️⃣ 韓文怎麼拼</a>
+      <a href="#sec-vowels1">1️⃣ 基礎單母音 6 個</a>
+      <a href="#sec-plain">2️⃣ 平聲子音 5 個</a>
+      <a href="#sec-nasal">3️⃣ 鼻音流音 4 個</a>
+      <a href="#sec-vowels2">4️⃣ 延伸單母音 4 個</a>
+      <a href="#sec-builder">5️⃣ 拼字機與總表</a>
+      <a href="#sec-words">6️⃣ 實戰單字＋測驗</a>
+    </nav>
+    <div class="embed-note">💡 點任一韓文字母、拼字方塊或「🔊」即可聽韓語標準發音；建議把右上角語速調成 0.8x 慢慢跟讀！</div>
+  </aside>
+
+  <!-- 右側寬幅互動學習區 -->
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <div class="progress-box">
+        <span class="progress-label">🎯 上集 19 音學習進度</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-pct" id="progressText">0 / 19 個已掌握</span>
+      </div>
+      <button class="ctrl-btn" type="button" onclick="resetProgress()" title="清除本頁打勾進度">重置進度</button>
+    </div>
+
+    <!-- 0. 30 秒搞懂韓文結構 -->
+    <section class="sec-block" id="sec-intro">
+      <div class="sec-header">
+        <h2>0️⃣ 30 秒搞懂韓文：其實就像「樂高版注音符號」</h2>
+        <div class="sec-header-right">
+          <button class="jump-btn" type="button" data-seek="40">▶ 0:40 影片解說</button>
+        </div>
+      </div>
+
+      <div class="hero-banner">
+        <h3>完全不懂韓文別害怕！韓文是全世界最邏輯的「拼音積木」</h3>
+        <p>韓文不像中文需要死背幾千個方塊字——你看到的每一個韓文字，都只是用 <strong>19 個子音（聲母，像 ㄅㄆㄇ）</strong> 和 <strong>21 個母音（韻母，像 ㄚㄛㄜ）</strong> 拼起來的！本支影片（上集）先帶你學會最核心的 <strong>10 個單母音 ＋ 9 個基礎子音 ＝ 19 個字母</strong>，學完立刻能拼讀真實單字。</p>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-tag ft-blue">規則 1｜左右拼（站著的母音）</span>
+            <div class="formula-demo kr">
+              <span class="box-c">ㅂ</span><span>＋</span><span class="box-v">ㅏ</span><span>＝</span>
+              <span class="box-r" style="cursor:pointer" data-lang="ko-KR" data-text="바">바 🔊</span>
+            </div>
+            <div class="formula-note">母音長得「直直站著」（<strong>ㅏ ㅓ ㅣ ㅐ ㅔ</strong>）時，子音站左邊、母音站右邊。</div>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag ft-teal">規則 2｜上下拼（躺著的母音）</span>
+            <div class="formula-demo kr">
+              <span class="box-c">ㅂ</span><span>＋</span><span class="box-v">ㅗ</span><span>＝</span>
+              <span class="box-r" style="cursor:pointer" data-lang="ko-KR" data-text="보">보 🔊</span>
+            </div>
+            <div class="formula-note">母音長得「橫橫躺著」（<strong>ㅗ ㅜ ㅡ</strong>）時，子音放上面、母音放下面。</div>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag ft-rose">規則 3｜圓圈 ㅇ 是隱形佔位符</span>
+            <div class="formula-demo kr">
+              <span class="box-c">ㅇ</span><span>＋</span><span class="box-v">ㅏ</span><span>＝</span>
+              <span class="box-r" style="cursor:pointer" data-lang="ko-KR" data-text="아">아 🔊</span>
+            </div>
+            <div class="formula-note">母音不能孤單單寫出來！前面補一顆 <strong>ㅇ（不發音，像數字 0）</strong>，所以 <strong>아</strong> 就直接唸 <strong>ㅏ (a)</strong>！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 基礎單母音 6 個 -->
+    <section class="sec-block" id="sec-vowels1"></section>
+
+    <!-- 2. 平聲子音 5 個 -->
+    <section class="sec-block" id="sec-plain"></section>
+
+    <!-- 3. 鼻音與流音 4 個 -->
+    <section class="sec-block" id="sec-nasal"></section>
+
+    <!-- 4. 延伸單母音 4 個 -->
+    <section class="sec-block" id="sec-vowels2"></section>
+
+    <!-- 5. 互動拼字機＋結合總表 -->
+    <section class="sec-block" id="sec-builder">
+      <div class="sec-header">
+        <h2>5️⃣ 互動拼字機（樂高組字）＋ 完整結合有聲總表</h2>
+        <div class="sec-header-right">
+          <button class="jump-btn" type="button" data-seek="312">▶ 5:12 基礎表</button>
+          <button class="jump-btn" type="button" data-seek="518">▶ 8:38 完整總表</button>
+        </div>
+      </div>
+
+      <div class="builder-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:.95rem;color:var(--navy);">🧩 動手拼拼看：任選 1 個子音 ＋ 1 個母音，立刻聽韓文怎麼唸！</strong>
+          <label style="font-size:.78rem;font-weight:700;color:#475569;cursor:pointer;">
+            <input id="autoSpeakCheck" type="checkbox" checked> 點選時自動發音
+          </label>
+        </div>
+        <div class="builder-grid">
+          <div>
+            <div class="picker-title">① 選一個子音（聲母，9 個）</div>
+            <div class="picker-btns" id="cPicker"></div>
+          </div>
+          <div class="builder-stage">
+            <div class="stage-formula kr" id="stageFormula">ㅂ + ㅏ</div>
+            <div class="stage-syllable kr" id="stageSyllable" title="點擊再聽一次">바</div>
+            <div class="stage-rom"><span class="rom-txt" id="stageRom">ba</span> <span class="hint-txt" id="stageHint" style="color:#64748b;font-weight:600;font-size:.82rem;"></span></div>
+            <div class="stage-layout" id="stageLayout">左右結構（子音在左 ＋ 母音在右）</div>
+            <button class="speak-btn" type="button" id="stageSpeakBtn">🔊 朗讀這個音</button>
+          </div>
+          <div>
+            <div class="picker-title">② 選一個母音（韻母，10 個）</div>
+            <div class="picker-btns" id="vPicker"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix-tabs">
+        <div class="tab-group">
+          <button class="ctrl-btn active" type="button" id="tabBasic" onclick="switchMatrix('basic')">📘 基礎 6 母音表（9×6）</button>
+          <button class="ctrl-btn" type="button" id="tabFull" onclick="switchMatrix('full')">📙 完整 10 單母音總表（9×10）</button>
+        </div>
+        <span class="matrix-readout" id="matrixReadout">👆 點擊表格中任何一個韓文字即可發音</span>
+      </div>
+      <div class="matrix-wrap" id="matrixWrap"></div>
+    </section>
+
+    <!-- 6. 零基礎實戰單字＋聽力小測驗 -->
+    <section class="sec-block" id="sec-words"></section>
+
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "kr_40sounds_part1_learned_v1";
+
+/* 影片實際章節時間軸（來自原片說明欄） */
+const CHAPTERS = [
+  [0, "韓文40音（上集）"],
+  [22, "發音的重要性"],
+  [40, "韓文40音介紹"],
+  [78, "單母音 ㅏㅓㅗㅜㅡㅣ"],
+  [241, "平聲子音 ㅂㄷㄱㅅㅈ"],
+  [312, "子音+母音表格"],
+  [382, "鼻音 ㅁㄴㅇ 與流音 ㄹ"],
+  [435, "鼻音+母音唸法"],
+  [482, "單母音 ㅐㅔㅚㅟ"],
+  [518, "完整結合總圖表"],
+  [575, "總複習"]
+];
+
+/* 1. 基礎單母音 6 個 */
+const VOWELS_BASIC = [
+  { id:"v-a",  jamo:"ㅏ", syll:"아", rom:"a",  hint:"像中文「啊」", name:"單母音 1（左右拼）",
+    mouth:"嘴巴自然上下張大，舌頭平放放鬆，聲音清亮直接送出。",
+    memory:"短橫朝「右（外）」伸出 → 想像嘴巴大口張開喊「啊！」" },
+  { id:"v-eo", jamo:"ㅓ", syll:"어", rom:"eo", hint:"不噘嘴的「喔／呃」", name:"單母音 2（左右拼）",
+    mouth:"★ 台灣人最常唸錯！嘴唇「完全不要噘圓」，下巴自然往下鬆開，發出介於「喔」與「呃」之間偏低的音。",
+    memory:"短橫朝「左（內）」指 → 把聲音往喉嚨裡面收一點點「ㅓ」" },
+  { id:"v-o",  jamo:"ㅗ", syll:"오", rom:"o",  hint:"噘小圓嘴的「歐」", name:"單母音 3（上下拼）",
+    mouth:"雙唇明顯往前「嘟成一個小圓圈」，發音集中靠前，像中文「歐」但不滑向「屋」。",
+    memory:"短豎朝「上」站著 → 嘴唇嘟起來往上圓成「ㅗ」" },
+  { id:"v-u",  jamo:"ㅜ", syll:"우", rom:"u",  hint:"嘟嘴的「屋」", name:"單母音 4（上下拼）",
+    mouth:"雙唇往前嘟緊成極小圓孔（比 ㅗ 更小更往前），像吹口哨一樣發出「屋」。",
+    memory:"短豎朝「下」垂著 → 嘟嘴哭哭「嗚（ㅜ）～」" },
+  { id:"v-eu", jamo:"ㅡ", syll:"으", rom:"eu", hint:"拉平微笑的「呃」", name:"單母音 5（上下拼）",
+    mouth:"★ 台灣人必練！上下牙齒輕合、嘴角往左右拉平（像露出牙齒微笑），完全不要圓唇，從喉嚨平平發出「呃」。",
+    memory:"就是一條「水平線 ㅡ」→ 提醒你嘴唇要拉成一條平平的線！" },
+  { id:"v-i",  jamo:"ㅣ", syll:"이", rom:"i",  hint:"像中文「衣」", name:"單母音 6（左右拼）",
+    mouth:"嘴角往兩側拉開成扁平狀，舌尖輕抵下排牙齒後方，發出清脆的「衣」。",
+    memory:"一根直直的「1（ㅣ）」→ 直接聯想數字「一（衣）」！" }
+];
+
+/* 2. 平聲子音 5 個 */
+const CONSONANTS_PLAIN = [
+  { id:"c-b", jamo:"ㅂ", syll:"바", rom:"b / p", hint:"輕聲「ㄅ／微氣ㄆ」", name:"平聲子音（雙唇音）",
+    mouth:"雙唇輕閉後自然放開，不像中文「ㄆ」大力噴氣，也不像「ㄅ」那麼死硬；放在字首微帶輕氣，放在字中像柔和的 b。",
+    memory:"外型像裝水的「杯子（Bucket）」→ 聯想 b！",
+    demos:["바","버","보","부","브","비"] },
+  { id:"c-d", jamo:"ㄷ", syll:"다", rom:"d / t", hint:"輕聲「ㄉ／微氣ㄊ」", name:"平聲子音（舌尖音）",
+    mouth:"舌尖輕抵上排牙齒後方齒齦後放開；字首帶微輕氣，字中柔和像 d。注意不要用力噴氣。",
+    memory:"外型像一扇開著的「門（Door）」→ 聯想 d！",
+    demos:["다","더","도","두","드","디"] },
+  { id:"c-g", jamo:"ㄱ", syll:"가", rom:"g / k", hint:"輕聲「ㄍ／微氣ㄎ」", name:"平聲子音（舌根音）",
+    mouth:"舌根輕輕抵住軟顎後放鬆送出；在字首聽起來偏輕微 k，在字中則變成很順的 g（如 고기 go-gi）。",
+    memory:"外型像一把「槍（Gun）」→ 聯想 g！",
+    demos:["가","거","고","구","그","기"] },
+  { id:"c-s", jamo:"ㅅ", syll:"사", rom:"s", hint:"輕柔的「ㄙ」", name:"平聲子音（齒齦擦音）",
+    mouth:"舌尖靠近上齒齦讓氣流柔和流出，比中文「ㄙ」更輕更柔。★ 遇到母音 ㅣ、ㅟ 時會變成「西（시 si / shi）」！",
+    memory:"外型像一個人「站立（Stand）」或一座「山」→ 聯想 s！",
+    demos:["사","서","소","수","스","시"] },
+  { id:"c-j", jamo:"ㅈ", syll:"자", rom:"j / ch", hint:"輕聲「ㄐ／ㄗ」", name:"平聲子音（硬顎擦音）",
+    mouth:"舌面輕貼上顎後放開送音，介於輕柔的 j 與不噴氣的 ch 之間；發音時不要把嘴唇過分往前嘟。",
+    memory:"像戴了帽子的 ㅅ，或一隻長了頭的「水母（Jellyfish）」→ 聯想 j！",
+    demos:["자","저","조","주","즈","지"] }
+];
+
+/* 3. 鼻音 3 個 ＋ 流音 1 個 */
+const CONSONANTS_NASAL = [
+  { id:"c-m", jamo:"ㅁ", syll:"마", rom:"m", hint:"鼻音「ㄇ」", name:"雙唇鼻音",
+    mouth:"雙唇緊閉，讓聲音從鼻腔共鳴送出再張嘴（發完母音前嘴巴記得確實合起來）。",
+    memory:"外型就是一張方方的「嘴巴（Mouth）」→ 聯想 m！",
+    demos:["마","머","모","무","므","미"] },
+  { id:"c-n", jamo:"ㄴ", syll:"나", rom:"n", hint:"鼻音「ㄋ」", name:"舌尖鼻音",
+    mouth:"舌尖貼住上排門牙後方齒齦，氣流從鼻腔出來。注意字首有時聽起來極像輕 d，別被嚇到！",
+    memory:"外型像側臉的「鼻子（Nose）」→ 聯想 n！",
+    demos:["나","너","노","누","느","니"] },
+  { id:"c-ng", jamo:"ㅇ", syll:"아", rom:"(不發音)", hint:"放開頭＝零聲音", name:"無聲佔位子音",
+    mouth:"放在字的「左邊或上面（字首）」時完全不發音，只負責幫母音撐起字形！（放在最底部當終聲時才發 ng，下階段會學。）",
+    memory:"外型就是數字「0」→ 在開頭代表「0 聲音」！",
+    demos:["아","어","오","우","으","이"] },
+  { id:"c-r", jamo:"ㄹ", syll:"라", rom:"r / l", hint:"輕彈舌「ㄌ」", name:"流音（彈舌音）",
+    mouth:"★ 千萬別捲舌！舌尖輕輕「彈」一下上排牙齒後方的硬顎就放開，聽起來像日文的 らりるれろ，介於 r 與 l 之間。",
+    memory:"外型像一條彎曲的「響尾蛇（Rattlesnake）」→ 聯想 r / l！",
+    demos:["라","러","로","루","르","리"] }
+];
+
+/* 4. 延伸單母音 4 個 */
+const VOWELS_EXT = [
+  { id:"v-ae", jamo:"ㅐ", syll:"애", rom:"ae", hint:"嘴稍大的「ㄝ」", name:"延伸單母音（左右拼）",
+    mouth:"嘴型比 ㅔ 略張開一些（接近英文 apple 的 a）。但現代韓國人日常對話中 ㅐ 和 ㅔ 幾乎聽不出差別，別焦慮！",
+    memory:"長得像「ㅏ ＋ ㅣ」合體，像英文字母 H 的左半邊 → 唸「ㄝ」" },
+  { id:"v-e",  jamo:"ㅔ", syll:"에", rom:"e",  hint:"嘴稍扁的「ㄝ」", name:"延伸單母音（左右拼）",
+    mouth:"嘴型比 ㅐ 稍微收扁、放鬆（接近英文 egg 的 e）。與 ㅐ 發音極相近，先靠單字記拼法即可。",
+    memory:"長得像「ㅓ ＋ ㅣ」合體 → 同樣唸「ㄝ」，嘴比 ㅐ 扁一點" },
+  { id:"v-oe", jamo:"ㅚ", syll:"외", rom:"oe / we", hint:"像中文「喂」", name:"延伸單母音（複合位置）",
+    mouth:"字形是 ㅗ＋ㅣ，現代標準口語直接圓唇滑向 ㅔ，發音非常接近中文的「喂（we）」！",
+    memory:"「ㅗ（歐）＋ ㅣ（衣）」快速連在一起滑過去 → 唸成「喂（we）」！" },
+  { id:"v-wi", jamo:"ㅟ", syll:"위", rom:"wi", hint:"像中文「威」", name:"延伸單母音（複合位置）",
+    mouth:"嘴唇先嘟成 ㅜ（屋）再快速拉平滑向 ㅣ（衣），發音就跟英文「we」或中文「威」一樣！",
+    memory:"「ㅜ（屋）＋ ㅣ（衣）」快速合體 → 「屋＋衣 ＝ 威（wi）」！" }
+];
+
+/* 完整組字用 Unicode 對照索引（標準韓文初聲 19 / 中聲 21） */
+const CHO_LIST = [
+  { jamo:"ㄱ", idx:0,  rom:"g",  label:"平聲" },
+  { jamo:"ㄴ", idx:2,  rom:"n",  label:"鼻音" },
+  { jamo:"ㄷ", idx:3,  rom:"d",  label:"平聲" },
+  { jamo:"ㄹ", idx:5,  rom:"r",  label:"流音" },
+  { jamo:"ㅁ", idx:6,  rom:"m",  label:"鼻音" },
+  { jamo:"ㅂ", idx:7,  rom:"b",  label:"平聲" },
+  { jamo:"ㅅ", idx:9,  rom:"s",  label:"平聲" },
+  { jamo:"ㅇ", idx:11, rom:"",   label:"無聲" },
+  { jamo:"ㅈ", idx:12, rom:"j",  label:"平聲" }
+];
+const JUNG_LIST = [
+  { jamo:"ㅏ", idx:0,  rom:"a",  layout:"左右結構（子音在左 ＋ 母音在右）", basic:true },
+  { jamo:"ㅓ", idx:4,  rom:"eo", layout:"左右結構（子音在左 ＋ 母音在右）", basic:true },
+  { jamo:"ㅗ", idx:8,  rom:"o",  layout:"上下結構（子音在上 ＋ 母音在下）", basic:true },
+  { jamo:"ㅜ", idx:13, rom:"u",  layout:"上下結構（子音在上 ＋ 母音在下）", basic:true },
+  { jamo:"ㅡ", idx:18, rom:"eu", layout:"上下結構（子音在上 ＋ 母音在下）", basic:true },
+  { jamo:"ㅣ", idx:20, rom:"i",  layout:"左右結構（子音在左 ＋ 母音在右）", basic:true },
+  { jamo:"ㅐ", idx:1,  rom:"ae", layout:"左右結構（子音在左 ＋ 母音在右）", basic:false },
+  { jamo:"ㅔ", idx:5,  rom:"e",  layout:"左右結構（子音在左 ＋ 母音在右）", basic:false },
+  { jamo:"ㅚ", idx:11, rom:"oe", layout:"包覆結構（子音在上 ＋ ㅗ在下 ＋ ㅣ在右）", basic:false },
+  { jamo:"ㅟ", idx:16, rom:"wi", layout:"包覆結構（子音在上 ＋ ㅜ在下 ＋ ㅣ在右）", basic:false }
+];
+
+function combineHangul(choObj, jungObj) {
+  return String.fromCharCode(0xAC00 + choObj.idx * 588 + jungObj.idx * 28);
+}
+function combineRom(choObj, jungObj) {
+  if (choObj.jamo === "ㅅ" && (jungObj.jamo === "ㅣ" || jungObj.jamo === "ㅟ")) {
+    return jungObj.jamo === "ㅣ" ? "si (shi)" : "swi (shwi)";
+  }
+  return choObj.rom + jungObj.rom;
+}
+
+/* 16 個 100% 僅由上集 19 音組成的真實韓文單字（無任何未學子母音與收音） */
+const REAL_WORDS = [
+  ["아이", "a-i", "小孩", "ㅇ+ㅏ / ㅇ+ㅣ"],
+  ["오이", "o-i", "小黃瓜", "ㅇ+ㅗ / ㅇ+ㅣ"],
+  ["고기", "go-gi", "肉", "ㄱ+ㅗ / ㄱ+ㅣ"],
+  ["소고기", "so-go-gi", "牛肉", "ㅅ+ㅗ / ㄱ+ㅗ / ㄱ+ㅣ"],
+  ["소주", "so-ju", "燒酒", "ㅅ+ㅗ / ㅈ+ㅜ"],
+  ["바다", "ba-da", "大海", "ㅂ+ㅏ / ㄷ+ㅏ"],
+  ["버스", "beo-seu", "公車 (bus)", "ㅂ+ㅓ / ㅅ+ㅡ"],
+  ["모자", "mo-ja", "帽子", "ㅁ+ㅗ / ㅈ+ㅏ"],
+  ["나무", "na-mu", "樹", "ㄴ+ㅏ / ㅁ+ㅜ"],
+  ["나비", "na-bi", "蝴蝶", "ㄴ+ㅏ / ㅂ+ㅣ"],
+  ["지도", "ji-do", "地圖", "ㅈ+ㅣ / ㄷ+ㅗ"],
+  ["아버지", "a-beo-ji", "爸爸（韓劇必聽）", "ㅇ+ㅏ / ㅂ+ㅓ / ㅈ+ㅣ"],
+  ["어머니", "eo-meo-ni", "媽媽（韓劇必聽）", "ㅇ+ㅓ / ㅁ+ㅓ / ㄴ+ㅣ"],
+  ["개미", "gae-mi", "螞蟻（練 ㅐ）", "ㄱ+ㅐ / ㅁ+ㅣ"],
+  ["네모", "ne-mo", "正方形（練 ㅔ）", "ㄴ+ㅔ / ㅁ+ㅗ"],
+  ["가위", "ga-wi", "剪刀（練 ㅟ）", "ㄱ+ㅏ / ㅇ+ㅟ"]
+];
+
+const ALL_ITEMS = [...VOWELS_BASIC, ...CONSONANTS_PLAIN, ...CONSONANTS_NASAL, ...VOWELS_EXT];
+let learnedSet = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) learnedSet = new Set(saved);
+} catch (_) {}
+
+function saveLearned() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet])); } catch (_) {}
+  updateProgress();
+}
+function updateProgress() {
+  const done = learnedSet.size;
+  const total = ALL_ITEMS.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = done + " / " + total + " 個已掌握（" + pct + "%）";
+}
+function resetProgress() {
+  learnedSet.clear();
+  saveLearned();
+  document.querySelectorAll(".jamo-card").forEach(c => c.classList.remove("learned"));
+  document.querySelectorAll(".check-btn").forEach(b => { b.classList.remove("done"); b.textContent = "☐ 學會了"; });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function fmtT(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function seekVideo(sec) {
+  const f = document.getElementById("ytPlayer");
+  const send = (func, args) => f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  send("seekTo", [sec, true]);
+  send("playVideo");
+}
+
+function renderJamoCard(item, typeCls) {
+  const isDone = learnedSet.has(item.id);
+  const demosHtml = item.demos
+    ? '<div class="mini-strip"><span style="font-size:.73rem;color:var(--muted);font-weight:700;">拼讀示範：</span>' +
+      item.demos.map((d, idx) => {
+        const vRom = ["a","eo","o","u","eu","i"][idx];
+        const cRom = item.jamo === "ㅇ" ? "" : (item.jamo === "ㅅ" && idx === 5 ? "sh" : item.rom.split(" ")[0]);
+        return '<button class="mini-syll kr" type="button" data-lang="ko-KR" data-text="' + d + '">' + d + '<small class="rom-txt">' + cRom + vRom + '</small></button>';
+      }).join("") + '</div>'
+    : "";
+
+  return '<article class="jamo-card searchable ' + typeCls + (isDone ? " learned" : "") + '" data-id="' + item.id + '">' +
+    '<div class="jamo-top">' +
+      '<div class="jamo-left">' +
+        '<button class="jamo-glyph kr" type="button" data-lang="ko-KR" data-text="' + item.syll + '" title="點擊聽發音">' +
+          '<span>' + item.jamo + '</span>' +
+          '<span class="jamo-syll-sub">讀 ' + item.syll + '</span>' +
+        '</button>' +
+        '<div class="jamo-meta">' +
+          '<div class="jamo-sound-row">' +
+            '<span class="rom-badge rom-txt">' + esc(item.rom) + '</span>' +
+            '<span class="zh-approx hint-txt">' + esc(item.hint) + '</span>' +
+          '</div>' +
+          '<span class="jamo-name">' + esc(item.name) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jamo-actions">' +
+        '<button class="speak-btn" type="button" data-lang="ko-KR" data-text="' + item.syll + '">🔊 發音</button>' +
+        '<button class="check-btn' + (isDone ? " done" : "") + '" type="button" data-toggle-learn="' + item.id + '">' + (isDone ? "✓ 已掌握" : "☐ 學會了") + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tip-line"><strong>👄 發音訣竅：</strong>' + esc(item.mouth) + '</div>' +
+    '<div><span class="mnemonic-pill">🧠 聯想記憶：' + esc(item.memory) + '</span></div>' +
+    demosHtml +
+  '</article>';
+}
+
+function renderAllSections() {
+  /* 章節導覽 */
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c =>
+    '<a href="#" data-seek="' + c[0] + '">' + fmtT(c[0]) + ' ' + esc(c[1]) + '</a>'
+  ).join("");
+
+  /* 1. 基礎單母音 */
+  document.getElementById("sec-vowels1").innerHTML =
+    '<div class="sec-header"><h2>1️⃣ 基礎單母音（6 個）<span class="kr">ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ</span></h2>' +
+    '<div class="sec-header-right"><span class="sec-sub">點擊大字母直接聽韓語發音</span><button class="jump-btn" type="button" data-seek="78">▶ 1:18 老師示範嘴型</button></div></div>' +
+    '<div class="card-grid">' + VOWELS_BASIC.map(v => renderJamoCard(v, "type-vowel")).join("") + '</div>' +
+    '<div class="vs-grid">' +
+      '<div class="vs-box">' +
+        '<div class="vs-head"><span class="vs-title">⚡ 新手魔王關 1：ㅓ (eo) vs ㅗ (o)</span></div>' +
+        '<div class="vs-body"><strong>ㅓ</strong> 嘴巴自然上下鬆開「完全不噘嘴」；<strong>ㅗ</strong> 嘴唇一定要往前嘟成小圓圈！點下方按鈕輪流聽出差別：</div>' +
+        '<div class="vs-btns">' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="어">🔊 어 (eo 不噘嘴)</button>' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="오">🔊 오 (o 嘟圓嘴)</button>' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="어, 오, 어, 오">🔊 連續對比聽</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vs-box">' +
+        '<div class="vs-head"><span class="vs-title">⚡ 新手魔王關 2：ㅜ (u) vs ㅡ (eu)</span></div>' +
+        '<div class="vs-body"><strong>ㅜ</strong> 嘴唇往前嘟緊像吹口哨；<strong>ㅡ</strong> 嘴角往兩邊拉平微笑（絕對不嘟嘴）！</div>' +
+        '<div class="vs-btns">' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="우">🔊 우 (u 嘟嘴)</button>' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="으">🔊 으 (eu 拉平嘴)</button>' +
+          '<button class="speak-btn kr" type="button" data-lang="ko-KR" data-text="우, 으, 우, 으">🔊 連續對比聽</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  /* 2. 平聲子音 */
+  document.getElementById("sec-plain").innerHTML =
+    '<div class="sec-header"><h2>2️⃣ 平聲子音（5 個）<span class="kr">ㅂ ㄷ ㄱ ㅅ ㅈ</span></h2>' +
+    '<div class="sec-header-right"><span class="sec-sub">輕輕送出不噴氣，點下方拼讀條直接跟唸</span><button class="jump-btn" type="button" data-seek="241">▶ 4:01 平聲教學</button></div></div>' +
+    '<div class="card-grid">' + CONSONANTS_PLAIN.map(c => renderJamoCard(c, "type-plain")).join("") + '</div>';
+
+  /* 3. 鼻音與流音 */
+  document.getElementById("sec-nasal").innerHTML =
+    '<div class="sec-header"><h2>3️⃣ 鼻音（<span class="kr">ㅁ ㄴ ㅇ</span>）與流音（<span class="kr">ㄹ</span>）</h2>' +
+    '<div class="sec-header-right"><button class="jump-btn" type="button" data-seek="382">▶ 6:22 鼻音流音</button><button class="jump-btn" type="button" data-seek="435">▶ 7:15 拼讀示範</button></div></div>' +
+    '<div class="card-grid">' + CONSONANTS_NASAL.map(c => renderJamoCard(c, "type-nasal")).join("") + '</div>';
+
+  /* 4. 延伸單母音 */
+  document.getElementById("sec-vowels2").innerHTML =
+    '<div class="sec-header"><h2>4️⃣ 延伸單母音（4 個）<span class="kr">ㅐ ㅔ ㅚ ㅟ</span></h2>' +
+    '<div class="sec-header-right"><span class="sec-sub">湊齊全部 10 個單母音！</span><button class="jump-btn" type="button" data-seek="482">▶ 8:02 延伸單母音</button></div></div>' +
+    '<div class="card-grid">' + VOWELS_EXT.map(v => renderJamoCard(v, "type-ext")).join("") + '</div>';
+
+  /* 6. 零基礎實戰單字＋聽力測驗 */
+  document.getElementById("sec-words").innerHTML =
+    '<div class="sec-header"><h2>6️⃣ 成就感爆棚！用剛學的 19 個音直接唸 16 個真實韓文單字</h2>' +
+    '<div class="sec-header-right"><span class="sec-sub">100% 只用本集字母，零超綱！點卡片即可發音</span><button class="jump-btn" type="button" data-seek="575">▶ 9:35 總複習</button></div></div>' +
+    '<div class="word-grid">' + REAL_WORDS.map(w =>
+      '<div class="word-card searchable" data-lang="ko-KR" data-text="' + w[0] + '">' +
+        '<div class="w-top"><span class="w-kr kr">' + w[0] + '</span><span class="w-zh">' + esc(w[2]) + '</span></div>' +
+        '<div class="w-rom rom-txt">🔊 ' + esc(w[1]) + '</div>' +
+        '<div class="w-split kr">' + esc(w[3]) + '</div>' +
+      '</div>'
+    ).join("") + '</div>' +
+
+    '<div class="quiz-card" id="quizBox">' +
+      '<div class="quiz-top">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<strong style="font-size:1rem;color:var(--navy);">🎮 互動聽音辨字小測驗</strong>' +
+          '<select id="quizMode" class="ctrl-btn" onchange="nextQuiz(false)">' +
+            '<option value="vowels">只測 10 個單母音</option>' +
+            '<option value="syllables">測 子音＋母音拼讀</option>' +
+            '<option value="words">測 16 個實戰單字</option>' +
+            '<option value="mixed" selected>綜合挑戰（全部混合）</option>' +
+          '</select>' +
+        '</div>' +
+        '<span class="quiz-score" id="quizScore">答對 0 / 0 題 · 連勝 0</span>' +
+      '</div>' +
+      '<div class="quiz-prompt-row">' +
+        '<button class="quiz-play-btn" type="button" id="quizPlayBtn" onclick="playCurrentQuiz()">🔊 播放題目發音</button>' +
+        '<button class="ctrl-btn" type="button" onclick="nextQuiz(true)">⏭ 換下一題</button>' +
+        '<span style="font-size:.8rem;color:var(--muted);">聽聲音，選出你聽到的韓文字！（建議先把上方「隱藏羅馬拼音」打開測試）</span>' +
+      '</div>' +
+      '<div class="quiz-options" id="quizOptions"></div>' +
+      '<div class="quiz-feedback" id="quizFeedback">點擊「🔊 播放題目發音」開始挑戰！</div>' +
+    '</div>' +
+
+    '<div class="roadmap-card">' +
+      '<h3>🚀 看完上集後，接下來學什麼？（Wawa Gong 完整 40 音系列路線）</h3>' +
+      '<div class="roadmap-links">' +
+        '<a href="https://youtu.be/OgP8QVhC028" target="_blank" rel="noopener">▶ Step 2：韓文 40 音（下集：雙母音／送氣音／硬音）</a>' +
+        '<a href="https://youtu.be/-70gS-023Fo" target="_blank" rel="noopener">▶ Step 3：ㅂㄷㄱ 終聲（收音）</a>' +
+        '<a href="https://youtu.be/Wax44kSq4Zw" target="_blank" rel="noopener">▶ Step 4：ㅇㄴㅁ 終聲（鼻音收音）</a>' +
+        '<a href="https://youtu.be/LSXTypQrLR8" target="_blank" rel="noopener">▶ Step 5：最難的 ㄹ 終聲</a>' +
+      '</div>' +
+    '</div>';
+}
+
+/* === 5. 互動拼字機（樂高組字） === */
+let selC = CHO_LIST[5]; // ㅂ
+let selV = JUNG_LIST[0]; // ㅏ
+
+function initBuilder() {
+  const cWrap = document.getElementById("cPicker");
+  const vWrap = document.getElementById("vPicker");
+
+  cWrap.innerHTML = CHO_LIST.map((c, i) =>
+    '<button class="pick-btn kr' + (c === selC ? " active-c" : "") + '" type="button" data-ci="' + i + '">' +
+      '<span>' + c.jamo + '</span><small class="rom-txt">' + (c.rom || "無聲") + '</small>' +
+    '</button>'
+  ).join("");
+
+  vWrap.innerHTML = JUNG_LIST.map((v, i) =>
+    '<button class="pick-btn kr' + (v === selV ? " active-v" : "") + '" type="button" data-vi="' + i + '">' +
+      '<span>' + v.jamo + '</span><small class="rom-txt">' + v.rom + '</small>' +
+    '</button>'
+  ).join("");
+
+  cWrap.addEventListener("click", function(e) {
+    const b = e.target.closest("[data-ci]");
+    if (!b) return;
+    selC = CHO_LIST[Number(b.getAttribute("data-ci"))];
+    cWrap.querySelectorAll(".pick-btn").forEach(x => x.classList.remove("active-c"));
+    b.classList.add("active-c");
+    updateStage(document.getElementById("autoSpeakCheck").checked);
+  });
+
+  vWrap.addEventListener("click", function(e) {
+    const b = e.target.closest("[data-vi]");
+    if (!b) return;
+    selV = JUNG_LIST[Number(b.getAttribute("data-vi"))];
+    vWrap.querySelectorAll(".pick-btn").forEach(x => x.classList.remove("active-v"));
+    b.classList.add("active-v");
+    updateStage(document.getElementById("autoSpeakCheck").checked);
+  });
+
+  document.getElementById("stageSyllable").addEventListener("click", function() {
+    speakText(this.textContent, "ko-KR", null, document.getElementById("stageSpeakBtn"));
+  });
+  document.getElementById("stageSpeakBtn").addEventListener("click", function() {
+    speakText(document.getElementById("stageSyllable").textContent, "ko-KR", null, this);
+  });
+
+  updateStage(false);
+}
+
+function updateStage(autoPlay) {
+  const syll = combineHangul(selC, selV);
+  const rom = combineRom(selC, selV);
+  document.getElementById("stageFormula").textContent = selC.jamo + " (" + selC.label + ") ＋ " + selV.jamo;
+  document.getElementById("stageSyllable").textContent = syll;
+  document.getElementById("stageRom").textContent = "[" + rom + "]";
+  document.getElementById("stageHint").textContent = selC.jamo === "ㅇ" ? "（ㅇ在開頭不發音）" : "";
+  document.getElementById("stageLayout").textContent = selV.layout;
+  if (autoPlay && typeof speakText === "function") {
+    speakText(syll, "ko-KR", null, document.getElementById("stageSpeakBtn"));
+  }
+}
+
+/* === 完整 9×6 / 9×10 結合總表 === */
+let matrixMode = "basic";
+function switchMatrix(mode) {
+  matrixMode = mode;
+  document.getElementById("tabBasic").classList.toggle("active", mode === "basic");
+  document.getElementById("tabFull").classList.toggle("active", mode === "full");
+  renderMatrix();
+}
+
+function renderMatrix() {
+  const vowels = matrixMode === "basic" ? JUNG_LIST.filter(v => v.basic) : JUNG_LIST;
+  let html = '<table class="syll-table"><thead><tr><th>子＼母</th>';
+  vowels.forEach(v => {
+    html += '<th class="kr">' + v.jamo + '<small class="rom-txt">' + v.rom + '</small></th>';
+  });
+  html += '</tr></thead><tbody>';
+
+  CHO_LIST.forEach((c, ci) => {
+    const rowSylls = vowels.map(v => combineHangul(c, v));
+    html += '<tr><th class="kr">' + c.jamo + '<small>' + c.label + '</small>' +
+      '<button class="row-play-btn" type="button" data-lang="ko-KR" data-text="' + rowSylls.join(", ") + '" title="連播這一整行">▶ 整行</button></th>';
+    vowels.forEach(v => {
+      const syll = combineHangul(c, v);
+      const rom = combineRom(c, v);
+      html += '<td><button class="cell-btn kr" type="button" data-cell="' + syll + '" data-formula="' + c.jamo + ' + ' + v.jamo + ' = ' + syll + ' [' + rom + ']" data-lang="ko-KR" data-text="' + syll + '">' +
+        '<span class="c-kr">' + syll + '</span><span class="c-rom rom-txt">' + rom + '</span></button></td>';
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById("matrixWrap").innerHTML = html;
+}
+
+/* === 互動聽音辨字小測驗 === */
+let quizCorrect = 0, quizTotal = 0, quizStreak = 0, currentQ = null, quizAnswered = false;
+
+function buildQuizPool(mode) {
+  if (mode === "vowels") {
+    return [...VOWELS_BASIC, ...VOWELS_EXT].map(v => ({
+      text: v.syll, display: v.syll, info: v.jamo + "（" + v.syll + "）[" + v.rom + "] — " + v.hint
+    }));
+  }
+  if (mode === "words") {
+    return REAL_WORDS.map(w => ({
+      text: w[0], display: w[0], info: w[0] + " [" + w[1] + "] ＝ " + w[2] + "（" + w[3] + "）"
+    }));
+  }
+  const syllPool = [];
+  CHO_LIST.forEach(c => {
+    JUNG_LIST.forEach(v => {
+      const s = combineHangul(c, v);
+      const r = combineRom(c, v);
+      syllPool.push({ text: s, display: s, info: c.jamo + " ＋ " + v.jamo + " ＝ " + s + " [" + r + "]" });
+    });
+  });
+  if (mode === "syllables") return syllPool;
+  return [
+    ...VOWELS_BASIC.map(v => ({ text: v.syll, display: v.syll, info: v.jamo + " [" + v.rom + "] — " + v.hint })),
+    ...REAL_WORDS.map(w => ({ text: w[0], display: w[0], info: w[0] + " [" + w[1] + "] ＝ " + w[2] })),
+    ...syllPool.filter((_, i) => i % 3 === 0)
+  ];
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nextQuiz(autoPlay) {
+  const mode = document.getElementById("quizMode").value;
+  const pool = buildQuizPool(mode);
+  const picks = shuffle(pool).slice(0, 4);
+  currentQ = picks[Math.floor(Math.random() * picks.length)];
+  quizAnswered = false;
+
+  document.getElementById("quizOptions").innerHTML = picks.map((p, idx) =>
+    '<button class="quiz-opt kr" type="button" data-qidx="' + idx + '" data-qval="' + esc(p.display) + '">' + esc(p.display) + '</button>'
+  ).join("");
+  document.getElementById("quizFeedback").textContent = "🎧 聽發音後，點選正確的韓文字！";
+  if (autoPlay) playCurrentQuiz();
+}
+
+function playCurrentQuiz() {
+  if (!currentQ) nextQuiz(false);
+  if (typeof speakText === "function") {
+    speakText(currentQ.text, "ko-KR", null, document.getElementById("quizPlayBtn"));
+  }
+}
+
+/* === 介面控制與搜尋 === */
+function setPaneWidth(px, btn) {
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px + "px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b => {
+    if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+  });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide) {
+  document.getElementById("splitLayout").classList.toggle("video-hidden", hide);
+}
+function toggleBodyClass(cls, btn, labelOff, labelOn) {
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function applySearch() {
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el => {
+    el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+  });
+}
+
+/* === 初始化與事件委派 === */
+renderAllSections();
+initBuilder();
+renderMatrix();
+updateProgress();
+nextQuiz(false);
+
+document.addEventListener("click", function(e) {
+  const sk = e.target.closest("[data-seek]");
+  if (sk) {
+    e.preventDefault();
+    seekVideo(Number(sk.getAttribute("data-seek")));
+    return;
+  }
+
+  const toggleBtn = e.target.closest("[data-toggle-learn]");
+  if (toggleBtn) {
+    const id = toggleBtn.getAttribute("data-toggle-learn");
+    const card = toggleBtn.closest(".jamo-card");
+    if (learnedSet.has(id)) {
+      learnedSet.delete(id);
+      toggleBtn.classList.remove("done");
+      toggleBtn.textContent = "☐ 學會了";
+      if (card) card.classList.remove("learned");
+    } else {
+      learnedSet.add(id);
+      toggleBtn.classList.add("done");
+      toggleBtn.textContent = "✓ 已掌握";
+      if (card) card.classList.add("learned");
+    }
+    saveLearned();
+    return;
+  }
+
+  const qOpt = e.target.closest(".quiz-opt");
+  if (qOpt && currentQ && !quizAnswered) {
+    quizAnswered = true;
+    quizTotal++;
+    const picked = qOpt.getAttribute("data-qval");
+    const ok = picked === currentQ.display;
+    document.querySelectorAll(".quiz-opt").forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute("data-qval") === currentQ.display) b.classList.add("correct");
+    });
+    if (ok) {
+      quizCorrect++;
+      quizStreak++;
+      document.getElementById("quizFeedback").innerHTML = "✅ 答對了！<strong>" + esc(currentQ.info) + "</strong>";
+    } else {
+      quizStreak = 0;
+      qOpt.classList.add("wrong");
+      document.getElementById("quizFeedback").innerHTML = "❌ 正確答案是 <strong>" + esc(currentQ.info) + "</strong>（點上方播放再聽一次）";
+    }
+    document.getElementById("quizScore").textContent = "答對 " + quizCorrect + " / " + quizTotal + " 題 · 連勝 " + quizStreak;
+    return;
+  }
+
+  const cellBtn = e.target.closest("[data-cell]");
+  if (cellBtn) {
+    document.querySelectorAll(".cell-btn.active-cell").forEach(x => x.classList.remove("active-cell"));
+    cellBtn.classList.add("active-cell");
+    document.getElementById("matrixReadout").textContent = "🔊 正在朗讀：" + cellBtn.getAttribute("data-formula");
+  }
+
+  const sp = e.target.closest("[data-lang]");
+  if (sp && typeof speakText === "function") {
+    speakText(sp.getAttribute("data-text"), sp.getAttribute("data-lang"), null, sp);
+  }
+});
+</script>
+<script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
+</body>
+</html>

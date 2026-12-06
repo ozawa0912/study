@@ -1,7 +1,7 @@
 ﻿/*!
- * 雙語學習手札 — 全站共用外掛式高音質語音引擎 (tts-engine.js v1.1)
+ * 雙語學習手札 — 全站共用外掛式高音質語音引擎 (tts-engine.js v1.2)
  * 三層智慧備援：
- *   1. Google 雲端語音（標準英／日語，支援長句自動分段與失敗自動熔斷）
+ *   1. Google 雲端語音（標準英／日／韓語，支援長句自動分段與失敗自動熔斷）
  *   2. Chrome / Edge Natural 神經網路語音（Web Speech API 高品質排序＋防吞音機制）
  *   3. 離線純假名本機備援（無網路亦可穩定發音，避免漢字誤讀）
  *
@@ -60,11 +60,13 @@
     let score = 50;
     if (langPrefix === "en" && (vLang === "en-us" || vLang === "en-gb")) score += 20;
     if (langPrefix === "ja" && vLang === "ja-jp") score += 20;
+    if (langPrefix === "ko" && vLang === "ko-kr") score += 20;
 
     if (preferLocalOnly) {
       if (voice.localService) score += 100;
       if (vName.includes("kyoko") || vName.includes("haruka") || vName.includes("ayumi")) score += 15;
       if (vName.includes("samantha") || vName.includes("zira") || vName.includes("david")) score += 15;
+      if (vName.includes("yuna") || vName.includes("heami") || vName.includes("sora")) score += 15;
       return score;
     }
 
@@ -73,8 +75,8 @@
     else if (vName.includes("neural")) score += 125;
     else if (vName.startsWith("google ")) score += 115;
     else if (vName.includes("siri") || vName.includes("enhanced") || vName.includes("premium")) score += 100;
-    else if (vName.includes("nanami") || vName.includes("keita") || vName.includes("aria") || vName.includes("jenny") || vName.includes("guy")) score += 90;
-    else if (vName.includes("kyoko") || vName.includes("o-ren") || vName.includes("samantha")) score += 60;
+    else if (vName.includes("nanami") || vName.includes("keita") || vName.includes("aria") || vName.includes("jenny") || vName.includes("guy") || vName.includes("sunhi") || vName.includes("injoon")) score += 90;
+    else if (vName.includes("kyoko") || vName.includes("o-ren") || vName.includes("samantha") || vName.includes("yuna")) score += 60;
 
     if (voice.default) score += 5;
     return score;
@@ -109,6 +111,7 @@
   function normalizeLangPrefix(lang) {
     const raw = String(lang || "en-US").toLowerCase().trim();
     if (raw.startsWith("ja") || raw.startsWith("jp")) return "ja";
+    if (raw.startsWith("ko") || raw.startsWith("kr")) return "ko";
     if (raw.startsWith("zh")) return "zh";
     return "en";
   }
@@ -116,6 +119,7 @@
   function normalizeFullLang(lang) {
     const prefix = normalizeLangPrefix(lang);
     if (prefix === "ja") return "ja-JP";
+    if (prefix === "ko") return "ko-KR";
     if (prefix === "zh") return "zh-TW";
     return (lang && String(lang).toLowerCase().startsWith("en-gb")) ? "en-GB" : "en-US";
   }
@@ -432,7 +436,7 @@
    * --------------------------------------------------------- */
   function speakSingleItem(text, lang, kanaFallback, sessionId, cancelledPrevSpeech) {
     const prefix = normalizeLangPrefix(lang);
-    const tl = prefix === "ja" ? "ja" : (prefix === "zh" ? "zh-TW" : "en");
+    const tl = prefix === "ja" ? "ja" : (prefix === "ko" ? "ko" : (prefix === "zh" ? "zh-TW" : "en"));
     // Google 雲端語音原生支援自然日語（漢字＋片假名），直接傳入 text 可獲得最準確的東京腔抑揚頓挫與助詞「は/へ」讀音
     const cloudText = cleanSpokenText(text, prefix);
 
