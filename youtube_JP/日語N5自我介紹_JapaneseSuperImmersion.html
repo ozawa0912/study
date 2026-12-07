@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>日語 N5 自我介紹完全攻略｜Japanese Super Immersion（JP N5–N3 × EN A1–B1）</title>
 <style>
-  :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --navy:#0f172a; --primary:#c2410c; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  :root {
+    --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed;
+    --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:520px;
+  }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
   ruby { ruby-align:center; }
   rt { font-size:.62em; color:#9a3412; font-weight:500; }
   body.hide-rt rt { display:none; }
-  body.hide-en .en-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
-  body.hide-zh .zh-text { display:none; }
+  body.hide-en .en-row, body.hide-en .a1-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
+  body.hide-zh .zh-text, body.hide-zh .live-sub-zh { display:none; }
 
-  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
   .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .home-link { text-decoration:none; background:#fff7ed; color:var(--primary-dark); border:1px solid #fdba74; border-radius:6px; padding:3px 9px; font-size:.76rem; font-weight:800; }
+  .home-link:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
   .level-pill { background:var(--primary-soft); color:var(--primary); border:1px solid #fed7aa; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
   .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
   .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
@@ -25,27 +31,76 @@
   .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
   .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
 
-  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
-  .split-layout.video-hidden { grid-template-columns:1fr; }
-  .video-pane { position:sticky; top:56px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.16); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  /* 左右分欄：預設超寬半螢幕（50% / 50%） */
+  .split-layout { max-width:1620px; margin:0 auto; padding:12px 16px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:18px; align-items:start; }
+  .split-layout.pane-half { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .split-layout.video-hidden { grid-template-columns:1fr !important; }
+
+  .video-pane { position:sticky; top:54px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.18); max-height:calc(100vh - 66px); overflow-y:auto; scrollbar-gutter:stable; display:flex; flex-direction:column; gap:9px; }
   .split-layout.video-hidden .video-pane { display:none; }
-  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.14); flex-shrink:0; }
+
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; position:relative; contain:layout style; --sub-bottom:18%; --sub-fs:20px; }
   .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-frame-wrap:fullscreen, .video-frame-wrap:-webkit-full-screen, .video-frame-wrap.web-fs { position:fixed; inset:0; z-index:9999; border-radius:0; border:0; width:100vw; height:100vh; max-width:none; aspect-ratio:auto; background:#000; }
+  .fs-exit-btn { display:none; position:absolute; top:12px; right:14px; z-index:25; background:rgba(15,23,42,.86); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .video-frame-wrap:fullscreen .fs-exit-btn, .video-frame-wrap:-webkit-full-screen .fs-exit-btn, .video-frame-wrap.web-fs .fs-exit-btn { display:inline-flex; }
+
+  /* 影片畫面可拖曳／可調高度雙語字幕疊層（預設加大字體、防 Edge 抖動） */
+  .video-sub-overlay {
+    position:absolute; left:3%; right:3%; bottom:var(--sub-bottom, 18%); margin:0 auto;
+    max-width:94%; width:fit-content; padding:7px 14px; border-radius:8px;
+    background:rgba(15,23,42,.88); text-align:center; z-index:15;
+    cursor:ns-resize; user-select:none; touch-action:none; transform:translateZ(0);
+    transition:opacity .12s, outline-color .12s; outline:1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline:1px dashed rgba(253,186,116,.9); }
+  .video-sub-overlay.dragging { outline:1.5px solid #fde047; background:rgba(15,23,42,.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity:0; pointer-events:none; }
+  .video-sub-overlay.mode-jp .vsub-zh { display:none; }
+  .video-sub-overlay.mode-zh .vsub-jp { display:none; }
+  .vsub-jp { color:#ffffff; font-size:var(--sub-fs, 20px); font-weight:700; line-height:1.45; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .vsub-zh { color:#fde68a; font-size:calc(var(--sub-fs, 20px) * 0.92); font-weight:600; line-height:1.4; margin-top:3px; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .split-layout.pane-half .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-jp, .video-frame-wrap:-webkit-full-screen .vsub-jp, .video-frame-wrap.web-fs .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter:blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter:none; }
+
+  .sub-pos-bar { background:rgba(255,255,255,.07); border:1px solid rgba(253,186,116,.24); border-radius:8px; padding:6px 10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.74rem; color:#e2e8f0; }
+  .sub-pos-slider { width:100px; accent-color:#fb923c; cursor:pointer; }
+  .sub-pos-val { font-variant-numeric:tabular-nums; color:#fdba74; font-weight:800; min-width:32px; }
+
+  /* 即時同步字幕舞台（固定高度＋加大字體） */
+  .live-sub-stage { background:#1e293b; border:1px solid rgba(253,186,116,.35); border-radius:9px; padding:10px 13px; height:114px; flex-shrink:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .live-sub-meta { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:.72rem; color:#fdba74; font-weight:700; }
+  .live-sub-text { text-align:center; transition:filter .18s; cursor:pointer; }
+  .live-sub-jp { font-size:1.22rem; font-weight:700; color:#ffffff; line-height:1.52; }
+  .live-sub-zh { font-size:1.04rem; font-weight:600; color:#fde68a; line-height:1.45; margin-top:4px; }
+  .live-sub-empty { color:#94a3b8; font-size:.86rem; font-weight:500; }
+
+  .transport-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
   .video-title-row { display:flex; flex-direction:column; gap:3px; }
-  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
-  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
-  .video-channel { font-size:.75rem; color:#cbd5e1; }
+  .video-kicker { font-size:.71rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.95rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.74rem; color:#cbd5e1; }
   .video-desc { font-size:.78rem; color:#cbd5e1; background:rgba(255,255,255,.06); padding:7px 9px; border-radius:6px; line-height:1.5; }
   .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
-  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:4px 8px; font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
   .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
   .dock-btn.active { background:#ea580c; border-color:#fb923c; color:#fff; }
+  .dock-btn.loop-on { background:#d97706; border-color:#fde047; color:#fff; }
   .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
   .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(148,163,184,.2); padding-top:8px; }
   .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
   .sec-links a { background:rgba(255,255,255,.08); color:#e2e8f0; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
   .sec-links a:hover { background:#ea580c; color:#fff; }
-  .embed-note { font-size:.7rem; color:#94a3b8; line-height:1.45; }
+  .embed-note { font-size:.71rem; color:#94a3b8; line-height:1.45; }
 
   .content-wrap { min-width:0; }
   .series-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:7px 11px; margin-bottom:12px; }
@@ -53,14 +108,41 @@
   .ep-pill { text-decoration:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #fdba74; background:#fff7ed; color:#9a3412; }
   a.ep-pill:hover { background:#ea580c; color:#fff; border-color:#ea580c; }
   .ep-pill.current { background:#c2410c; color:#fff; border-color:#c2410c; }
-  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid var(--border); }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
   .show-video-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
   .split-layout.video-hidden .show-video-btn { display:inline-flex; }
   .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
   .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
   .lv-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
 
-  .sec-block { margin-bottom:30px; scroll-margin-top:64px; }
+  /* 全片互動同步字幕區（加大字體） */
+  .sub-panel { background:#fff; border:1.5px solid #fed7aa; border-radius:12px; overflow:hidden; margin-bottom:26px; }
+  .sub-toolbar { background:#fff7ed; border-bottom:1px solid #fed7aa; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .sub-tabs { display:flex; flex-wrap:wrap; gap:4px; }
+  .sub-tab { border:1px solid #fdba74; background:#fff; color:#9a3412; padding:3px 9px; border-radius:14px; font-size:.74rem; font-weight:700; cursor:pointer; }
+  .sub-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-tools-right { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .sub-search { padding:3px 9px; border:1px solid #fdba74; border-radius:5px; font-size:.79rem; width:165px; outline:none; background:#fff; }
+  .sub-list { max-height:460px; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:4px; }
+  .sub-list.expanded { max-height:none; }
+  .sub-list.collapsed { display:none; }
+  .sub-item { display:grid; grid-template-columns:62px 1fr auto; align-items:center; gap:9px; padding:8px 10px; border-radius:7px; border:1px solid transparent; cursor:pointer; transition:background .12s, border-color .12s; }
+  .sub-item:hover { background:#fff7ed; border-color:#fed7aa; }
+  .sub-item.active { background:#ffedd5; border-color:#c2410c; box-shadow:inset 3px 0 0 #c2410c; }
+  .sub-item.looping { background:#fef3c7; border-color:#d97706; box-shadow:inset 3px 0 0 #d97706; }
+  .sub-time { font-size:.76rem; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums; background:#fff7ed; border:1px solid #fed7aa; border-radius:5px; padding:2px 6px; text-align:center; }
+  .sub-item.active .sub-time { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-txt { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .sub-jp { font-size:1.05rem; color:#0f172a; font-weight:700; line-height:1.55; }
+  .sub-zh { font-size:.93rem; color:#475569; font-weight:500; line-height:1.45; }
+  .sub-list.lang-jp .sub-zh { display:none; }
+  .sub-list.lang-zh .sub-jp { display:none; }
+  .sub-actions { display:flex; gap:4px; flex-shrink:0; }
+  .mini-btn { border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:5px; padding:3px 7px; font-size:.73rem; font-weight:700; cursor:pointer; }
+  .mini-btn:hover { border-color:var(--primary); color:var(--primary); background:#fff7ed; }
+  .mini-btn.active { background:#d97706; color:#fff; border-color:#d97706; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
   .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
   .sec-header h2 { margin:0; font-size:1.15rem; color:var(--navy); }
   .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
@@ -87,35 +169,46 @@
   .lv-b1 { background:#fef3c7; color:#92400e; }
   .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
   .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
   .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
   .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
   .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
   .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
   .jp-text { flex:1; font-size:1rem; color:var(--jp-color); line-height:1.92; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
   .en-text { flex:1; font-size:.92rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
   .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
   .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
   .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
   .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
   .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
   .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
   .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
   .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
 
-  @media (max-width:1020px) {
-    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+  @media (max-width:1180px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } }
+  @media (max-width:980px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns:1fr; padding:10px 14px 56px; }
     .video-pane { top:52px; z-index:100; max-height:none; }
-    .video-frame-wrap { max-height:220px; }
-    .sec-block { scroll-margin-top:320px; }
+    .sec-block { scroll-margin-top:340px; }
   }
-  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+  @media (max-width:680px) { .lang-row { flex-direction:column; } }
 </style>
 </head>
 <body>
 
 <header class="toolbar">
   <div class="toolbar-title">
-    <span>🎬 日語 N5 自我介紹完全攻略（Japanese Super Immersion）</span>
+    <a class="home-link" href="../index.html">🏠 全站索引</a>
+    <span>🎬 日語 N5 自我介紹完全攻略（Japanese Super Immersion EP 1）</span>
     <span class="level-pill">JP N5–N3 × EN A1–B1</span>
   </div>
   <div class="toolbar-controls">
@@ -126,34 +219,84 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe id="ytPlayer" src="https://www.youtube.com/embed/WJxtbsZrC44?rel=0&modestbranding=1&enablejsapi=1" title="あなたはどんな人？0から始める日本語 自己紹介【N5】Easy Japanese Self-Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/WJxtbsZrC44?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="あなたはどんな人？0から始める日本語 自己紹介【N5】Easy Japanese Self-Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-jp" id="vsubJp"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
     </div>
-    <div class="video-title-row">
-      <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱教材</span>
-      <h1 class="video-heading">あなたはどんな人？0から始める日本語 自己紹介【N5】</h1>
-      <span class="video-channel">頻道：Japanese super immersion（片長 34:47）</span>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fdba74;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：日+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的日中字幕">⛶ 全螢幕</button>
     </div>
-    <div class="video-desc">宮崎與鳥山用最自然幽默的慢速日語對談，從零開始帶練 12 大自我介紹主題：姓名、年齡、生活習慣、興趣、外語、家庭、美食、職業、休假日常、拿手菜、私房錢與日本文化！</div>
-    <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
-      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+
+    <!-- 即時同步字幕區 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示日＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fdba74;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
       <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=WJxtbsZrC44" target="_blank" rel="noopener">▶ 原片</a>
     </div>
+
+    <div class="video-title-row">
+      <span class="video-kicker">🎙️ Japanese Super Immersion EP 1 · 片長 34:47</span>
+      <h1 class="video-heading">あなたはどんな人？0から始める日本語 自己紹介【N5】</h1>
+      <span class="video-channel">頻道：Japanese super immersion（宮崎 × 鳥山）</span>
+    </div>
+    <div class="video-desc">宮崎與鳥山用最自然幽默的慢速日語對談，從零開始帶練 12 大自我介紹主題：姓名、年齡、生活習慣、興趣、外語、家庭、美食、職業、休假日常、拿手菜、私房錢與日本文化！</div>
+
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+
     <div class="pane-section-label">⏱ 影片章節快跳</div>
     <nav class="sec-links" id="chapterNav"></nav>
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-vocab">1️⃣ 核心生字</a>
       <a href="#sec-phrases">2️⃣ 萬用句型</a>
       <a href="#sec-sentences">3️⃣ 實戰例句</a>
       <a href="#sec-practice">4️⃣ 開口練習</a>
     </nav>
-    <div class="embed-note">💡 每個例句右上角皆附「▶ 時間」按鈕，可一鍵跳至影片原對白處反覆跟讀！</div>
+    <div class="embed-note">⌨️ 快捷鍵：<strong>← / →</strong> ±3 秒 · <strong>R</strong> 重播這句。可直接按住畫面字幕框上下拖曳調位置，透過線上網址開啟時自動追蹤與單句循環最順暢！</div>
   </aside>
 
   <main class="content-wrap">
@@ -166,7 +309,7 @@
       <span class="ep-pill current">▶ EP 1 · 日語 N5 自我介紹</span>
     </nav>
     <div class="content-topbar">
-      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左側影片</button>
       <div class="lv-filter" aria-label="難易程度篩選">
         <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
         <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
@@ -174,6 +317,33 @@
         <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
       </div>
     </div>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 422 句｜日文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援中日雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (422)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–12分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">中段 12–25分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P3', this)">後半 25–35分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋日文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">日＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
     <section class="sec-block" id="sec-vocab"></section>
     <section class="sec-block" id="sec-phrases"></section>
     <section class="sec-block" id="sec-sentences"></section>
@@ -183,6 +353,7 @@
 
 <script>
 const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const SUBS = [[2.08,6.64,"こんにちは。こんにちは。お名前なんて言うんですか?","P1","你好。／你好。請問你叫什麼名字呢？"],[6.64,11.44,"あ、僕の名前は宮崎です。","P1","啊，我的名字是宮崎。"],[11.44,16,"お名前は宮崎さん。そうです。","P1","名字是宮崎先生。／沒錯。"],[16,19.4,"あなたの名前は何ですか?","P1","那你的名字是什麼呢？"],[19.4,24.68,"僕の名前ですか?僕の名前は鳥山です。","P1","我的名字嗎？我的名字是鳥山。"],[24.68,28.52,"鳥山さんですね。鳥山です。","P1","鳥山先生對吧。／我是鳥山。"],[28.52,32.6,"よろしくお願いします。よろしくお願いします。","P1","請多多指教。／請多多指教。"],[32.6,37.16,"宮崎さんは何歳ですか?","P1","宮崎先生今年幾歲呢？"],[37.16,40.84,"僕はおはい。39歳です。","P1","我啊，嗯，39 歲了。"],[40.84,47.32,"39歳。そろそろおじさんですね。","P1","39 歲，差不多要變大叔了呢。"],[47.32,53.2,"いいえ。もうおじさんです。ああ、もうおじさんですか。","P1","不，已經是大叔了。／啊，已經是大叔了嗎？"],[53.2,58.96,"はい。うん。鳥山さんは何歳ですか?","P1","對呀。嗯。那鳥山先生幾歲呢？"],[58.96,64.52,"僕はお21歳です。","P1","我啊，今年 21 歲。"],[64.52,69.4,"嘘ですよね?嘘?","P1","騙人的吧？／騙人？"],[69.4,73.56,"嘘ついてますか?","P1","你在說謊對吧？"],[74.28,78.6,"嘘ついてません。21歳?","P1","我沒說謊喔。／21 歲？"],[78.6,84.4,"21歳です。あ、分かりました。21歳で僕が39歳","P1","對，21 歲。／啊，知道了，你 21 歲而我 39 歲。"],[84.4,91.1,"です。おじさんですね。[笑い][荒い息]","P1","是大叔了呢。（笑）"],[93.62,98.14,"宮崎さんははい。39歳ですよね?","P1","宮崎先生，嗯，你 39 歲對吧？"],[98.14,104.15,"そうですよ。歯は臭いですか?","P1","沒錯喔。／那你牙齒會臭嗎？"],[104.15,109.7,"[笑い]歯ですか?歯は普通です。","P1","（笑）牙齒嗎？牙齒就一般般啦。"],[109.7,114.86,"ふうん。普通の匂いだと思いますよ。","P1","喔～我想應該是普通的氣味吧。"],[114.86,120.19,"おじさんは歯が臭いですよね?","P1","大叔的牙齒都很臭對吧？"],[120.19,125.91,"うーん、おじさんは歯が臭い人が多いですね。","P1","嗯，大叔確實蠻多人牙齒臭的呢。"],[125.19,128.79,"ああ、歯が臭い人が多いですか。","P1","啊，真的很多人牙齒臭嗎？"],[128.79,133.95,"歯が臭いというか口が臭いって言いますよね。","P1","與其說牙齒臭，日文平常都說「口臭（口が臭い）」對吧。"],[133.59,137.47,"ああ。口が臭い。","P1","喔～「口が臭い（嘴巴臭）」。"],[137.39,142.63,"うん。鳥山さんはちょっと口が臭いです。","P1","嗯，鳥山先生你嘴巴就有點臭喔。"],[142.63,145.03,"ああ。","P1","啊。"],[145.03,150.31,"僕は口が臭いです。","P1","我嘴巴臭啦。"],[151.19,156.43,"宮崎さんはお風呂は入りますか?","P1","宮崎先生你會洗澡嗎？"],[156.43,161.43,"もちろんお風呂は毎日入りますよ。","P1","當然會啊，我每天都會洗澡喔。"],[161.43,164.91,"嘘でしょう。","P1","騙人的吧。"],[165.07,169.79,"本当です。毎日お風呂に入ります。","P1","真的啦，我每天都洗澡。"],[169.79,174.27,"毎日お風呂に入るんですか?もちろんですよ。","P1","每天都洗澡嗎？／那當然囉。"],[174.27,180.19,"うん。鳥山さんは毎日お風呂には入りますか?","P1","嗯。鳥山先生你每天都洗澡嗎？"],[180.19,184.31,"毎週入ります。毎週?","P1","我「每週」洗一次。／每週？"],[184.31,188.23,"毎週お風呂に入ります。","P1","我每週都會洗澡喔。"],[188.23,194.35,"それは1週間に1回だけ入るってことですか?","P1","那意思是「一個禮拜只洗一次」嗎？"],[194.35,200.85,"はい。え。1週間に1回だけ入ります。毎週入り","P1","對。／咦？／我一個禮拜只洗一次，每週都會洗。"],[200.85,203.69,"ます。[鼻息]","P1","（噴氣笑）"],[203.69,210.21,"確かにこの部屋少し臭いなって思ってたんですよ。","P1","我就覺得這房間聞起來確實有點臭臭的。"],[210.21,214.65,"鳥僕もそう思いました。ああ、そうですか。うん。","P1","我也這麼覺得。／啊，這樣嗎？嗯。"],[214.21,218.61,"鳥山さんのせいで臭いんですね。","P1","原來是因為鳥山先生害房間臭的呀。"],[218.61,224.07,"私のせいで臭いです。[笑い]","P1","都是因為我才臭的。（笑）"],[226.57,230.81,"鳥山さんは趣味はありますか?","P1","鳥山先生有什麼興趣嗎？"],[230.81,235.53,"趣味ですか?そうですね。","P1","興趣嗎？這個嘛…"],[235.53,241.09,"趣味は釣りです。","P1","我的興趣是釣魚。"],[241.09,247.55,"釣り?釣り。魚を釣る。これですか？","P1","釣魚？／對，釣魚。釣魚的動作，是這個嗎？"],[247.55,252.43,"そうです。海で魚を釣ります。","P1","沒錯，去海邊釣魚。"],[252.43,256.47,"ああ。釣りですね。","P1","喔～釣魚（釣り）呢。"],[256.47,260.11,"釣りです。何？釣りです。","P1","對，釣魚。／什麼？／就是釣魚。"],[260.11,265.07,"釣り。宮崎さんの趣味は何ですか？","P1","釣魚。那宮崎先生的興趣是什麼呢？"],[265.07,270.59,"僕の趣味はうん。バイクに乗ることです。","P1","我的興趣是，嗯，騎重機（機車）。"],[270.59,277.23,"バイクですか。バイクが好きで毎週乗ってます。","P1","騎重機啊。／我很喜歡騎重機，每個禮拜都會騎。"],[277.23,282.83,"毎週バイクに乗るんですね。毎週乗ってます。","P1","每週都會騎重機呀。／對，每週都騎。"],[282.83,287.47,"大きいバイクですか？小さいバイクですか？","P1","是大台的重機還是小台的機車？"],[287.47,290.39,"大きいバイクです。","P1","是大台的重機。"],[290.39,296.79,"大きなバイクが好きでとても気持ちがいいんですよ。","P1","我喜歡騎大台的重機，騎起來超舒服的喔。"],[296.79,302.07,"そのバイクはいくらで買いましたか？","P1","那台重機你是花多少錢買的？"],[302.07,305.63,"バイクの金額ですか？","P1","你是問重機的價錢嗎？"],[305.63,308.63,"そう、バイクの金額。","P1","對，重機的金額。"],[308.63,313.39,"バイクの金額は50万円です。","P1","那台重機的價錢是 50 萬日圓。"],[313.39,317.63,"50万円。いい値段ですね。","P1","50 萬日圓，還真是不便宜呢。"],[317.63,322.71,"そうなんですよ。貯金から買いました。","P1","對呀，我是從存款裡拿錢出來買的。"],[322.71,329.43,"貯金から。貯金はいくらありますか？","P1","從存款買的。那你現在還有多少存款？"],[329.43,333.03,"貯金は0です。","P1","存款是 0 元。"],[333.03,336.89,"ああ、貯金が0。","P1","啊，存款歸零了。"],[336.89,340.85,"それはなんでですか？","P1","那是為什麼呢？"],[340.85,344.05,"バイクを買ったからです。","P1","因為買了那台重機呀。"],[344.05,349.46,"バイクを買ったから貯金が0になっ[鼻息]たんですね。","P1","因為買了重機所以存款變成 0 元了呢。"],[349.29,353.05,"そうなんです。だから","P1","沒錯。／所以…"],[353.05,356.61,"歯が臭いんですね。","P1","你牙齒才會臭對吧。"],[356.61,360.29,"そんなに臭いですか？","P1","有那麼臭嗎？"],[360.29,364.25,"ちょっとだけ。うん。なるほど。","P1","一點點啦。／嗯，原來如此。"],[364.25,366.94,"鳥山さんは","P1","鳥山先生你…"],[366.94,372.06,"日本語以外に何か喋れますか?","P1","除了日文以外還會說什麼語言嗎？"],[372.06,378.45,"日本語以外にですか?例えば英語とかうーん。","P1","除了日文以外嗎？像是英文之類的…嗯。"],[378.42,383.86,"スペイン語とか[鼻息]韓国語とか色々ありますよね。","P1","或是西班牙文、韓文之類的有很多種嘛。"],[383.86,389.3,"うん。英語がちょっとだけです。","P1","嗯，我只會一點點英文。"],[389.3,394.01,"おお。英語がちょっと話せるんですか?","P1","喔～你會講一點英文呀？"],[394.01,398.8,"ハロー。ナイストゥミーチュウ。","P1","Hello, nice to meet you."],[398.8,404.45,"おお。英語喋ってますね。オー、イエス。","P1","喔～真的在講英文耶！／Oh, yes!"],[404.45,408.92,"すごい。ペラペラですね。ペラペラです。","P1","好厲害，講得很流利呢。／對，很流利。"],[408.88,416.04,"ああ。宮崎さんは日本語の他に何か喋れますか?","P1","啊，宮崎先生除了日文以外還會說別的語言嗎？"],[416.04,420.8,"私はスペイン語がちょっと話せます。","P1","我會說一點點西班牙文。"],[420.8,424.71,"スペイン語?オラ。","P1","西班牙文？／Hola（你好）！"],[424.71,430.6,"ペラペラです。おお。ペラペラだ。オラ。","P1","超流利的吧。／喔～好流利！Hola！"],[430.6,434.56,"スペイン語勉強してうん。","P1","學了西班牙文以後，嗯…"],[434.48,439.92,"どこに行きたいですか?スペイン語を勉強したからうん。","P1","你想去哪裡呢？／因為學了西班牙文，嗯…"],[439.56,446.27,"スペインに行きたいです。おお。スペイン語を勉強したらスペインに行きたいんですね。","P1","我想去西班牙。／喔～學了西班牙文就會想去西班牙呢。"],[446.15,453.21,"もちろん。スペインに行ってスペイン語でその人たちと喋りたいです。","P1","當然啊，我想去西班牙，用西班牙文跟當地人聊天。"],[453.21,456.54,"ああ。じゃあ","P1","啊，那也就是說…"],[456.54,463.38,"日本語を勉強している人は日本人と喋りたいってこと?","P1","正在學日文的人，也是想跟日本人聊天對吧？"],[463.38,469.1,"そうですよ。うん。これを見ているみんな日本語を勉強してい","P1","沒錯喔。嗯，正在看這支影片的大家都在學日文。"],[469.1,475.65,"ます。僕たちと喋りたいはずなんですよ。","P1","他們一定也很想跟我們聊天喔。"],[475.65,481.57,"なるほど。うん。なので僕たちはちゃんと日本語を","P1","原來如此。嗯，所以我們要好好把日文…"],[481.57,485.21,"教えないとダメですよ。","P1","教給大家才行呢。"],[485.21,491.46,"じゃあ宮崎さんは何人家族ですか?","P1","那宮崎先生你們家是幾口之家？"],[491.46,495.46,"あ、僕の家族の人数ですか?","P1","啊，問我家裡的人數嗎？"],[495.46,499.74,"はい。僕と奥さんとうん。","P1","對。／我、太太，還有…嗯。"],[499.38,502.14,"子供。3人家族です。","P1","小孩，三口之家。"],[502.14,507.3,"おお。宮崎さんと奥さんと子供。","P1","喔～宮崎先生、太太和小孩。"],[507.3,509.62,"そう。3人家族。","P1","對，三個人。"],[509.62,515.06,"そうです。鳥山さんは何人家族ですか?","P1","沒錯。那鳥山先生是幾口之家？"],[515.06,518.7,"僕は4人家族です。","P1","我們是四口之家。"],[518.7,522.82,"子供が2人いて子供が2人。","P1","有兩個小孩。／兩個小孩。"],[522.82,526.9,"奥さんが1人です。奥さんが1人。","P1","還有一位太太。／一位太太。"],[526.9,531.52,"あ、間違えた。可愛い奥さんが1人。","P1","啊，講錯了，是一位可愛的太太。"],[531.52,536.2,"可愛い奥さんが1人いて鳥山さんうん。","P1","一位可愛的太太加上鳥山先生，嗯。"],[535.52,540.84,"4人家族。4人家族。奥さんは可愛いんですか?","P1","四口之家。／四口之家。你太太很可愛嗎？"],[540.84,546,"奥さんも可愛いですよ。どの辺が可愛いですか?","P1","我太太很可愛喔。／哪裡最可愛呢？"],[546,552.88,"うーん、お尻。お尻?[笑い]","P1","嗯…屁股。／屁股？（笑）"],[553.48,557.68,"顔じゃなくてお尻?お尻です。","P1","不是臉而是屁股喔？／對，屁股。"],[557.68,561.36,"鳥山さんはお尻が好きですか?","P1","鳥山先生喜歡屁股嗎？"],[561.36,565.92,"鳥山さんはお尻が好きです。","P1","鳥山先生喜歡屁股喔。"],[565.92,570.76,"なるほど。うん。鳥山さん[笑い]は","P1","原來如此。嗯，鳥山先生（笑）…"],[571.32,576.4,"何の食べ物が好きですか?あ、好きな食べ物ですか?","P1","你喜歡吃什麼食物？／啊，喜歡的食物嗎？"],[576.4,583.48,"はい。うーん。日本の料理なのか、それとも別の料理なのか","P1","對。／嗯…是日本料理呢，還是其他國家的料理呢？"],[582.8,585.84,"うんうん。どんな料理が好きですか?","P1","嗯嗯，你喜歡哪一種料理？"],[585.84,590.76,"ああ、日本の料理なのか別の料理なのか","P1","啊，是日本料理還是別的料理呢？"],[590.76,597.88,"うん。スペインの料理なのかアメリカの料理なのか","P1","嗯，西班牙料理呢，還是美國料理呢？"],[597.88,603.44,"甘い料理なのか辛い料理なのか。","P1","甜的料理呢，還是辣的料理呢？"],[603.44,608.24,"うーん。しょっぱい料理なのか","P1","嗯…鹹的料理呢？"],[608.24,612.32,"すっぱい料理なのか。うーん。","P1","還是酸的料理呢？嗯…"],[612.32,615.4,"お米なのか","P1","是米飯類呢？"],[615.4,619.68,"パンなのか。うーん。","P1","還是麵包類呢？嗯…"],[619.68,625.9,"麺なのか。ああ。","P1","還是麵食呢？／啊～"],[626.6,633.8,"麺。麺なのか。何が好きですか?","P1","麵。是麵食呀，你喜歡哪一種？"],[634.48,640.96,"僕が好きなのはラーメン。[笑い]ラーメン。","P1","我喜歡的是拉麵！（笑）／拉麵！"],[640.96,647.52,"ラーメンが大好き。ああ。ラーメンにも色々なラーメンがありますよね。","P1","我超愛拉麵。／啊，拉麵也有很多種拉麵對吧。"],[647.28,651.2,"うん。色々な味。いっぱいあるよね。","P1","嗯，各種口味。／有很多種呢。"],[651.2,655.56,"醤油なのか。うん。味噌な[笑い]のか。何?","P1","醬油口味呢？嗯，還是味噌口味（笑）呢？／幹嘛？"],[655.2,659.8,"塩なのか。うん。色々ある中であるある。","P1","還是鹽味呢？嗯，這麼多種裡面…／有有有。"],[659.8,665.2,"どれが好きですか?ああ。塩も[鼻息]いいよね。","P1","你最喜歡哪一種？／啊，鹽味也很不錯呢。"],[665.2,671.52,"塩ラーメンも美味しい。ああ、塩ラーメンもいいよね。","P1","鹽味拉麵也很好吃。／啊，鹽味拉麵很讚對吧。"],[671.52,675.32,"味噌ラーメンもいいよね。味噌ラーメンも美味しいです。","P1","味噌拉麵也很不錯呢。／味噌拉麵也很好吃。"],[675.32,680.04,"うん。とんこつもいいよね。とんこつラーメンも美味しい。","P1","嗯，豚骨也很讚呢。／豚骨拉麵也很好吃。"],[680.04,683.84,"うん。でもやっぱり醤油かな。","P1","嗯，不過果然還是醬油吧。"],[683.76,690.28,"お。醤油ラーメンが1番好きなんですか?醤油ラーメンが1番大好きです。","P1","喔～你最喜歡醬油拉麵嗎？／最愛醬油拉麵了。"],[690.28,696.48,"1番好きなんだ。じゃあ、2番目に好きなラーメンは?","P1","最喜歡呀。那第二喜歡的拉麵呢？"],[696.48,700.76,"2番目に好きなラーメンですか?","P1","第二喜歡的拉麵嗎？"],[700.76,704.48,"とんこつラーメンです。とんこつラーメン。うん。","P1","是豚骨拉麵。／豚骨拉麵啊，嗯。"],[704.04,711.16,"美味しいですよね。美味しいです。じゃあ、宮崎さんが好きなうん。","P1","很好吃對吧。／超好吃。那宮崎先生喜歡的…嗯。"],[711.16,715.96,"ご飯は?ご飯?まあ、好きな食べ物。","P1","飯菜是什麼？／飯菜？就是喜歡的食物啦。"],[715.96,721.52,"好きな食べ物。うん。僕[咳払い]が好きな食べ物はイチゴです。","P1","喜歡的食物呀。嗯，我（清喉嚨）喜歡的食物是草莓。"],[721.52,726.84,"イチゴ。イチゴのどんなところが好き?","P2","草莓！你喜歡草莓哪裡？"],[726.84,731.88,"イチゴはうん。え、甘くてうん。","P2","草莓啊，嗯，又甜…嗯。"],[731.52,736.44,"食べやすい大きさだし。うん。","P2","大小又剛好一口吃。嗯。"],[736.44,743.32,"とても好きです。嘘でしょう。","P2","所以我非常喜歡。／騙人的吧。"],[745.2,749.84,"嘘です。嘘です。[笑い]嘘です。嘘でした。","P2","騙人的。／騙人的。（笑）騙人的，剛才是騙你的。"],[749.84,753.28,"嘘をつきました。嘘をつきました。","P2","我說謊了。／我剛才說謊了。"],[753.28,758.76,"本当に好きな食べ物は焼肉です。","P2","其實我真正喜歡的食物是燒肉。"],[758.76,764.32,"焼肉？焼肉が1番好きです。うん。","P2","燒肉？／最喜歡燒肉了。嗯。"],[764.32,768.96,"焼肉は家で食べるの？","P2","燒肉你都在家吃嗎？"],[768.96,773.8,"外で食べる？外食します。","P2","還是在外面吃？／我都外食（去店裡吃）。"],[773.8,780.84,"外食っていうのはお店でご飯を食べるってことですか？","P2","「外食」就是去餐廳吃飯的意思對吧？"],[780.68,787.6,"そうです。外食はうん。外外で食べると書いて外食。","P2","沒錯，外食就是「在外面吃」寫作「外食」。"],[787.6,793.36,"うん。だから、お店で食べる焼肉が1番好きです。","P2","嗯，所以我最喜歡去店裡吃燒肉。"],[793.24,800.2,"いいよね。うん。鳥山さんは焼肉は好きですか？","P2","真不錯呢。嗯，鳥山先生喜歡燒肉嗎？"],[800.2,803.16,"焼肉は大好き。","P2","我超愛燒肉！"],[803.16,808.6,"焼肉を嫌いな人はいないよね。","P2","應該沒有人討厭燒肉吧。"],[808.6,813.4,"うん。いないと思いますよ。だって","P2","嗯，我想應該沒有吧，因為…"],[813.4,817.28,"美味しいから。ね。","P2","太好吃了嘛。／對吧。"],[817.28,821.68,"焼肉でもうん。色々なお肉があるよね。","P2","燒肉裡面，嗯，也有很多種肉對吧。"],[821.68,825.48,"ああ、焼肉でも色々なお肉があるね。","P2","啊，燒肉也有各種肉類呢。"],[825.48,829.16,"うん。うん。どのお肉が好きですか？","P2","嗯嗯，你喜歡哪一種肉？"],[829.16,836,"ああ、牛肉、豚肉、鶏肉。","P2","啊，牛肉、豬肉、雞肉…"],[836,841.24,"うん、うん。あとは","P2","嗯嗯，還有…"],[842.48,849.52,"キムチとか。キムチね。あ、焼肉。うん。でもやっぱり","P2","泡菜之類的。／泡菜喔！啊，說燒肉啦。嗯，不過果然…"],[849.52,854.2,"僕は牛肉。おう。牛肉。牛肉。","P2","我還是選牛肉。／喔～牛肉！／對，牛肉。"],[854.2,861.3,"牛の肉。牛の肉です。なぜ牛肉が好きなんですか?","P2","牛的肉。／是牛的肉。你為什麼喜歡牛肉？"],[861.3,866.34,"牛肉が一番高いから。","P2","因為牛肉最貴。"],[866.34,870.66,"高いから。そう。金額が高いからうん。","P2","因為貴喔？／對，因為價錢貴，嗯…"],[870.46,877.34,"一番好きなんだ。一番好き。じゃあ、金額が高い食べ物が好きなんで","P2","所以最喜歡呀。／最喜歡。那你是喜歡價錢貴的食物囉？"],[877.34,882.46,"すね。そうだね。金額が高い食べ物。","P2","對呀，價錢貴的食物。"],[882.46,886.66,"食べ物。食べ物が大好き。おお。お寿司も好き。","P2","我超愛貴的食物。喔～壽司我也喜歡。"],[886.66,890.66,"あ。お寿司は美味しいよね。","P2","啊，壽司很好吃對吧。"],[890.66,894.94,"お寿司は美味しいけど高いよね。","P2","壽司雖然好吃，但很貴呢。"],[894.94,899.24,"うん。うん。最近のお寿司はちょっと高いね。","P2","嗯嗯，最近的壽司有點貴呢。"],[899.24,903.76,"うん。なかなか食べに行けないから。","P2","嗯，平常很難常常去吃。"],[903.76,907.32,"高級だよね。高級なんだよ。うん。","P2","很高級對吧。／真的很高級喔，嗯。"],[906.8,908.76,"うん。","P2","嗯。"],[908.76,914.2,"安いお寿司と高いお寿司","P2","便宜的壽司跟貴的壽司…"],[914.2,919.24,"味は違うの?ほとんど一緒だよ。","P2","味道有差嗎？／幾乎一模一樣喔。"],[919.24,924.48,"ほとんど一緒なの?うん。嘘でしょ。","P2","幾乎一樣喔？／嗯。／騙人的吧！"],[924.48,928.4,"マグロってあるでしょ?ああ、マグロね。マグロ。","P2","不是有鮪魚嗎？／啊，鮪魚啊，鮪魚。"],[928.04,932.48,"うん。ここにマグロが2つあるとします。","P2","嗯，假設這裡有兩塊鮪魚。"],[932.48,936.4,"うん、あるとします。2つあるとします。例えば。うん。","P2","嗯，假設有兩塊。比如說…嗯。"],[936.4,941.66,"安いマグロ1つと高いマグロ1つ。","P2","一塊便宜的鮪魚跟一塊昂貴的鮪魚。"],[941.66,945.46,"目を瞑って食べたら分かりません。","P2","只要閉上眼睛吃，根本分不出來！"],[945.46,949.46,"ああ、分からないね。うん。確かに。","P2","啊，分不出來呢。／嗯，確實。"],[949.22,955.46,"どっちが高いの?どっちが安いの?分からないから。","P2","哪個貴、哪個便宜，根本不知道嘛。"],[955.46,958.98,"だから確かに。一緒です。一緒ですね。","P2","所以確實都一樣。／都一樣呢。"],[958.98,964.74,"うん。[鼻息]宮崎さんはさ仕事何してるの?","P2","嗯。宮崎先生你做什麼工作的？"],[964.74,967.78,"あ、仕事?うん。仕事何してる?","P2","啊，工作？／嗯，你在做什麼工作？"],[967.78,971.98,"僕の仕事は保育園の先生だよ。","P2","我的工作是托兒所（幼兒園）老師喔。"],[971.98,975.62,"あ、保育園の先生をやってるの?そう。","P2","啊，你在當托兒所老師喔？／對。"],[975.14,978.56,"へえ、偉いね。保育園っていう","P2","哇，好偉大呢。所謂托兒所…"],[978.56,983.6,"のは子供の面倒を見てあげる仕事だよ。","P2","就是負責照顧小朋友的工作喔。"],[983.6,987.56,"うん。そうだね。","P2","嗯，沒錯呢。"],[995.6,995.96,"うん。小学生より下の子だね。うん。の学校みたいな。","P2","嗯，比小學生年紀更小的小孩，像學校一樣的地方。"],[995.66,998.2,"そう。保育園の先生をやってる。へえ、すごいね。","P2","對，我在當托兒所老師。／哇，好厲害。"],[998.2,1003.76,"うん。でもね[鼻息]給料が安いんだ。","P2","嗯，但是呢，薪水很低啦。"],[1003.76,1007.96,"保育園の先生は給料が安いの。","P2","托兒所老師薪水很低嗎？"],[1007.96,1012.44,"安い。うん。仕事は大変なのにうん。","P2","很低。嗯，工作明明那麼辛苦…嗯。"],[1011.92,1018.5,"給料は安いからすごくうーん、苦しい。","P2","薪水卻很低，所以生活好吃緊。"],[1018.5,1025.18,"わかる？わかる。ちなみに保育園の先生はどの","P2","你懂嗎？／我懂。順便問一下，托兒所老師大概…"],[1025.18,1028.66,"くらいのお給料なの？","P2","薪水有多少呢？"],[1028.66,1033.54,"大体1ヶ月に20万円とかかな。","P2","大概一個月 20 萬日圓左右吧。"],[1033.54,1037.74,"ああ、20万円。うん。","P2","啊，20 萬日圓。／嗯。"],[1037.74,1040.78,"だから貯金ができないの。","P2","所以才存不到錢呀。"],[1040.78,1044.98,"なるほど。貯金ができないんだね。","P2","原來如此，存不到錢呢。"],[1044.98,1049.14,"鳥山さんは何の仕事をしてるの？","P2","那鳥山先生你是做什麼工作的？"],[1049.14,1054.56,"僕？僕はねケーキ屋さん。","P2","我嗎？我是蛋糕店（甜點師）喔。"],[1054.56,1058.26,"[鼻息]ケーキ屋さん？","P2","蛋糕店？"],[1058.26,1062.1,"あ、ケーキ屋さんを始めたの？ケーキ屋さん始めた。","P2","啊，你開了蛋糕店喔？／對，開始做蛋糕店了。"],[1062.1,1067.38,"あ。ケーキは美味しいもんね。そう。ケーキ。","P2","啊，蛋糕很好吃嘛。／對呀，蛋糕。"],[1067.38,1073.34,"美味しいでしょ。そのケーキ屋さんは何年くらい働いてる","P2","很好吃對吧。你在那間蛋糕店工作大概幾年了？"],[1073.34,1080.14,"の？僕がケーキ屋さんを始めたのが、うーん5","P2","我開始做蛋糕店大概是…嗯，5 年前。"],[1080.14,1085.86,"年前。鳥山さん今21歳だよね。","P2","等等，鳥山先生你現在 21 歲對吧。"],[1085.86,1092.14,"21[笑い]歳だよ。5年前ってことは16歳からうん。","P2","對，21 歲喔（笑）。／5 年前不就是從 16 歲開始…嗯。"],[1091.74,1098.3,"ケーキ屋さんをやってるの？そう。16歳からケーキ屋さんを始めたよ。","P2","就開始做蛋糕店了嗎？／對，我 16 歲就開始做蛋糕了。"],[1098.3,1104.18,"もう5年も働いてるんだ。そう。じゃあ、プロだね。","P2","已經做了 5 年啦。／對。／那你是專家（Pro）了呢。"],[1104.18,1108.7,"プロ。ケーキを作るならプロ。作るならプロ。","P2","專家。做蛋糕的話我是專家。／做蛋糕的專家。"],[1108.7,1114.1,"プロ。うん。うん。プロフェッショナルってこと？そうだね。プロフェッショナル、ま、","P2","Pro 就是 Professional（專業人士）的意思對吧？／對呀，專業人士，或者…"],[1114.1,1119.14,"達人。て言い方もあるね。日本語だと達人って言うよね。","P2","「達人」也可以這樣說呢。／日文會講「達人」對吧。"],[1119.14,1123.98,"そう。日本語だとケーキの達人。ケーキの達人なんだ。","P2","沒錯，用日文就是「蛋糕達人」。／你是蛋糕達人喔！"],[1123.98,1127.58,"そう。実はケーキの達人なんだ。","P2","對，其實我是蛋糕達人喔。"],[1127.58,1130.4,"そうなんだ。","P2","這樣啊。"],[1130.4,1135.62,"鳥山さんが得意なケーキはあるの？","P2","鳥山先生有特別拿手的蛋糕嗎？"],[1135.62,1140.58,"僕の得意なケーキはね、シュークリーム。","P2","我最拿手的甜點是泡芙。"],[1140.58,1146.58,"シュークリームを作るのが得意なの。そう、シュークリームはねはあ。","P2","你很會做泡芙呀。／對，泡芙呢…"],[1146.22,1150.58,"美味しいよね。シュークリームは美味しいね。うん。","P2","很好吃對吧。／泡芙超好吃的呢，嗯。"],[1150.58,1155.5,"じゃあ、作るのが苦手なケーキ。作るのが苦手なケーキ？","P2","那不擅長做的蛋糕呢？／不擅長做的蛋糕？"],[1155.5,1159.02,"うん。そうだ[鼻息]なあ。","P2","嗯，這個嘛…"],[1159.02,1162.58,"うーん、モンブラン。","P2","嗯…蒙布朗吧。"],[1162.58,1168.78,"あ、モンブラン。うん、モンブランはむずいよ。モンブランは作るのが難しいんだ。","P2","啊，蒙布朗！／嗯，蒙布朗很難做（むずい）喔。／蒙布朗做起來很難呀。"],[1168.78,1173.86,"難しい。そうなんだ。栗がさ栗。","P2","很難。／這樣啊。／而且栗子啊…／栗子？"],[1173.42,1179.07,"うん。栗はあんま好きじゃない。[笑い]","P2","嗯，我不太喜歡吃栗子。（笑）"],[1180.26,1185.52,"好き嫌いの話はしてないよ。栗はねうん。","P2","我不是在問你喜不喜歡吃啦！／栗子處理起來…嗯。"],[1185.16,1191.28,"面倒くさいよね。そっか。うん。[鼻息]じゃあ、今度シュークリームを作ったら僕","P2","很麻煩對吧。／這樣啊。那下次你做泡芙的時候…"],[1191.28,1196.36,"にちょうだいよ。あ、いいね。じゃ、シュークリームも作ったらまたあげるね。","P2","分我吃嘛。／好呀，下次有做泡芙再拿給你喔。"],[1195.96,1202,"うん。食べてみたいな。うん。うん。宮崎さんは","P2","嗯，好想吃吃看。嗯嗯。那宮崎先生…"],[1202,1204.24,"休みの日は何してんの？","P2","休假的時候都在幹嘛？"],[1204.24,1211.2,"休みの日はか。仕事が休みの日はまず朝起きて","P2","休假的時候喔，工作放假那天我會先早上起床…"],[1211.2,1215.84,"うん。犬の散歩をする。あ、犬の散歩するんだ。","P2","嗯，去遛狗。／啊，你會去遛狗喔。"],[1215.84,1222.8,"うん。健康的だね。そう。一緒に歩きながら犬の散歩をして","P2","嗯，好健康呢。／對呀，邊散步邊遛狗…"],[1222.8,1226.87,"で、帰ってきたらお風呂に入るよ。","P2","然後回來以後就去洗澡喔。"],[1226.87,1230.62,"あ、犬の散歩してからお風呂に入るんだ。","P2","啊，遛完狗再洗澡呀。"],[1230.62,1235.66,"うん。犬も。犬と一緒に。あ、犬と一緒にお風呂に入る。","P2","嗯，連狗一起洗。／跟狗一起洗喔！"],[1235.66,1240.46,"そう。その後にゴルフに行くんだ。","P2","對，之後再去打高爾夫球。"],[1240.46,1243.51,"ゴルフに行くんだ。忙しいんだね。","P2","還要去打高爾夫球呀，行程好滿喔。"],[1243.51,1248.7,"そう。やっぱ休みの日は動かなきゃ。","P2","對啊，放假果然還是要動起來才行。"],[1248.7,1253.66,"うん、確かに。うん。じゃあ、いい休日だね。","P2","嗯確實，真是個充實的好假日呢。"],[1253.66,1258.62,"そうそう。うん。休みを謳歌してるよ。うん。","P2","對對對，我在盡情享受（謳歌）假期喔。"],[1258.62,1262.11,"謳歌してる。鳥山さんは?","P2","盡情享受呢。那鳥山先生呢？"],[1262.11,1269.11,"僕はね最近朝起きてまずアニメを見る。","P2","我最近啊，早上起床第一件事就是看動畫。"],[1269.11,1276.14,"アニメを見るんだ。朝起きて日曜日のアニメを見るかな。","P2","看動畫喔。／對，早起看星期天早上的動畫吧。"],[1276.14,1280.38,"ああ、確かに日本の日曜日ってうん。","P2","啊，確實日本的星期天…嗯。"],[1280.11,1285.42,"朝アニメをやってるよね。そう。日本の日曜日は朝アニメがやって","P2","早上都會播動畫對吧。／對，日本週日早上都有動畫播。"],[1285.42,1289.27,"る。何のアニメ?","P2","看什麼動畫？"],[1289.27,1293.66,"僕が聞きたい。ま、仮面ライダーとか。","P2","我也想問這個。嗯，像是《假面騎士》之類的。"],[1293.66,1298.07,"ああ。仮面ライダーはアニメなの?ま、アニメ。","P2","啊，《假面騎士》算動畫嗎？／算動畫啦。"],[1298.07,1302.31,"うん。あとはデジモンとか。あ、デジモン。","P2","嗯，還有《數碼寶貝》之類的。／啊，數碼寶貝！"],[1302.27,1306.38,"うん。デジタルモンスター。プリキュアとか。","P2","嗯，Digital Monster。還有《光之美少女》之類的。"],[1306.35,1311.07,"あ、プリ、プリキュア。うん、うん、うん。色々なアニメをやってるよね。","P2","啊，光之美少女！嗯嗯，播了好多種動畫呢。"],[1311.07,1316.51,"そう。まずそのアニメを全部見てうん。","P2","對，先把那些動畫全部看完，嗯…"],[1316.51,1321.14,"見終わったらご飯を食べる。朝ご飯を食べるんだ。","P2","看完以後再吃飯。／再吃早餐呀。"],[1321.14,1324.9,"そう。その後はうん。","P2","對。／那之後呢？"],[1324.42,1327.94,"まだ時間があるよね。うん。何をするの?","P2","還有很多時間對吧，嗯，都在做什麼？"],[1327.94,1332.87,"その後は漫画を読んだりするかな。","P2","之後大概就看看漫畫吧。"],[1332.87,1336.98,"漫画?うん。本なの、それは?","P2","漫畫？嗯，那是書對吧？"],[1336.98,1340.66,"本。うん。コミックとも言うよね。コミック本。","P2","是書。嗯，也叫 Comic（漫畫書）對吧。"],[1340.59,1344.55,"そう、コミック本。家にいっぱいあるから。","P2","對，漫畫書，因為家裡堆了一大堆。"],[1343.98,1348.99,"うん。漫画を読んでうん、うん。で、夕方かな。","P2","嗯，看著漫畫，嗯嗯，不知不覺就傍晚了吧。"],[1348.99,1352.91,"ああ、すごいたくさん漫画読むんだね。","P2","啊，你看超多漫畫的呢。"],[1352.91,1357.11,"うん、そう。いっぱいあるから。","P2","嗯對呀，因為家裡超多本的。"],[1357.11,1362.39,"じゃあ、夜は何してるの?休みの日の夜。","P2","那晚上都在做什麼？休假日的晚上。"],[1362.39,1368.71,"ああ、ま、朝アニメ見てま、お昼は漫画読","P2","啊，早上看動畫，中午看漫畫…"],[1368.71,1374.91,"んでで、夜はまずご飯を買いに行くよ。","P2","然後晚上會先去買飯喔。"],[1374.91,1378.63,"あ、夜ご飯の材料を買いに行くんだ。","P2","啊，去買晚餐食材呀。"],[1378.63,1385.55,"そう、ここが一番大事。あ、大事なんだ。うん。コンビニじゃないよ。","P2","對，這裡最重要。／啊，很重要喔？／不是去超商喔！"],[1385.55,1390.27,"お、コンビニのご飯じゃなくてコンビニは高いでしょ。","P2","喔，不是買超商的飯？／超商太貴了吧。"],[1390.27,1395.11,"うん、うん。お金が高い。どこに買い物に行くの?","P2","嗯嗯，價錢比較貴。那你去哪裡買東西？"],[1395.11,1398.55,"スーパーだよ。スーパーマーケットのこと?","P2","去超市（スーパー）喔！／Supermarket 的意思嗎？"],[1398.55,1405.59,"そう、コンビニで買っちゃダメ。スーパーでカップラーメンを買うんだ。","P2","沒錯，不能在超商買！要去超市買杯麵！"],[1405.59,1412.55,"え、カップラーメン?そう。スーパーでカップラーメンを買うと安いんだよ。","P2","咦，杯麵？／對，去超市買杯麵很便宜喔。"],[1412.55,1418.81,"ああ、確かに。でも、夜ご飯がカップラーメンってこと?","P2","啊確實。不過你晚餐就吃杯麵喔？"],[1418.81,1424.43,"そうだよ。ああ。夜ご飯は自分で作らないの?","P2","對呀。／啊，晚餐不自己煮嗎？"],[1424.43,1431.61,"カップラーメンを作るよ。あ、カップラーメンはお湯を入れるだけだよね。","P2","我會「做」杯麵喔。／啊，杯麵只是加熱水而已吧。"],[1431.61,1436.93,"ご飯も入れるよ。お米?そう、お米も入れる。","P2","我還會加白飯進去喔！／白飯？／對，加米飯進去。"],[1436.93,1442.21,"じゃあ、ラーメンご飯みたいな。そう。美味しいよ。","P2","那不就像拉麵泡飯一樣。／對，超好吃喔！"],[1442.21,1448.17,"確かに、美味しそうだね。そう。夜はだいたいそれかな。","P2","聽起來確實蠻好吃的呢。／對，晚上大概就吃那個吧。"],[1448.17,1453.69,"毎日カップラーメンを食べるの?そう。100円だからね。","P2","你每天都吃杯麵喔？／對，因為只要 100 日圓嘛。"],[1453.69,1458.49,"ああ。うん、なんか体に悪そうだね。","P2","啊…感覺對身體不太好呢。"],[1458.49,1463.77,"うん。そう?[笑い]","P2","嗯，是嗎？（笑）"],[1463.77,1469.67,"だってほら、ケーキ屋さんやってるんだから、料理","P2","因為你看，你在做蛋糕店，感覺應該…"],[1469.67,1473.75,"得意な気がするけどな。ああ、そっか。ケーキ屋さんだった。","P2","很會做菜才對啊。／啊對齁，我設定是蛋糕店。"],[1473.75,1478.51,"うん。そう、ケーキ屋さんは料理ができそうじゃん。","P2","嗯，開蛋糕店的人看起來很會做料理嘛。"],[1478.31,1482.23,"確かに。うん。でも料理はしないんだね。","P2","確實。嗯，但你平常不做菜喔。"],[1482.23,1487.03,"料理とケーキは違うからね。ああ、そうなんだ。","P2","做菜跟做蛋糕不一樣嘛。／啊，原來如此。"],[1487.03,1490.91,"そうそうそう。料理とケーキ作りは違う。","P2","對對對，料理跟做甜點是不一樣的。"],[1490.91,1495.03,"違う。料理はできない。そうなんだ。","P2","不一樣，我不會做菜。／這樣啊。"],[1494.71,1499.67,"料理はできないよ。じゃあ、得意料理はカップラーメン。","P2","我不會做菜喔。／那你拿手料理就是杯麵囉。"],[1499.67,1504.07,"カップラーメン。なるほどね。宮崎さんは得意料理。","P3","對，杯麵。／原來如此。那宮崎先生有拿手料理嗎？"],[1504.07,1508.95,"得意料理はあるよ。お。何?","P3","我有拿手料理喔。／喔！是什麼？"],[1508.95,1513.41,"カレー。あ、宮崎さんの得意料理はカレーなんだ。","P3","咖哩。／啊，宮崎先生的拿手菜是咖哩呀。"],[1513.41,1519.25,"カレーライス。ああ、いいね。カレーライスはね、うるさいよ。","P3","咖哩飯。／啊真不錯。／我對咖哩飯可是很講究（うるさい）的喔。"],[1519.25,1524.41,"うるさい?うるさい。カレーライスは具材が入ってるよね。","P3","很講究？／對，超講究！咖哩飯裡面都會加料（具材）對吧。"],[1524.41,1527.91,"うん、うん、うん。具材。色々な具材が入ってるよ。","P3","嗯嗯嗯，食材配料。／會放很多種配料喔。"],[1527.91,1532.65,"うん。じゃあ、カレーライスに入っている具材は何?","P3","嗯，那你咖哩飯裡都放什麼料？"],[1532.65,1536.77,"うん。エビ。エビ?","P3","嗯，蝦子。／蝦子？"],[1536.77,1541.65,"いきなりエビ。[笑い]海鮮のカレーが美味しいんだよ。","P3","一開口就蝦子！（笑）／海鮮咖哩超好吃的喔。"],[1541.65,1548.25,"ああ。海鮮カレー。そう。もう。海鮮っていうのはうーん、魚系","P3","啊～海鮮咖哩！／對，海鮮就是魚貝類那種…"],[1548.25,1552.69,"うん。海の生き物を入れるカレーライス。","P3","嗯，放海洋生物進去的咖哩飯。"],[1552.69,1558.05,"そうだね。海の生き物を海鮮って言うね。うん。海鮮カレー。","P3","沒錯，海洋生物日文叫「海鮮」呢。嗯，海鮮咖哩。"],[1558.05,1563.17,"うん。美味しいよ。じゃあ、その海鮮カレーにはうん。","P3","嗯，很好吃喔。／那那個海鮮咖哩裡面有…"],[1563.17,1567.17,"エビとエビとうん。","P3","蝦子，還有…嗯。"],[1567.17,1571.51,"ホタテ。ホタテ。","P3","干貝。／干貝！"],[1571.61,1576.29,"とか色々。[笑い]とかでいった。","P3","之類的各種料。（笑）／用「之類的」帶過了！"],[1576.25,1580.29,"うん。うん、色々入れるんだよ。じゃがいもは?","P3","嗯嗯，會放很多種啦。／馬鈴薯呢？"],[1580.25,1585.53,"じゃがいもは、もちろん入ってるよ。あ、じゃがいもは、もちろん入ってるんだね。","P3","馬鈴薯當然有放喔。／啊，馬鈴薯當然有放呢。"],[1585.17,1589.01,"人参も?うん。人参ももちろん入ってるよ。お、すごいね。","P3","紅蘿蔔呢？／嗯，紅蘿蔔當然也有放。／喔，好厲害。"],[1589.01,1593.39,"とても美味しいんだから。あとはスパイスもいっぱい入ってるよ。","P3","因為超好吃的嘛。還有會放很多香料（スパイス）喔。"],[1593.39,1597.35,"あ、スパイスね。スパイス。うん。うん。パウダー？","P3","啊，香料呢。香料粉（Powder）？"],[1597.35,1601.39,"そう。色々なパウダーを入れて","P3","對，放各種香料粉進去…"],[1601.39,1605.35,"美味しく作るのが得意なんだ。","P3","我最擅長把它煮得超美味喔。"],[1605.35,1611.79,"じゃあ宮崎さんは秘密はある？","P3","那宮崎先生你有什麼秘密嗎？"],[1611.79,1616.59,"急な質問だね。秘密。秘密、そう。自分の秘密。","P3","好突然的問題喔！秘密？／對，你自己的秘密。"],[1616.59,1622.51,"うん。1個教えてよ。それ教えたら秘密なんないじゃん。","P3","嗯，告訴我一個嘛。／講出來就不算秘密了吧！"],[1622.51,1628.07,"そうだよ。な。[笑い]秘密[鼻息]か。","P3","對齁。（笑）秘密啊…"],[1628.07,1631.23,"宮崎さんの秘密。うん。あるよ。お。","P3","宮崎先生的秘密。／嗯，有一個喔。／喔！"],[1631.19,1636.89,"僕の秘密はね奥さんには内緒でうん。","P3","我的秘密是呢，我瞞著太太…嗯。"],[1636.89,1643.17,"お金をね、隠してる。奥さんに内緒でお金を隠してるんだ。","P3","偷藏了錢。／你瞞著太太藏錢喔！"],[1643.17,1650.29,"そう。貯金はないけどお金を家の中に隠してんの。","P3","對，我雖然沒銀行存款，但我把錢藏在家裡喔。"],[1650.29,1656.41,"あ。これ日本語だとへそくりって言うんだよ。","P3","啊，這個日文就叫做「へそくり（私房錢）」喔。"],[1656.41,1662.61,"そうだ[鼻息]ね。うん。家の中に自分のお金を貯めることを","P3","沒錯，在家裡偷偷存自己的錢…"],[1662.61,1668.05,"へそくりって言うね。へそくり。おお。へそくりがね、いっぱいあるから。","P3","就叫做「へそくり」。／喔～我藏了一大筆私房錢喔。"],[1668.05,1673.37,"いっぱいあるんだ。けどこれが奥さんにバレたらうん。","P3","藏了很多呀！／但這要是被太太發現（バレたら）…嗯。"],[1673.29,1678.43,"取られちゃうでしょ。取られちゃうよ。だから秘密にしてる。","P3","就會被拿走對吧。／會被全沒收喔！所以我才保密。"],[1678.43,1682.91,"言わないでよ。言わない、言わない。ね。","P3","別說出去喔！／不說不說，放心。"],[1682.91,1689.59,"え、じゃあ、ある？鳥山さんは。秘密。あるよ。","P3","咦，那鳥山先生你有秘密嗎？／有喔。"],[1689.71,1693.79,"トイレットペーパーでしょ。トイレットペーパー。うん。","P3","你知道衛生紙（捲筒衛生紙）吧。／衛生紙，嗯。"],[1693.19,1698.99,"あるね。おしっことかうんこを拭くやつ。[笑い]うん。あるね。","P3","有啊，上廁所擦屁股用的那個。（笑）嗯，知道。"],[1698.99,1704.43,"トイレットペーパーってトイレに流せるでしょ。","P3","捲筒衛生紙可以沖進馬桶對吧。"],[1704.43,1710.47,"トイレに使った紙を流すね。そう。でもティッシュペーパーはうん、うん、うん。","P3","用完的衛生紙會沖掉呢。／對，但是盒裝面紙（ティッシュペーパー）…嗯嗯。"],[1710.15,1714.15,"トイレに流しちゃダメ。箱のティッシュね。","P3","就不可以沖進馬桶！／盒裝面紙呢。"],[1713.79,1717.63,"そう。うん。日本はそうなんだよね。","P3","對，日本是這樣規定的呢。"],[1717.63,1723.03,"日本は箱のティッシュ。はい。これこれ。","P3","日本這種盒裝面紙，對，就是這個。"],[1723.03,1728.67,"この箱ティッシュはトイレに流しちゃだめ。","P3","這種盒裝面紙不可以沖進馬桶。"],[1728.47,1734.07,"流しちゃだめ。こっちのトイレットペーパーはトイレに流してもOK。","P3","不能沖。這邊的捲筒衛生紙沖進馬桶就 OK。"],[1734.07,1738.19,"うん、OK。それで何の秘密があるの?","P3","嗯 OK。所以你有什麼秘密？"],[1738.19,1742.99,"僕の秘密はこっちのティッシュをトイレに","P3","我的秘密就是我把這邊的盒裝面紙拿去…"],[1742.99,1746.91,"流しちゃってる。駄目だよ。","P3","沖進馬桶了！／不行啦！"],[1746.91,1751.71,"うん、このティッシュねいっぱい使うんです。","P3","嗯，我會抽一大把這種面紙…"],[1751.27,1755.27,"うん。うん。こうやって。","P3","嗯嗯，像這樣…"],[1757.19,1761.35,"うん。これをうん。","P3","嗯，把這個…嗯。"],[1761.03,1765.79,"トイレに流してます。こうやって。流しちゃダメなんだよ、これね。","P3","像這樣沖進馬桶。／這個真的不能沖啦！"],[1765.79,1770.83,"うん。日本のこういうティッシュにはここに書いてあるんだよ。","P3","嗯，日本這種面紙盒上這裡都有寫喔。"],[1770.83,1774.83,"ほら。使用したり捨てないでください。本当だ。","P3","你看：「請勿沖入馬桶丟棄」。／真的耶！"],[1774.71,1778.39,"書いてあります、ここに。そう、ダメですよ。うん。ダメだよ。","P3","這裡有寫喔。／對，不可以喔！／真的不行喔。"],[1778.39,1783.59,"はい。気をつけます。でも奥さんには秘密なの?","P3","好的，我會注意。／不過這件事也瞞著太太嗎？"],[1783.59,1787.75,"秘密。そっか。バレてない。","P3","秘密。／這樣啊。／還沒被發現。"],[1787.75,1792.1,"奥さんは何歳なの?奥さん。","P3","你太太今年幾歲呀？"],[1792.1,1797.39,"[咳払い]奥さんですか?うん。僕の奥さんは","P3","（清喉嚨）問我太太嗎？嗯，我太太…"],[1797.39,1802.47,"そうですね、42です。[笑い]鳥山さん21歳だよね。","P3","這個嘛，42 歲。（笑）／鳥山先生你才 21 歲對吧！"],[1802.47,1806.15,"うん。結構年の差。あるね。","P3","嗯，年齡差蠻大的。／真的耶。"],[1806.15,1811.15,"そうなのね。年の差。年の差。奥さんが42歳。","P3","是啊，年齡差（年の差）。太太 42 歲…"],[1811.15,1816.83,"うん。僕が21歳だから倍だね。","P3","嗯，我 21 歲，剛好是兩倍呢。"],[1816.83,1823.23,"20歳ぐらい離れてるね。うん。20歳も離れてる。年の差結婚だ","P3","差了快 20 歲呢！／對，差了 20 歲，是忘年婚（年の差結婚）呢。"],[1823.23,1827.31,"ね。随分年上の奥さんだね。","P3","太太年紀大你不少呢。"],[1827.31,1831.11,"そうだよ。奥さんとはどこで知り合ったの?","P3","對呀。／那你跟太太是在哪裡認識的？"],[1831.11,1834.75,"奥さんと知り合った場所?うん。","P3","跟太太認識的地方嗎？嗯…"],[1834.75,1839.61,"ディズニーランドだよ。ディズニーランドで知り合えるの？","P3","在迪士尼樂園喔。／在迪士尼樂園也能認識喔？"],[1839.61,1844.25,"そうだよ。ディズニーランドのお城あるでしょ？","P3","對呀，迪士尼樂園不是有座城堡嗎？"],[1843.85,1848.33,"お城。うん。何だっけ、あれ。うん。一番大きいお城。","P3","城堡。嗯，那叫什麼來著，最大那座城堡。"],[1848.33,1852.61,"プリンセス城みたいな。そう、プリンセス城。","P3","像公主城堡那種。／對，公主城堡。"],[1852.61,1856.21,"あそこでうん。キスをしたのさ。","P3","我們在那裡，嗯，接吻了喔。"],[1856.21,1861.13,"それはもう付き合った後じゃないの。","P3","那不是已經交往之後的事了嗎！"],[1861.13,1868.11,"結婚するときね。あ、付き合うときね。違う、違う。僕が聞いてるのはどこで出会ったの。","P3","結婚的時候啦，啊交往的時候。／不對不對，我問的是在哪裡「認識相遇」的。"],[1868.11,1874.65,"あ、出会いね。うん。出会いは学生だよ。","P3","啊，相遇（出会い）喔。嗯，是在當學生的時候喔。"],[1874.65,1880.41,"学生の頃にそう。知り合ったんだ。そう、学生の時に","P3","學生時期…／對。／認識的呀。／對，學生時期…"],[1880.41,1885.95,"一緒に勉強してたんだよ。20歳も[笑い]","P3","我們一起讀書喔。／大你 20 歲耶！（笑）"],[1885.95,1891.27,"20歳上なのに。そう。勉強を教えてもらってたんだ。","P3","明明大你 20 歲！／對，是她教我讀書的。"],[1891.27,1895.21,"あ、先生。そう。あ、先生だったんだ。","P3","啊，她是老師！／對。／原來是老師呀！"],[1895.21,1901.63,"そう、先生だったんだ。奥さんが先生で、鳥山さんは生徒だったん","P3","對，她是老師。／太太是老師，鳥山先生是學生呀。"],[1901.63,1905.95,"だ。そうだね。生徒で保健の先生だった。","P3","沒錯，我是學生，她是學校的保健室老師。"],[1905.95,1910.47,"保健の先生。うん。そこで教えてもらってたんだ。","P3","保健室老師！嗯，就在那裡請她教功課呀。"],[1910.47,1915.11,"そう。いい出会い方をしたんだね。いい出会い方だよ。","P3","對。／真是很棒的相遇方式呢。／超棒的相遇喔。"],[1915.11,1920.23,"うーん。そっか、そっか。うん。宮崎さんは？","P3","嗯，這樣啊這樣啊。那宮崎先生呢？"],[1920.23,1925.27,"僕の奥さんとの出会いはうん。バイクの仲間だよ。","P3","我跟太太的相遇是，嗯，騎重機的車友喔。"],[1925.27,1929.83,"ああ、バイクだ。そう、僕バイクが趣味でうん。","P3","啊，重機！／對，我興趣是騎重機嘛，嗯。"],[1929.75,1934.77,"で、バイク乗って、みんなで集まるの。","P3","大家會騎著重機聚在一起。"],[1934.77,1938.65,"みんなで集まって、そこに奥さんがいたのよ。","P3","大家聚在一起的時候，我太太就在那裡喔。"],[1938.17,1943.17,"ああバイクで集まることをツーリングって言うよね。","P3","啊，騎重機聚會跑山日文叫「ツーリング（Touring）」對吧。"],[1942.65,1946.25,"そう、ツーリング。じゃあ、ツーリング仲間だったんだ。","P3","沒錯，Touring。／那你們原本是跑山車友呀。"],[1946.25,1949.45,"そう、そう、そう。元々仲間でうん。","P3","對對對，原本是車友，嗯。"],[1949.29,1954.81,"で、あれ、なんか可愛いなって思って声をかけたんだ。","P3","然後我覺得「咦，她好可愛喔」，就主動搭話了。"],[1954.73,1959.19,"ああ、可愛いと思って声をかけた。そう。そしたら、うまくいったんだ。","P3","啊，覺得可愛就搭話了。／對，結果就進展順利了。"],[1959.19,1962.03,"そう。そっからうまくいっちゃってさ。","P3","對，從那之後一路順風…"],[1962.03,1967.91,"もう結婚まで。ぶーんだよ。","P3","就直接結婚啦！一路順到底！"],[1969.99,1975.31,"お疲れさまでした。お疲れさまでした。今日はN5レベルでうん。","P3","辛苦了！／辛苦了！今天我們用 N5 程度…嗯。"],[1975.07,1980.59,"うーん、あなたはどんな人?どんな人ですか?というはい。","P3","拍了一支「你是怎麼樣的人？」…對。"],[1980.19,1984.31,"ま、自己紹介みたいな動画を撮りました。うん。","P3","類似自我介紹主題的影片。嗯。"],[1984.23,1990.43,"皆さん聞き取れましたか?そう、宮崎さんはどんな人でうん、うん。","P3","各位都聽懂了嗎？對，宮崎先生是什麼樣的人，嗯嗯。"],[1990.43,1995.63,"鳥山さんはどんな人だったか。どういう、どういう人でした?","P3","鳥山先生又是什麼樣的人？他們分別是什麼樣的人呢？"],[1995.63,2000.47,"ね、どんな仕事をしてたっけな?とか。うん。これを日本語で書いてみましょう。","P3","像是「他們做什麼工作來著？」試著用日文寫下來吧。"],[2000.47,2004.59,"コメントで。うん。ですね。それも勉強になります。","P3","寫在留言區。／嗯沒錯，那樣也能當作練習喔。"],[2004.59,2010.13,"大体ね、全部聞けたらどういう人なのかがね、イメージができるね。","P3","如果整支大概都聽懂了，腦海裡就會浮現出他們的形象呢。"],[2010.13,2016.93,"イメージできる。鳥山さんはなんかすごい年の差結婚してて。","P3","會有畫面感。像是鳥山先生結了一段超大年齡差的婚…"],[2016.93,2023.25,"で、ケーキ屋さんだったのかな?とか。うん。そう、で1週間に1回しかお風呂に入らないと。","P3","然後好像是開蛋糕店的？嗯對，而且一週才洗一次澡。"],[2022.89,2027.37,"うん。ケーキ屋さんなのに。ねえ。うん。で、僕はへそくりがあったりね。","P3","嗯，明明在開蛋糕店卻不常洗澡。對吧。然後我還有藏私房錢之類的。"],[2027.37,2031.09,"うん。いろんな性格がありましたね。はい。","P3","嗯，兩個人都很有個性呢。對。"],[2030.85,2037.09,"こういうのをコメントに書いてみましょう。はい。と言うことで、あとはこのメンバーシップ。え、やってますんで、","P3","歡迎把這些寫在留言區喔。好，另外我們還有會員頻道（Membership），"],[2037.09,2040.93,"皆さん入ってラジオ聞いてみましょう。はい。","P3","大家也可以加入來聽我們的廣播喔。對。"],[2040.93,2047.01,"と言うことで、いいですか?なんか言うことありますか?","P3","那麼差不多了嗎？還有什麼要補充的嗎？"],[2047.55,2052.81,"[荒い息]と言うことで、次の動画でお会いしましょう。あざした。","P3","那麼我們下部影片再見囉！謝謝收看！"],[2052.81,2058.63,"毎週土曜日夜8時からメンバーシップ限定イマージョンラジオ。","P3","每週六晚上 8 點，會員限定沉浸式廣播節目！"],[2058.63,2062.87,"日本の文化、ゲーム、アニメ、笑える話","P3","日本文化、電玩、動漫、爆笑趣事…"],[2062.87,2066.91,"盛りだくさん。登録してね。","P3","內容超豐富，記得訂閱加入喔！"],[2077.68,2082.11,"[音楽]うん。","P3","（音樂）嗯。"]];
 const CHAPTERS = [[2, "1 姓名與打招呼"], [30, "2 年齡與開玩笑"], [142, "3 生活習慣：洗澡頻率"], [220, "4 興趣與存款（釣魚・重機）"], [364, "5 會說的外語"], [481, "6 家庭成員"], [561, "7 喜歡的食物（拉麵・燒肉・壽司）"], [955, "8 職業與專長（保育師・甜點師）"], [1197, "9 休假日常（遛狗・動畫・超市）"], [1499, "10 拿手料理（海鮮咖哩）"], [1606, "11 秘密與日本文化（私房錢・面紙）"], [1787, "12 另一半與認識經過"], [1962, "13 總複習與口說作業"]];
 const VOCAB = [{"group": "👋 一、基本資料與家庭（自己紹介・家族）", "items": [["{自己紹介|じこしょうかい}", "n.", "A1-N5", "self-introduction", "自我介紹"], ["お{名前|なまえ}", "n.", "A1-N5", "name (polite)", "名字（禮貌說法）"], ["{何歳|なんさい}", "phr.", "A1-N5", "how old", "幾歲"], ["おじさん", "n.", "A1-N5", "middle-aged man / uncle", "大叔"], ["{何人家族|なんにんかぞく}", "phr.", "A1-N5", "how many people in your family", "幾口之家"], ["{奥|おく}さん", "n.", "A1-N5", "wife (polite / casual-warm)", "太太、老婆"], ["{年|とし}の{差結婚|さけっこん}", "n.", "B1-N3", "age-gap marriage", "忘年婚、年齡差婚姻"], ["{出会|であ}い", "n.", "A2-N4", "encounter / how you met", "相遇、認識的契機"], ["ツーリング{仲間|なかま}", "n.", "B1-N3", "motorcycle touring buddies", "重機跑山／騎車同好"]]}, {"group": "🎣 二、興趣、語言與日常習慣（趣味・習慣）", "items": [["{趣味|しゅみ}", "n.", "A1-N5", "hobby", "興趣"], ["{釣|つ}り", "n.", "A1-N5", "fishing", "釣魚"], ["バイクに{乗|の}る", "phr.", "A1-N5", "ride a motorcycle", "騎機車／重機"], ["{貯金|ちょきん}", "n.", "A2-N4", "savings", "存款"], ["ペラペラ", "adv.", "A2-N4", "fluent (in a language)", "（外語）說得很流利"], ["お{風呂|ふろ}に{入|はい}る", "phr.", "A1-N5", "take a bath / shower", "洗澡、泡澡"], ["{犬|いぬ}の{散歩|さんぽ}", "n.", "A1-N5", "walking the dog", "遛狗"], ["{休|やす}みを{謳歌|おうか}する", "phr.", "B1-N3", "enjoy one's day off to the fullest", "盡情享受假期"], ["スーパー（マーケット）", "n.", "A1-N5", "supermarket", "超市（比超商便宜）"]]}, {"group": "🍜 三、美食、職業與專長（食べ物・仕事）", "items": [["{外食|がいしょく}", "n./v.", "A2-N4", "eating out", "外食、在外面吃"], ["{醤油|しょうゆ}ラーメン", "n.", "A1-N5", "soy sauce ramen", "醬油拉麵"], ["{焼肉|やきにく}", "n.", "A1-N5", "Japanese BBQ (yakiniku)", "燒肉"], ["マグロ", "n.", "A1-N5", "tuna", "鮪魚"], ["{高級|こうきゅう}", "na-adj.", "A2-N4", "high-end / fancy", "高級的"], ["{保育園|ほいくえん}の{先生|せんせい}", "n.", "A2-N4", "nursery school teacher", "托兒所／幼兒園老師"], ["{給料|きゅうりょう}", "n.", "A2-N4", "salary / pay", "薪水"], ["ケーキ{屋|や}さん", "n.", "A1-N5", "cake shop / pastry chef", "蛋糕店（店員／師傅）"], ["{達人|たつじん}", "n.", "B1-N3", "master / pro", "達人、專家"], ["{得意|とくい}／{苦手|にがて}", "na-adj.", "A2-N4", "good at / bad at", "擅長／不擅長"], ["{得意料理|とくいりょうり}", "n.", "A2-N4", "signature dish", "拿手料理"], ["{海鮮|かいせん}カレー", "n.", "A2-N4", "seafood curry", "海鮮咖哩"]]}, {"group": "🤫 四、日本文化與趣味口語（日本文化・秘密）", "items": [["{嘘|うそ}をつく", "phr.", "A2-N4", "tell a lie", "說謊、騙人"], ["〜のせいで", "phr.", "A2-N4", "because of ~ (negative)", "都是因為〜（害的）"], ["{内緒|ないしょ}", "n.", "A2-N4", "secret (kept from someone)", "秘密、瞞著某人"], ["へそくり", "n.", "B1-N3", "secret stash of money", "私房錢"], ["バレる", "v.", "A2-N4", "be found out / get exposed", "曝光、被發現"], ["トイレットペーパー", "n.", "A1-N5", "toilet paper", "衛生紙（可沖馬桶）"], ["{箱|はこ}ティッシュ", "n.", "A2-N4", "box tissues (facial tissue)", "盒裝面紙（不可沖馬桶）"], ["{声|こえ}をかける", "phr.", "A2-N4", "talk to / strike up a conversation", "搭話、主動打招呼"]]}];
 const PHRASES = [["お{名前|なまえ}は{何|なん}ですか？／{僕|ぼく}の{名前|なまえ}は〜です。", "A1-N5", "What's your name? / My name is ~.", "請問您叫什麼名字？／我的名字是〜。", "男性日常自稱常用「僕（ぼく）」，正式場合男女皆可用「私（わたし）」。"], ["〜さんは{何歳|なんさい}ですか？", "A1-N5", "How old are you?", "請問〜先生／小姐幾歲？", "更客氣的問法為「おいくつですか？」。"], ["{趣味|しゅみ}はバイクに{乗|の}ることです。", "A1-N5", "My hobby is riding motorcycles.", "我的興趣是騎重機。", "「動詞原形＋こと」可將動作名詞化，用來介紹興趣最萬用！"], ["{日本語以外|にほんごいがい}に{何|なに}か{話|はな}せますか？", "A2-N4", "Can you speak any languages besides Japanese?", "除了日語以外還會說別的語言嗎？", "「〜以外に」＝除了〜以外；「話せる」是「話す」的可能形。"], ["〜がちょっとだけ{話|はな}せます。", "A1-N5", "I can speak just a little ~.", "我會說一點點〜。", "謙虛說自己會一點點外語時，「ちょっとだけ」非常自然道地。"], ["{何人家族|なんにんかぞく}ですか？／{三人家族|さんにんかぞく}です。", "A1-N5", "How many people are in your family? / We're a family of three.", "你們家有幾個人？／我們是三口之家。", "人數注意不規則讀音：1人（ひとり）、2人（ふたり）、3人（さんにん）、4人（よにん）。"], ["{好|す}きな{食|た}べ{物|もの}は{何|なん}ですか？", "A1-N5", "What's your favorite food?", "你喜歡的食物是什麼？", "也可說「何が一番好きですか？（最喜歡哪一種？）」。"], ["{仕事|しごと}は{何|なに}をしているんですか？", "A1-N5", "What do you do for a living?", "你是做什麼工作的？", "回答職業直接說「〜をやってます／〜です」即可。"], ["{休|やす}みの{日|ひ}は{何|なに}をしていますか？", "A1-N5", "What do you do on your days off?", "休假的時候你都在做什麼？", "超好用的破冰問題，對方回答完可以順著問細節！"], ["〜を{作|つく}るのが{得意|とくい}／{苦手|にがて}です。", "A2-N4", "I'm good at / bad at making ~.", "我擅長／不擅長做〜。", "「動詞原形＋のが得意／苦手」表示擅長或不拿手的事。"], ["{奥|おく}さんには{内緒|ないしょ}で、お{金|かね}を{隠|かく}しています。", "B1-N3", "I'm hiding money behind my wife's back.", "我瞞著老婆藏了私房錢。", "「〜に内緒で」＝瞞著某人偷偷做某事；日本把家裡偷藏的私房錢叫「へそくり」。"], ["{日本|にほん}では{箱|はこ}ティッシュをトイレに{流|なが}しちゃダメ。", "A2-N4", "In Japan, you must not flush box tissues down the toilet.", "在日本不可以把盒裝面紙沖進馬桶。", "「〜ちゃダメ」是「〜てはダメ」的口語縮約，日本旅遊超重要生活常識！"], ["{奥|おく}さんとはどこで{知|し}り{合|あ}ったの？", "A2-N4", "Where did you meet your wife?", "你是怎麼跟太太認識的？", "「知り合う」＝結識、認識；也可以用名詞「出会い（相遇）」。"], ["{可愛|かわい}いなと{思|おも}って{声|こえ}をかけたんだ。", "A2-N4", "I thought she was cute, so I went up and talked to her.", "我覺得她很可愛，就主動搭話了。", "「声をかける」在日語非常好用，指主動向對方打招呼、搭話或關心。"]];
@@ -200,12 +371,306 @@ function mkBtn(kind, cls, label, text, kana){
 }
 function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
 function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+function fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 
-function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
-function seekVideo(sec){
+/* === YouTube IFrame API 互動播放器與即時字幕同步 === */
+const videoFrameWrap = document.getElementById("videoFrameWrap");
+const videoSubOverlay = document.getElementById("videoSubOverlay");
+const vsubJp = document.getElementById("vsubJp");
+const vsubZh = document.getElementById("vsubZh");
+const liveSubText = document.getElementById("liveSubText");
+const liveSubIndex = document.getElementById("liveSubIndex");
+
+let ytPlayer = null;
+let ytReady = false;
+let activeCueIdx = -1;
+let loopCueIdx = -1;
+let autoFollow = true;
+let activeSubPart = "ALL";
+let subListLangIdx = 0;
+let overlayModeIdx = 0;
+let subBottomPct = 18;
+let subFontPx = 20;
+let lastKnownTime = 0;
+
+const OVERLAY_MODES = [
+  { cls: "", label: "畫面：日+中" },
+  { cls: "mode-jp", label: "畫面：僅日" },
+  { cls: "mode-zh", label: "畫面：僅中" },
+  { cls: "mode-off", label: "畫面：關閉" }
+];
+const SUBLIST_LANGS = [
+  { cls: "", label: "日＋中" },
+  { cls: "lang-jp", label: "僅日文" },
+  { cls: "lang-zh", label: "僅中文" }
+];
+
+function loadSubPrefs(){
+  try {
+    const b = Number(localStorage.getItem("jsi_sub_bottom"));
+    if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+    const f = Number(localStorage.getItem("jsi_sub_fs"));
+    if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+    const m = Number(localStorage.getItem("jsi_sub_omode"));
+    if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+  } catch (e) {}
+  applySubPrefs(false);
+}
+
+function applySubPrefs(save = true){
+  videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+  videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+  const sl = document.getElementById("subPosSlider");
+  const sv = document.getElementById("subPosVal");
+  if (sl) sl.value = String(Math.round(subBottomPct));
+  if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+  videoSubOverlay.classList.remove("mode-jp", "mode-zh", "mode-off");
+  const m = OVERLAY_MODES[overlayModeIdx];
+  if (m.cls) videoSubOverlay.classList.add(m.cls);
+  const mb = document.getElementById("overlayModeBtn");
+  if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+  if (save) {
+    try {
+      localStorage.setItem("jsi_sub_bottom", String(Math.round(subBottomPct)));
+      localStorage.setItem("jsi_sub_fs", String(subFontPx));
+      localStorage.setItem("jsi_sub_omode", String(overlayModeIdx));
+    } catch (e) {}
+  }
+}
+
+function setSubBottom(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); }
+function adjustSubFont(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); }
+function cycleOverlayMode(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); }
+function toggleCustomFullscreen(){
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    videoFrameWrap.classList.remove("web-fs");
+    return;
+  }
+  if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+  const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+  if (req) {
+    try {
+      const p = req.call(videoFrameWrap);
+      if (p && p.catch) p.catch(() => videoFrameWrap.classList.add("web-fs"));
+    } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+  } else { videoFrameWrap.classList.add("web-fs"); }
+}
+
+(function initOverlayDrag(){
+  let dragging = false, startY = 0, startPct = 18;
+  videoSubOverlay.addEventListener("pointerdown", function(e){
+    dragging = true; startY = e.clientY; startPct = subBottomPct;
+    videoSubOverlay.classList.add("dragging");
+    if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+    e.preventDefault(); e.stopPropagation();
+  });
+  videoSubOverlay.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    const h = videoFrameWrap.getBoundingClientRect().height || 300;
+    setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+  });
+  function stopDrag(e){
+    if (!dragging) return;
+    dragging = false; videoSubOverlay.classList.remove("dragging");
+    if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+  }
+  videoSubOverlay.addEventListener("pointerup", stopDrag);
+  videoSubOverlay.addEventListener("pointercancel", stopDrag);
+})();
+
+function ytPost(func, args){
   const f = document.getElementById("ytPlayer");
-  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
-  send("seekTo",[sec,true]); send("playVideo");
+  if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+}
+function getCurrentTime(){
+  if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+  }
+  return lastKnownTime;
+}
+function seekVideo(sec, autoPlay = true){
+  const s = Math.max(0, sec); lastKnownTime = s;
+  if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+    ytPlayer.seekTo(s, true);
+    if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+  } else {
+    ytPost("seekTo", [s, true]);
+    if (autoPlay) ytPost("playVideo");
+  }
+  syncCueForTime(s);
+}
+function stepVideo(delta){ seekVideo(getCurrentTime() + delta, true); }
+function replayCurrentCue(){
+  const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+  if (idx >= 0) seekVideo(SUBS[idx][0], true);
+  else stepVideo(-3);
+}
+function setSpeed(rate, btn){
+  if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+  else ytPost("setPlaybackRate", [rate]);
+  document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+function toggleBlindMode(){
+  const pane = document.getElementById("videoPane");
+  const btn = document.getElementById("blindToggleBtn");
+  const on = pane.classList.toggle("blind-mode");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+}
+function toggleCueLoop(forceIdx){
+  const btn = document.getElementById("loopCueBtn");
+  if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+  else if (loopCueIdx >= 0) loopCueIdx = -1;
+  else {
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    loopCueIdx = idx >= 0 ? idx : 0;
+  }
+  const on = loopCueIdx >= 0;
+  btn.classList.toggle("loop-on", on);
+  btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+  if (on) seekVideo(SUBS[loopCueIdx][0], true);
+  updateSubListHighlights();
+}
+
+function findCueAt(t){
+  let lo = 0, hi = SUBS.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (t < SUBS[mid][0]) hi = mid - 1;
+    else if (t > SUBS[mid][1]) lo = mid + 1;
+    else return mid;
+  }
+  return -1;
+}
+function findLastCueBefore(t){
+  let lo = 0, hi = SUBS.length - 1, ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return ans;
+}
+function syncCueForTime(t){
+  if (loopCueIdx >= 0) {
+    const c = SUBS[loopCueIdx];
+    if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+      else ytPost("seekTo", [c[0], true]);
+      return;
+    }
+  }
+  const idx = findCueAt(t);
+  if (idx !== activeCueIdx) {
+    activeCueIdx = idx;
+    if (idx >= 0) {
+      const c = SUBS[idx];
+      liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + fmtT(c[0]) + "–" + fmtT(c[1]);
+      liveSubText.innerHTML = '<div class="live-sub-jp">'+esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+esc(c[4])+'</div>' : '');
+      vsubJp.textContent = c[2];
+      vsubZh.textContent = c[4] || "";
+      videoSubOverlay.classList.remove("is-empty");
+    } else {
+      liveSubIndex.textContent = "即時同步字幕 · " + fmtT(t);
+      liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+      vsubJp.textContent = ""; vsubZh.textContent = "";
+      videoSubOverlay.classList.add("is-empty");
+    }
+    updateSubListHighlights();
+  }
+}
+
+window.onYouTubeIframeAPIReady = function(){
+  if (!window.YT || !YT.Player) return;
+  ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+};
+setInterval(function(){
+  if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+  const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+  if (st === 1 || st === 2 || st === 3) {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+  }
+}, 200);
+
+/* === 渲染互動字幕清單 === */
+function setSubPart(part, btn){
+  activeSubPart = part;
+  document.querySelectorAll("#subTabs .sub-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderSubList();
+}
+function cycleSubListLang(btn){
+  subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+  const list = document.getElementById("subList");
+  list.classList.remove("lang-jp", "lang-zh");
+  const cur = SUBLIST_LANGS[subListLangIdx];
+  if (cur.cls) list.classList.add(cur.cls);
+  if (btn) btn.textContent = cur.label;
+}
+function toggleAutoFollow(btn){ autoFollow = !autoFollow; btn.classList.toggle("active", autoFollow); }
+function toggleExpandSubs(btn){
+  const list = document.getElementById("subList");
+  list.classList.remove("collapsed");
+  const exp = list.classList.toggle("expanded");
+  btn.classList.toggle("active", exp);
+  btn.textContent = exp ? "恢復精簡高度" : "展開全部高度";
+}
+function toggleCollapseSubs(btn){
+  const list = document.getElementById("subList");
+  const col = list.classList.toggle("collapsed");
+  btn.classList.toggle("active", col);
+  btn.textContent = col ? "展開清單" : "收合清單";
+}
+
+function renderSubList(){
+  const q = (document.getElementById("subSearchInput").value || "").trim().toLowerCase();
+  const parts = [];
+  SUBS.forEach((c, idx) => {
+    if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+    const zh = c[4] || "";
+    if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+    const isAct = idx === activeCueIdx ? " active" : "";
+    const isLoop = idx === loopCueIdx ? " looping" : "";
+    const cleanJp = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+    parts.push(
+      '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+      + '<span class="sub-time">'+fmtT(c[0])+'</span>'
+      + '<div class="sub-txt"><div class="sub-jp">'+esc(c[2])+'</div>'
+      + (zh ? '<div class="sub-zh zh-text">'+esc(zh)+'</div>' : '')
+      + '</div>'
+      + '<div class="sub-actions">'
+      + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+      + (cleanJp ? '<button class="mini-btn" type="button" data-lang="ja-JP" data-text="'+esc(cleanJp)+'" title="TTS 朗讀這句日文">🔊</button>' : '')
+      + '</div></div>'
+    );
+  });
+  document.getElementById("subList").innerHTML = parts.length
+    ? parts.join("")
+    : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+}
+
+function updateSubListHighlights(){
+  const list = document.getElementById("subList");
+  list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(el => el.classList.remove("active", "looping"));
+  list.querySelectorAll("[data-loop-cue].active").forEach(b => b.classList.remove("active"));
+  if (loopCueIdx >= 0) {
+    const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+    if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+  }
+  if (activeCueIdx >= 0) {
+    const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+    if (el) {
+      el.classList.add("active");
+      if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+        const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+        list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+  }
 }
 
 function render(){
@@ -260,13 +725,18 @@ function render(){
       + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
   });
   document.getElementById("sec-practice").innerHTML = h;
+
+  renderSubList();
 }
 
 let currentLevel = "all";
-function setPaneWidth(px, btn){
-  document.getElementById("splitLayout").classList.remove("video-hidden");
-  document.documentElement.style.setProperty("--pane-w", px+"px");
-  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+function setPaneWidth(size, btn){
+  const layout = document.getElementById("splitLayout");
+  layout.classList.remove("video-hidden");
+  const isHalf = (size === "half");
+  layout.classList.toggle("pane-half", isHalf);
+  if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>b.classList.remove("active"));
   if (btn) btn.classList.add("active");
 }
 function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
@@ -289,15 +759,35 @@ function applyFilters(){
     el.style.display = ok ? "" : "none";
   });
 }
+
+loadSubPrefs();
 render();
+
 document.addEventListener("click", function(e){
-  const sk = e.target.closest("[data-seek]");
-  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const loopBtn = e.target.closest("[data-loop-cue]");
+  if (loopBtn) { e.stopPropagation(); toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
   const b = e.target.closest("button[data-lang]");
-  if (!b) return;
-  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+  if (b) { e.stopPropagation(); if (typeof speakText === "function") speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b); return; }
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); if (loopCueIdx >= 0) toggleCueLoop(-1); seekVideo(Number(sk.getAttribute("data-seek")), true); return; }
+  const subRow = e.target.closest(".sub-item[data-cue]");
+  if (subRow) {
+    const idx = Number(subRow.getAttribute("data-cue"));
+    if (loopCueIdx >= 0 && loopCueIdx !== idx) toggleCueLoop(-1);
+    seekVideo(SUBS[idx][0], true);
+  }
+});
+
+document.addEventListener("keydown", function(e){
+  const tag = (e.target && e.target.tagName || "").toUpperCase();
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.code === "ArrowLeft") { e.preventDefault(); stepVideo(-3); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); stepVideo(3); }
+  else if (e.key === "r" || e.key === "R") { e.preventDefault(); replayCurrentCue(); }
+  else if (e.key === "Escape" && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
 });
 </script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 <script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
 </body>
 </html>
