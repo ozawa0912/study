@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日語 N4 輕鬆聽力 30 分鐘｜Japanese Super Immersion（JP N5–N3 × EN A1–B1）</title>
+<style>
+  :root {
+    --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed;
+    --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:520px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-en .en-row, body.hide-en .a1-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
+  body.hide-zh .zh-text, body.hide-zh .live-sub-zh { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .home-link { text-decoration:none; background:#fff7ed; color:var(--primary-dark); border:1px solid #fdba74; border-radius:6px; padding:3px 9px; font-size:.76rem; font-weight:800; }
+  .home-link:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .level-pill { background:var(--primary-soft); color:var(--primary); border:1px solid #fed7aa; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  /* 左右分欄：預設超寬半螢幕（50% / 50%） */
+  .split-layout { max-width:1620px; margin:0 auto; padding:12px 16px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:18px; align-items:start; }
+  .split-layout.pane-half { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .split-layout.video-hidden { grid-template-columns:1fr !important; }
+
+  .video-pane { position:sticky; top:54px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.18); max-height:calc(100vh - 66px); overflow-y:auto; scrollbar-gutter:stable; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; position:relative; contain:layout style; --sub-bottom:18%; --sub-fs:20px; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-frame-wrap:fullscreen, .video-frame-wrap:-webkit-full-screen, .video-frame-wrap.web-fs { position:fixed; inset:0; z-index:9999; border-radius:0; border:0; width:100vw; height:100vh; max-width:none; aspect-ratio:auto; background:#000; }
+  .fs-exit-btn { display:none; position:absolute; top:12px; right:14px; z-index:25; background:rgba(15,23,42,.86); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .video-frame-wrap:fullscreen .fs-exit-btn, .video-frame-wrap:-webkit-full-screen .fs-exit-btn, .video-frame-wrap.web-fs .fs-exit-btn { display:inline-flex; }
+
+  /* 影片畫面可拖曳／可調高度雙語字幕疊層（加大字體＋防 Edge 抖動） */
+  .video-sub-overlay {
+    position:absolute; left:3%; right:3%; bottom:var(--sub-bottom, 18%); margin:0 auto;
+    max-width:94%; width:fit-content; padding:7px 14px; border-radius:8px;
+    background:rgba(15,23,42,.88); text-align:center; z-index:15;
+    cursor:ns-resize; user-select:none; touch-action:none; transform:translateZ(0);
+    transition:opacity .12s, outline-color .12s; outline:1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline:1px dashed rgba(253,186,116,.9); }
+  .video-sub-overlay.dragging { outline:1.5px solid #fde047; background:rgba(15,23,42,.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity:0; pointer-events:none; }
+  .video-sub-overlay.mode-jp .vsub-zh { display:none; }
+  .video-sub-overlay.mode-zh .vsub-jp { display:none; }
+  .vsub-jp { color:#ffffff; font-size:var(--sub-fs, 20px); font-weight:700; line-height:1.45; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .vsub-zh { color:#fde68a; font-size:calc(var(--sub-fs, 20px) * 0.92); font-weight:600; line-height:1.4; margin-top:3px; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .split-layout.pane-half .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-jp, .video-frame-wrap:-webkit-full-screen .vsub-jp, .video-frame-wrap.web-fs .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter:blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter:none; }
+
+  .sub-pos-bar { background:rgba(255,255,255,.07); border:1px solid rgba(253,186,116,.24); border-radius:8px; padding:6px 10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.74rem; color:#e2e8f0; }
+  .sub-pos-slider { width:100px; accent-color:#fb923c; cursor:pointer; }
+  .sub-pos-val { font-variant-numeric:tabular-nums; color:#fdba74; font-weight:800; min-width:32px; }
+
+  /* 即時同步字幕舞台（固定高度＋加大字體） */
+  .live-sub-stage { background:#1e293b; border:1px solid rgba(253,186,116,.35); border-radius:9px; padding:10px 13px; height:114px; flex-shrink:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .live-sub-meta { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:.72rem; color:#fdba74; font-weight:700; }
+  .live-sub-text { text-align:center; transition:filter .18s; cursor:pointer; }
+  .live-sub-jp { font-size:1.22rem; font-weight:700; color:#ffffff; line-height:1.52; }
+  .live-sub-zh { font-size:1.04rem; font-weight:600; color:#fde68a; line-height:1.45; margin-top:4px; }
+  .live-sub-empty { color:#94a3b8; font-size:.86rem; font-weight:500; }
+
+  .transport-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.71rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.95rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.74rem; color:#cbd5e1; }
+  .video-desc { font-size:.78rem; color:#cbd5e1; background:rgba(255,255,255,.06); padding:7px 9px; border-radius:6px; line-height:1.5; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:4px 8px; font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#ea580c; border-color:#fb923c; color:#fff; }
+  .dock-btn.loop-on { background:#d97706; border-color:#fde047; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(148,163,184,.2); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#e2e8f0; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#ea580c; color:#fff; }
+  .embed-note { font-size:.71rem; color:#94a3b8; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .series-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:7px 11px; margin-bottom:12px; }
+  .series-label { font-size:.76rem; font-weight:800; color:#9a3412; }
+  .ep-pill { text-decoration:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #fdba74; background:#fff7ed; color:#9a3412; }
+  a.ep-pill:hover { background:#ea580c; color:#fff; border-color:#ea580c; }
+  .ep-pill.current { background:#c2410c; color:#fff; border-color:#c2410c; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  /* 全片互動同步字幕區（加大字體） */
+  .sub-panel { background:#fff; border:1.5px solid #fed7aa; border-radius:12px; overflow:hidden; margin-bottom:26px; }
+  .sub-toolbar { background:#fff7ed; border-bottom:1px solid #fed7aa; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .sub-tabs { display:flex; flex-wrap:wrap; gap:4px; }
+  .sub-tab { border:1px solid #fdba74; background:#fff; color:#9a3412; padding:3px 9px; border-radius:14px; font-size:.74rem; font-weight:700; cursor:pointer; }
+  .sub-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-tools-right { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .sub-search { padding:3px 9px; border:1px solid #fdba74; border-radius:5px; font-size:.79rem; width:165px; outline:none; background:#fff; }
+  .sub-list { max-height:460px; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:4px; }
+  .sub-list.expanded { max-height:none; }
+  .sub-list.collapsed { display:none; }
+  .sub-item { display:grid; grid-template-columns:62px 1fr auto; align-items:center; gap:9px; padding:8px 10px; border-radius:7px; border:1px solid transparent; cursor:pointer; transition:background .12s, border-color .12s; }
+  .sub-item:hover { background:#fff7ed; border-color:#fed7aa; }
+  .sub-item.active { background:#ffedd5; border-color:#c2410c; box-shadow:inset 3px 0 0 #c2410c; }
+  .sub-item.looping { background:#fef3c7; border-color:#d97706; box-shadow:inset 3px 0 0 #d97706; }
+  .sub-time { font-size:.76rem; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums; background:#fff7ed; border:1px solid #fed7aa; border-radius:5px; padding:2px 6px; text-align:center; }
+  .sub-item.active .sub-time { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-txt { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .sub-jp { font-size:1.05rem; color:#0f172a; font-weight:700; line-height:1.55; }
+  .sub-zh { font-size:.93rem; color:#475569; font-weight:500; line-height:1.45; }
+  .sub-list.lang-jp .sub-zh { display:none; }
+  .sub-list.lang-zh .sub-jp { display:none; }
+  .sub-actions { display:flex; gap:4px; flex-shrink:0; }
+  .mini-btn { border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:5px; padding:3px 7px; font-size:.73rem; font-weight:700; cursor:pointer; }
+  .mini-btn:hover { border-color:var(--primary); color:var(--primary); background:#fff7ed; }
+  .mini-btn.active { background:#d97706; color:#fff; border-color:#d97706; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.15rem; color:var(--navy); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.97rem; color:var(--primary); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:1.02rem; color:var(--jp-color); font-weight:700; line-height:1.88; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#f1f5f9; color:#475569; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.88rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#f8fafc; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:1rem; color:var(--jp-color); line-height:1.92; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.92rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1180px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } }
+  @media (max-width:980px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .lang-row { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <a class="home-link" href="../index.html">🏠 全站索引</a>
+    <span>🎬 日語 N4 輕鬆聽力 30 分鐘（Japanese Super Immersion EP 7）</span>
+    <span class="level-pill">JP N5–N3 × EN A1–B1</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、句型、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-en', this, '隱藏英文', '顯示英文')">隱藏英文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/phAHfEnMtHI?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="かんたん日本語会話 - 30分ながら聞き【N4】" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-jp" id="vsubJp"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fdba74;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：日+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的日中字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕區 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示日＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fdba74;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=phAHfEnMtHI" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+
+    <div class="video-title-row">
+      <span class="video-kicker">🎙️ Japanese Super Immersion EP 7 · 片長 32:40</span>
+      <h1 class="video-heading">かんたん日本語会話 - 30分ながら聞き【N4】</h1>
+      <span class="video-channel">頻道：Japanese super immersion（宮崎 × 鳥山）</span>
+    </div>
+    <div class="video-desc">本集由宮崎與鳥山以輕鬆自然的對談，帶你一口氣認識日語各式道歉說法、經典繞口令對決、日本人的委婉溝通文化，以及萬能詞彙「可愛い」「若い」的真實用法。後半段更深入探討連母語者都憑語感區分的「する／やる」，還有從幽靈到掃地機器人的「ある／いる」存在動詞大考驗！</div>
+
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 萬用句型</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口練習</a>
+    </nav>
+    <div class="embed-note">⌨️ 快捷鍵：<strong>← / →</strong> ±3 秒 · <strong>R</strong> 重播這句。可直接按住畫面字幕框上下拖曳調位置，透過線上網址開啟時自動追蹤與單句循環最順暢！</div>
+  </aside>
+
+  <main class="content-wrap">
+    <nav class="series-bar" aria-label="Japanese Super Immersion 獨立專輯切換">
+      <span class="series-label">🎙️ Japanese Super Immersion 專輯（最新在前）：</span>
+      <span class="ep-pill current">▶ EP 7 · 日語 N4 輕鬆聽力 30 分</span>
+      <a class="ep-pill" href="JLPT_N4易錯名詞_JapaneseSuperImmersion.html">EP 6 · JLPT N4 易錯名詞</a>
+      <a class="ep-pill" href="日本車站實用N5會話_JapaneseSuperImmersion.html">EP 5 · 日本車站實用 N5 會話</a>
+      <a class="ep-pill" href="JLPT_N3必背24名詞_JapaneseSuperImmersion.html">EP 4 · JLPT N3 必背 24 名詞</a>
+      <a class="ep-pill" href="日語必背100日常提問_JapaneseSuperImmersion.html">EP 3 · 日語必背 100 日常提問</a>
+      <a class="ep-pill" href="日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">EP 2 · 日本文化衝擊 9 大驚奇</a>
+      <a class="ep-pill" href="日語N5自我介紹_JapaneseSuperImmersion.html">EP 1 · 日語 N5 自我介紹</a>
+    </nav>
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左側影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 332 句｜日文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援中日雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (332)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–10分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">中段 10–21分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P3', this)">後半 21–33分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋日文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">日＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<script>
+const LV = {"A2-N4":"N4·A2","A1-N5":"N5·A1","B1-N3":"N3·B1"};
+const SUBS = [[0.36,5.6,"こんにちは、宮崎です。こんにちは。鳥山です。色々なテーマで日本語を会話していこうね。","P1","哈囉，我是宮崎。哈囉，我是鳥山。我們來用各種主題聊聊日語吧。"],[11.48,18.04,"うん。ジャパニーズパケース。ジャパニーズポケスト。[拍手]","P1","嗯，Japanese Podcast（口誤）。Japanese Podcast！（拍手）"],[18.04,23.32,"イエイ。じゃあ、では早速お願いします。謝る言葉どのくらいあるのか。","P1","耶！那麼我們馬上開始吧。「道歉的詞彙到底有多少種？」"],[29.32,32.32,"例えば申し訳ございません。これも謝るの言葉。","P1","比如說「申し訳ございません（非常抱歉）」，這也是道歉的話。"],[36.84,43.36,"すいませんと一緒だね。うん。うん。うん。ごめんなさい。うん。あとすいませんもさ、すいませんとすみません。","P1","跟「すいません」一樣呢。嗯嗯嗯。還有「ごめんなさい（對不起）」。嗯，另外「すいません」也是，「すいません」跟「すみません」。"],[45.92,50.08,"うん。うん。うん。これはどっちでもいいね。","P1","嗯嗯嗯，這兩個哪一個都可以呢。"],[50.08,54.96,"ま、正しくはすみません。すみません。ただこれも砕けた言い方だね。","P1","嘛，正確說法是「すみません（不好意思）」。不過這也是偏隨興的說法呢。"],[57.16,62.04,"うん。喋り言葉だとすいません。すいません。","P1","嗯，口語上常會講成「すいません」。「すいません」。"],[62.04,65.04,"もう本当はすみませんって言わなくちゃいけないんだけど、","P1","本來照理說必須講「すみません」才對啦，"],[68,72.68,"ま、どっちでもいいですね、これは。言いやすいからね。うん。そうなのよ。","P1","不過這兩個都可以啦，因為比較好唸嘛。嗯，就是這樣喔。"],[72.68,78.04,"すいませんの方が言いやすいのよ。そう。あとは","P1","「すいません」唸起來順口多了。沒錯，還有呢……"],[78.92,83.88,"申し訳ない。申し訳ない。","P1","「申し訳ない（很過意不去）」。「申し訳ない」。"],[83.88,88.88,"申し訳ない。片けない。片けない。","P1","「申し訳ない」。還有「かたじけない（愧不敢當）」。「かたじけない」。"],[88.88,92.88,"片けないってよく使う。使わない。一切使わない。","P1","「かたじけない」常常用嗎？不用！完全不用！"],[92.76,95.76,"使わない。なんか映画とか昔のなんか時代劇とか","P1","不用啦，好像是電影或以前的古裝時代劇之類的……"],[99.52,104.2,"昔の日本のドラマとかで使うかな。うん。","P1","大概在以前的日本古裝劇裡會用到吧。嗯。"],[103.72,106.72,"片けない。拙車片けないでござる。","P1","「かたじけない」。「拙者かたじけないでござる（在下愧不敢當也）」。"],[110.16,115.12,"やっぱ時代劇ルニ剣心とかがいいそう。ああ、アニメでも使うね。","P1","果然是時代劇，《神劍闖江湖》之類的好像會這樣說。啊，動漫裡也會用呢。"],[115.12,120.48,"うん。アニメ使う。うん。すみません。ごめんなさい。申し訳ございません。すまない、","P1","嗯，動漫會用。嗯，「すみません」、「ごめんなさい」、「申し訳ございません」、「すまない」，"],[128.2,132.4,"すまない、すまぬ、すまん。","P1","「すまない」、「すまぬ」、「すまん」。"],[132.4,138.52,"すまん。ああ、すまないは言わないじゃん。すまない、言わないよ。けどアニメとかでは聞くよね。","P1","「すまん」。啊，「すまない」平常不會講吧。「すまない」不會講喔，但在動漫裡常聽到對吧。"],[138.52,144.2,"うん。あ、まあね。すまぬ、すまぬ。","P1","嗯，啊，也是啦。「すまぬ、すまぬ（抱歉啦）」。"],[144.2,147.2,"俺のことは気にするな。すまぬ。先に行ってくれ。言うね。え、すまんわ。すまん、すまん、すまん。","P1","「別管我了，抱歉，你先走吧！」真的會這樣演耶。那「すまん」呢？「すまん、すまん、すまん」。"],[154.24,159.02,"これは言うね。たまに言う。カジュアルに鳥山さんにも使うかも。例えば僕が撮影に遅刻をしてきて、","P1","這個就會講呢，偶爾會講。輕鬆一點的話我可能也會對鳥山用。比如說我拍片遲到的時候，"],[159.02,162.08,"[音楽]","P1","（音樂）"],[164.6,168.68,"あ、遅刻したの?遅刻。ああ、すまん、すまん。うんこしててさ。","P1","「啊，你遲到了喔？」「遲到了，啊～すまん、すまん（抱歉啦），剛剛在拉屎啦。」"],[170.84,175.96,"ああ、すまん、すまん。すまん、すまんってちょっと古い気もするな。","P1","啊，「すまん、すまん」。不過「すまん、すまん」總覺得有點老派耶。"],[178.6,183.28,"ちょっと古いね。古いよね。古いし。今僕言ったじゃん。すまん、すまんって。","P1","是有點老派呢。很老派對吧，又老氣。我剛剛不是示範講了「すまん、すまん」嗎，"],[183.72,190.4,"うん。うん。使ったことないなと思ったの。うん。あ、文章ではたまに言うかも。友達にすまんて。","P1","嗯嗯，我就心想我其實根本沒用過耶。嗯，啊，打字傳訊息的時候偶爾會用吧，對朋友打「すまん」。"],[191.72,197.72,"ああ、メールとかでね。うん。すまん。遅れる。うん。うん。うん。うん。","P1","啊，傳郵件或訊息的時候呢。嗯，「すまん、遅れる（抱歉，會晚到）」。嗯嗯嗯嗯。"],[197.72,203.32,"言うね。うん。まあ、5面が1番多いね。","P1","會講呢。嗯，不過「ごめん（抱歉）」還是最常講的啦。"],[203.32,207.68,"そんぐらい。うん。悪いわ。","P1","差不多就這樣吧。嗯，還有「悪いわ（拍謝啦）」。"],[207.68,212.6,"あ、悪い、悪い、悪い。うん。謝りたくない時だね、これは。","P1","啊，「悪い、悪い、悪い（拍謝拍謝）」。嗯，這是不太想認真道歉的時候用的呢。"],[212.92,218.08,"悪い、悪い。これは遅刻した時使うね。うん。あ、悪い。","P1","「悪い、悪い」。這個遲到的時候會用呢。嗯，「啊，悪い（拍謝）」。"],[218.08,221.08,"こう僕が遅刻してきてああ、鳥山さん悪い。悪い悪い。うんこしててさ。","P1","像我這樣遲到走進來，「啊，鳥山拍謝，拍謝拍謝，剛剛在拉屎啦。」"],[224.28,228.84,"あ、ちょっとこれむずいよ。悪いなのか悪いなのか悪い悪いどっち","P1","啊，這語調有點難喔，重音到底是「わるい」還是「わるい（尾高）」？「悪い、悪い」到底是哪一種？"],[231.88,234.88,"悪いでもこれ男言葉じゃない女の人使わなくない?","P1","不過「悪い」這是男性用語吧？女生不會用對不對？"],[237.12,241.32,"あ、女の人が悪い悪い言わない。お男だね。","P1","啊，女生不會講「悪い、悪い」，這是男生用的呢。"],[241.32,246.84,"男が言う時。うん。男が男に言う時じゃない。","P1","男生講的時候。嗯，是男生對男生講的時候吧。"],[246.84,253.24,"うん。あ、悪い悪い。軽い感じだね。でもこの悪い悪いはそんなに悪いことしてないね。","P1","嗯，「啊，悪い悪い」，感覺很輕鬆呢。不過講這個「悪い悪い」時，通常也沒做什麼太壞的事啦。"],[254.11,259.72,"[音楽]うん。ちょっとあのちょっとした謝り。","P1","（音樂）嗯，就是一點點、小小地道歉一下。"],[260.24,265.12,"うん。 うん。 だから僕と宮崎さんの関係でさっき言ったうんこで","P1","嗯嗯，所以以我跟宮崎的關係，像剛剛說的因為大便"],[269.2,272.44,"5分遅れました。これは別にしょうがないじゃん。","P1","遲到了五分鐘，這種事也沒辦法嘛。"],[274.68,280.48,"うん。あ、悪い悪い。うんこしてたとか。うん。そこでね。","P1","嗯，「啊，悪い悪い，剛剛在大便啦」之類的。嗯，如果在那種場合說："],[280.48,284.16,"うん。いや、鳥山さん本当に申し訳なかった。うんこしててさ。","P1","「嗯，哎呀鳥山，真的萬分抱歉，剛剛在拉屎啦。」"],[285.48,289.32,"うん。で、これは謝りすぎだね。うん。","P1","嗯，這樣就道歉過頭了呢。嗯。"],[289.32,293.8,"で、こうやってなんかして、あ、あ、バーン。あ、終わり。お、いいよ。","P1","然後像這樣不小心碰到，『啊，砰！』「啊，わりぃ（拍謝）！」「喔，沒事。」"],[293.8,298.4,"終わり。終悪り終わりて感じ。これよく使うね。うん。そんなもんだね。","P1","「わりぃ、わりぃ、わりぃ（拍謝拍謝）」這種感覺，這超常講呢。嗯，大概就這樣吧。"],[298.4,303.2,"そんなもんですか。もういいか。じゃあ、こんな感じ。こんな感じ。","P1","差不多就這些嗎？可以了嗎？那就這樣吧，就是這種感覺。"],[303.2,309.68,"こんな感じで会話を進めていこうか。そうだね。今日は","P1","我們就照這種感覺繼續聊下去吧。好啊。今天呢，"],[310.48,314.56,"早口言葉でお勝負しよう。","P1","我們來用繞口令一決勝負吧！"],[314.56,321.16,"うん。早口言葉テーマ。早口言葉っていうのは言いづらい日本語の文を早く言うんだよね。","P1","嗯，繞口令主題！所謂的繞口令，就是要把很難唸的日文句子講得很快對吧。"],[324.96,329.44,"あ、苦手だな。そう。これで間違えた方が負け","P1","啊，我超不擅長的啦。沒錯，唸錯的那一方就輸了。"],[329.76,332.76,"じゃ。有名な日本で有名な早口言葉。","P1","那先來個日本很有名的繞口令。"],[334.2,339.8,"うん。生麦、生米、生卵。","P1","嗯，「生麦、生米、生卵（生麥、生米、生蛋）」。"],[339.8,344.6,"うん。ふん。ふん。ふん。生麦、生ごめ、生卵。","P1","嗯哼哼哼，「生麦、生米、生卵」。"],[345.36,349.92,"うん。これをギュッとして早く言うんだね。はい。","P1","嗯，要把這個壓縮起來唸得很快呢。好，"],[349.4,354,"言ってみて。順番ね、1回ずつね、","P1","你唸唸看。我們輪流喔，一次一次來，"],[354,357,"どんどん早く。生麦、生、生卵。","P1","越唸越快。「生麦、生米、生卵」。"],[358.36,362.48,"生麦、生、生卵。生麦、生、生卵。","P1","「生麦、生米、生卵」。「生麦、生米、生卵」。"],[362.48,369.6,"生麦、生、生卵。生麦生ゴミ生卵生麦生ゴミ生卵生麦生ゴ生卵生麦生ゴ生た卵","P1","「生麦、生米、生卵」。「生麦生廚餘生卵、生麦生廚餘生卵、生麦生ゴ生卵、生麦生ゴ生た卵…」"],[369.6,372.6,"生麦生卵大丈夫に言うものじゃないよ","P1","「生麦生卵」……不對啦，這不是這樣胡亂塞一起唸的東西啦！"],[380.6,387.76,"回言うのかそう3回繰り返して言ってどっちが綺麗に言えましたかうん3回にしよう","P1","要唸幾次啊？對，重複唸三次，看誰唸得最清楚。嗯，那就定三次吧。"],[387.76,390.76,"うんじゃ出していいお題","P1","嗯，那我可以出題嗎？題目來囉！"],[392.84,397.72,"赤巻きあ、むずい。青巻き神。木巻き神。","P1","「赤巻紙……啊好難！青巻紙、黄巻紙（紅捲紙、藍捲紙、黃捲紙）」。"],[397.88,403.76,"巻き神だね。巻く神。巻く神であ、赤い巻き紙と青い巻き紙。黄色い巻き髪。黄色がむずいんだよね。","P1","是「巻紙（捲紙）」呢，捲起來的紙。紅色的捲紙、藍色的捲紙、黃色的捲紙。「黄色（黄巻紙）」超難唸的耶。"],[409.68,414.84,"気巻き紙。オッケよ。3回ね。赤青木ね。","P1","「黄巻紙」。OK喔，三次對吧，紅、藍、黃喔。"],[414.84,420.04,"赤青き。はい。赤巻き神巻き神木巻き神。赤巻き神巻き神巻き神。","P1","紅藍黃。開始！「赤巻紙、青巻紙、黄巻紙。赤巻紙、青巻紙、黄巻紙。」"],[421.12,425.72,"赤巻き神、青巻き神、毛巻き神。ああ、ギリだね。ギリ。","P1","「赤巻紙、青巻紙、毛巻紙（唸糊了）」。啊，好險好險，勉強過關。"],[425.2,430.8,"うん。遅いね。遅いか。うん。行くよ。うん。","P1","嗯，太慢了吧。太慢了嗎？嗯，換我上囉。嗯。"],[430.8,436.92,"赤巻き神、青巻き神、木巻き神。おせえよ。おせえよ。","P1","「赤・巻・紙、青・巻・紙、黄・巻・紙。」太慢了啦！太慢了啦！"],[437.84,440.84,"赤巻き神、青巻き神、きまきマギ。あ、青巻きマギ、きまきマギ。","P1","「赤巻紙、青巻紙、きまきマギ…啊，青巻きマギ、きまきマギ…」"],[442.36,446.52,"もうダメじゃん、 これ。言えないよ。言えない。","P1","這根本不行了吧！唸不出來啦，唸不出來。"],[447.16,451.76,"1回でも言えない。赤巻きま神","P1","連一次都唸不出來！「赤巻きま紙…」"],[451.76,454.76,"巻き神赤巻き赤巻き神巻き巻きもうやめたい。このテーマこのテーマはやめたいね。","P1","「巻紙赤巻き赤巻紙巻き巻き……」我已經想放棄了，這個主題我們直接跳過吧！"],[464.56,469.16,"これさうん多分みんなの国にも早口言葉ってあると思う。","P1","不過這個啊，嗯，我想大家的國家應該也都有繞口令吧。"],[470.52,476.2,"あるね。英語はなんか聞いたことあるんだけど例えばドイツ語でもあるよとか","P1","有呢！英文的我好像聽過，比如說德文也有喔，或是"],[476.2,480.08,"うん。韓国語もあるよとか教えてほしい。あ、やりたいね、それ。うん。","P1","嗯，韓文也有喔，希望大家留言告訴我們。啊，那樣超想試試看的呢！嗯。"],[480.08,483.08,"うん。いろんな言葉でスペイン語の早口言葉教えて。","P1","嗯，各種語言的，也請教我西班牙文的繞口令！"],[484.52,488.76,"出た。スペイン語勉強中なので。あ、これいいな。","P1","又來了，因為他正在學西班牙文嘛。啊，這個主題不錯耶。"],[488.76,492.48,"うん。日本人の遠回しの表現。","P1","嗯，「日本人的委婉表達」。"],[494.08,498.52,"遠回しの表現。そう。日本人ってストレートに意見を言わないよね。","P1","委婉表達！對，日本人都不會直截了當地說出意見對吧。"],[499.84,506.56,"うん。そうだね。うん。なかなか言わない。じゃあ好きな女の子に好きだよとか可愛いねっていう表現をあんまり言わないじゃない。","P1","嗯，沒錯呢，嗯，很少直接講。那像是對喜歡的女生，不是也很少直接講「我喜歡妳」或「妳好可愛」嗎？"],[515.2,520.72,"うん。遠回しに言うでしょ。直接可愛いねとはあんま言えないよね。恥ずかしいから。","P1","嗯，都會委婉地說對吧。直接講「妳好可愛」真的不太敢說耶，因為太害羞了。"],[523,529.36,"うん。そういう時はな、何て言いますか?そういう時はなんかいつもと違うねとか。","P1","嗯，那種時候會怎麼說呢？那種時候會說「妳今天跟平常不一樣耶」之類的。"],[532.44,538.04,"ああ。あれなんか痩せたとか今どう","P1","啊～「咦，妳是不是變瘦了？」之類的，現在還這樣講嗎？"],[538.04,543.84,"ん?え、じゃ何?それ可愛いねに行くの?それは","P1","嗯？咦，等等，那句是為了接「妳好可愛」嗎？那樣算是喔？"],[543.84,547.88,"可愛いねを言えないから恥ずかしくて。うん。","P1","因為太害羞說不出「妳好可愛」嘛。嗯。"],[547.32,553.68,"だから遠回しに違うところを褒める。ああ。あ、こうかな。あれなんか雰囲気変わったね。","P1","所以就拐彎抹角誇獎別的地方。啊～大概像這樣吧：「咦，妳好像整個氣質不一樣了耶。」"],[556.44,561.56,"ええ、そう。もうなんか肌も綺麗になってなんかうん。","P1","「耶～真的嗎？」「感覺皮膚也變好了，整個……嗯，"],[561.52,565.6,"結構いいと思う。い、いいと思う。うん。","P1","我覺得滿不錯的耶。」「真、真的不錯嗎？」「嗯。」"],[565.04,568.8,"本当ありがとう。なんか結構俺はすごい好きかな。","P1","「真的嗎？謝謝你！」「我覺得我自己超喜歡的啦。」"],[569.6,572.6,"ああ、好きって言ってるじゃん。好きじゃなくて好きかもみたいな表現しない?","P1","啊，你還不是說出「喜歡」了嗎！不是都會用「好像喜歡（好きかも）」這種不說死的說法嗎？"],[576.52,580.36,"あ、する、する。好きかもとか、あ、好きだなあとか","P1","啊，會耶會耶！會講「好像滿喜歡的（好きかも）」或是「啊，真喜歡啊（好きだなあ）」。"],[580.92,587.24,"多分。うん。もしかしたら好きかもとか。うん。そう。俺は、俺はすごい好き。","P1","「大概吧」、嗯，「搞不好我有點喜歡吧」之類的。嗯，對，像「我啊，我超喜歡的」。"],[588.88,593,"うん。うん。じゃ、逆にうん。","P1","嗯嗯。那反過來呢，嗯，"],[592.96,599.84,"嫌いになっちゃった時はああ、友達のことが嫌いになりました。あ、ここでもいいよ。","P1","變成討厭對方的時候呢？「啊，我討厭這個朋友了」，嗯，舉這個例子也行喔。"],[599.84,605.32,"うん。うん。お互いに嫌いになった時にもう嫌い言わないね","P1","嗯嗯，彼此變得討厭對方時，不會直接說「我討厭你」對吧。"],[605.16,608.16,"とは言いづらいから遠回しに言うよね。","P1","因為很難直接講出口，所以都會委婉地表達呢。"],[609.84,614.24,"うん。例えばじゃ誘って電話で誘って","P1","嗯，比如說你現在打電話約我看看。"],[616.08,621.72,"宮崎さんはい。はい。今日の夜って開いてる?ちょっとご飯食べ行こうよ。","P1","「宮崎？」「喂？」「喂，你今天晚上有空嗎？我們去吃個飯吧。」"],[623.88,626.88,"うん。ああ、ごめん。今日はね、ちょっと都合が悪いんだよね。","P1","嗯，「啊，抱歉，我今天有點不太方便耶。」"],[629.28,633.2,"あ、今日の夜。うん。今日はちょっと予定が入っちゃって。","P1","「啊，今天晚上喔？」「嗯，今天剛好排了其他事。」"],[633.68,639.76,"ああ、また今度にしようよ。明日は明日。あ、ちょっとね。うん。今週は無理だな。またこっちから連絡するね","P1","「啊，那改天再約吧。那明天呢？明天？」「啊，有點……嗯，這禮拜都不行耶，之後我再主動聯絡你喔。」"],[644.04,649.68,"え。じゃ、逆についてんの?つ。うん。それもね、今度僕から調整して電話するから。","P1","「咦，那你到底什麼時候有空啊？什麼時候？」「嗯，那個也是，等我之後調整好時間再打給你。」"],[650,656.04,"ああ。うん。また連絡するね。ありがとうね。はい。じゃね。","P1","「啊～好吧。」「嗯，之後再聯絡喔，謝謝你，好，掰掰。」"],[656.16,660.64,"これ嫌われてない?嫌われてる。なんか寂しい。うん。","P2","這樣根本就是被討厭了吧？絕對是被討厭了！感覺好寂寞喔。嗯。"],[660.64,666.68,"はっきり言わないんだよ。うん。もう君とはご飯行きたくないから。","P2","就是不會把話講明嘛。嗯，不會直接說「我不想再跟你去吃飯了」。"],[667.28,671.6,"要は言えないよ。それをそれを続けて連絡を取り取りたくないってことでしょ。ずっとも","P2","總之就是講不出口啦。一直重複這樣，意思就是不想再跟對方聯絡了吧，以後都不想了。"],[674.56,681,"そう。徐々に連絡の頻度を下げてってああでもうつかは切る。","P2","沒錯，就是逐漸降低聯絡的頻率，啊，然後總有一天就徹底斷聯了。"],[681,686.64,"それ辛いね。でもそうやるわ。なんかやりがちだよね、日本人は。","P2","那樣好殘忍喔，但我真的會這樣做耶！日本人好像超容易這樣做的。"],[686.64,690.52,"うん。だって電話であ、ごめん。もう嫌いだからもう電話してこないでとは言いづらいよね。","P2","嗯，因為在電話裡講「啊，抱歉，我已經討厭你了，別再打電話給我」真的太難說出口了嘛。"],[694.16,700.56,"言わない。言いづらいっていうか言わない。言えない。本当に大喧嘩してて","P2","不會講啦！與其說難以啟齒，根本完全不會講、講不出口。除非真的大吵一架，"],[700.56,704.48,"うん。超むかつくとかだったら言うかもしんないけど。","P2","嗯，氣到爆、超火大的話搞不好會講啦。"],[704.96,709.52,"うん。あんまり言わないね。そうだね。うん。","P2","嗯，但平常不太會講呢。沒錯呢。嗯。"],[709.52,712.52,"で、なんか何かをもらう時とか借りる時は","P2","那跟人家要東西或借東西的時候呢？"],[716.4,721.6,"もらう時うん。例えばあ、それ貸して。あ、これ、これでいい?","P2","要東西的時候喔？嗯，比如說「啊，那個借我」，啊，用這瓶可以嗎？"],[721.6,726.76,"これちょうだい。っていう直接な直接的な表現よりあれそれまだ飲んでる?","P2","比起直接說「這個給我」，反而會問「咦，你那瓶還在喝嗎？」"],[732.04,738.28,"うん、飲んでるよ。本当?ちょっともらっていい?ああ、いいよ。そか。うん。","P2","「嗯，在喝喔。」「真的嗎？可以給我喝一點嗎？」「啊，好啊。」「這樣喔。」嗯。"],[738.28,744.76,"ちょっとした遠回りを様子を伺うとかよくあるのがちょっと持って。","P2","像這樣稍微繞個彎、試探對方反應。還有更常見的，來，你先拿著這個。"],[746.96,752.24,"ああ、喉乾いたなあ。この辺って自販機あったっけ?","P2","「啊～好渴喔。這附近有自動販賣機嗎？」"],[752.24,757.84,"ああ。ま、ちょっと行けばあるよ。本当なんかお茶でも飲み飲みたいな。買いに行こっかな。","P2","「啊，稍微走過去一點就有喔。」「真的嗎？好想喝個茶之類的喔，要不要去買呢……」"],[759.4,762.4,"うん。行ってくれば。あ、それどこで買ったの?","P2","「嗯，那你去買啊。」「啊，你手上那瓶在哪買的？」"],[763.97,769.68,"[笑い]これはうざい。うざい。こういう友達は嫌だ。これやだね。","P2","（笑）這也太煩了吧！超煩人！這種朋友我才不要！這太討厭了啦。"],[772.88,777.64,"それはちょうだいって言ってほしいね。うん。そこは。うん。","P2","那種時候真希望他直接說「給我喝一口」呢。嗯，真的。嗯。"],[777.64,781.6,"遠回しすぎた。遠回しすぎるね。","P2","拐彎抹角過頭了。真的太委婉了啦。"],[782.24,787.08,"さっきあれじゃな誘う時ね。うん。うん。","P2","剛剛不是也聊到約人的時候嗎？嗯嗯。"],[787.08,791.72,"ご飯に誘う時。うん。もしもし。","P2","約吃飯的時候。嗯，「喂喂？」"],[791.72,796.56,"はい。はい。あれ、明日って何してんの?","P2","「喂？」「喂，咦，你明天要做什麼？」"],[796.68,801.2,"明日?うん。明日は出かけるね。","P2","「明天？嗯，明天會出門呢。」"],[801.2,806.04,"ああ、そっか。そっか。うん。夕方。","P2","「啊，這樣喔、這樣喔。嗯，那傍晚呢？」"],[806.04,811.76,"夕方って何?何してる?夕方は?夕方は多分まだ帰ってきてないかな。","P2","「傍晚要幹嘛喔？傍晚嗎？傍晚我大概還沒回家吧。」"],[812.8,818.4,"ああ、そっか、そっか。そか。鳥山さんは、あ、とね、7","P2","「啊，這樣喔、這樣喔，原來如此。」「鳥山你呢？」「啊，那個啦，我大概七點"],[817.64,820.64,"時ぐらいからちょっとご飯食べ行く予定なんだけどうん。そう。あの、もしね、もしあ、うん、うん、うん。","P2","左右打算去吃個飯啦，嗯，對，想說那個，如果啦、如果……」"],[823.48,828.2,"開いてればなと思ってさ。ああ、いや、7時からね、予定が入っててね。","P2","「如果你剛好有空的話啦。」「啊，不行耶，我七點已經有約了。」"],[828.2,832.08,"あ、うん。ま、一応9時ぐらいまではやってるから。","P2","「啊，嗯，不過我們大概會吃到九點左右啦。」"],[832.08,835.44,"うん。ああ、そうなんだ。そう、そう、そう、そう。ま、全然あの、いいんだけど。","P2","「嗯，啊～這樣喔。」「對對對對，啊，其實沒來也完全沒關係啦。」"],[835.44,840.56,"うん。あ、まあ、じゃあ行けたらそうだね。行けたらまた電話するね。うん。","P2","「嗯，啊，那如果趕得上的話，對呢，趕得上的話我再打給你喔。」「嗯。」"],[840.56,845.08,"うん。うん。全然うん。良かったらでいいんで。あ、オッケー。オッケー。またもしかしたら電話するかさ。","P2","「嗯嗯，完全沒關係，看你方便就好。」「啊，OK OK，那我之後搞不好會打給你喔。」"],[845.08,849.56,"あ、了解。了解です。はい。これありますね。","P2","「啊，了解，了解囉！好。」這種對話真的常有呢。"],[849.4,854.68,"はい。はっきり言わない。なんでこんな言わないんだろう。","P2","對啊，就是不明講！為什麼我們都不明講啊？"],[855.04,859.32,"お互い言わないよね。うん。ま、僕はね、言うタイプです、結構。","P2","雙方都不直接說對吧。嗯，不過我算是滿直接講的類型啦。"],[859.48,866.44,"そう。うん。いつ開いてるつって飲みこ終わり。","P2","真的嗎？嗯，我就直接問「什麼時候有空？去喝酒！」結束！"],[865.88,868.88,"終わり。僕はね、僕はね、この日本人みたいこういう遠回しな言い方好きじゃないので。","P2","結束！我呢、我呢，其實不太喜歡這種像典型日本人的委婉說法啦。"],[874.12,878.12,"でも仕事のお客さんとかさ、うん。","P2","不過如果是工作上的客戶之類的，嗯，"],[877.76,882.28,"社長とかうん。は、はっきり言えないででしょ。","P2","或是公司老闆之類的，嗯，就沒辦法講得太直接了吧。"],[882.28,886.92,"うん。ちょっと下から行きますでしょ。ちょっとこう下から遠回しに行くでしょ。","P2","嗯，就會稍微放低姿態對吧，稍微低聲下氣、委婉地去問對吧。"],[887.36,892.24,"うん。行く。こっちはどっちでもいいよっていうさんす。","P2","嗯，會喔。擺出一副「我這邊怎樣都無所謂喔」的姿態。"],[892.24,896.8,"うん。うん。うん。うん。嫌でも行くもんね。嫌でも行くね。","P2","嗯嗯嗯嗯，而且就算不想去還是得去嘛。就算討厭還是得去呢。"],[896.8,901.48,"付き合いとしてさ。そう。それが日本人だよね。","P2","當作應酬交際嘛。沒錯，這就是日本人啊。"],[901.48,905.56,"うん。逆にさ、外国の人は直接ストレートに言うよって言うじゃん。","P2","嗯，反過來說，大家不是都說外國人會直接坦率地講出來嗎？"],[908.44,914,"うん。みたいだね。そのストレートな感じを聞きたくないだね。","P2","嗯，好像是這樣呢。我倒滿想聽聽那種直接的感覺到底是如何呢。"],[913.96,918.92,"どのぐらいストレートに言うのか。ま、いろんなシチュエーションでもあるだろうね。うん。","P2","究竟會講得多直接啊？不過應該也要看各種不同情境吧。嗯。"],[919.88,925.16,"さっき言った女の子好きだよっていうのもうん。","P2","就像剛剛說的對女生說「我喜歡妳」也是，嗯，"],[924.76,928.96,"ストレートにアイloveブユってすぐ言っちゃうのか。","P2","真的會這麼直接馬上說出「I love you」嗎？"],[928.96,931.8,"いや、さすがにないんじゃない?その辺は知りたいね。どのぐらいストレートなのか。","P2","哎呀，應該也不至於那樣吧？這點滿想知道的呢，到底會有多直接。"],[931.8,936.2,"[音楽]うん。確かに。","P2","（音樂）嗯，確實。"],[935.76,939.28,"うん。結構でも日本女性はロマンチックな人が好きだからね。意外と。","P2","嗯，不過日本女生其實意外地很喜歡浪漫的人呢。"],[941.96,947.56,"そうね。うん。じゃあ次。可愛い。","P2","也是呢。嗯，那下一題：「『可愛い（可愛）』"],[948.6,953.36,"の正しい使い方を教えてください。可愛い。","P2","的正確用法請教教我！」可愛い！"],[953.32,956.32,"可愛い。これもうね、バカみたいに使うね、全員。","P2","「可愛い」，這個大家根本像傻瓜一樣狂用呢，每個人都在講。"],[957.96,962.76,"うん。可愛いってもう何でもいいんだよね。うん。","P2","嗯，「可愛い」根本什麼東西都能套用對吧。嗯。"],[962.16,965.16,"なんか万能すぎてちょっと気持ち悪いんだよね。","P2","簡直萬能到讓人覺得有點毛骨悚然了呢。"],[966.96,971.44,"使うし俺も。うん。単純に単純にだよ。小さい猫。","P2","而且連我自己也會用。嗯，單純來說喔，單純來看：小小的貓咪，"],[973.72,978.4,"うん。小さいワンちゃん。可愛い。赤ちゃんは可愛いよ。","P2","嗯，小小的狗狗，可愛！小寶寶也很可愛喔。"],[978.4,984.2,"うん。可愛いよ。これは正しいよ。うん。ただ、え、この携帯のカバーのこの色の部分可愛い。","P2","嗯，可愛喔，這些都是正確用法。嗯。可是有人會說「咦，這個手機殼這個顏色的部分好可愛！」"],[989.2,993.16,"うん。お、そこ気に入ったんやね。なんかなんか出ちゃった。","P2","嗯，「喔，你喜歡那邊啊？」啊，好像有什麼東西跳出來了！"],[993.16,997.44,"sirリ。いや、違う。あ、それかとか。","P2","Siri！不是啦，啊，原來是那個之類的。"],[997.44,1002.12,"うん。あ、これじゃないなんか。うん。犬は可愛いじゃん。","P2","嗯，啊，不是這個……嗯，狗狗很可愛對吧。"],[1002.08,1006.48,"うん。でもこの後Tシャツさ、可愛いっていう人いるでしょ。","P2","嗯，不過像這種 T 恤，不是也有人會說「好可愛」嗎？"],[1006.48,1012.36,"うん。きっと。そう。でも可愛くない?これ。うん。でもかっこいいだと思うんだよね。本来はかっこいいか。","P2","嗯，肯定有。對啊，「你不覺得這個很可愛嗎？」嗯，但我覺得這應該是「かっこいい（帥氣）」才對，本來是帥吧。"],[1012.32,1015.32,"本当はかっこいいんだよ、これ。だって可愛いっていうのは","P2","這個本來明明就是帥氣嘛！畢竟「可愛」這種東西，"],[1017.68,1022.8,"硬。これ硬勝てれ。","P2","太死板啦，這說法太硬派了啦！"],[1025,1030.24,"はい。可愛いっていうのはやっぱ動物の赤ちゃんとかね。うん。","P2","好，所謂「可愛」，果然還是小動物的寶寶之類的嘛。嗯。"],[1029.72,1034.2,"じゃ、ライオンの赤ちゃんは可愛いじゃん。うん。でもライオンはかっこいい。","P2","那獅子的寶寶很可愛對吧。嗯，但成年的獅子是帥氣。"],[1034.2,1040,"そうだね。これが本来の使い方です。うん。なんでもかんでも可愛い。","P2","沒錯呢，這才是原本的用法。嗯，現在是不管什麼全都「可愛」。"],[1040,1043,"ギャップがある時じゃない。","P2","是不是有「反差感」的時候也會用啊？"],[1044.68,1047.68,"鳥山さんは多分赤ちゃんの頃可愛かったんだよ。","P2","鳥山你小時候當嬰兒的時候大概也很可愛吧。"],[1049.64,1056.12,"うん。もちろん。でも今は可愛くないじゃん。可愛くない。このギャップがあるから可愛いを使えるんじゃね?","P2","嗯，那當然囉！但現在就不可愛了吧？不可愛！是因為有這種反差才能用「可愛」的吧？"],[1057.68,1064.32,"ああ。ギャップがないのに今可愛いって言うじゃん。あ、このお茶のこの可愛いとかとかさ。","P2","啊～可是現在根本沒反差也在講可愛啊！什麼「啊，這瓶茶的這個地方好可愛」之類的。"],[1066.6,1071.24,"うん。何でも言っちゃうじゃん。キャバクラ行った時にこうやってちょっとお腹が出てると可愛いって言われるよね。","P2","嗯，真的什麼都能講耶。去酒店的時候，像這樣肚子稍微凸出來，小姐也會說「好可愛」對吧。"],[1074.92,1079.6,"あえ。そのお腹の出てるの可愛い。あれムかつくけどね。","P2","啊，對！「你肚子凸出來那裡好可愛喔～」那種聽了其實超火大的耶。"],[1079.6,1084.28,"うん。うん。え、この髭可愛い。ああ、ある。何が可愛いんだ?","P2","嗯嗯，「咦，這鬍子好可愛！」啊，真的有！這到底哪裡可愛了啦？"],[1084.24,1089.16,"あれうざい。あ、でもこれか。バックも全部でしね。","P2","那個超煩的。啊，不過像這個吧，包包什麼的也全都會說可愛呢。"],[1089.16,1093,"バック。バックとかさ。何でも可愛いじゃん。","P2","包包啊，包包之類的，根本什麼都是可愛嘛。"],[1093,1096,"うん。うん。うん。今僕さ、ギャップがあると可愛いんじゃないって言ったけど、例えばすごい美人な女の子","P2","嗯嗯嗯。剛剛我不是說有反差好像才能說可愛嗎？那比如說一個超級大美女，"],[1103.56,1107.6,"うん。がいるとするじゃん。うん。可愛いって言うよね。","P2","嗯，假設有這樣一位女生。嗯，大家也會說她「好可愛」對吧。"],[1107.6,1111.84,"うん。あ、あの女の子可愛くない?言う。","P2","嗯，「啊，那個女生不可愛嗎？」真的會說。"],[1111.48,1115.92,"でもあれギャップもクソもないじゃん。はい。","P2","可是那裡根本毫無反差可言嘛！沒錯。"],[1115.92,1121.6,"女の子に対して可愛いは正解ですか?正解です。ふんふんふん。","P2","對女生用「可愛」是正確的嗎？是正確的！嗯哼哼。"],[1121.6,1125.6,"か美人か。美人でも","P2","或是說「美人（美女）」。不過就算是美女，"],[1125.6,1129.12,"50歳超えてくると可愛いじゃないで。","P2","一旦超過五十歲，就不會講「可愛」了吧。"],[1130.16,1135.8,"40代でも可愛いは使えなくない?30代じゃない?ギリ","P2","四十幾歲感覺也不太會用「可愛」了吧？三十幾歲大概就是極限了"],[1135.8,1140.64,"かな?だね。40歳ってもうおばちゃんだよ。","P2","吧？對呢，四十歲就已經是阿姨輩了嘛。"],[1140.64,1145.48,"美人で使うね。40うん。でも40歳、50","P2","四十幾歲就會用「美人」呢。嗯，不過如果是四十歲、五十歲的人，"],[1145.48,1148.48,"歳が持ってるバッグが可愛かったら可愛いんだんだよ。","P2","她拿的包包很可愛的話，就會說包包「好可愛」喔。"],[1150.4,1155.32,"ああ、バッグが可愛い。そう。何の可愛くもないのに。","P2","啊～「包包好可愛」。對，明明就沒哪裡可愛。"],[1155.8,1162.8,"結構わかんないよ、あれ。何でも言えから。あと、ま、褒め言葉のもう1つがうん。","P2","那真的很難懂耶，反正什麼都能講。另外還有一句很常用的稱讚詞，嗯，"],[1162.8,1167.72,"若い。ああ、若い、若い、若いねとか。","P2","「若い（好年輕）」。啊～「好年輕、好年輕、看起來好年輕喔！」之類的。"],[1167.72,1173.92,"うん。え、そのバッグえ、若いねとか。[音楽]ああ、ま、あるね","P2","嗯，「咦，妳那個包包好年輕喔！」（音樂）啊，還真有這種說法。"],[1173.92,1178.84,"え。何?Gショックの時計。え、若いね。ああ、そういう使い方か","P2","「咦，什麼？G-Shock 的手錶？好年輕喔！」啊，原來是那種用法啊。"],[1178.84,1185.2,"とかもちょっと褒め言葉になるかな。うん。気いとこだな。","P2","之類的，也能算是一種誇獎吧。嗯，這分寸還真微妙呢。"],[1185.2,1190.72,"おばちゃんとかに使ったらうん。喜ぶかもね。あ、めちゃめちゃ若いっすねって。","P2","如果對阿姨輩的人這樣講，嗯，對方說不定會很開心喔，像是「哇，您看起來超級年輕耶！」。"],[1190.72,1195.84,"そう、そう、そう、そう。え、おいくつですかって。え、50歳。","P2","對對對對！「請問您貴庚？」「咦，我五十歲。」"],[1195.76,1200.48,"うん。え、若い。ああ。言う。言うしかない。","P2","嗯，「咦？！好年輕喔！」啊，一定會說，不得不說啊！"],[1200.48,1204.84,"そう。可愛くなくても言うしかない。うん。そう、そう、そう、そう。","P2","對，就算覺得不可愛也非說不可。嗯，對對對對。"],[1204.8,1209.12,"言うしかないんですよ。これをおせ辞と言います。おせ辞。","P2","真的非說不可喔！這種話就叫做「お世辞（客套話）」，お世辞。"],[1210.28,1213.28,"うん。なので日本人のガールフレンドができた時はとにかく全て可愛いって言っとけばオッケーです。","P2","嗯，所以當你交到日本女朋友的時候，總之不管看到什麼全都說「好可愛」就過關了！"],[1224.28,1229.4,"え、もう何?あらゆるもの?うん。全て。うん。そう。そう。そう。","P2","咦，真的喔？所有東西嗎？嗯，全部！嗯，對對對。"],[1229.4,1235,"え、これ可愛い。え、可愛い。え、可愛いって言っとけばいいの?","P2","「咦，這個好可愛！」「耶，好可愛！」「這個好可愛！」一直這樣講就好了嗎？"],[1235,1238,"そう、顔はダメだよ。これダメ。あ、メガネ。そう、そう、そう。","P2","沒錯，臉不行喔（搞笑指自己），這個不行，啊眼鏡可以，對對對。"],[1238.04,1242.24,"メガ。あとあれだよ。あの、一緒に部屋とか選ぶじゃん。部屋。アパートとか。","P2","眼鏡可以！還有那個啦，一起看房子挑房間的時候嘛，房間、公寓之類的。"],[1244.4,1249.2,"あ、お引っ越しで。そう。うん。で、アパート見て。あ、このアパート可愛いね。言えるよね。","P2","啊，搬家的時候。對，嗯，看公寓的時候說「啊，這間公寓好可愛喔！」這樣講也通對吧。"],[1250.24,1254.04,"言える。あ、ソファー。あ、このソファー可愛くない?","P2","講得通！啊，沙發，「啊，這張沙發不可愛嗎？」"],[1255.48,1259.92,"え、この壁の色可愛くない?ああ。何それ?","P2","「咦，這面牆壁的顏色不可愛嗎？」啊？什麼鬼啦？"],[1259.92,1264.12,"気持ち悪い。でもそれ使うと女の子は大体ええ、可愛いっていうふざけ上がって次ま、とりあえず言っとけばいいんだよね。","P2","有夠噁心！不過只要那樣講，女生大概都會回「耶～好可愛！」——搞什麼鬼啊！好，下一題，總之先說可愛就對了啦。"],[1270.88,1276.36,"うん。ぶっちゃけ1","P2","嗯，「老實說，"],[1275.56,1278.56,"番使える日本語は何ですか?考えましょう。","P2","最萬用、最好用的日文是什麼呢？」我們來想想看吧。"],[1281.12,1285.4,"1番使える。うん。だ、便利になったこと。うん。","P2","最實用的？嗯，就是超方便的詞彙。嗯。"],[1285.4,1288.4,"ま、例えば外国語、英語、英語の同詞だと","P2","嘛，比如說外語裡，英文的動詞就有"],[1291.56,1297.56,"haveブとかテイクとかゲットとかゲットとかゲットかいっぱいあると思います。","P2","have 啦、take 啦、get 啦，get 之類的一堆對吧。"],[1298.56,1303.04,"うん。使い方がいいっぱいあるもんね。そう、そういう感じで。","P2","嗯，用法超多呢。對，就像那種感覺。"],[1303.04,1308.76,"ああ、便利な日本語か。そう。日本語にもああ、きっとあると思うんだよ。","P2","啊～方便的日文啊。對，日文裡肯定也有那種詞啦。"],[1308.76,1314.92,"便利な感じはあるね。うん。例えば生っていう感じとか。","P3","方便的漢字倒是有很多呢。嗯，比如說「生」這個漢字之類的。"],[1314.92,1318.64,"ああ、いろんな読み方があるじゃん。あれは便利と言っていいんじゃない?その代わり難しいけどね。","P3","啊，它有超多種讀音嘛。那個應該也能算方便吧？只是代價就是超難學呢。"],[1323.8,1329.08,"そう。あ、じゃあ覚え覚えることが多いじゃん。難しいから同詞でいきますか。同詞持つとか。","P3","對啊，那樣要背的東西太多了嘛。漢字太難了，那我們從動詞切入吧？像「持つ（拿／擁有）」之類的。"],[1332.08,1337.52,"でもさ、いい。うん。英語のハブとかゲットとかもうむずいけどね。","P3","不過話說回來，嗯，英文的 have 或 get 其實也超難的耶。"],[1339.2,1342.2,"超むずい。なんでそこにハブがつくのとか。","P3","超級難！都會想說為什麼那裡要加一個 have 啊。"],[1343.96,1349.88,"そうだから大体ゲットでけちゃうしみたいな。ゲットゲットオフゲットオンとかなんかゲットなんちゃろ。","P3","對啊，然後感覺什麼幾乎都能用 get 搞定，什麼 get off、get on 還是 get 什麼的。"],[1350.04,1357.12,"うん。そ注文の時にIゲットって言うでしょ。Iゲhaveブとかもなんかあるじゃん。","P3","嗯，點餐的時候也會講 I get 之類的對吧？還有 I have 之類的用法。"],[1357.12,1362.6,"うん。haveブだから。それどっちが正解かわかんない。ハブもいっぱいあるよね。","P3","嗯，用 have 嘛，搞不清楚到底哪個才對。have 的用法也超多呢。"],[1362.6,1367,"うん。ハブtoがつくとハトなったりする。","P3","嗯，加上 to 就變成 have to（必須）之類的。"],[1367,1372.04,"うん。よくわかんない。漢字の方が簡単だよね。そうだよ。","P3","嗯，真搞不懂。果然還是漢字比較簡單吧！就是說啊。"],[1372.04,1377.32,"漢字は画像で覚えましょう。そうですね。は、やるとかじゃないですか?やる。あ、","P3","漢字就當成圖像來記吧！沒錯。那動詞的話，是不是「やる（做）」之類的啊？やる，啊……"],[1379.32,1383.64,"やる。するや。やる。うん。do。","P3","「やる」、「する（做）」。やる，嗯，就是英文的 do。"],[1383.36,1388.76,"do。うん。するもやるもだね。","P3","do！嗯，「する」跟「やる」都是呢。"],[1389.72,1394.52,"だね。やったとかした。うん。","P3","都是呢。「やった（做了）」或是「した（做了）」。嗯。"],[1394.52,1397.52,"何々するけど一緒にやる?","P3","「我們要做〇〇，你要一起做嗎？（〜するけど一緒にやる？）」"],[1399.76,1405.96,"今からバーベキューするけど一緒にやる。あ、じゃバーベキューをテーマに","P3","「現在要烤肉，你要一起嗎？（今からバーベキューするけど一緒にやる？）」啊，那就用烤肉當例子吧！"],[1405.96,1409.92,"うん。バーベキューする。","P3","嗯，「烤肉（バーベキューする）」。"],[1409.92,1412.92,"あー、行く。今日、今日バーベキューする?","P3","啊～不錯。「今天、今天要烤肉嗎？（今日バーベキューする？）」"],[1414.72,1421.8,"あ、しよっかな。今日バーベキューやる?うちでやるよ。","P3","「啊，好像可以喔。」「今天要烤肉嗎？（今日バーベキューやる？）」「在我家烤喔（うちでやるよ）。」"],[1423.04,1426.04,"バーベキューしない?いいよ。","P3","「要不要烤肉？（バーベキューしない？）」「好啊。」"],[1428.08,1431.08,"バーベキューやらない?やりたい。","P3","「要不要烤肉？（バーベキューやらない？）」「想烤！（やりたい！）」"],[1434.64,1440.32,"これの使い訳はマジでむずくない?うん。日本人でもわかんない。","P3","這兩個的區分用法真的超級難吧？嗯，連日本人自己都搞不懂。"],[1440.32,1444.52,"そうだね。これ明確に説明をできないよね、今。","P3","真的耶，現在根本沒辦法明確解釋差別對吧。"],[1445.8,1448.8,"うん。だって昨日や昨日うちでバーベキューしたんだよねと。","P3","嗯，你看，「昨天在我家烤肉了喔（昨日うちでバーベキューしたんだよね）」跟"],[1452.16,1458.88,"昨日うちでバーベキューやったんだよね。一緒なんだよ、これ。一緒。一緒。なんかこの前調べた感じなんか体の動きとか","P3","「昨天在我家烤肉了喔（昨日うちでバーベキューやったんだよね）」，意思根本一模一樣啊！一樣！一樣！我之前查過，好像跟身體動作之類的"],[1460.72,1466.44,"うん。が関係するみたいなうん。あるらしいんだけどそこまで考えてないね。","P3","嗯，好像跟那個有關之類的，聽說有這種講法，但平常根本沒想那麼多呢。"],[1467.04,1473,"ああ。そもそも日本人はなるほどね。なんとなくの語彙意力、ご意うん。","P3","啊～原來日本人壓根沒在想。就是憑大概的語感、唸起來的節奏……"],[1472.52,1476.96,"言いやすさとかで決めてるね。うん。確かに。","P3","還有順不順口來決定的呢。嗯，確實如此。"],[1476.96,1480.92,"うん。やった。","P3","嗯，「やった」。"],[1480.92,1486.44,"下。うん。どうすればいいんだろうな、これな。","P3","「した」。嗯，這兩個到底該怎麼辦才好呢。"],[1486.68,1491.12,"そうだね。難しいね。","P3","真的耶，好難喔。"],[1491.12,1495.44,"でも一応いや、1番使うのはっていうテーマなんで、ま、するとかやるですかね。","P3","不過因為主題是「最常用的」，那姑且還是推「する」跟「やる」吧。"],[1496.92,1501.44,"あ、便利な。うん。便利なのかな。ま、便利か。","P3","啊，最方便的。嗯，算方便嗎？嘛，算方便吧。"],[1501.44,1507.12,"うん。もうするやば。じゃあ置いといて。ちょ、なんかもう1個ある。","P3","嗯，那「する」和「やる」先放一邊，還有沒有另一個？"],[1507.12,1511.4,"ああ。持つとかじゃないけど。はい。","P3","啊～不是「持つ（拿）」那種，來，"],[1510.92,1516.4,"はい。あるいる。あ、もう似てるな。","P3","來，「ある」跟「いる（存在動詞）」。啊，這個也有點像呢。"],[1516.76,1521.2,"でもこれは明確に説明ができるじゃん。あったやった。","P3","不過這個就可以明確解釋清楚了嘛！太好了！找到了！"],[1521.2,1527.2,"あるといる。あ、いるか。これは生きているものがうん。","P3","「ある」跟「いる」。啊，「いる」的話，是有生命的東西用"],[1526.68,1532.12,"いるじゃん。いるだね。生きていないもの。こういう携帯とか飲み物。これはあるじゃん。","P3","「いる」對吧。是「いる」呢。沒有生命的東西，像這種手機啦、飲料啦，這種就用「ある」對吧。"],[1533.56,1538.4,"あるだね。あ、これは分かりやすいね。生きている鳥山さんがいる。","P3","是「ある」呢。啊，這個超好懂！活生生的鳥山就用「いる」。"],[1538.4,1543.08,"いる。これは生きていないからあると。うん。","P3","「いる」。這個沒有生命，所以用「ある」。嗯。"],[1543.04,1547.28,"でもこれ便利じゃない?あ、これは便利だね。あっちにいるよ。","P3","而且這個不是超方便的嗎？啊，這個真的很方便！「あっちにいるよ（在那邊喔）」，"],[1548.84,1555.16,"人がいるのかな?って思うよね。うん。もうあっちにあるよ。だと何かが物だね。","P3","一聽就會想到「喔，是不是有人在那邊？」。嗯，如果是「あっちにあるよ（在那邊喔）」，就知道是某個物品呢。"],[1556.52,1561.12,"物があるね。じゃあなんか何々どこって聞いてきて。","P3","是有東西在那裡呢。那你隨便問我「〇〇在哪裡？」試試看。"],[1562.8,1569,"鳥山さん僕の車どこ?あ、車ね、あっちにあるよ。","P3","「鳥山，我的車在哪裡？」「啊，車子喔，在那邊喔（あっちにあるよ）。」"],[1569,1574.4,"車あっちにある。うん。あ、じゃあ僕の腕時計どこかな?","P3","車子用「あっちにある」。嗯，「啊，那我的手錶在哪裡呢？」"],[1574.4,1579.72,"あ、腕時計ね。ここにあるよ。あ、ここにあった。","P3","「啊，手錶喔，在這裡喔（ここにあるよ）。」「啊，真的在這裡（ここにあった）。」"],[1579.72,1584.16,"うん。僕のおばあちゃんどこかな?","P3","嗯，「那我的阿嬤在哪裡呢？」"],[1584.16,1588.44,"おばあちゃんは天国にいるよ。天国にいる?うん。","P3","「阿嬤在天堂喔（天国にいるよ）。」「在天堂（いる）？」「嗯。」"],[1588.08,1591.08,"ああ。え、僕のお父さんは?","P3","啊～「咦，那我爸爸呢？」"],[1593.12,1596.12,"お父さんはここにお墓があるよ。","P3","「爸爸的墳墓在這裡喔（ここにお墓があるよ）。」"],[1598.4,1605,"お、お父さんのお墓がここにある。うん。お、お墓があるからここにいるよ。","P3","喔，「爸爸的墳墓在這裡（ここにある）」。「嗯，因為墳墓在這裡，所以爸爸也在這裡喔（ここにいるよ）。」"],[1605.76,1608.76,"おお。じゃあお父さんの幽霊は?幽霊は後ろにいるよ。幽霊ってさ、死んでるのにいるなのだね。生きてないよ。これは難しいですね。","P3","喔喔！「那爸爸的幽靈呢？」「幽靈就在你後面喔（後ろにいるよ）。」幽靈明明已經死了卻還是用「いる」呢！他沒活著耶！這有點難呢。"],[1617.72,1620.83,"[音楽]","P3","（音樂）"],[1626.32,1631,"幽霊はいるでいいの?いるでしょ。だってわ、幽霊ある。変じゃない?","P3","幽靈用「いる」沒問題嗎？當然用「いる」吧！你想想，說「哇，那裡有一個幽靈（幽霊ある）」不是很怪嗎？"],[1635.4,1640.16,"お化けがある。うん。変な。お化けいるって。ロボットはある。でもいけるな。","P3","「那裡有一個鬼（お化けがある）」……嗯，超怪的，都說「お化けいる」。那機器人是用「ある」嗎？不過「いる」好像也行耶。"],[1641.64,1644.64,"ロボットがあるね。動いてるロボットはガジャンガジャンガシャンガシャン","P3","機器人是用「ある」呢。但如果是在動的機器人呢？喀鏘喀鏘、喀鏘喀鏘地走著——"],[1652.08,1658.68,"いる。あ、ロボットいるね。うん。ロボットいいんじゃん。あ、ガンダムいんじゃん。あ、あのなんだっけ?あそこ東京のさ、","P3","用「いる」！「啊，有機器人耶（ロボットいるね）」。嗯，「有機器人在那耶（ロボットいんじゃん）」、「啊，有鋼彈耶（ガンダムいんじゃん）！」啊，東京那個叫什麼來著？"],[1664.88,1668.44,"おだ場。おだ場にさ、ガンダムあんじゃん。初めて見ました。な、何て言いますか?","P3","台場！台場那裡不是有一尊鋼彈嗎（ガンダムあんじゃん）？假設你第一次看到，你會怎麼說？"],[1669.48,1674.56,"うわあ、ガンダムいる。ああ、で、あ、ガンダムあるじゃん。これでもいいね。あんじゃん。あとなんか距離も関係しない?遠いとこからあれ、あそこなんかガンダムあるね。","P3","「哇～鋼彈在那耶（ガンダムいる）！」啊，不過「啊，有鋼彈耶（ガンダムあるじゃん）」這樣也可以呢。還有距離好像也有關係？從遠處看到會說「咦，那邊好像有尊鋼彈耶（あるね）」。"],[1686.72,1691.44,"いや、でもさ、うわ、あそこガンダムいるじゃん。くない。どっちでもいける。","P3","不對，可是也會說「哇，那邊有鋼彈耶（いるじゃん）」對吧？不會怪。兩個都行！"],[1691.16,1697.24,"どっちでもいけるな。ロボット。しかも足があるから。ああ、生きてないけど。","P3","兩個都可以耶！機器人，而且它還有腳嘛。啊，雖然沒有生命啦。"],[1697.24,1701.36,"うん。ロボットはどっちでも行けます。","P3","嗯，機器人兩個都可以通。"],[1701.64,1706.04,"じゃあ最近サイゼリアとかガストにあるうん。うん。","P3","那像最近薩莉亞（Saizeriya）或 Gusto 家庭餐廳裡有的那種，嗯嗯，"],[1706.04,1710.4,"ウィーっと。はい。はい。料理を運んでくるロボット。","P3","咻～地滑過來，對對，幫忙送餐點的機器人，"],[1710.4,1716.76,"配善ボね。そう。それはな、何て言いますか?あ、ロボット。あ、ロボットいるんだ、ここ。ああ、","P3","送餐機器人呢。對，那種你會怎麼說？「啊，機器人！啊，這裡有送餐機器人耶（いるんだ）！」啊～"],[1718.44,1723.96,"配ロボいるじゃん、ここ。うん。動、動いてるから。","P3","「這家店有送餐機器人耶（いるじゃん）！」嗯，因為它在動嘛。"],[1723.96,1730.24,"Rでもいける。R止まってたら停止中","P3","用「ある」也行。如果它停著不動、處於停止運轉中，"],[1730.8,1736.64,"で、こうまだ準備してない時、止まってる時はあ、ハゼロバあそこにあるから料理乗っけて。","P3","像還沒開始營業準備、停在那裡的時候，就會說「啊，送餐機器人在那邊（あるから），把菜放上去吧」。"],[1737.72,1740.72,"ああ、動いてたらじゃあれはどうですか?お掃除の","P3","啊～如果是動著的就用「いる」。那那個怎麼樣？打掃用的……"],[1743.04,1747.24,"あ、これ、ルンバ、ルバ、ルンバ丸いやつね。","P3","啊，這個！Roomba 掃地機器人，圓圓的那種呢。"],[1747.24,1751.84,"ちょっといるを使ってください。いる。うん。うん。ウィーン。","P3","來，請用「いる」造句看看。いる，嗯嗯，嗡——（運轉聲）"],[1751.84,1756.16,"あ、ルンバいるね。あ、いるいける。ああ、問題ない。","P3","「啊，Roomba 在那耶（ルンバいるね）！」啊，用「いる」講得通！完全沒問題！"],[1756.08,1759.92,"動いてればああ、ルンバる行けるんだ。","P3","只要有在動，「啊，Roomba 在那（ルンバいる）」就講得通耶。"],[1760.88,1764.88,"うん。止まってたらこれ止まってたらうん。","P3","嗯，那如果停著不動呢？停著的話，嗯，"],[1764.72,1770.56,"あ、ルンバあるね。あ、ルンバあるんだ。この家ああああ","P3","「啊，這裡有台 Roomba 耶（ルンバあるね）」、「啊，這家有 Roomba 喔（ルンバあるんだ）」。啊～"],[1771.08,1774.08,"で掃除してたら動いてたらこの部屋ルンバいんの?","P3","但如果正在打掃、正在動的話，「這房間有 Roomba 在跑喔（ルンバいんの？）」"],[1776.16,1783.12,"ああどっちでもいいかRでもロボットは動いてたらいいる","P3","啊～不過用「ある」好像也行啦。總之機器人有在動就用「いる」，"],[1783.12,1789.72,"うん止まってたらあるはい便利な日本語","P3","嗯，停著不動就用「ある」。好，下一個實用的日文，"],[1789.72,1795.24,"はい自動オナホール","P3","來，「自動飛機杯」！"],[1796.4,1803.04,"おやんおやんおやん。はい。なんて言う?おやんおやん。おやん。おあるんだ。","P3","「喔咿喔咿喔咿～（擬聲搞笑）」來，這個怎麼說？「喔咿喔咿～」「原來你有這個喔（あるんだ）！」"],[1803.04,1806.04,"い、いるですか?にんにょに。","P3","用、用「いる」嗎？「妞妞妞～（擬聲）」"],[1808.72,1813.92,"自動オな方いるじゃん。ダめですね。","P3","「哇，有自動飛機杯在耶（いるじゃん）！」不行啦！"],[1813.92,1821.12,"使いません。これはあるです。あるである。はい。え、てことで次の","P3","不能這樣用！這個只能用「ある」，絕對是「ある」！好，那麼接下來……"],[1820.52,1825.24,"今週の日本語でした。終わり。うん。終わりです。","P3","以上就是本週的日語時間！結束！嗯，結束囉。"],[1825.08,1829.48,"はい。え、楽しんでいただけましたでしょうか?うん。","P3","好的，大家聽得還開心嗎？嗯。"],[1828.96,1833.44,"なんかうん。喋ってもらいたいテーマ","P3","如果有什麼，嗯，想聽我們聊的主題，"],[1834.84,1839.04,"あ、こんなワードが聞きたいな。うん。","P3","或是「啊，好想聽這個詞彙喔」，嗯，"],[1838.76,1843.28,"とかコメントいただけたら遠回しに行ってくださいね。遠回しに。","P3","之類的歡迎留言給我們，而且請用「委婉」的方式留喔！委婉地！"],[1843.12,1846.28,"うん。もし良かったら、ま、別にいいんですけど、ま、時間があった時に、あの、このテーマとか聞きたいなと思ってます。","P3","嗯，像是「如果方便的話，其實沒有也沒關係啦，等你們有空的時候，我稍微有點想聽這個主題」這樣。"],[1849.99,1853.12,"[音楽]","P3","（音樂）"],[1855.28,1859.4,"できればでいいんで。とかね。","P3","「如果可以的話就好」之類的呢。"],[1858.88,1863.64,"うん。 あと例えば漢字について教えてくださいって言いたい時はあのできればその","P3","嗯，還有比如說想問「請教我關於漢字的事」的時候，就寫「如果可以的話，希望是那個……"],[1870.2,1873.36,"4時地熟後じゃないけどそのカタカナでもなくひら金でもないやつがいいですとか感じって言わないと","P3","不是四字熟語，但既不是片假名也不是平假名的那種字」之類的，絕口不提「漢字」兩個字！"],[1877.49,1881.6,"[笑い]","P3","（笑）"],[1883.04,1890.12,"そうそうですねですねはい毎[音楽]","P3","對對對、沒錯沒錯！好，每週……（音樂）"],[1890.12,1893.12,"ジャパニーズラジオやってます。リマージョンラジオやってます。","P3","我們也有在做 Japanese Radio，Immersion Radio（沉浸式廣播）。"],[1895.23,1898.4,"[音楽]","P3","（音樂）"],[1899.92,1906.36,"90円で入れるんで是非登録してください。はい。あとはい。","P3","只要 90 日圓就能加入會員，請務必訂閱支持喔！好，還有，"],[1906.36,1911.64,"え、チャンネル登録者 6万人達成しました。 イエー。","P3","呃，頻道訂閱人數突破 6 萬人啦！耶！"],[1911.64,1915.76,"6万人すごいよね。本当にいる?","P3","6 萬人超厲害對吧！真的有那麼多人嗎？"],[1915.76,1922.16,"いないと思う。6万人いる。6万人いる。","P3","我覺得沒有吧。有 6 萬人啦！真的有 6 萬人！"],[1921.68,1926.32,"いない気がする。なんかね。","P3","總覺得沒有那麼多耶。"],[1926,1930.76,"うん。6万人見てないよね。","P3","嗯，明明就沒有 6 萬人在看對吧。"],[1930.76,1936.8,"うん。おかしい。まあまあまあまあいいでしょ。さっきさはいはいはい。","P3","嗯，真奇怪。好啦好啦沒關係啦。剛剛啊，是是是，"],[1936.8,1942.12,"生放送したじゃん。はい。50人も来たよ。","P3","我們不是開了直播嗎？對，足足來了 50 個人喔！"],[1942.12,1946.64,"6万人中50人いっぱい来てくれたね。","P3","6 萬人裡面來了 50 個人！來了超多人呢！"],[1946.64,1952.08,"もっと生配信いっぱい来てください。ということで次の動画でお会いしましょう。","P3","以後直播請大家多多來參加喔！那麼我們下部影片見囉！"],[1954.86,1960.59,"[音楽]","P3","（音樂）"]];
+const CHAPTERS = [[0,"1 開場與介紹：日語道歉說法有多少種？"],[115,"2 口語道歉比較：「すまん」與男性用語「悪い」"],[310,"3 日本經典繞口令大對決（早口言葉勝負）"],[488,"4 日本人的委婉表達①：含蓄稱讚與告白"],[592,"5 日本人的委婉表達②：推辭邀約與慢慢疏遠"],[709,"6 日本人的委婉表達③：借東西與約吃飯的潛台詞"],[948,"7 「可愛い」的真正用法與社交客套話「若い」"],[1270,"8 最萬用動詞①：「する」與「やる」的微妙差別"],[1510,"9 最萬用動詞②：從幽靈到機器人的「ある・いる」"],[1820,"10 委婉留言挑戰示範與 6 萬訂閱感謝"]];
+const VOCAB = [{"group":"📌 一、道歉與稱讚用語（謝罪・褒め言葉）","items":[["{謝|あやま}る","v.","A2-N4","to apologize","道歉"],["{申|もう}し{訳|わけ}ございません","exp.","B1-N3","I am terribly sorry (formal)","非常抱歉（正式敬語）"],["{遅刻|ちこく}","n./v.","A2-N4","being late; tardiness","遲到"],["{砕|くだ}けた{言|い}い{方|かた}","n.","B1-N3","casual way of speaking","口語隨興的說法"],["{褒|ほ}め{言葉|ことば}","n.","A2-N4","words of praise; compliment","稱讚的話、讚美詞"],["お{世辞|せじ}","n.","B1-N3","flattery; lip service","客套話、奉承話"],["{万能|ばんのう}","na-adj.","B1-N3","all-purpose; versatile","萬能的、百搭的"]]},{"group":"📌 二、委婉表達與人際互動（遠回しの表現）","items":[["{遠回|とおまわ}し","n./na-adj.","B1-N3","indirect; roundabout","委婉、拐彎抹角"],["{雰囲気|ふんいき}","n.","A2-N4","atmosphere; vibe","氣氛、氛圍、氣質"],["{都合|つごう}が{悪|わる}い","exp.","A2-N4","inconvenient; unavailable","不方便、抽不出空"],["{予定|よてい}","n.","A2-N4","plan; schedule","計畫、行程安排"],["{連絡|れんらく}","n./v.","A2-N4","contact; getting in touch","聯絡、聯繫"],["{頻度|ひんど}","n.","B1-N3","frequency","頻率"],["{誘|さそ}う","v.","A2-N4","to invite; to ask out","邀請、約人"]]},{"group":"📌 三、繞口令與實用副詞（早口言葉・会話表現）","items":[["{早口言葉|はやくちことば}","n.","A2-N4","tongue twister","繞口令"],["{勝負|しょうぶ}","n./v.","A2-N4","match; contest; showdown","決勝負、對決"],["{苦手|にがて}","na-adj.","A2-N4","weak at; not good at","不擅長、感到棘手"],["{言|い}いづらい","i-adj.","A2-N4","hard to say; awkward to say","難以啟齒、很難唸"],["{徐々|じょじょ}に","adv.","B1-N3","gradually; little by little","逐漸地、慢慢地"],["{明確|めいかく}","na-adj.","B1-N3","clear; explicit","明確的、清楚的"],["ぶっちゃけ","adv.","B1-N3","frankly; to be honest (slang)","老實說、坦白講"]]},{"group":"📌 四、存在動詞與生活趣味（ある・いる・日常）","items":[["{生|い}きている","exp.","A2-N4","alive; living","活著的、有生命的"],["{幽霊|ゆうれい}","n.","A2-N4","ghost","幽靈、鬼魂"],["{天国|てんごく}","n.","A2-N4","heaven","天堂"],["お{墓|はか}","n.","A2-N4","grave; tomb","墳墓"],["{配膳|はいぜん}","n.","B1-N3","serving food; bringing meals","送餐、端菜上桌"],["{停止中|ていしちゅう}","n.","B1-N3","stopped; out of service","停止運轉中"],["{生放送|なまほうそう}","n.","A2-N4","live broadcast; livestream","現場直播"]]}];
+const PHRASES = [["すいませんの{方|ほう}が{言|い}いやすい","A2-N4","\"Suimasen\" is easier to pronounce.","「すいません」唸起來比較順口。","💡「動詞ます形＋やすい」表示「容易…」，說明為何口語常把「すみません」滑音唸成「すいません」。",72],["{悪|わる}い、{悪|わる}い！","A2-N4","My bad, my bad!","抱歉抱歉、拍謝啦！","💡男性在熟識同輩之間針對遲到幾分鐘等小事使用的輕鬆道歉，不可對長輩或正式場合使用。",207],["{早口言葉|はやくちことば}で{勝負|しょうぶ}しよう","A2-N4","Let\u0027s have a tongue-twister showdown!","來用繞口令一決勝負吧！","💡「〜で勝負しよう」常用於朋友間提議用某項遊戲或挑戰來比高低。",310],["いつもと{違|ちが}うね","A2-N4","You look different from usual!","你今天跟平常不太一樣耶！","💡日本人不好意思直接說「好可愛」時，常改用稱讚外型或氣氛變化的委婉開場白。",523],["{今日|きょう}はちょっと{都合|つごう}が{悪|わる}いんだよね","A2-N4","Today is a bit inconvenient for me.","我今天有點不太方便耶。","💡加上緩衝詞「ちょっと」與解釋語氣「んだよね」，是日語中極常見的溫和婉拒說法。",623],["またこっちから{連絡|れんらく}するね","A2-N4","I\u0027ll get in touch with you again later.","之後我再主動聯絡你喔。","💡表面上很客氣，但在拒絕邀約後說出這句卻不約下次時間，有時暗藏委婉疏遠的意味。",633],["ちょっともらっていい？","A1-N5","Mind if I have a little bit?","可以給我一點嗎？","💡跟朋友分食或借用小東西時最自然親切的口語請求句型。",732],["もし{空|あ}いてればなと{思|おも}ってさ","B1-N3","I was just wondering if you happened to be free.","我想說如果你剛好有空的話啦……","💡「空いてれば」為「空いていれば」的口語縮約，省略後半句以降低壓迫感，是典型的日式含蓄邀約。",823],["{良|よ}かったらでいいんで","B1-N3","Only if you feel like it—no pressure.","看你方便就好，不用勉強。","💡結尾用「〜んで（ので）」不把話說死，強調「完全尊重對方意願」，日常與職場都很實用。",840],["なんでもかんでも「{可愛|かわい}い」","B1-N3","Calling literally everything \"cute.\"","不管三七二十一什麼都說「可愛」。","💡「なんでもかんでも」帶有「無論什麼全都一樣、毫無例外」的誇張或吐槽語氣。",1034],["{生|い}きているものは「いる」、{生|い}きていないものは「ある」","A2-N4","Living things take \"iru,\" and non-living things take \"aru.\"","有生命的用「いる」，沒生命的用「ある」。","💡存在動詞的最核心原則，但遇到幽靈或會動的機器人時會出現有趣的語感例外。",1526],["できればでいいんで","B1-N3","Only if you can manage it, no rush at all.","如果可以的話就好（不勉強）。","💡比「良かったら」更客氣的委婉請求，請求對方幫忙或許願主題時能大幅柔和語氣。",1855]];
+const SENTS = [["道歉語氣的正式與口語差別","B1-N3","{本当|ほんとう}は「すみません」って{言|い}わなくちゃいけないんだけど、{喋|しゃべ}り{言葉|ことば}だと「すいません」の{方|ほう}が{言|い}いやすいんだよね。","Technically you\u0027re supposed to say \"sumimasen,\" but in spoken Japanese \"suimasen\" rolls off the tongue much more easily.","照理說本來必須講「すみません」，但在口語裡「すいません」唸起來順口多了。","「〜なくちゃいけない」為「〜なければいけない」的口語縮約，意為「必須…」；「〜やすい」接動詞ます形去ます，表示「容易做到…」。","{本当|ほんとう}は「すみません」と{言|い}います。でも、「すいません」のほうがかんたんです。","The correct word is \"sumimasen.\" But \"suimasen\" is easier to say.",62],["男性朋友間的輕鬆道歉","A2-N4","5{分|ふん}{遅|おく}れちゃった。あ、{悪|わる}い{悪|わる}い！","I ended up five minutes late. Oh, my bad, my bad!","我不小心遲到五分鐘了。啊，拍謝拍謝！","「〜ちゃった」為「〜てしまった」的口語，帶有不小心或些許遺憾的語氣；「悪い、悪い」是男性對熟人針對小事的輕鬆道歉。",null,null,269],["日本經典繞口令規則","A2-N4","{早口言葉|はやくちことば}っていうのは、{言|い}いづらい{日本語|にほんご}の{文|ぶん}を{早|はや}く{言|い}うんだよね。","A tongue twister is where you try to say a hard-to-pronounce Japanese sentence really fast.","所謂的繞口令，就是要把很難唸的日文句子講得很快對吧。","「〜っていうのは」是「〜というのは」的口語，用來解釋定義；「〜づらい」表示在發音或心理上「很難做到…」。",null,null,314],["日本人委婉稱讚人的方式","B1-N3","{直接|ちょくせつ}「{可愛|かわい}いね」とは{恥|は}ずかしくてあんまり{言|い}えないから、{遠回|とおまわ}しに「あれ、なんか{雰囲気|ふんいき}{変|か}わったね」って{褒|ほ}めるんだよ。","Since it\u0027s too embarrassing to directly say \"you\u0027re cute,\" people compliment indirectly by saying something like, \"Hey, your vibe changed a bit!\"","因為直接講「妳好可愛」太害羞說不出口，所以會拐彎抹角地誇獎「咦，妳好像整個氣質不一樣了耶」。","「〜て」在此表原因（因為害羞）；「あんまり〜ない」意為「不太…」；「遠回しに」表示「委婉地、間接地」。","{直接|ちょくせつ}「かわいい」と{言|い}いません。「きょうはちょっとちがいますね」と{言|い}います。","People don\u0027t say \"cute\" directly. They say, \"You look a little different today.\"",547],["委婉拒絕飯局的經典台詞","A2-N4","あ、{今日|きょう}はちょっと{予定|よてい}が{入|はい}っちゃって。またこっちから{連絡|れんらく}するね。","Oh, something came up for me today. I\u0027ll reach out to you again later, okay?","啊，我今天剛好有事排進來了。之後我再主動聯絡你喔。","「予定が入る」是「有行程安排」的道地搭配；日語常用「ちょっと」緩衝拒絕的生硬感，「またこっちから連絡するね」常被用來禮貌收尾。",null,null,629],["慢慢拉開距離的日式冷處理","B1-N3","「もう{嫌|きら}いだから{電話|でんわ}してこないで」とは{言|い}いづらいから、{徐々|じょじょ}に{連絡|れんらく}の{頻度|ひんど}を{下|さ}げていくんだよね。","It\u0027s hard to say \"I don\u0027t like you anymore so stop calling me,\" so people gradually lower how often they stay in touch.","因為很難直接說出「我討厭你了別再打電話來」，所以就會慢慢降低聯絡的頻率。","「〜てこないで」指「不要做某事朝我過來」；「徐々に」意為「逐漸地」；「〜ていく」表示某種變化趨勢持續發展下去。","「きらいです」と{言|い}えません。だから、すこしずつ{連絡|れんらく}をしません。","People cannot say \"I don\u0027t like you.\" So little by little, they stop calling.",674],["超客氣又不給壓力的約飯說法","B1-N3","7{時|じ}ぐらいからちょっとご{飯|はん}を{食|た}べに{行|い}く{予定|よてい}なんだけど、もし{空|あ}いてればなと{思|おも}ってさ。","I\u0027m planning to grab dinner around seven, so I was thinking maybe you could join if you happen to be free.","我大概七點左右打算去吃個飯，想說如果你剛好有空的話啦……","用「〜なんだけど」先鋪陳背景並留給對方退路；「〜ばなと思って」刻意省略後句，展現不強迫對方的低姿態邀約。","7{時|じ}にごはんを{食|た}べに{行|い}きます。ひまだったら、いっしょに{行|い}きませんか。","I am going to eat at 7. If you are free, would you like to go together?",817],["「可愛い」與「かっこいい」的原本區別","A1-N5","ライオンの{赤|あか}ちゃんは{可愛|かわい}いじゃん。でも、{大人|おとな}のライオンはかっこいいよね。","A baby lion is cute, right? But an adult lion is cool.","獅子寶寶很可愛對吧。不過成年的獅子就是很帥氣呢。","「〜じゃん」是東京等地的日常口語句尾，相當於「〜じゃないか（不是嗎／對吧）」，用來向對方尋求共鳴。",null,null,1029],["社交必備客套話「看起來好年輕！」","A2-N4","「おいくつですか」「50{歳|さい}です」「えっ、{若|わか}い！」――こういうのを「お{世辞|せじ}」と{言|い}います。","\"How old are you?\" \"I\u0027m fifty.\" \"Whoa, you look so young!\"—that\u0027s what we call flattery.","「請問您貴庚？」「五十歲。」「咦，看起來好年輕！」——像這種話就叫做「客套話」。","「おいくつですか」是詢問年齡的禮貌表達；「こういうのを〜と言います」用來總結並說明某種文化概念的名稱。",null,null,1195],["「する」與「やる」連母語者也憑語感","B1-N3","「{昨日|きのう}うちでバーベキューしたんだよね」と「やったんだよね」の{使|つか}い{分|わ}けは{明確|めいかく}に{説明|せつめい}できないし、なんとなくの{言|い}いやすさで{決|き}めてるね。","You can\u0027t clearly explain the difference between \"shita\" and \"yatta\" for having a BBQ at home yesterday—we just decide by whatever feels easier to say.","「昨天在家烤肉」到底要用「した」還是「やった」，其實很難明確解釋區別，大家都是憑感覺看哪個順口就用哪個。","「使い分け」指「區分使用」；「〜し」並列多個理由；「なんとなく」意為「說不上為什麼、憑直覺／隱約覺得」。","「バーベキューをする」と「バーベキューをやる」は、おなじ{意味|いみ}です。{言|い}いやすいほうを{使|つか}います。","\"Do a BBQ\" with suru and yaru mean the same thing. People just use the easier one.",1445],["存在動詞「ある」與「いる」的基本判斷","A1-N5","「{僕|ぼく}の{車|くるま}どこ？」「{車|くるま}ね、あっちにあるよ。」「おばあちゃんは？」「{天国|てんごく}にいるよ。」","\"Where\u0027s my car?\" \"Your car? It\u0027s over there.\" \"And Grandma?\" \"She\u0027s in heaven.\"","「我的車在哪裡？」「車子喔，在那邊喔。」「那阿嬤呢？」「在天堂喔。」","無生命的物體（車、手錶、墳墓）用「ある」，有生命的人與動物（奶奶、朋友）用「いる」，連幽靈也因為被視為有意識而習慣用「いる」。",null,null,1562],["機器人動與不動的「いる・ある」大考驗","A2-N4","ロボットは{動|うご}いてたら「いる」って{言|い}えるけど、{止|と}まってたら「ある」になるんだね。","For a robot, if it\u0027s moving you can say \"iru,\" but if it\u0027s stopped it becomes \"aru.\"","機器人如果在動的時候可以說「いる」，但要是停著不動就會變成「ある」呢。","「動いてたら」為「動いていたら」的口語省「い」形；這展現了日語母語者判斷「いる」時，除了有無生命，也會看它是否正在自主活動。",null,null,1776]];
+const TIPS = [["1. 掌握道歉語氣階梯：從正式敬語到好友閒聊","A2-N4","{申|もう}し{訳|わけ}ございません → すみません → ごめん → {悪|わる}い、{悪|わる}い！","I am terribly sorry → Excuse me / Sorry → Sorry → My bad, my bad!","練習重點：跟著主持人朗讀不同親疏關係的道歉語氣。注意「すいません」雖在日常口語非常普及，但在商務或面對長輩時務必咬字清楚唸成「すみません」，而「悪い」僅限男性對非常熟的同輩針對小事使用。"],["2. 聽懂日本人的「弦外之音」委婉拒絕","B1-N3","{今日|きょう}はちょっと{予定|よてい}が{入|はい}っちゃって…またこっちから{連絡|れんらく}するね。","Something came up today... I\u0027ll get back to you again later.","練習重點：跟讀影片 10:15 左右的電話角色扮演，體會「ちょっと」「〜ちゃって」「また今度」的緩衝語調。當對方連續婉拒且不主動提替代日期時，就能準確讀懂對方想保持距離的訊號。"],["3. 繞口令口肌熱身＋房間物體「ある・いる」快問快答","A2-N4","{生麦|なまむぎ}・{生米|なまごめ}・{生卵|なまたまご}！ルンバは{動|うご}いてたら「いる」、{止|と}まってたら「ある」。","Raw wheat, raw rice, raw egg! A Roomba uses \"iru\" when moving and \"aru\" when stopped.","練習重點：每天花一分鐘挑戰連續唸三遍「生麦生米生卵」與「赤巻紙青巻紙黄巻紙」來訓練日語咬字；同時環顧房間練習「〜はどこ？／あっちにある・いるよ」，把存在動詞內化成直覺。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvLabel(lv){ return LV[lv] || lv; }
+function lvPill(lv){
+  const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1";
+  const txt = lv.startsWith("A1")?"入門 "+(LV[lv]||"N5·A1"):lv.startsWith("A2")?"基礎 "+(LV[lv]||"N4·A2"):"進階 "+(LV[lv]||"N3·B1");
+  return '<span class="lv-pill '+cls+'">'+txt+'</span>';
+}
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+function fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+/* === YouTube IFrame API 互動播放器與即時字幕同步 === */
+const videoFrameWrap = document.getElementById("videoFrameWrap");
+const videoSubOverlay = document.getElementById("videoSubOverlay");
+const vsubJp = document.getElementById("vsubJp");
+const vsubZh = document.getElementById("vsubZh");
+const liveSubText = document.getElementById("liveSubText");
+const liveSubIndex = document.getElementById("liveSubIndex");
+
+let ytPlayer = null;
+let ytReady = false;
+let activeCueIdx = -1;
+let loopCueIdx = -1;
+let autoFollow = true;
+let activeSubPart = "ALL";
+let subListLangIdx = 0;
+let overlayModeIdx = 0;
+let subBottomPct = 18;
+let subFontPx = 20;
+let lastKnownTime = 0;
+
+const OVERLAY_MODES = [
+  { cls: "", label: "畫面：日+中" },
+  { cls: "mode-jp", label: "畫面：僅日" },
+  { cls: "mode-zh", label: "畫面：僅中" },
+  { cls: "mode-off", label: "畫面：關閉" }
+];
+const SUBLIST_LANGS = [
+  { cls: "", label: "日＋中" },
+  { cls: "lang-jp", label: "僅日文" },
+  { cls: "lang-zh", label: "僅中文" }
+];
+
+function loadSubPrefs(){
+  try {
+    const b = Number(localStorage.getItem("jsi_sub_bottom"));
+    if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+    const f = Number(localStorage.getItem("jsi_sub_fs"));
+    if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+    const m = Number(localStorage.getItem("jsi_sub_omode"));
+    if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+  } catch (e) {}
+  applySubPrefs(false);
+}
+
+function applySubPrefs(save = true){
+  videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+  videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+  const sl = document.getElementById("subPosSlider");
+  const sv = document.getElementById("subPosVal");
+  if (sl) sl.value = String(Math.round(subBottomPct));
+  if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+  videoSubOverlay.classList.remove("mode-jp", "mode-zh", "mode-off");
+  const m = OVERLAY_MODES[overlayModeIdx];
+  if (m.cls) videoSubOverlay.classList.add(m.cls);
+  const mb = document.getElementById("overlayModeBtn");
+  if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+  if (save) {
+    try {
+      localStorage.setItem("jsi_sub_bottom", String(Math.round(subBottomPct)));
+      localStorage.setItem("jsi_sub_fs", String(subFontPx));
+      localStorage.setItem("jsi_sub_omode", String(overlayModeIdx));
+    } catch (e) {}
+  }
+}
+
+function setSubBottom(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); }
+function adjustSubFont(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); }
+function cycleOverlayMode(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); }
+function toggleCustomFullscreen(){
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    videoFrameWrap.classList.remove("web-fs");
+    return;
+  }
+  if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+  const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+  if (req) {
+    try {
+      const p = req.call(videoFrameWrap);
+      if (p && p.catch) p.catch(() => videoFrameWrap.classList.add("web-fs"));
+    } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+  } else { videoFrameWrap.classList.add("web-fs"); }
+}
+
+(function initOverlayDrag(){
+  let dragging = false, startY = 0, startPct = 18;
+  videoSubOverlay.addEventListener("pointerdown", function(e){
+    dragging = true; startY = e.clientY; startPct = subBottomPct;
+    videoSubOverlay.classList.add("dragging");
+    if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+    e.preventDefault(); e.stopPropagation();
+  });
+  videoSubOverlay.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    const h = videoFrameWrap.getBoundingClientRect().height || 300;
+    setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+  });
+  function stopDrag(e){
+    if (!dragging) return;
+    dragging = false; videoSubOverlay.classList.remove("dragging");
+    if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+  }
+  videoSubOverlay.addEventListener("pointerup", stopDrag);
+  videoSubOverlay.addEventListener("pointercancel", stopDrag);
+})();
+
+function ytPost(func, args){
+  const f = document.getElementById("ytPlayer");
+  if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+}
+function getCurrentTime(){
+  if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+  }
+  return lastKnownTime;
+}
+function seekVideo(sec, autoPlay = true){
+  const s = Math.max(0, sec); lastKnownTime = s;
+  if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+    ytPlayer.seekTo(s, true);
+    if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+  } else {
+    ytPost("seekTo", [s, true]);
+    if (autoPlay) ytPost("playVideo");
+  }
+  syncCueForTime(s);
+}
+function stepVideo(delta){ seekVideo(getCurrentTime() + delta, true); }
+function replayCurrentCue(){
+  const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+  if (idx >= 0) seekVideo(SUBS[idx][0], true);
+  else stepVideo(-3);
+}
+function setSpeed(rate, btn){
+  if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+  else ytPost("setPlaybackRate", [rate]);
+  document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+function toggleBlindMode(){
+  const pane = document.getElementById("videoPane");
+  const btn = document.getElementById("blindToggleBtn");
+  const on = pane.classList.toggle("blind-mode");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+}
+function toggleCueLoop(forceIdx){
+  const btn = document.getElementById("loopCueBtn");
+  if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+  else if (loopCueIdx >= 0) loopCueIdx = -1;
+  else {
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    loopCueIdx = idx >= 0 ? idx : 0;
+  }
+  const on = loopCueIdx >= 0;
+  btn.classList.toggle("loop-on", on);
+  btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+  if (on) seekVideo(SUBS[loopCueIdx][0], true);
+  updateSubListHighlights();
+}
+
+function findCueAt(t){
+  let lo = 0, hi = SUBS.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (t < SUBS[mid][0]) hi = mid - 1;
+    else if (t > SUBS[mid][1]) lo = mid + 1;
+    else return mid;
+  }
+  return -1;
+}
+function findLastCueBefore(t){
+  let lo = 0, hi = SUBS.length - 1, ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return ans;
+}
+function syncCueForTime(t){
+  if (loopCueIdx >= 0) {
+    const c = SUBS[loopCueIdx];
+    if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+      else ytPost("seekTo", [c[0], true]);
+      return;
+    }
+  }
+  const idx = findCueAt(t);
+  if (idx !== activeCueIdx) {
+    activeCueIdx = idx;
+    if (idx >= 0) {
+      const c = SUBS[idx];
+      liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + fmtT(c[0]) + "–" + fmtT(c[1]);
+      liveSubText.innerHTML = '<div class="live-sub-jp">'+esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+esc(c[4])+'</div>' : '');
+      vsubJp.textContent = c[2];
+      vsubZh.textContent = c[4] || "";
+      videoSubOverlay.classList.remove("is-empty");
+    } else {
+      liveSubIndex.textContent = "即時同步字幕 · " + fmtT(t);
+      liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+      vsubJp.textContent = ""; vsubZh.textContent = "";
+      videoSubOverlay.classList.add("is-empty");
+    }
+    updateSubListHighlights();
+  }
+}
+
+window.onYouTubeIframeAPIReady = function(){
+  if (!window.YT || !YT.Player) return;
+  ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+};
+setInterval(function(){
+  if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+  const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+  if (st === 1 || st === 2 || st === 3) {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+  }
+}, 200);
+
+/* === 渲染互動字幕清單 === */
+function setSubPart(part, btn){
+  activeSubPart = part;
+  document.querySelectorAll("#subTabs .sub-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderSubList();
+}
+function cycleSubListLang(btn){
+  subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+  const list = document.getElementById("subList");
+  list.classList.remove("lang-jp", "lang-zh");
+  const cur = SUBLIST_LANGS[subListLangIdx];
+  if (cur.cls) list.classList.add(cur.cls);
+  if (btn) btn.textContent = cur.label;
+}
+function toggleAutoFollow(btn){ autoFollow = !autoFollow; btn.classList.toggle("active", autoFollow); }
+function toggleExpandSubs(btn){
+  const list = document.getElementById("subList");
+  list.classList.remove("collapsed");
+  const exp = list.classList.toggle("expanded");
+  btn.classList.toggle("active", exp);
+  btn.textContent = exp ? "恢復精簡高度" : "展開全部高度";
+}
+function toggleCollapseSubs(btn){
+  const list = document.getElementById("subList");
+  const col = list.classList.toggle("collapsed");
+  btn.classList.toggle("active", col);
+  btn.textContent = col ? "展開清單" : "收合清單";
+}
+
+function renderSubList(){
+  const q = (document.getElementById("subSearchInput").value || "").trim().toLowerCase();
+  const parts = [];
+  SUBS.forEach((c, idx) => {
+    if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+    const zh = c[4] || "";
+    if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+    const isAct = idx === activeCueIdx ? " active" : "";
+    const isLoop = idx === loopCueIdx ? " looping" : "";
+    const cleanJp = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+    parts.push(
+      '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+      + '<span class="sub-time">'+fmtT(c[0])+'</span>'
+      + '<div class="sub-txt"><div class="sub-jp">'+esc(c[2])+'</div>'
+      + (zh ? '<div class="sub-zh zh-text">'+esc(zh)+'</div>' : '')
+      + '</div>'
+      + '<div class="sub-actions">'
+      + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+      + (cleanJp ? '<button class="mini-btn" type="button" data-lang="ja-JP" data-text="'+esc(cleanJp)+'" title="TTS 朗讀這句日文">🔊</button>' : '')
+      + '</div></div>'
+    );
+  });
+  document.getElementById("subList").innerHTML = parts.length
+    ? parts.join("")
+    : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+}
+
+function updateSubListHighlights(){
+  const list = document.getElementById("subList");
+  list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(el => el.classList.remove("active", "looping"));
+  list.querySelectorAll("[data-loop-cue].active").forEach(b => b.classList.remove("active"));
+  if (loopCueIdx >= 0) {
+    const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+    if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+  }
+  if (activeCueIdx >= 0) {
+    const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+    if (el) {
+      el.classList.add("active");
+      if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+        const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+        list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+  }
+}
+
+function render(){
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+fmtT(c[0])+' '+esc(c[1])+'</a>').join("");
+
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+VOCAB.reduce((n,g)=>n+g.items.length,0)+' 個影片高頻單字）</h2><span class="sec-sub">100% 附漢字振假名與日英自然發音</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div><span class="v-jp">'+ruby(v[0])+'</span> <span class="v-pos">'+v[1]+'</span></div><span class="v-lv">'+lvLabel(v[2])+'</span></div>'
+        + '<div class="v-en">'+esc(v[3])+'</div>'
+        + '<div class="v-zh zh-text">'+ruby(v[4])+'</div>'
+        + '<div class="v-btns">'+jpB(v[0])+enB(v[3])+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 本集必背 '+PHRASES.length+' 大萬用句型（Key Patterns）</h2><span class="sec-sub">道地日本日常口語表達與重點解析</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><span class="p-jp">'+ruby(p[0])+'</span><span class="v-lv">'+lvLabel(p[1])+'</span></div>'
+      + '<div class="p-en">'+esc(p[2])+'</div>'
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + '<div class="p-note zh-text">💡 '+ruby(p[4])+'</div>'
+      + '<div class="v-btns">'+(p[5]!=null?'<button class="ctrl-btn" type="button" data-seek="'+p[5]+'">▶ '+fmtT(p[5])+'</button>':'')+jpB(p[0])+enB(p[2])+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>3️⃣ 影片實戰情境例句解析（JP N5–N3 × EN A1–B1）</h2><span class="sec-sub">N3／B1 以上進階句均附綠色入門 N5／A1 例句與獨立發音</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = s[1].split("-");
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>'
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"N4")+'</span><div class="jp-text">'+ruby(s[2])+'</div>'+jpB(s[2])+'</div>';
+    if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"A2")+'</span><div class="en-text">'+esc(s[3])+'</div>'+enB(s[3])+'</div>';
+    if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + '<div class="tip-box zh-text"><strong>🎯 重點解析：</strong>'+ruby(s[5])+'</div></article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>4️⃣ 邊看影片邊開口：實戰跟讀練習</h2><span class="sec-sub">搭配左側 0.85× 慢速與單句循環反覆跟讀</span></div>';
+  TIPS.forEach((t,i)=>{
+    h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
+      + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
+      + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+  });
+  document.getElementById("sec-practice").innerHTML = h;
+
+  renderSubList();
+}
+
+let currentLevel = "all";
+function setPaneWidth(size, btn){
+  const layout = document.getElementById("splitLayout");
+  layout.classList.remove("video-hidden");
+  const isHalf = (size === "half");
+  layout.classList.toggle("pane-half", isHalf);
+  if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel || (currentLevel==="B1-N3" && lv.startsWith("B1"))) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+
+loadSubPrefs();
+render();
+
+document.addEventListener("click", function(e){
+  const loopBtn = e.target.closest("[data-loop-cue]");
+  if (loopBtn) { e.stopPropagation(); toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (b) { e.stopPropagation(); if (typeof speakText === "function") speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b); return; }
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); if (loopCueIdx >= 0) toggleCueLoop(-1); seekVideo(Number(sk.getAttribute("data-seek")), true); return; }
+  const subRow = e.target.closest(".sub-item[data-cue]");
+  if (subRow) {
+    const idx = Number(subRow.getAttribute("data-cue"));
+    if (loopCueIdx >= 0 && loopCueIdx !== idx) toggleCueLoop(-1);
+    seekVideo(SUBS[idx][0], true);
+  }
+});
+
+document.addEventListener("keydown", function(e){
+  const tag = (e.target && e.target.tagName || "").toUpperCase();
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.code === "ArrowLeft") { e.preventDefault(); stepVideo(-3); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); stepVideo(3); }
+  else if (e.key === "r" || e.key === "R") { e.preventDefault(); replayCurrentCue(); }
+  else if (e.key === "Escape" && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+});
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
+</body>
+</html>

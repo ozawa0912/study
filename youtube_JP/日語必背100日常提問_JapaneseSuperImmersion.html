@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>日語必背 100 日常提問｜Everyday Questions（JP N5–N3 × EN A1–B1）</title>
 <style>
-  :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --navy:#0f172a; --primary:#c2410c; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  :root {
+    --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed;
+    --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:520px;
+  }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
   ruby { ruby-align:center; }
   rt { font-size:.62em; color:#9a3412; font-weight:500; }
   body.hide-rt rt { display:none; }
-  body.hide-en .en-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
-  body.hide-zh .zh-text { display:none; }
+  body.hide-en .en-row, body.hide-en .a1-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
+  body.hide-zh .zh-text, body.hide-zh .live-sub-zh { display:none; }
 
-  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
   .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .home-link { text-decoration:none; background:#fff7ed; color:var(--primary-dark); border:1px solid #fdba74; border-radius:6px; padding:3px 9px; font-size:.76rem; font-weight:800; }
+  .home-link:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
   .level-pill { background:var(--primary-soft); color:var(--primary); border:1px solid #fed7aa; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
   .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
   .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
@@ -25,27 +31,76 @@
   .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
   .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
 
-  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
-  .split-layout.video-hidden { grid-template-columns:1fr; }
-  .video-pane { position:sticky; top:56px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.16); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  /* 左右分欄：預設超寬半螢幕（50% / 50%） */
+  .split-layout { max-width:1620px; margin:0 auto; padding:12px 16px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:18px; align-items:start; }
+  .split-layout.pane-half { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .split-layout.video-hidden { grid-template-columns:1fr !important; }
+
+  .video-pane { position:sticky; top:54px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.18); max-height:calc(100vh - 66px); overflow-y:auto; scrollbar-gutter:stable; display:flex; flex-direction:column; gap:9px; }
   .split-layout.video-hidden .video-pane { display:none; }
-  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.14); flex-shrink:0; }
+
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; position:relative; contain:layout style; --sub-bottom:18%; --sub-fs:20px; }
   .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-frame-wrap:fullscreen, .video-frame-wrap:-webkit-full-screen, .video-frame-wrap.web-fs { position:fixed; inset:0; z-index:9999; border-radius:0; border:0; width:100vw; height:100vh; max-width:none; aspect-ratio:auto; background:#000; }
+  .fs-exit-btn { display:none; position:absolute; top:12px; right:14px; z-index:25; background:rgba(15,23,42,.86); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .video-frame-wrap:fullscreen .fs-exit-btn, .video-frame-wrap:-webkit-full-screen .fs-exit-btn, .video-frame-wrap.web-fs .fs-exit-btn { display:inline-flex; }
+
+  /* 影片畫面可拖曳／可調高度雙語字幕疊層（加大字體＋防 Edge 抖動） */
+  .video-sub-overlay {
+    position:absolute; left:3%; right:3%; bottom:var(--sub-bottom, 18%); margin:0 auto;
+    max-width:94%; width:fit-content; padding:7px 14px; border-radius:8px;
+    background:rgba(15,23,42,.88); text-align:center; z-index:15;
+    cursor:ns-resize; user-select:none; touch-action:none; transform:translateZ(0);
+    transition:opacity .12s, outline-color .12s; outline:1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline:1px dashed rgba(253,186,116,.9); }
+  .video-sub-overlay.dragging { outline:1.5px solid #fde047; background:rgba(15,23,42,.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity:0; pointer-events:none; }
+  .video-sub-overlay.mode-jp .vsub-zh { display:none; }
+  .video-sub-overlay.mode-zh .vsub-jp { display:none; }
+  .vsub-jp { color:#ffffff; font-size:var(--sub-fs, 20px); font-weight:700; line-height:1.45; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .vsub-zh { color:#fde68a; font-size:calc(var(--sub-fs, 20px) * 0.92); font-weight:600; line-height:1.4; margin-top:3px; text-shadow:0 1px 4px rgba(0,0,0,.98); }
+  .split-layout.pane-half .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-jp, .video-frame-wrap:-webkit-full-screen .vsub-jp, .video-frame-wrap.web-fs .vsub-jp { font-size:calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter:blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-jp,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter:none; }
+
+  .sub-pos-bar { background:rgba(255,255,255,.07); border:1px solid rgba(253,186,116,.24); border-radius:8px; padding:6px 10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.74rem; color:#e2e8f0; }
+  .sub-pos-slider { width:100px; accent-color:#fb923c; cursor:pointer; }
+  .sub-pos-val { font-variant-numeric:tabular-nums; color:#fdba74; font-weight:800; min-width:32px; }
+
+  /* 即時同步字幕舞台（固定高度＋加大字體） */
+  .live-sub-stage { background:#1e293b; border:1px solid rgba(253,186,116,.35); border-radius:9px; padding:10px 13px; height:114px; flex-shrink:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .live-sub-meta { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:.72rem; color:#fdba74; font-weight:700; }
+  .live-sub-text { text-align:center; transition:filter .18s; cursor:pointer; }
+  .live-sub-jp { font-size:1.22rem; font-weight:700; color:#ffffff; line-height:1.52; }
+  .live-sub-zh { font-size:1.04rem; font-weight:600; color:#fde68a; line-height:1.45; margin-top:4px; }
+  .live-sub-empty { color:#94a3b8; font-size:.86rem; font-weight:500; }
+
+  .transport-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
   .video-title-row { display:flex; flex-direction:column; gap:3px; }
-  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
-  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
-  .video-channel { font-size:.75rem; color:#cbd5e1; }
+  .video-kicker { font-size:.71rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.95rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.74rem; color:#cbd5e1; }
   .video-desc { font-size:.78rem; color:#cbd5e1; background:rgba(255,255,255,.06); padding:7px 9px; border-radius:6px; line-height:1.5; }
   .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
-  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:4px 8px; font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
   .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
   .dock-btn.active { background:#ea580c; border-color:#fb923c; color:#fff; }
+  .dock-btn.loop-on { background:#d97706; border-color:#fde047; color:#fff; }
   .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
   .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(148,163,184,.2); padding-top:8px; }
   .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
   .sec-links a { background:rgba(255,255,255,.08); color:#e2e8f0; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
   .sec-links a:hover { background:#ea580c; color:#fff; }
-  .embed-note { font-size:.7rem; color:#94a3b8; line-height:1.45; }
+  .embed-note { font-size:.71rem; color:#94a3b8; line-height:1.45; }
 
   .content-wrap { min-width:0; }
   .series-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:7px 11px; margin-bottom:12px; }
@@ -53,15 +108,41 @@
   .ep-pill { text-decoration:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #fdba74; background:#fff7ed; color:#9a3412; }
   a.ep-pill:hover { background:#ea580c; color:#fff; border-color:#ea580c; }
   .ep-pill.current { background:#c2410c; color:#fff; border-color:#c2410c; }
-
-  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid var(--border); }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
   .show-video-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
   .split-layout.video-hidden .show-video-btn { display:inline-flex; }
   .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
   .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
   .lv-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
 
-  .sec-block { margin-bottom:30px; scroll-margin-top:64px; }
+  /* 全片互動同步字幕區（加大字體） */
+  .sub-panel { background:#fff; border:1.5px solid #fed7aa; border-radius:12px; overflow:hidden; margin-bottom:26px; }
+  .sub-toolbar { background:#fff7ed; border-bottom:1px solid #fed7aa; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .sub-tabs { display:flex; flex-wrap:wrap; gap:4px; }
+  .sub-tab { border:1px solid #fdba74; background:#fff; color:#9a3412; padding:3px 9px; border-radius:14px; font-size:.74rem; font-weight:700; cursor:pointer; }
+  .sub-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-tools-right { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .sub-search { padding:3px 9px; border:1px solid #fdba74; border-radius:5px; font-size:.79rem; width:165px; outline:none; background:#fff; }
+  .sub-list { max-height:460px; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:4px; }
+  .sub-list.expanded { max-height:none; }
+  .sub-list.collapsed { display:none; }
+  .sub-item { display:grid; grid-template-columns:62px 1fr auto; align-items:center; gap:9px; padding:8px 10px; border-radius:7px; border:1px solid transparent; cursor:pointer; transition:background .12s, border-color .12s; }
+  .sub-item:hover { background:#fff7ed; border-color:#fed7aa; }
+  .sub-item.active { background:#ffedd5; border-color:#c2410c; box-shadow:inset 3px 0 0 #c2410c; }
+  .sub-item.looping { background:#fef3c7; border-color:#d97706; box-shadow:inset 3px 0 0 #d97706; }
+  .sub-time { font-size:.76rem; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums; background:#fff7ed; border:1px solid #fed7aa; border-radius:5px; padding:2px 6px; text-align:center; }
+  .sub-item.active .sub-time { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .sub-txt { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .sub-jp { font-size:1.05rem; color:#0f172a; font-weight:700; line-height:1.55; }
+  .sub-zh { font-size:.93rem; color:#475569; font-weight:500; line-height:1.45; }
+  .sub-list.lang-jp .sub-zh { display:none; }
+  .sub-list.lang-zh .sub-jp { display:none; }
+  .sub-actions { display:flex; gap:4px; flex-shrink:0; }
+  .mini-btn { border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:5px; padding:3px 7px; font-size:.73rem; font-weight:700; cursor:pointer; }
+  .mini-btn:hover { border-color:var(--primary); color:var(--primary); background:#fff7ed; }
+  .mini-btn.active { background:#d97706; color:#fff; border-color:#d97706; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
   .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
   .sec-header h2 { margin:0; font-size:1.15rem; color:var(--navy); }
   .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
@@ -77,7 +158,7 @@
   .v-en, .p-en { font-size:.88rem; color:#0f172a; font-weight:600; }
   .v-zh, .p-zh { font-size:.84rem; color:#334155; }
   .p-note { font-size:.79rem; color:#64748b; background:#f8fafc; padding:5px 8px; border-radius:6px; margin-top:2px; }
-  .v-btns { display:flex; gap:6px; margin-top:4px; }
+  .v-btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
 
   .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
   .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
@@ -88,35 +169,46 @@
   .lv-b1 { background:#fef3c7; color:#92400e; }
   .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
   .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
   .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
   .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
   .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
   .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
   .jp-text { flex:1; font-size:1rem; color:var(--jp-color); line-height:1.92; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
   .en-text { flex:1; font-size:.92rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
   .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
   .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
   .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
   .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
   .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
   .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
   .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
   .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
 
-  @media (max-width:1020px) {
-    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+  @media (max-width:1180px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } }
+  @media (max-width:980px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns:1fr; padding:10px 14px 56px; }
     .video-pane { top:52px; z-index:100; max-height:none; }
-    .video-frame-wrap { max-height:220px; }
-    .sec-block { scroll-margin-top:320px; }
+    .sec-block { scroll-margin-top:340px; }
   }
-  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+  @media (max-width:680px) { .lang-row { flex-direction:column; } }
 </style>
 </head>
 <body>
 
 <header class="toolbar">
   <div class="toolbar-title">
-    <span>🎬 日語必背 100 日常提問（Japanese Super Immersion）</span>
+    <a class="home-link" href="../index.html">🏠 全站索引</a>
+    <span>🎬 日語必背 100 日常提問（Japanese Super Immersion EP 3）</span>
     <span class="level-pill">JP N5–N4 × EN A1–B1</span>
   </div>
   <div class="toolbar-controls">
@@ -127,48 +219,99 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe id="ytPlayer" src="https://www.youtube.com/embed/r-iRdoRadTU?rel=0&modestbranding=1&enablejsapi=1" title="はじめての日本語会話【N4-5】絶対に覚えるべき質問をマスターしよう！" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/r-iRdoRadTU?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="はじめての日本語会話【N4-5】絶対に覚えるべき&quot;質問&quot;をマスターしよう！" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-jp" id="vsubJp"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
     </div>
-    <div class="video-title-row">
-      <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱教材</span>
-      <h1 class="video-heading">はじめての日本語会話【N4-5】絶対に覚えるべき"質問"をマスターしよう！</h1>
-      <span class="video-channel">頻道：Japanese super immersion（片長 1:05:23）</span>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fdba74;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：日+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的日中字幕">⛶ 全螢幕</button>
     </div>
-    <div class="video-desc">宮崎對鳥山展開「100 個日常提問」馬拉松！涵蓋出身、居住、家庭、血型、過敏、宅家／戶外、泡澡、美食、酒量、通勤、旅遊、夢想、家事與趣味想像題，一次練熟所有聊天萬用問句！</div>
-    <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
-      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+
+    <!-- 即時同步字幕區 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示日＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fdba74;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
       <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=r-iRdoRadTU" target="_blank" rel="noopener">▶ 原片</a>
     </div>
+
+    <div class="video-title-row">
+      <span class="video-kicker">🎙️ Japanese Super Immersion EP 3 · 片長 65:25</span>
+      <h1 class="video-heading">はじめての日本語会話【N4-5】絶対に覚えるべき&quot;質問&quot;をマスターしよう！</h1>
+      <span class="video-channel">頻道：Japanese super immersion（宮崎 × 鳥山）</span>
+    </div>
+    <div class="video-desc">宮崎對鳥山展開「100 個日常提問」馬拉松！涵蓋出身、居住、家庭、血型、過敏、宅家／戶外、泡澡、美食、酒量、通勤、旅遊、夢想、家事與趣味想像題，一次練熟所有聊天萬用問句！</div>
+
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+
     <div class="pane-section-label">⏱ 影片章節快跳</div>
     <nav class="sec-links" id="chapterNav"></nav>
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-vocab">1️⃣ 核心生字</a>
-      <a href="#sec-phrases">2️⃣ 16 大必背問句</a>
-      <a href="#sec-sentences">3️⃣ 實戰問答例句</a>
+      <a href="#sec-phrases">2️⃣ 萬用句型</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
       <a href="#sec-practice">4️⃣ 開口練習</a>
     </nav>
-    <div class="embed-note">💡 每個例句右上角皆附「▶ 時間」按鈕，可一鍵跳至 65 分鐘原片對應提問處跟讀！</div>
+    <div class="embed-note">⌨️ 快捷鍵：<strong>← / →</strong> ±3 秒 · <strong>R</strong> 重播這句。可直接按住畫面字幕框上下拖曳調位置，透過線上網址開啟時自動追蹤與單句循環最順暢！</div>
   </aside>
 
   <main class="content-wrap">
     <nav class="series-bar" aria-label="Japanese Super Immersion 獨立專輯切換">
       <span class="series-label">🎙️ Japanese Super Immersion 專輯（最新在前）：</span>
+      <a class="ep-pill" href="日語N4輕鬆聽力30分_JapaneseSuperImmersion.html">EP 7 · 日語 N4 輕鬆聽力 30 分</a>
+      <a class="ep-pill" href="JLPT_N4易錯名詞_JapaneseSuperImmersion.html">EP 6 · JLPT N4 易錯名詞</a>
       <a class="ep-pill" href="日本車站實用N5會話_JapaneseSuperImmersion.html">EP 5 · 日本車站實用 N5 會話</a>
       <a class="ep-pill" href="JLPT_N3必背24名詞_JapaneseSuperImmersion.html">EP 4 · JLPT N3 必背 24 名詞</a>
       <span class="ep-pill current">▶ EP 3 · 日語必背 100 日常提問</span>
       <a class="ep-pill" href="日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">EP 2 · 日本文化衝擊 9 大驚奇</a>
       <a class="ep-pill" href="日語N5自我介紹_JapaneseSuperImmersion.html">EP 1 · 日語 N5 自我介紹</a>
     </nav>
-
     <div class="content-topbar">
-      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左側影片</button>
       <div class="lv-filter" aria-label="難易程度篩選">
         <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
         <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
@@ -176,6 +319,33 @@
         <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
       </div>
     </div>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 572 句｜日文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援中日雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (572)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–21分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">中段 21–43分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P3', this)">後半 43–66分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋日文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">日＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
     <section class="sec-block" id="sec-vocab"></section>
     <section class="sec-block" id="sec-phrases"></section>
     <section class="sec-block" id="sec-sentences"></section>
@@ -184,91 +354,396 @@
 </div>
 
 <script>
-const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
-const CHAPTERS = [[0, "1 基本資料與居住（出身・一軒家・誕生日）"], [215, "2 車子、家庭與血型（兄弟・結婚・B型）"], [360, "3 健康、過敏與性格（喘息・アレルギー・口癖）"], [670, "4 宅家 vs 戶外、專長與日常習慣"], [931, "5 居家習慣二選一（泡澡・拖鞋・棉被）"], [1086, "6 美食與飲食偏好（咖哩辣度・肉 vs 菜）"], [1336, "7 酒量、做菜與奇特食物（義大利麵・鱷魚肉）"], [1698, "8 興趣、早起與通勤（歷史・番茄汁・蕎麥麵）"], [1895, "9 旅遊、夢想與日本文化（歐洲・日光江戶村）"], [2271, "10 童年、動畫、電影與 AI 未來"], [2840, "11 家事、朋友與犬派貓派・超能力"], [3331, "12 宇宙旅行、志工與第 100 題恐龍"]];
-const VOCAB = [{"group": "🏠 一、基本資料、居家與家庭（基本・住まい・家族）", "items": [["{出身|しゅっしん}", "n.", "A1-N5", "hometown / birthplace", "出身地、老家"], ["{一軒家|いっけんや}", "n.", "A2-N4", "detached house", "獨棟透天厝"], ["{誕生日|たんじょうび}を{祝|いわ}う", "phr.", "A1-N5", "celebrate a birthday", "慶祝生日"], ["4{人乗|にんの}り", "n.", "A2-N4", "four-seater (car)", "四人座（車子）"], ["{兄弟|きょうだい}", "n.", "A1-N5", "siblings", "兄弟姊妹"], ["{結婚式|けっこんしき}", "n.", "A1-N5", "wedding ceremony", "婚禮"], ["{血液型|けつえきがた}", "n.", "A2-N4", "blood type", "血型（日本聊天超愛問！）"], ["マイペース", "na-adj.", "A2-N4", "doing things at one's own pace", "照自己步調、我行我素"], ["アレルギー", "n.", "A2-N4", "allergy", "過敏（注意日語發音不同於英文）"], ["{口癖|くちぐせ}", "n.", "B1-N3", "verbal tic / catchphrase", "口頭禪"]]}, {"group": "🛋️ 二、性格、專長與生活二選一（性格・習慣）", "items": [["インドア{派|は}／アウトドア{派|は}", "n.", "A2-N4", "indoor / outdoor person", "宅家派／戶外派"], ["{特技|とくぎ}", "n.", "A2-N4", "special skill / talent", "專長、拿手絕活"], ["{継続|けいぞく}", "n./v.", "B1-N3", "continuing / persistence", "持續、堅持"], ["ルーティン", "n.", "A2-N4", "daily routine", "每日例行習慣"], ["{欠|か}かさない", "phr.", "B1-N3", "never miss doing", "每天必做、絕不間斷"], ["{二日酔|ふつかよ}い", "n.", "B1-N3", "hangover", "宿醉"], ["{達成感|たっせいかん}", "n.", "B1-N3", "sense of accomplishment", "成就感"], ["お{風呂|ふろ}を{沸|わ}かす", "phr.", "A2-N4", "run / heat a bath", "放熱水泡澡"], ["{電気代|でんきだい}・{節約|せつやく}", "n.", "A2-N4", "electricity bill / saving money", "電費／省錢節約"], ["{裸足|はだし}／スリッパ", "n.", "A1-N5", "barefoot / slippers", "光腳／拖鞋"]]}, {"group": "🍛 三、美食、酒量與日常興趣（食べ物・趣味）", "items": [["{甘口|あまくち}／{中辛|ちゅうから}／{辛口|からくち}", "n.", "A1-N5", "mild / medium / spicy", "（咖哩）甜口／中辣／辣口"], ["{肉食|にくしょく}", "n.", "B1-N3", "meat-lover / carnivorous", "無肉不歡、肉食派"], ["お{腹|なか}にたまる", "phr.", "B1-N3", "filling (food)", "有飽足感"], ["お{酒|さけ}が{強|つよ}い／{弱|よわ}い", "phr.", "A1-N5", "can / can't hold one's liquor", "酒量好／酒量差"], ["{飲|の}み{会|かい}", "n.", "A1-N5", "drinking party / get-together", "聚餐喝酒"], ["{生姜焼|しょうがや}き", "n.", "A2-N4", "ginger pork", "薑汁燒肉（日本經典家常菜）"], ["{揚|あ}げ{物|もの}", "n.", "A2-N4", "deep-fried food", "炸物"], ["{珍|めずら}しい", "i-adj.", "A2-N4", "rare / unusual", "稀奇的、罕見的"], ["{映画鑑賞|えいがかんしょう}", "n.", "A2-N4", "watching movies (formal)", "電影欣賞"], ["{通勤時間|つうきんじかん}", "n.", "A2-N4", "commute time", "通勤時間"]]}, {"group": "🌏 四、旅遊、夢想、家事與想像（旅行・夢・家事）", "items": [["{方言|ほうげん}（{関西弁|かんさいべん}）", "n.", "A2-N4", "dialect (Kansai dialect)", "方言（關西腔）"], ["{尊敬|そんけい}する{人|ひと}", "phr.", "A2-N4", "person one respects", "尊敬的人"], ["{大工|だいく}さん", "n.", "A2-N4", "carpenter", "木匠、木工師傅"], ["{着物|きもの}・{甚平|じんべい}", "n.", "A2-N4", "kimono / jinbei", "和服／甚平（日本夏裝）"], ["{地震|じしん}・{津波|つなみ}・{台風|たいふう}", "n.", "A2-N4", "earthquake / tsunami / typhoon", "地震／海嘯／颱風"], ["{図工|ずこう}", "n.", "B1-N3", "arts and crafts (school subject)", "美勞課（日本小學科目）"], ["{家事|かじ}・{洗濯物|せんたくもの}を{干|ほ}す", "phr.", "A2-N4", "housework / hang laundry", "家事／曬衣服"], ["{犬派|いぬは}／{猫派|ねこは}", "n.", "A1-N5", "dog person / cat person", "狗派／貓派"], ["{迷子|まいご}になる", "phr.", "A2-N4", "get lost (as a child)", "迷路、走失"], ["{超能力|ちょうのうりょく}・{透明人間|とうめいにんげん}", "n.", "B1-N3", "superpower / invisible person", "超能力／透明人"]]}];
-const PHRASES = [["{出身|しゅっしん}はどこですか？", "A1-N5", "Where are you from?", "你是哪裡人？", "初次見面最安全好聊的破冰提問之一！"], ["{今|いま}{住|す}んでいるところはどちらですか？", "A1-N5", "Where do you live right now?", "請問您現在住在哪裡？", "「どちら」比「どこ」更禮貌，熟人可直接說「今どこに住んでる？」。"], ["{誕生日|たんじょうび}はいつですか？", "A1-N5", "When is your birthday?", "你的生日是什麼時候？", "回答用「〜月〜日です」，例如 4月3日（しがつみっか）。"], ["{兄弟|きょうだい}はいますか？", "A1-N5", "Do you have any siblings?", "你有兄弟姊妹嗎？", "日語的「兄弟（きょうだい）」男女通用，泛指兄弟姊妹。"], ["{血液型|けつえきがた}は{何型|なにがた}ですか？", "A1-N5", "What's your blood type?", "你是什麼血型？", "日本聊天超常問血型，常會接「B型＝マイペース（照自己步調）」等趣味印象！"], ["アレルギーはありますか？", "A1-N5", "Do you have any allergies?", "你有什麼過敏嗎？", "去餐廳吃飯或交朋友都很實用，注意日語唸作 a-re-ru-gi-。"], ["インドア{派|は}ですか？アウトドア{派|は}ですか？", "A1-N5", "Are you an indoor person or an outdoor person?", "你是宅家派還是戶外派？", "「A派？B派？」超萬用二選一問法！還可套用「犬派・猫派」「ご飯派・パン派」。"], ["{特技|とくぎ}は{何|なん}ですか？／{逆|ぎゃく}に{苦手|にがて}なことは？", "A2-N4", "What's your special skill? / On the flip side, what are you bad at?", "你的專長是什麼？／相反地，不擅長的是什麼？", "「逆に（ぎゃくに）」＝反過來說，讓對話自然延伸超順暢！"], ["{毎日|まいにち}{必|かなら}ずするルーティンはありますか？", "A2-N4", "Do you have a daily routine you never skip?", "你有每天一定會做的習慣嗎？", "「必ず（かならず）」＝一定、必定。"], ["お{風呂|ふろ}とシャワー、どっち{派|は}ですか？", "A1-N5", "Do you prefer taking a bath or a shower?", "泡澡跟淋浴，你是哪一派？", "「AとB、どっちが好き／どっち派？」＝A 和 B 你偏向哪邊？"], ["お{酒|さけ}は{強|つよ}いですか？{弱|よわ}いですか？", "A1-N5", "Can you hold your liquor, or are you a lightweight?", "你酒量好嗎？還是不太能喝？", "日本聚餐聊天必問句，用「強い／弱い」形容酒量！"], ["{通勤時間|つうきんじかん}はどのぐらいですか？", "A2-N4", "How long is your commute?", "你的通勤時間大概多久？", "「どのぐらい」＝大概多久／多少，問時間、身高、距離都能用。"], ["{外国|がいこく}に{行|い}ったことはありますか？", "A1-N5", "Have you ever been abroad?", "你去過國外嗎？", "「動詞た形＋ことはありますか？」＝你曾經做過…嗎？本片出現超過 15 次！"], ["{子供|こども}の{頃|ころ}の{夢|ゆめ}は{何|なん}でしたか？", "A1-N5", "What was your childhood dream?", "你小時候的夢想是什麼？", "接著可以順勢問「今の夢はありますか？（現在的夢想呢？）」。"], ["{家事|かじ}の{中|なか}で{何|なに}が{一番|いちばん}{嫌|きら}いですか？", "A1-N5", "Which household chore do you hate the most?", "在家事裡面你最討厭哪一項？", "「〜の中で何が一番〜？」＝在…當中最…的是什麼？"], ["もし{動物|どうぶつ}になれるとしたら、{何|なん}になりたいですか？", "B1-N3", "If you could turn into an animal, what would you want to become?", "如果可以變成動物，你想變成什麼？", "「もし〜としたら」＝假設…的話，聊天變有趣的必備想像句型！"]];
-const SENTS = [["聊生日怎麼慶祝｜不愛吃蛋糕配牛排紅酒", "A2-N4", "{僕|ぼく}はあまり{甘|あま}いものが{好|す}きじゃないから、{誕生日|たんじょうび}は{奥|おく}さんがステーキを{焼|や}いてくれてワインと{一緒|いっしょ}に{食|た}べます。", "I don't really like sweets, so on my birthday my wife cooks steak for me and we have it with wine.", "我不太喜歡吃甜食，所以生日時太太會煎牛排給我，配著紅酒一起吃。", "「〜てくれる」表示別人為自己做某事（感謝的心意）；「あまり〜ない」＝不太…。", null, null, 181], ["聊血型與性格｜日本人的血型印象", "B1-N3", "{血液型|けつえきがた}を{気|き}にするのって{日本人|にほんじん}だけらしいね。B{型|がた}はマイペースだってよく{言|い}われるよ。", "Apparently only Japanese people care about blood types. People often say type Bs do things at their own pace.", "聽說會介意血型的只有日本人呢。B 型常常被說是很照自己步調走的人喔。", "「〜らしい」＝聽說／據說；「〜ってよく言われる」＝常常被說成…。", "{日本人|にほんじん}は{血液型|けつえきがた}の{話|はなし}が{好|す}きです。{私|わたし}はB{型|がた}です。", "Japanese people like talking about blood types. I am type B.", 337], ["聊宅家 vs 戶外｜隨著年齡心境轉變", "A2-N4", "{少|すこ}し{前|まえ}まではすごくアウトドア{派|は}だったけど、{今|いま}はもうずっと{家|いえ}でゲームばかりしています。", "Until a little while ago I was a huge outdoors person, but now I just stay home playing games all the time.", "不久前我還是超級戶外派，但現在就只是一直待在家打電動。", "「〜ばかりしている」＝老是只做某件事；「少し前までは〜だったけど、今は〜」對比過去與現在超好用！", null, null, 699], ["聊專長與弱點｜擅長從 0 到 1 但難堅持", "B1-N3", "{何|なに}もないところから{物|もの}を{作|つく}るのは{得意|とくい}だけど、{一|ひと}つのことを{継続|けいぞく}するのは{苦手|にがて}なんだ。", "I'm good at creating things from scratch, but I'm bad at sticking with just one thing.", "我擅長從無到有動手做東西，但不擅長持續專注在同一件事上。", "「〜のは得意だけど、〜のは苦手」＝擅長 A 但不拿手 B，自我介紹超有層次！", "{物|もの}を{作|つく}るのは{得意|とくい}です。でも、ずっと{続|つづ}けるのは{苦手|にがて}です。", "I'm good at making things, but I'm bad at keeping them up.", 777], ["聊泡澡與省電｜日本電費飆漲改淋浴", "A2-N4", "{本当|ほんとう}は{毎日|まいにち}お{風呂|ふろ}に{浸|つ}かりたいんだけど、{今|いま}{電気代|でんきだい}がすごく{高|たか}いから{節約|せつやく}してシャワーにしました。", "I actually want to soak in the tub every day, but electricity bills are super high right now, so I switched to showers to save money.", "我其實每天都想泡澡，但現在電費貴到不行，為了省錢就改用淋浴了。", "「〜にする」＝決定選擇某項（シャワーにしました＝改成淋浴）；「浸かる（つかる）」＝泡在浴缸裡。", null, null, 952], ["聊飲食二選一｜年紀大了開始選青菜", "B1-N3", "{若|わか}い{時|とき}だったら{絶対|ぜったい}お{肉|にく}を{選|えら}ぶけど、{一生|いっしょう}どちらかしか{食|た}べられないなら、{健康|けんこう}のために{野菜|やさい}を{選|えら}ぶかも。", "If I were younger I'd definitely pick meat, but if I could only eat one for the rest of my life, I might choose vegetables for my health.", "年輕的時候絕對會選肉，但如果一輩子只能吃其中一種，為了健康我可能會選蔬菜耶。", "「〜しか〜ない」＝只能…；「〜かも（しれない）」＝說不定會…。", "{肉|にく}が{好|す}きですが、{体|からだ}のために{野菜|やさい}を{選|えら}びます。", "I like meat, but I choose vegetables for my health.", 1174], ["聊久違的聚會｜「覺得麻煩」戰勝一切", "A2-N4", "もちろん{友達|ともだち}と{遊|あそ}びに{行|い}きたいよ。でも、いざとなるといつも「めんどくさい」が{勝|か}っちゃうんだ。", "Of course I want to hang out with friends. Still, when it comes down to it, feeling lazy always wins out.", "我當然想跟朋友出去玩啊，可是每次到最後「好麻煩」的心情都會佔上風。", "「めんどくさいが勝つ」是非常傳神的日本口語，形容懶得出門的心情打敗想玩的心！", null, null, 1395], ["聊最近的新興趣｜因為海盜愛上歷史", "A2-N4", "ヨーロッパの{海賊|かいぞく}が{好|す}きになってから、{歴史|れきし}に{興味|きょうみ}が{湧|わ}いて{最近|さいきん}{楽|たの}しく{勉強|べんきょう}しています。", "Ever since I got into European pirates, I've become interested in history and have been having fun studying it lately.", "自從喜歡上歐洲海盜之後，我就對歷史產生興趣，最近正開心地學習中。", "「〜てから」＝自從…之後；「興味がある／興味が湧く」＝有興趣／產生興趣。", null, null, 1733], ["聊未來夢想｜想環遊世界吃遍美食", "A1-N5", "{今|いま}の{夢|ゆめ}は{海外|かいがい}に{行|い}くことです。いろいろな{国|くに}で{文化|ぶんか}を{知|し}ったり、おいしい{料理|りょうり}を{食|た}べたりしたいです。", "My dream right now is to travel abroad. I want to learn about cultures in different countries and try delicious food.", "我現在的夢想是去海外旅遊，想到各個國家認識文化、吃遍各種美食。", "「〜たり〜たりしたい」＝想做 A 啦、想做 B 啦（列舉多個願望最經典的 N5 句型！）。", null, null, 2102], ["聊最討厭的家事｜為什麼討厭曬衣服？", "A2-N4", "{家事|かじ}の{中|なか}で{洗濯|せんたく}が{一番|いちばん}{嫌|きら}い。{洗濯機|せんたくき}のボタンを{押|お}すのはいいけど、バランスよく{干|ほ}すのがわからないんだ。", "Laundry is my least favorite chore. Pressing the washing machine button is fine, but I never know how to hang everything evenly.", "家事裡我最討厭洗衣服。按洗衣機按鈕還好，但我完全搞不懂要怎麼把衣架曬得平衡。", "「洗濯物を干す（ほす）」＝曬衣服；「〜のはいいけど、〜のが嫌」＝做 A 還行，但討厭 B。", null, null, 2857], ["聊 AI 的未來｜三個階段的想像", "B1-N3", "AIがもっと{発達|はったつ}すれば{医療|いりょう}が{変|か}わって{寿命|じゅみょう}も{伸|の}びるけど、{感情|かんじょう}と{意識|いしき}を{持|も}ったらちょっと{怖|こわ}いよね。", "If AI develops further, medicine will change and lifespans will grow longer, though if it gains emotions and consciousness, that's a bit scary.", "如果 AI 再進一步發展，醫療會改變、壽命也能延長，但如果它有了感情與意識就有點可怕呢。", "「〜ば〜けど、〜たら〜」把條件與假設串起來表達正反兩面看法，N3 口說必學結構！", "AIはとても{便利|べんり}になります。でも、ちょっと{怖|こわ}いとも{思|おも}います。", "AI will become very useful, but I also think it's a bit scary.", 2647], ["聊人生經驗｜小時候迷路走到半夜", "B1-N3", "{小学生|しょうがくせい}のとき{友達|ともだち}の{家|いえ}から{帰|かえ}る{道|みち}がわからなくなって、{夜|よる}の12{時|じ}まで{迷子|まいご}になって{警察|けいさつ}に{助|たす}けられたよ。", "In elementary school I lost my way home from a friend's house, wandered around lost until midnight, and had to be helped by the police.", "小學時從朋友家回家迷失方向，一直迷路到半夜 12 點，最後是警察幫我回家的。", "「わからなくなる」＝變得不知道；「警察に助けられた」為被動形（被警察救了／幫忙）。", "{子供|こども}のとき、{迷子|まいご}になりました。{警察|けいさつ}の{人|ひと}に{家|いえ}まで{送|おく}ってもらいました。", "When I was a kid, I got lost, and a police officer helped me get home.", 3285]];
-const TIPS = [["1. 萬用破冰三連問（剛認識必用）", "A1-N5", "「{出身|しゅっしん}はどこですか？」「{今|いま}どこに{住|す}んでいますか？」「{休|やす}みの{日|ひ}はインドア{派|は}？アウトドア{派|は}？」", "'Where are you from?' / 'Where do you live now?' / 'Are you an indoor or outdoor person on days off?'", "練習重點：不需要背完整 100 題，先練熟這組超自然三連問就能聊開！"], ["2. 用「どっち派？」瞬間炒熱話題", "A1-N5", "「お{風呂|ふろ}とシャワー、どっち{派|は}？」「{犬派|いぬは}？{猫派|ねこは}？」「そばとうどん、どっちが{好|す}き？」", "'Bath or shower?' / 'Dog person or cat person?' / 'Soba or udon—which do you like?'", "練習重點：二選一問題讓對方超好回答，接著補一句「どうして？（為什麼？）」對話就停不下來！"], ["3. 用「〜たことはありますか？」聊人生故事", "A2-N4", "「{外国|がいこく}に{行|い}ったことはありますか？」「{富士山|ふじさん}に{登|のぼ}ったことはありますか？」「{迷子|まいご}になったことはありますか？」", "'Have you ever been abroad?' / 'Have you ever climbed Mt. Fuji?' / 'Have you ever gotten lost?'", "練習重點：本支 100 問影片最常出現的句型就是「〜たことはある？」，務必練到隨口就能換動詞造句！"], ["4. 進階練習：自己回答其中 10 題！", "A2-N4", "{動画|どうが}を{止|と}めて、{宮崎|みやざき}さんの{質問|しつもん}に{鳥山|とりやま}さんの{代|か}わりに{自分|じぶん}の{言葉|ことば}で{答|こた}えてみましょう。", "Pause the video after Miyazaki asks a question, and answer it in your own words instead of Toriyama.", "練習重點：這是本片最強的影子跟讀＋即興口說練法，把 1 小時聽力直接變成自己的口說資料庫！"]];
+const LV = {"A1-N5":"N5·A1","A2-N4":"N4·A2","B1-N3":"N3·B1"};
+const SUBS = [[0.44,3.44,"こんにちは宮崎ですこんにちは鳥山です今日は鳥山さんに","P1","哈囉，我是宮崎。哈囉，我是鳥山。今天我要對鳥山先生"],[6.8,10.08,"100の質問をしていくから答えてね","P1","提出 100 個問題，請你一一回答喔！"],[10.4,16.88,"あ100個もそうお願いします じゃあ早速行くようん","P1","啊，100 個那麼多？對，請多指教。那我們馬上開始囉！嗯。"],[16.88,24.56,"お名前は何ですか堀山ですその名前に意味はある","P1","請問你叫什麼名字？我姓鳥山。這個名字有什麼意義嗎？"],[25.28,29.2,"意味はあるよ おう","P1","有意義喔。喔～"],[29.2,34.16,"意味は有名な人の名前だよああ有名な人と名前が一緒なんだ [音楽]","P1","意義就是跟某位有名的人同名喔。啊，跟名人同名啊！（音樂）"],[39.04,44.2,"そうああ じゃあ誰か聞く?聞かないで","P1","對啊。那我可以問是誰嗎？不要問。"],[46.6,52.72,"はい出身は 出身は実は東京です","P1","好。請問你的出身地是？其實我出身在東京。"],[53.84,61.56,"おお東京生まれ そう東京生まれうんうん では今住んでいるところは","P1","喔～東京出生的啊！對，東京出生。嗯嗯。那你現在住在哪裡呢？"],[61.6,64.6,"今住んでいるところは千葉県","P1","我現在住在千葉縣。"],[64.64,71.16,"うんふんふんうん千葉県ね千葉県 どんな家に住んでる","P1","嗯嗯，千葉縣啊。千葉縣。你住的是什麼樣的房子呢？"],[71.8,78.12,"僕が住んでいる家 うん一軒屋なんだけど","P1","我住的房子嘛，嗯，是一棟獨棟透天厝，"],[78.12,83,"うんとね 2つの色を使ってて","P1","嗯……外牆用了兩種顏色，"],[83,90.4,"うんふんふん上の方は黒 うん下が肌色","P1","嗯嗯。上面是黑色，嗯，下面是膚色。"],[90.4,98.88,"肌色うんお2色使ってんだそううん2色の うん四角い家な","P1","膚色啊，嗯。喔，用了兩種顏色啊！對，嗯，兩色的、嗯，方方正正的房子。"],[99.16,104.2,"家って大体四角いいけどね そうでも結構四角","P1","房子本來大部分都是方形的吧。對啦，但我家特別方正，"],[104.2,109.8,"結構正方形 結構資格家はいはいうん","P1","滿接近正方形的。非常方正的房子。好好，嗯。"],[109.8,112.8,"住みたい国や町はある","P1","有想要居住的國家或城市嗎？"],[114.52,120.68,"あ住みたい国住みたい国かヨーロッパの方は気になるね","P1","啊，想住的國家喔……想住的國家啊，我對歐洲那一帶滿感興趣的呢。"],[123.4,127.96,"おおヨーロッパね そう僕やっぱなんだろうなヨーロッパの昔の海賊が大好きだからヨーロッパに興味がある","P1","喔，歐洲啊！對，因為我超喜歡以前歐洲的海盜，所以對歐洲很有興趣。"],[134.68,140.4,"ああノルウェーとかノルウェイうん 寒そうだね寒そううん","P1","啊～像是挪威之類的？挪威，嗯。感覺很冷耶！感覺超冷，嗯。"],[140.4,143.4,"何があるかわからないけど行ってみたいな","P1","雖然不知道那裡有什麼，但好想去看看喔。"],[144.72,150.08,"なるほどねうん じゃあ今の年齢は年齢は","P1","原來如此，嗯。那你現在幾歲？年紀是……"],[151.6,154.6,"306","P1","三十六？"],[155.8,162.44,"か535じゃない35うん 誕生日はいつ","P1","還是三十五？不是三十五嗎？三十五啦，嗯。生日是哪一天？"],[162.44,167.76,"誕生日うん誕生日は 4月3日お4月3","P1","生日喔，嗯，生日是四月三日。喔，四月三日！"],[167.76,172.36,"日にみんなおめでとうって言ってねそう これは初めて言ったな","P1","那天大家要記得祝我生日快樂喔！對，這好像是我第一次公開講耶。"],[172.36,179.6,"確かに4月3日です4月3日うん 誕生日はいつもどうやって祝ってくれる","P1","確實是。四月三日喔！四月三日，嗯。生日的時候通常大家都怎麼幫你慶祝呢？"],[181.4,184.4,"ああ僕はあまり何もないことが多いかなあでも奥さんが","P1","啊～我通常沒什麼特別活動的時候居多吧。啊，不過我老婆會"],[192.2,198.36,"うんステーキを焼いてくれるあステーキ うんケーキじゃないの","P1","嗯，煎牛排給我吃。啊，牛排！嗯，不是吃蛋糕嗎？"],[198.36,204.36,"ケーキね僕食べないの おおあまり甘いものが好きじゃないからステーキ","P1","蛋糕喔，我不吃耶。喔～因為我不太喜歡吃甜食，所以是牛排"],[206.68,213.52,"うんうんとワイン おおステーキとワインうん奥さんが買ってきてくれてそれを一緒に食べます","P1","嗯嗯，配紅酒。喔，牛排配紅酒！嗯，老婆會買回來，然後我們一起吃。"],[215.6,220.64,"おおいいねうん え車は持ってる","P1","喔，真不錯耶！嗯。欸，你有車嗎？"],[220.64,226.72,"車は持っていて うん2台持っていますおおお金持ち","P1","我有車喔，嗯，而且有兩台。喔～有錢人耶！"],[226.72,233,"そう安いの2台だよ安い車が 2台2台うん仕事用と","P1","沒啦，是兩台便宜的車喔。便宜的車有兩台？兩台，嗯。一台工作用，"],[233,239.2,"あと家族で使う用が 2つあります大きい車","P1","還有一台家庭用的，共有兩台。是大車嗎？"],[239.2,245.4,"うん仕事用は大きい車 うん家族で使うのは普通の","P1","嗯，工作用的是大車，嗯，家裡用的是普通的"],[245.4,252.32,"4人乗りの車かな 4人乗りねうん運転はよくする","P1","四人座的車吧。四人座啊，嗯。你常開車嗎？"],[252.32,256.4,"運転はほとんど毎日します [音楽]","P1","我幾乎每天都會開車喔。（音樂）"],[256.4,262.6,"あ毎日運転をするんだ うんおおじゃあ兄弟はいる","P1","啊，每天都開車啊。嗯，喔～那你有兄弟姊妹嗎？"],[262.88,268.04,"兄弟はいる うん妹がいる","P1","有兄弟姊妹喔，嗯，我有一個妹妹。"],[268.04,273.08,"あ妹がいるんだうんうんふんうん 結婚はしてる","P1","啊，有個妹妹啊，嗯嗯。那你結婚了嗎？"],[273.08,277.92,"結婚はしてます 何回したことある","P1","已經結婚了。結過幾次婚？"],[277.92,285.64,"1回ですもちろん1回です1回だはい うんうんうん結婚式はやった","P1","一次啦，當然只有一次！一次喔，好，嗯嗯嗯。有辦婚禮嗎？"],[285.64,293.56,"結婚式はねやってないあやってないんだ やろうと思ったんだけど","P1","婚禮喔，沒辦耶。啊，沒辦啊？本來打算要辦的，"],[293.56,299.92,"うん奥さんのお腹 うん妊娠してたからうんうんうん","P1","嗯，但那時候老婆肚子裡……嗯，懷孕了嘛，嗯嗯嗯，"],[299.92,302.92,"妊娠しててお腹の調子が悪くて","P1","懷孕期間身體不太舒服，"],[305.04,311.76,"うん中止にしたああ中止にしたんだ そうだから本当はやろうと思ってた","P1","嗯，就取消了。啊，取消了啊。對，所以原本是真的想辦的。"],[312.72,320.16,"やりたかったのうんやりたかった なあなるほどねうんにゃあにゃあ","P1","你本來很想辦喔？嗯，很想辦呢。啊，原來如此，嗯。好了好了（輕嘆），"],[320.24,323.24,"え子供は今何人いる","P1","欸，你現在有幾個小孩？"],[323.84,329.8,"子供は今2人いますお 男の子女の子両方とも女の子です","P1","小孩現在有兩個。喔，是男生還是女生？兩個都是女生喔！"],[331.48,337.08,"うんうんうんうん可愛いよ可愛いねうん 血液型は何","P1","嗯嗯嗯，超可愛的喔！很可愛呢，嗯。血型是什麼？"],[337.08,340.08,"おお血液型は","P1","喔，血型是……"],[340.68,347.16,"B型ですB型ねB型 血液型を気にするのって日本人だけらしいね","P1","B 型喔。B 型啊，B 型。聽說會這麼在意血型的好像只有日本人呢。"],[348.96,353.64,"ああしいね うん日本人で","P1","啊～好像是耶，嗯。在日本說到"],[353.64,359.84,"B型って言うとさうんなんか自己中とか 自己中","P1","B 型的話啊，嗯，就會被說什麼自我中心啊、自我中心，"],[359.84,366.2,"マイペースマイペースマイペース マイペースですえ病気は良くする","P1","我行我素、我行我素。對，我就是我行我素。欸，你常生病嗎？"],[369.24,377.2,"病気はあまりしないかな うん風を引いたりうん熱が出たり鼻水が出たりあまりしない","P1","生病的話不太常吧。嗯，感冒啦、發燒啦、流鼻水之類的，不太會。"],[380.4,383.4,"あまりしないけど元々病気です","P1","雖然不太常感冒，但我本身就有宿疾啦。"],[383.48,390.8,"元々病気うん元々病気僕ね全速 ほうほうほっていう病気を持ってるから","P1","本身就有病？嗯，本來就有。我有氣喘，喔喔喔，我有氣喘這個病，"],[390.8,393.8,"ここのうん肺の病気か肺の病気を持ってるの","P1","這邊的，嗯，算肺部的疾病吧，我有肺部的毛病。"],[396.08,401.6,"うんうんうんだから病気ではある なるほどけど風はそんなに引かないかな","P1","嗯嗯嗯，所以算是有病在身。原來如此。不過不太常感冒就是了。"],[401.6,404.6,"うんうんじゃあアレルギーはある","P1","嗯嗯，那你有過敏嗎？"],[405.92,410.68,"アレルギーあるあるんだ そうアレルギーアレルギーの発音できますか","P1","有過敏喔！有喔？對，過敏（アレルギー）。大家會唸「アレルギー」嗎？"],[412.08,419.8,"アレルギーうん これ英語と全然違うんだよねうんその日本ではアレルギー アレルギーうん行ってみてくださいな","P1","アレルギー，嗯。這個跟英文發音差超多的對吧，嗯，在日本是唸「アレルギー」。アレルギー，嗯，大家唸唸看吧。"],[419.8,428,"んだっけ?英語だと あアレジーみたいなあそうそうそうそんな逆にむずい そ難しいそうアレルギーあります","P1","英文是唸什麼來著？英文好像是「allergy」之類的。啊對對對，那反而好難唸！很難吧。對，我有過敏。"],[428,431.96,"はい えっと何のアレルギーか言おうか","P1","好，欸，要說一下是什麼過敏嗎？"],[431.96,437.96,"うん何のアレルギー あれ動物ですねあ動物のアレルギー","P1","嗯，什麼過敏呢？那個，對動物過敏啦。啊，動物過敏啊。"],[437.96,443.68,"犬とか猫とかあ 匂いとかねそうすぐつぶつができちゃう","P1","狗狗啊、貓咪之類的。啊，氣味那些也是。對，馬上就會起一顆一顆的疹子。"],[443.68,449.24,"あ痒くなるだから犬が嫌いなのよね あ嫌いなんだ嫌い","P1","啊，會發癢。所以我才討厭狗嘛。啊，原來你討厭狗啊！超討厭。"],[449.24,457.16,"そっかじゃあ身長はどのぐらい 身長は170","P1","這樣啊。那你身高大概多少？身高是 170……"],[458.04,462.12,"9 ないでしょそんなにそんなに大きくないよ鳥山さんは","P1","9！不可能那麼高吧，鳥山先生你哪有那麼高啦！"],[466.84,477.36,"そうかうん175ぐらいじゃない55うん 持ったねうんはいえ鳥山さんはどんな性格","P1","是喔？嗯，大概 175 左右吧。175 喔，嗯。剛才灌水了厚！嗯，好。欸，鳥山先生你是什麼樣的個性？"],[478.4,482.2,"自分で言自分で言うとしたら うん","P1","自己說嗎？如果要自己說的話，嗯，"],[482.2,487.4,"うんとうん 探求心がある","P1","嗯……很有探究精神吧。"],[487.4,493.16,"探求心これ難しい おお深く探す心","P1","「探究心」，這個詞好難喔！喔～就是深入探索的心。"],[493.32,497.72,"そう色々知りたい うんうん知りたい気持ちが強い","P1","對，什麼事都想知道，嗯嗯，求知慾很強"],[497.72,501.92,"人うんでうんとなんだろうな","P1","的人。嗯，然後呢，怎麼說呢……"],[502.52,508.92,"あまり人には言わないけど うんなんだろうな天才肌","P1","雖然平常不太會跟別人講啦，嗯，怎麼說呢，算「天才型」吧。"],[511.6,517.56,"天才肌天才肌って分かるかな 天才肌は人には言わないよ","P1","天才型！大家知道「天才肌」是什麼意思嗎？天才型的人自己不會講這種話吧。"],[517.56,525.1,"うんだからあんまり人には言えない けど天才肌なるほど うん天才とバカは神ひって言うからね","P1","嗯，所以我才不太好意思跟別人說，但我真的是天才型。原來如此。嗯，俗話說天才與笨蛋只有一線之隔嘛！"],[525.1,529.32,"[笑い] 神ひ人え神ひ人うん","P1","（笑）一線之隔、一線之隔，嗯。"],[529.32,535.64,"天才とバカはま近いよってことだね そううんうんだからどっちにも見られる","P1","就是天才跟笨蛋其實很接近的意思呢。對，嗯嗯，所以我常常兩邊都被當成過。"],[535.64,543.68,"そうだね分かったうん口癖はある?口癖","P1","確實呢，了解了解，嗯。你有口頭禪嗎？口頭禪。"],[544.48,551.92,"口癖 口癖ってでも自分じゃわかんないよねあると思う ああ鳥山さんの口癖","P1","口頭禪喔……但口頭禪自己通常不會發現吧。我覺得有喔！啊～鳥山先生的口頭禪喔，"],[551.92,556.08,"うん うーんなんだろうなかなああれもあるな","P1","嗯，唔……是什麼呢？啊，還有那個呢，"],[559.68,566.36,"そうとかうんうんそうとか言っちゃう あとあとやっぱあとやっぱこれあやっぱあとやっぱ","P1","會說「對啊」之類的，嗯嗯，常不小心講「對啊」。還有「あと、やっぱ」（還有、果然），這個！啊，「やっぱ」、「あと、やっぱ」！"],[569.4,572.4,"やっぱ天才とバカは神だから","P1","果然天才跟笨蛋只有一線之隔嘛！"],[573.2,577.96,"あとやっぱあとやっぱあとやっぱ 口癖なのそれ","P1","「あと、やっぱ」、「あと、やっぱ」、「あと、やっぱ」。那算口頭禪嗎？"],[577.96,581.84,"うんないか 口癖ってあれだよね例えばで言うだってバヨ","P1","嗯，不算吧？口頭禪應該是那種吧，比方說像鳴人的「だってばよ」那種。"],[583.84,591.64,"ああとかそういうのはないかなうん ないよねうんそういうのはないうん","P1","啊～那種的話就沒有吧，嗯。沒有對吧，嗯，沒有那種的，嗯。"],[591.64,598.28,"よく言う言葉はあるけど うんじゃあ人の悪口を言ったりする","P1","只是有常講的詞而已，嗯。那你會說別人壞話嗎？"],[600.6,607.08,"するめちゃめちゃする めちゃめちゃするんだそう僕なんだろうなな んだろうな","P1","會，超常說的！超常說喔？對，我怎麼說呢……怎麼說呢，"],[607.08,614.48,"うんやっぱこういい人間ではないうんうんうん いい人間なんてあまりないから","P1","嗯，果然我算不上什麼好人啦，嗯嗯嗯。這世上本來也沒什麼好人嘛，"],[614.48,619.16,"うん 悪口を言って悪口じゃなくて人を下に見て人を下に見て自分が幸せと感じたい人だから","P1","嗯，說壞話……與其說是說壞話，我就是那種靠貶低別人來讓自己覺得幸福的人啦。"],[631.56,636.96,"悪口言われそうな人だよね うん鳥山さんうんそう悪口はいいと思うよ","P1","你根本就是那種很常被講壞話的人吧！嗯，鳥山先生。嗯，我覺得講壞話沒關係啊。"],[636.96,640.32,"いいと思う 人に言わなければ本人に言わなければいいんじゃない","P1","沒關係喔？只要別被人家聽到、別在當事人面前講就好了吧。"],[640.32,646.16,"ああなるほどバレなきゃバレなければ いいのねうんうんうんだからすごい言う私","P1","啊～原來如此，不要被發現、不被拆穿就好了是吧，嗯嗯嗯。所以我超愛講的！"],[646.16,652.48,"ねすごい言うすごい言う悪口うん ゆっくり喋ってうん","P1","超愛講，超愛講壞話，嗯。你講慢一點啦，嗯。"],[652.48,656.68,"じゃあ1番綺麗な言葉は何?綺麗な言葉","P1","那你覺得最優美的詞是什麼？最優美的話語。"],[660.08,664.16,"綺麗な言葉ある綺麗な言葉","P1","優美的詞嗎？有什麼優美的詞……"],[665.64,668.64,"丁寧語とかでもいいよ","P1","敬語之類的也可以喔。"],[670.84,676.36,"ないねうんないはいわかんない じゃあインドア派アウトドア派","P1","沒有耶，嗯，沒有。好，不知道。那你是室內派還是戶外派？"],[677.32,684.64,"おおまずインドアっていうのはうん うん外じゃないってことだね家の中とか","P1","喔～首先「室內派（インドア）」是指，嗯，不在外面活動的意思呢，喜歡待在家裡啊、"],[685.68,690.68,"うん部屋の中うん で遊ぶのが好きなのかアウトドア派外に出かけたい人なのかこれ年齢によって変わると思うんだけど","P1","嗯，房間裡面玩；而「戶外派（アウトドア派）」就是喜歡往外跑的人。這個我覺得會隨年齡改變耶，"],[699.6,703.88,"うんうんうん 少し前まではすっごくアウトドア派だった","P1","嗯嗯嗯。不久之前我還是超級戶外派的！"],[705.12,709.28,"外に出て遊ぶのが好きだったのね そうバーベキュー","P1","以前喜歡往外跑去玩啊。對，烤肉啦、"],[709.28,714.84,"とかキャンプうん とか公園に行って遊んだり","P1","露營啦，嗯，或是去公園玩，"],[715.16,721.72,"うんお祭り行ったりうんうんうん 花火に行ったり今はもうずっとゲームなんか外に出たくない","P1","嗯，去逛祭典、看煙火之類的。但現在都在一直打電動，根本不想出門。"],[722.6,725.66,"[音楽]","P1","（音樂）"],[728.4,731.92,"うん だから外に出たくないから家の中でずっと悪口行ってんのたまに奥さんのね","P1","嗯。所以因為不想出門，就整天在家裡一直講別人壞話喔？偶爾會講老婆的壞話啦。"],[734.87,739.24,"[笑い]","P1","（笑）"],[739.88,745.68,"うんあれも言ってるもんねええうん これは内緒ですそう内緒です","P1","嗯，你平常也會講那個嘛！欸欸，嗯，這個要保密喔。對，這是秘密。"],[745.68,748.68,"じゃあ鳥山さんの特技は何","P1","那鳥山先生你的特技是什麼？"],[750.6,755.4,"特技か あるない","P1","特技喔……有還是沒有？"],[755.4,762.84,"特技ない 絵を描くのはうんふんふん好きでも特技じゃないかな","P1","沒有特技耶。畫畫我雖然……嗯嗯，滿喜歡的，但應該不算特技吧。"],[763,766,"ま他の人よりも得意なこと","P1","就是比別人更拿手的事情啦。"],[769,772.56,"うん 僕宮崎さんにもこれは勝てるわってやつ","P1","嗯，那種「這點我絕對贏得了宮崎先生」的事。"],[777.16,783.28,"絵かな絵だっ絵と絵というか物作り ああ何かを作る","P1","畫畫吧？畫畫……與其說是畫畫，應該說是創作東西。啊～動手做東西。"],[783.28,788.8,"うん工作みたいなこと そう何もないところから","P1","嗯，像做手工藝那種事。對，從無到有"],[789.2,793.04,"うん何かを作るのは得意かもしれない","P1","嗯，創造出某樣東西，這方面我可能滿拿手的。"],[795.36,800.84,"0から1にするのが得意だ 得意かっこいいね","P1","很擅長從 0 到 1 啊！很擅長。好帥喔！"],[800.96,808,"01 ああなるほど01得意かも01が得意うん","P1","0 到 1！啊，原來如此，我可能很擅長 0 到 1。擅長 0 到 1，嗯。"],[808,814.4,"ほうほうほじゃあ逆に苦手なことはある あ苦手なことはいっぱいある","P1","喔喔喔。那反過來，有什麼不擅長的事嗎？啊，不擅長的事可多了！"],[814.4,819.8,"うん例えば え続けること","P1","嗯，舉例來說呢？欸，持之以恆。"],[820.08,826.88,"あ継続継続うんでもゲームは継続してるよね","P1","啊，持續下去啊。持續。嗯，可是打電動你倒是很持續對吧？"],[828.64,832.76,"ゲーム自体はね あそっかその","P1","打電動這件事本身是啦。啊對喔，你是"],[832.76,837.6,"1つのゲームができないのか うん1つのゲームができない","P1","沒辦法專心玩同一款遊戲對吧？嗯，沒辦法一直玩同一款遊戲，"],[837.6,843.6,"飽きちゃう 飽きちゃうなるほどじゃ継続が苦手","P1","會膩。會玩膩啊，原來如此，所以不擅長持之以恆。"],[843.6,846.6,"継続は苦手じゃあ毎日必ずするルーティーンはある?朝でも夜でも","P1","不擅長持續。那你有每天必做的日常習慣嗎？早上或晚上都可以。"],[857.24,864.8,"お酒をお酒かな うんお酒を毎日飲む飲むお酒毎日飲むしかさない","P1","喝酒……應該是喝酒喔，嗯，每天喝酒。喝喔？每天都喝，一天都不缺席。"],[866.44,872.12,"おおお酒は続けられる 欠かせない欠かせないか","P1","喔～喝酒就能持續喔！不可或缺……是「從不缺席」吧？"],[872.12,877.12,"欠かさない欠かさない これ意味違いますからね欠かせないと欠かさないうん難しいね","P1","「欠かさない（從不缺席）」、從不缺席。這兩個意思不一樣喔，「欠かせない（不可或缺）」跟「欠かさない（從不間斷）」，嗯，很難呢。"],[879.64,883.8,"そうお酒はね 2日酔いになるでしょ","P1","對啊，喝酒不是會宿醉嗎？"],[883.8,888.6,"うんうんいっぱい飲むと2 日酔いになってあってなっても","P1","嗯嗯，喝太多就會宿醉，就算宿醉難受得要命，"],[888.6,897,"絶対飲むああ欠かさない欠かさないねうん どんだけ体調悪くてもお酒は飲むんだ","P1","也照喝不誤！啊～從不間斷、從不缺席呢，嗯。不管身體多不舒服都一定要喝酒啊。"],[897.56,903.68,"飲むなるほどこの前うん1 日だけお酒を休んだの","P1","照喝。原來如此。前陣子啊，嗯，我只有一天沒喝酒休息了一下。"],[903.68,912.08,"おお 多分だけど5年ぶりぐらい相当休んだね","P1","喔～我猜大概是睽違五年左右吧。休得還真久啊！"],[914.6,921.6,"相当休んだ どうだったえなんか達成感があった","P1","超久的。感覺怎麼樣？欸，莫名有一種成就感耶！"],[922.6,926.84,"達成したのなん?あのゲームを","P1","有達成目標的感覺喔？什麼感覺？就是那種把一款遊戲"],[927.16,931.32,"うんクリアしたぐらいの達成感 おお","P1","嗯，破關了的那種成就感！喔～"],[931.32,936.56,"じゃたまにやめた方がいいんじゃない いや欠かせないから欠かさない","P1","那偶爾戒一下不是挺好的嗎？不行啦，每天必喝嘛。每天必喝。"],[936.56,943.72,"欠かさないからなるほどね基本的にははい はいじゃあお風呂とシャワーどっち派","P1","每天必喝所以不行。原來如此，基本上都會喝。好好，那你是泡澡派還是淋浴派？"],[945.68,952.48,"お風呂おおお風呂を沸かしてうん入る そうお風呂派","P1","泡澡！喔～放滿熱水，嗯，進去泡。對，泡澡派。"],[952.48,958.4,"お風呂派だけどシャワーにしました あそうなんだそれはなぜ","P1","雖然是泡澡派，但現在改成淋浴了。啊，真的喔？為什麼呢？"],[958.4,961.96,"うんえ今日本はね電気台がすっごい高い","P1","嗯，欸，現在日本電費貴得嚇死人啊！"],[963.12,968.08,"うんうんうん すっごい高いからお風呂はシャワーにしました","P1","嗯嗯嗯，因為太貴了，所以我洗澡改用淋浴了。"],[969.2,973.84,"節約だね節約 で本当は毎日お風呂に入りたい","P1","為了省錢呢。節省嘛。但我其實真的很想每天泡澡，"],[973.84,979.52,"うんうんうんうんうん疲りたい疲りたい イマージョンしたいイマージョンしたい","P1","嗯嗯嗯，好想泡進去、好想浸在浴缸裡，好想「沉浸（immersion）」啊！想沉浸喔！"],[979.52,987.96,"うんふんふんなるほど一緒かな?意味 うん浸るって意味だから浸透 うんまあまあましょう","P1","嗯嗯，原來如此，意思一樣嗎？嗯，因為 immersion 就是浸泡、滲透的意思嘛。嗯，總之繼續吧。"],[987.96,992,"え 家の中では裸それともスリッパーを履く","P1","欸，你在家裡是光腳還是穿拖鞋？"],[994.36,999.12,"裸うん スリッパって邪魔でしょ","P1","光腳，嗯。穿拖鞋很礙事對吧？"],[999.12,1004.76,"スリッパスリッパ邪魔じゃない 僕はスリッパ履く","P1","拖鞋？拖鞋才不礙事，我都會穿拖鞋喔。"],[1004.76,1007.76,"あのたまにどっかに行かない","P1","那個，拖鞋不是偶爾會不見蹤影嗎？"],[1008.44,1016.68,"行く行くよねうんない時ある ない時は吐かないでしょない時は吐かないけど履きたい","P1","會啦，真的會不見，嗯，有時候找不到。找不到的時候就不穿了吧？找不到就不穿，但有找到還是想穿啊。"],[1017.44,1023.76,"あ履きたいんだああそっか うんうちはダメダメみんなああ","P1","啊，你想穿喔，原來如此。嗯，我家不行不行，大家……啊啊，"],[1023.76,1029.64,"みんなスリッパあります 家にあるけどみんな履くともういろんなとこにスリッパーが","P1","大家都有拖鞋啦，家裡原本有，但大家一穿就會把拖鞋弄得四處都是，"],[1031.88,1040.32,"ああ怒っ捨てました あ捨てたんだうんうんじゃあ寝る時は布団かま式布団なのかベッドがあるのか","P1","啊啊，我就一氣之下全丟了！啊，全丟了喔！嗯嗯。那睡覺的時候是鋪日式床墊，還是睡床呢？"],[1045.8,1051.88,"うんどっちベッドベッド ベッドだけど布団がいいな","P1","嗯，哪一個？睡床、睡床。雖然是睡床，但我比較想睡鋪地棉被呢。"],[1051.88,1057.68,"床に布団を引いて うん寝るのかそっちの方が好きなんだ","P1","在地板上鋪棉被，嗯，那樣睡啊？你比較喜歡那樣喔？"],[1058.36,1061.36,"うんそうだね最近よく噂されてるのが","P1","嗯，對啊。最近常聽到一個傳聞，"],[1065,1069,"噂ベッドって痛くなったりするらしい","P1","傳聞？聽說睡床反而容易睡到身體痛。"],[1069.84,1073.52,"うーん床の方がいいって聞くんだよね最近","P1","嗯～最近常聽人說睡地板比較好耶。"],[1075.2,1078.44,"じゃあベッドを捨てたら ね","P1","那把床丟掉不就好了？對呀，"],[1078.44,1086,"捨てようかなうん体痛い体が痛い痛い 年かな年うん","P1","乾脆丟掉好了，嗯，全身好痛。身體痛喔？好痛。是年紀到了吧？年紀到了，嗯。"],[1086,1090.08,"じゃあうん カレーを食べる時は甘口それとも辛口","P1","那麼，嗯，吃咖哩的時候你吃甜味還是辣味？"],[1092.4,1095.4,"辛口激辛","P1","辣味！超辣的那種。"],[1095.56,1101.24,"じゃあカレーの辛さが 1から10まであったらどの辺が好き","P1","那如果咖哩的辣度從 1 到 10 分，你喜歡哪個等級？"],[1101.24,1108.72,"ああ 77うん微妙だな","P1","啊啊，7！7 喔？嗯，好微妙的數字喔。"],[1108.92,1118.2,"10は食べれなけうん5よりは上行きたい ほんほんほんほ77から7から微妙","P1","10 我吃不下啦，嗯，但又想比 5 再辣一點。喔喔喔，7 級辣、7 級辣，真微妙。"],[1118.2,1125.36,"微妙なんか微妙だね 1は甘い甘い3はリカラ","P1","微妙？莫名覺得很微妙呢。1 是甜味，甜的；3 是微辣，"],[1125.36,1132.28,"あピリカラなんだうん5が中から あああそしたら","P1","啊，3 是微辣喔？嗯，5 是中辣。啊啊啊，那這樣的話，"],[1132.48,1139.12,"77か えお肉と野菜どっちが好き","P1","7！7 啊。欸，肉類跟蔬菜你比較喜歡哪一個？"],[1140.92,1147.68,"お肉うんもう絶対まだお肉 ま難しく言うと肉食かジタリアンか","P1","肉！嗯，現在絕對還是肉。講得專業一點就是肉食派還是素食主義者呢？"],[1149.48,1155,"ああ肉食です完全なる 肉食完全なる肉食","P1","啊～我是肉食派，徹頭徹尾的肉食派。完全的肉食派。"],[1155,1158.8,"うん じゃあ人生死ぬまで肉しか食べられないか野菜しか食べられないどっちかを選びましょうってなったらどっちを選ぶ","P1","嗯。那如果人生直到死前只能二選一，要嘛只能吃肉、要嘛只能吃蔬菜，你會選哪一個？"],[1168.48,1173.28,"いい質問 どっちかしか食べれないの死ぬまで","P1","好問題！直到死都只能吃其中一種嗎？"],[1174.12,1182.36,"これね野菜選ぶかもおおうんちょっと若い時だったら絶対肉","P1","這題喔……我可能會選蔬菜耶！喔～嗯，如果再年輕一點我絕對選肉，"],[1183.68,1186.68,"肉でも野菜選ぶななんかおじさんになってきたんだよな","P1","選肉。但我會選蔬菜耶，總覺得自己開始變大叔了啦。"],[1194.2,1201.84,"うんおじさんだね本当に体がきつい なるほどねうん野菜でしょ","P1","嗯，真的變大叔了呢。身體真的會撐不住。原來如此，嗯，還是蔬菜對吧？"],[1201.84,1209.92,"野菜だね野菜だよねうん こんなの考えられないじゃないベジタリアンではないけど一生って考えたら","P1","蔬菜呢，還是蔬菜吧，嗯。雖然平常根本無法想像自己當素食者，但想到要吃一輩子的話，"],[1211.28,1218.88,"うん野菜だね野菜選ぶよねうん健康的にね うん野菜でもお腹たまるし","P1","嗯，還是蔬菜呢。會選蔬菜對吧，嗯，比較健康嘛。嗯，而且吃蔬菜也吃得飽。"],[1218.88,1227.96,"うん でははい逆に逆に嫌いな食べ物は","P1","嗯。那麼，好，反過來，你討厭的食物是什麼？"],[1229.52,1237.36,"え椎茸椎茸キノコですねうん あとは木クラゲ","P1","欸，香菇。香菇，菇類呢，嗯。還有木耳。"],[1237.36,1245.52,"うんキノコですねうんそのぐらいあキノコが嫌いなんだね [音楽]","P1","嗯，也是菇類呢，嗯。大概就這些吧。啊，你討厭菇類啊。（音樂）"],[1245.52,1248.52,"うんでもキノコでも椎茸と木クラゲこれぐらい","P1","嗯，不過菇類裡面也就香菇跟木耳這幾種而已。"],[1251.28,1259.16,"あああれ木クラゲってキノコだよね 多分木から木から入るもんねうんうん","P1","啊～對了，木耳算菇類沒錯吧？應該是吧，因為它是從木頭上長出來的嘛，嗯嗯。"],[1259.28,1264.16,"じゃあ これだったら毎日食べられるるっていう","P1","那麼，有沒有那種「如果是這道的話，每天吃都沒問題」的"],[1264.16,1271.24,"料理はある 料理うん食べ物","P1","料理呢？料理？嗯，食物。"],[1271.24,1282.48,"あれじゃないのえラーメンじゃないの 毎日は食べられるぜああ食べれるな毎日","P1","不就是那個嗎？欸，不是拉麵嗎？每天吃我也吃得下去喔！啊啊，每天吃得下去啊！"],[1282.48,1290.08,"1日1回うんあおラーメン行ける 行けるすごい太りそうだよね","P1","一天吃一餐，嗯。啊，喔～拉麵可以喔？可以！但感覺會胖超多耶。"],[1292.32,1300.04,"うん太る太るだろうねいいなうん ラーメンほあっさりラーメンとかもあるじゃん","P1","嗯，會胖吧，肯定會胖。真不錯呢，嗯。而且拉麵也有清爽口味的拉麵嘛。"],[1300.32,1306.48,"うんじゃあ毎日ラーメンか毎日野菜は","P1","嗯，那如果一輩子每天吃拉麵，跟每天吃蔬菜二選一呢？"],[1309.64,1316.04,"一生一生 野菜","P2","一輩子？一輩子喔……蔬菜。"],[1316.2,1323.84,"一生はずるいよ一生はもう一生ラーメン食べられないんだよ ああ辛いね","P2","加「一輩子」太狡猾了啦！一輩子耶，那以後一輩子都不能吃拉麵囉！啊～那好痛苦喔。"],[1323.84,1330.08,"辛いけどでも僕が 50歳になったらうん60","P2","雖然很痛苦，但等我到了 50 歲、嗯，到了 60 歲"],[1330.08,1333.08,"歳になったらだラーメン嫌いになってるよねなってないよ絶対食べてるよ","P2","的時候，應該早就討厭拉麵了吧？才不會呢，你到時候一定還是在吃啦！"],[1336.04,1339.04,"かな好きだと思うよそれ鳥山さんはじゃあ","P2","會嗎？我覺得你還是會喜歡喔，鳥山先生。那下一題，"],[1342.68,1346.68,"うんお酒は強い弱い","P2","嗯，你的酒量好還是不好？"],[1348.12,1354.88,"強いって思うかもしれないけど うん弱いねおお毎日飲むんでしょでも","P2","大家可能會以為我酒量很好，嗯，其實很弱耶。喔～可是你不是每天喝嗎？"],[1354.88,1357.88,"多分ね普通のあまりお酒を飲まない人からしたら強いかもしれない","P2","大概跟平常不太喝酒的一般人比起來，可能會覺得我滿會喝的，"],[1361.8,1366,"うんうんうん けどお酒が強い人から見たら弱いと思う","P2","嗯嗯嗯。但跟真正很會喝酒的人比起來，我就很弱。"],[1366.76,1372.56,"うんこれ意味わかるかなうんああ 下から見たら強く思われて上から見たら弱く思われる真ん中じゃんじゃあ","P2","嗯，聽得懂這意思嗎？嗯，啊～往下看覺得自己很強，往上看又覺得自己很弱，那不就是中間值嗎！"],[1376.32,1381.24,"真ん中だ あ昔ほど飲めないねやっぱ","P2","就是中間值啦。啊，果然沒辦法像以前喝那麼多了呢。"],[1381.24,1388.16,"なるほどねうん 学生時代はいよく飲み会に参加した","P2","原來如此，嗯。學生時代，好，你常參加喝酒聚會嗎？"],[1389.48,1395.56,"学生時代うん飲み会えに参加した したうんしたした","P2","學生時代喔，嗯，酒聚嗎？常參加喔，嗯，常去常去。"],[1395.56,1399.52,"今はしない今は友達もないし","P2","現在不去了嗎？現在也沒什麼朋友了啦，"],[1400.24,1408.2,"うんいないんだゲームしたい じゃあインドアになっちゃったんだねインドアですよもうのもちろん友達と遊びに行きたいよ","P2","嗯，沒朋友啊？而且我想打電動。那你徹底變成宅男室內派了呢！已經是室內派了啦。當然也想跟朋友出去玩啊，"],[1411.32,1416.4,"けどめんどくさいが うんめんどくさいめんどくさいが勝つ","P2","但是「覺得麻煩」這個念頭……嗯，怕麻煩的心態還是贏了。"],[1416.4,1421.2,"うん勝つめんどくさいが勝つ なるほどねはい","P2","嗯，贏了，「怕麻煩」佔上風。原來如此，好。"],[1421.2,1426.52,"じゃあ料理はする うんしますちょっとね","P2","那你會下廚嗎？嗯，會喔，稍微會一點。"],[1426.52,1430.28,"おどんな料理を作ったりする","P2","喔～平常都會做什麼料理呢？"],[1430.6,1438.2,"得意なのはうんパスタ得意料理はパスタ パスタ日本人なのに","P2","最拿手的是，嗯，義大利麵。拿手菜是義大利麵！義大利麵。明明是日本人耶！"],[1438.2,1446.36,"うん日本料理は難しいね まそうだねそういう悪いですそうねなんか日本料理作れますか","P2","嗯，日本料理很難做耶。嘛，確實也是，調味不好抓。對啊，欸，你會做什麼日本料理嗎？"],[1448.92,1454.64,"肉じがとか作れるいや無理無理か 作ったことない多分簡単なんだろうな","P2","馬鈴薯燉肉之類的會做嗎？不行，沒辦法。沒辦法喔？沒做過耶，雖然大概很簡單吧。"],[1454.64,1457.64,"まこうレシピを調べながら作ればできるだろうけど作り方は知らない生姜焼きとかねでも生姜焼きもあれは簡単でしょ","P2","如果邊查食譜邊做應該做得出來，但平常不知道怎麼做。薑汁燒肉之類的呢？不過薑汁燒肉也很簡單吧？"],[1467.08,1471.68,"何を入れたらいいかはわかんない 嘘生姜以外に何を入れんの?醤油","P2","我不知道裡面要放什麼調味料耶。騙人！除了薑之外還要放什麼？醬油！"],[1471.68,1478.48,"醤油だけあだけうんあそうなんだ その2つで障害になるあそうなのうん","P2","只放醬油喔？啊，就這兩樣？嗯。啊，原來喔？就這兩樣就能做成薑汁燒肉了？真的假的，嗯。"],[1478.48,1481.48,"あ日本料理ってむずいなチャーハンは","P2","啊，日本料理好難喔。那炒飯呢？"],[1481.52,1487.28,"中華料理でしょう中華料理か 唐揚げとかは作れる作れないええ","P2","那算中華料理吧！喔，中華料理啊。那日式炸雞會做嗎？不會。欸～"],[1487.28,1492.92,"作ったことない宮崎さん料理するじゃん するけどあ揚げ物がやらない","P2","沒做過。宮崎先生你平常也會做菜對吧？會啊，但我不做油炸的。"],[1492.92,1499.4,"あやらない油の処理がめんどくさいし 焼くだけそう簡単なものしか作らない","P2","啊，不做炸物喔？廢油處理太麻煩了。都用煎的而已？對，只做簡單的料理。"],[1499.4,1506.04,"卵焼きとかはうんうんうん作るオムライス 作らないあ作らないんだ","P2","玉子燒之類的呢？嗯嗯嗯，會做。蛋包飯呢？不做。啊，不做喔？"],[1506.04,1513.36,"難しいじゃん オムライスはどうだろう?日本かあオムライス日本じゃない あオムライスは作る","P2","因為很難啊。蛋包飯算哪國菜啊？日本菜嗎？啊，蛋包飯不算日本菜吧。啊，蛋包飯我會做喔！"],[1513.36,1517.6,"作れるおお ケチャップをこうね上に","P2","你會做喔！喔～還會拿番茄醬這樣在上面"],[1517.6,1523.8,"うん鳥山って描くのそうだよじゃあの","P2","嗯，寫上「鳥山」兩個字嗎？對呀！不然寫那個，"],[1525,1530.88,"ISJ JSIねJSI","P2","ISJ……是 JSI 啦！JSI！"],[1531.08,1537.24,"そうパスタかなパスタねうん じゃあ今まで食べたもの中で","P2","對，最拿手大概是義大利麵吧。義大利麵啊，嗯。那你目前為止吃過的東西當中，"],[1537.72,1540.96,"1 番珍しいものあれかな?エミエミってわかる鳥だよね","P2","最稀奇的是什麼？應該是那個吧？鴯鶓。大家知道鴯鶓嗎？是鳥對吧？"],[1553.96,1561.84,"そうあのでかい鳥 早いうんうんエミの肉おおエミュー肉","P2","對，那種超大隻的鳥，跑很快的，嗯嗯，鴯鶓肉。喔～鴯鶓肉！"],[1561.84,1566.56,"珍しいね クマクマ肉とどっちが珍しいかな?エミでしょ?エミか美味しかったよ","P2","真稀奇耶！跟熊肉比起來哪個比較稀奇啊？鴯鶓吧？鴯鶓喔？而且很好吃喔！"],[1570.52,1575.88,"美味しかったクマなんかより全然美味しい クマ肉はどうだった","P2","很好吃喔？比熊肉好吃多了！熊肉吃起來怎麼樣？"],[1576.16,1581.4,"熊肉は美味しいよ うん美味しいんだけどちょっと臭いね","P2","熊肉也好吃喔，嗯，雖然好吃，但有點腥味呢。"],[1583.04,1588.12,"ああ匂い匂いがね でもそう臭いでも臭くないと肉じゃないよね","P2","啊～味道、腥味很重啊。不過沒有那種野味就不像野味肉了對吧？"],[1591.88,1597.56,"普通の豚肉みたいになっちゃうもんね うんなんかね力を感じるんだよ食べててパワーを感じる","P2","不然吃起來就跟普通豬肉沒兩樣了嘛。嗯，吃的時候會莫名感受到一股力量喔，感受到滿滿的野性力量！"],[1600.96,1608.56,"そうクの力を感じた ええあとあれも食べたうんワニワニワニ","P2","對，我感受到了熊的力量！欸～還有我也吃過那個，嗯，鱷魚、鱷魚、鱷魚！"],[1608.56,1614.68,"ワニ肉僕が食べたのはワニのって手かな へえ","P2","鱷魚肉！我吃的是鱷魚的掌吧。喔～"],[1614.68,1617.68,"それはやっぱ硬いの","P2","那個吃起來是不是很硬啊？"],[1618.24,1624.04,"ワニはうまい柔らかかった 鶏肉と豚肉の間","P2","鱷魚超好吃的，肉很嫩耶！口感介於雞肉跟豬肉之間。"],[1624.8,1630.92,"へえ美味しそうだね 臭くないうーんうんじゃあ昆虫とかは食べる?最近人気らしいよ","P2","喔～聽起來好好吃喔！而且不腥，嗯。那昆蟲之類的你敢吃嗎？聽說最近很流行喔。"],[1635.68,1643.92,"へえあでも虫昆虫はいいよね いいよねって何タンパ質もあるし","P2","欸～不過吃蟲、昆蟲挺不錯的啊。「挺不錯的」是什麼意思？蛋白質很豐富嘛！"],[1643.92,1649.04,"おお栄養がしっかり取れる そうだね栄養があるってよく聞くよね","P2","喔～可以好好攝取營養。對啊，常聽說營養價值很高呢。"],[1649.4,1653.4,"うんうん 僕は食べたことないんだけど","P2","嗯嗯。雖然我還沒吃過啦，"],[1653.4,1658.28,"うん多分食べれる おおよく聞くのがさためとか","P2","嗯，但我應該敢吃。喔～常聽人說什麼田鱉之類的，"],[1658.52,1665.64,"うん食べれると思う こんぐらい大きいゴキブりみたいなのうんゴキブりは嫌だけどためとかコロぎ","P2","嗯，我覺得我敢吃。就大概這麼大隻、長得像蟑螂那種喔？嗯，蟑螂我不要，但田鱉或蟋蟀"],[1667.4,1673.52,"うんうん食べれるおお蜂とかね あ食べれる全然嫌じゃない","P2","嗯嗯，敢吃。喔～還有蜂蛹之類的。啊，敢吃，我完全不排斥。"],[1673.92,1679.52,"食べたい食べたくはないあ 食べようと思えば食べれる","P2","會想吃嗎？不會主動想吃。啊，但要吃的話敢吃。"],[1679.52,1683.16,"食べれるまYouTube だったら食べれるなるほど全然","P2","敢吃！如果是為了拍 YouTube 的話我敢吃。原來如此，完全沒問題。"],[1683.16,1689.08,"うんうんうんじゃあ今度虫買ってくるね うんお願いしますじゃちょっと話は変わるけど鳥山さんの趣味最近の趣味ゲーム以外で","P2","嗯嗯嗯，那下次我買蟲回來給你吃喔！嗯，拜託了。那稍微換個話題，鳥山先生的興趣、最近的興趣是什麼？打電動以外的。"],[1698.52,1701.52,"趣味かお酒とゲーム以外うん","P2","興趣喔……喝酒跟打電動以外？嗯。"],[1707.92,1712.84,"これ これ仕事これ仕事","P2","拍這個？這個算工作啦，這個是工作。"],[1712.84,1718.56,"netflixはああ映画鑑賞 うんこれはつまんないねこの趣味","P2","看 Netflix 呢？啊～看電影。嗯，講這個興趣感覺好無聊喔。"],[1718.56,1724.32,"趣味あでもいいよ全然いい なあないなあ映画を見ることが趣味な人って映画鑑賞が趣味ですって言うよね","P2","興趣？啊，沒關係啦，完全可以！哪有、哪有，喜歡看電影的人都會說「我的興趣是電影欣賞」對吧。"],[1730.88,1736.4,"お言うね映画感賞です そうあと音楽が好きな人は音楽感謝っていうよね","P2","喔，真的會這樣講，電影欣賞。對，還有喜歡音樂的人會說音樂欣賞對吧。"],[1737,1740.96,"うんそうだねああれかな?歴史","P2","嗯，確實呢。啊，是那個吧？歷史！"],[1741.64,1747.76,"うん最近ちょっと興味があって うん楽しく勉強してる","P2","嗯，最近有點感興趣，嗯，正在開心地研究學習中。"],[1747.76,1753.2,"歴史の勉強が最近の趣味 うんそう1番最初にも言ったけど","P2","研究歷史是最近的興趣啊。嗯，對，就像最一開始說的，"],[1753.2,1757.4,"うんほらヨーロッパの うん海賊が好きって言ったでしょ","P2","嗯，你看我不是說過我喜歡歐洲的海盜嗎？"],[1757.4,1761.88,"うんうん それ好きになってからちょっと歴史が気になる","P2","嗯嗯，迷上那個之後，就開始對歷史有點好奇了。"],[1762.76,1767,"ああ確かにね 気になって調べたりすると","P2","啊～確實呢！因為好奇就去查資料，"],[1767,1771.76,"うんあ楽しいなおお て思うねなるほどねうん","P2","嗯，查著查著就覺得「啊，真有趣耶！」喔～會這樣想呢。原來如此，嗯。"],[1771.76,1777.8,"じゃあどんどん行くよはい 暇な時は誰と過ごすことが多い","P2","那我們加快速度囉！好。有空的時候最常跟誰一起度過？"],[1779.12,1783.44,"宮崎さんかな ま撮影とかね","P2","應該是宮崎先生吧。嘛，因為要拍片嘛。"],[1783.44,1790.24,"そうですうん今日も休みだけど うんなんかねここにいる","P2","對啊，嗯，今天明明是休假日，嗯，不知道為什麼還是待在這裡。"],[1791.24,1795.36,"休みがないねうん朝は早く起きる","P2","完全沒休假呢，嗯。你早上會早起嗎？"],[1798.16,1801.16,"うん早いっていうのは何時だろうな","P2","嗯……所謂的早起大概是指幾點呢？"],[1803.08,1811,"みんなが起きる前に起きるかなうん早くないね 普通普通うん","P2","我大概會在大家起床之前起來吧。嗯，不算特別早呢。普通普通，嗯。"],[1811,1819.32,"朝はコーヒーを飲むのかお茶を飲むのか [音楽]うんあ飲まないです 何も飲まないトマトジュースを飲みます","P2","早上你是喝咖啡還是喝茶？（音樂）嗯，啊，都不喝耶。什麼都不喝？我喝番茄汁。"],[1819.32,1824.08,"トマトジュースを飲むなはい 最近はもうトマトジュースにもはまってる","P2","你喝番茄汁喔！對，最近完全迷上番茄汁了。"],[1824.08,1832.16,"へえうまい前はコーヒー飲んでたよね 飲んでたよく美味しい今はトマトジュース","P2","欸～好喝耶！以前你不是都喝咖啡嗎？以前常喝，也很好喝。現在改喝番茄汁了。"],[1832.16,1836.2,"そうちょっとお腹が うん気になってきて","P2","對，因為最近有點在意肚子，嗯，"],[1836.2,1843.12,"最近はトマトジュースああ膨れてきたね そうそうそううんなるほどね美味しいよ","P2","所以最近都喝番茄汁。啊～肚子變圓了呢。對對對，嗯。原來如此，很好喝喔。"],[1843.12,1849.2,"えじゃあ通勤時間はどのぐらいあ仕事のあ","P2","欸，那你的通勤時間大概多久？啊，上班的喔？啊，"],[1849.64,1854.76,"30分ぐらいうんふんふんかななるほどね うん","P2","大概 30 分鐘左右。嗯嗯，差不多吧。原來如此，嗯。"],[1854.76,1858.56,"えうどんは好き うん","P2","欸，你喜歡烏龍麵嗎？嗯？"],[1858.56,1863.68,"質問だから何ですかその質問は うどんま本当はこれラーメンとうどんどっちが好き?ラーメンじゃん","P2","因為這是題目啦！那是什麼問題啊？烏龍麵嘛……其實原本是「拉麵跟烏龍麵你喜歡哪一個？」但你肯定選拉麵嘛！"],[1865.96,1871.04,"ああそばそばは あじゃそばとラーメンあ違う違","P2","啊～那蕎麥麵呢？啊，那就蕎麥麵跟拉麵……啊不對不對，"],[1872.52,1878.24,"そばとうどんどっちが好き もうそばえそばなんだ絶対そば","P2","蕎麥麵跟烏龍麵你比較喜歡哪一個？當然是蕎麥麵！欸，是蕎麥麵喔！絕對是蕎麥麵。"],[1878.24,1883.28,"へえなんなんで うまい","P2","欸～為、為什麼呢？因為好吃啊！"],[1883.28,1888.48,"そうだよねああ はいじゃあ外国に行ったことある","P2","也是啦，啊啊。好，那你有去過外國嗎？"],[1890.16,1898.32,"ないですないうんじゃ行きたい国は あさっきさっき言ったヨーロッパのどこかに","P2","沒有喔。沒有啊，嗯。那有想去的國家嗎？啊，就是剛才說的歐洲的某個地方。"],[1898.6,1904.2,"どこかうんどこでもいいけど ヨーロッパ広いよ","P2","某個地方喔，嗯，哪裡都好啦。歐洲很大耶！"],[1904.92,1908.4,"ノルウェイ ノルウェイあとアイアイルランド","P2","挪威！挪威，還有愛、愛爾蘭，"],[1909.48,1916.56,"アイルランドイギリスお かなうんふんふん","P2","愛爾蘭、英國，喔～大概這些吧，嗯嗯。"],[1916.56,1921.16,"文化を知りたいうんなるほど あと歴史を感じたい","P2","想了解當地的文化。嗯，原來如此。也想親身感受歷史。"],[1921.16,1928.24,"感じたいうん行きたいな行ってみたいよね 遠いでしょう遠いよ","P2","想感受看看，嗯，好想去喔！真想去看看對吧。很遠耶！超遠的。"],[1928.24,1934.72,"じゃあ外国語は話せる 話せません日本語話せないですうん","P2","那你會說外語嗎？不會喔，連日語都不太會講呢，嗯。"],[1934.72,1940.2,"関西弁とかはちょっといけるね ああ方言ねうん","P2","關西腔倒是會一點啦！啊～方言啊，嗯。"],[1940.2,1945.68,"なんでやねんなんでやねん何しとんねん 何しとんねんえニュースは毎日読む","P2","「なんでやねん（搞什麼鬼啦）！」「搞什麼鬼啦！」「何しとんねん（你在幹嘛啦）！」「你在幹嘛啦！」欸，你每天都會看新聞嗎？"],[1947.8,1952.4,"あ読まないですね ちょっとたまにかな","P2","啊，不看耶，頂多偶爾看一點吧。"],[1952.4,1959.4,"テレビとかでニュースは見ない 見ないうん信用できないからね今のテレビ","P2","不會看電視新聞嗎？不看，嗯，因為現在的電視根本不能信嘛。"],[1960.52,1965.04,"じゃあこのiPhone 携帯でニュースを見たりはするけど何が本当かわかんないからね","P2","那你會用這支 iPhone、用手機看新聞嗎？會看一下啦，但也不知道哪個才是真的嘛。"],[1968.72,1976.12,"うんうんうんうん本当に信用しちゃだめ そうねだから自分の目で見たいんだよ俺はヨーロッパに行って","P2","嗯嗯嗯，真的不能輕易相信。沒錯，所以我才想親眼去看看啊，去歐洲！"],[1980.28,1983.28,"え運動は好き?嫌いでしょ?嫌いですねでもしたいな","P2","欸，你喜歡運動嗎？討厭對吧？討厭耶，不過其實很想動一動啦。"],[1989.72,1996.96,"うんうんなかなかでもできないよね ダイエットしないとうんダイエットしたいよね","P2","嗯嗯，但真的很難付諸行動對吧。不減肥不行了，嗯，好想減肥喔。"],[1998.28,2002.32,"俺は大丈夫 あそうダイエットしたいんだよな","P2","我是沒問題啦。啊是喔？我真的好想減肥喔。"],[2003.44,2010.88,"ダイエットしなさいマジで考えてる 今Instagramとかでさ体重をのけ乗っければいいじゃん","P2","快去減肥啦！我是認真的喔。現在在 Instagram 之類的上面直接公開體重不就好了！"],[2012.12,2016.56,"誰も見ないよ いや自分のために自分との誓を","P2","才沒人想看勒！不是啦，是為了你自己，當作對自己的誓言，"],[2016.92,2022.56,"Instagramへ もうちょっとあのなんだろう頑張ろうって気になったらなかな","P2","發到 Instagram 上去！等我再稍微……怎麼說，燃起「好，我要加油！」的心情的時候吧。"],[2025.16,2031.52,"なんじゃないなるなるなる じゃあ尊敬する人はいる","P2","到時候應該會吧？會啦會啦會啦。那你有尊敬的人嗎？"],[2032.16,2037.64,"尊敬する人ですか ああすごいなこの人を尊敬するっていう人歴史の人でもいいよえ特に","P2","尊敬的人嗎？啊～覺得「這個人好厲害、好尊敬他」的對象，歷史人物也可以喔。欸，特別的……"],[2043.16,2051.52,"いないうんはいすいませんねいえいえ YouTube誰かとコラボしたいなって思う","P2","沒有耶，嗯。好，不好意思喔。不會不會。在 YouTube 上有沒有想跟誰合作拍片？"],[2053.04,2056.04,"うん可愛い女の子とコラボしたいできれば","P2","嗯，可以的話想跟可愛的女孩子合作！"],[2058.32,2061.32,"え男は","P2","欸，那男生呢？"],[2061.88,2068.44,"うーん うんうんでも女の子がいい","P2","嗯……嗯嗯，還是女生比較好！"],[2068.44,2074.6,"はいはい女の子ねはいうん じゃあ子供の時の夢","P2","好好，女生是吧，好，嗯。那你小時候的夢想是什麼？"],[2074.6,2082.04,"大さんですね おお大工さんになりたかったんだなりたかったへえ 今でもちょっと興味あるね","P2","木工師傅喔！喔～以前想當木工師傅啊！以前很想當耶。欸～其實現在也還有點興趣呢。"],[2082.04,2086.88,"あそうなんだよまやろうとは思わないけど うん興味はある","P2","啊，真的喔？雖然現在不會真的想去做啦，嗯，但還是有興趣。"],[2086.88,2091.16,"興味あるし楽しそう うーん","P2","有興趣，而且感覺很好玩，嗯～"],[2091.16,2095.88,"家を作りたいの そうなんかっこいいじゃない?物を作るって","P2","是想蓋房子嗎？對，動手造東西不是覺得很帥嗎？"],[2096.04,2102.04,"そうなの?ま01だもんね01 の人間だから","P2","是這樣喔？嘛，畢竟你是 0 到 1 的人嘛。因為我是 0 到 1 型的人。"],[2102.8,2110.72,"じゃ今の夢はある 今の夢ですかうんこれ海外に行くことですね おお海外旅行が夢","P2","那現在有什麼夢想嗎？現在的夢想嗎？嗯，就是去國外旅行喔！喔～海外旅行是夢想啊！"],[2110.72,2115.64,"そう海外に行っていろんなとこに行きたいな [音楽]","P2","對，好想出國去各式各樣的地方玩喔。（音樂）"],[2115.64,2121.16,"うんふんふんいろんな料理を食べてみたい 食べてみたいうん","P2","嗯嗯，也想吃遍各種美食。好想吃吃看，嗯。"],[2121.16,2126.84,"だから1ヶ月に1回2 回ぐらいは旅行に行って","P2","所以希望可以每個月去旅行一兩次，"],[2126.84,2132.56,"うんうんでやりたいなるほどね そのためにはやっぱりお金だね","P2","嗯嗯，想這樣過生活。原來如此，那為了實現這個夢想，果然還是得賺錢呢！"],[2132.56,2140.44,"お金を貯めましょううんお金がないから はい鳥山さんえいいですか","P2","我們努力存錢吧！嗯，因為現在沒錢嘛。好，鳥山先生，欸，準備好了嗎？"],[2140.52,2143.52,"鳥山さんは着物は着る","P2","鳥山先生平常會穿和服嗎？"],[2144.08,2151.76,"あ着ないですね着たことはあるもちろん うんうん着物うんどんな時に来たの","P2","啊，不會穿耶。穿過嗎？當然穿過囉，嗯嗯。和服，嗯，你是在什麼時候穿的？"],[2151.76,2154.76,"あの日本の栃木県に日光江戸村っていうテーマパークがあります","P2","在日本櫪木縣有個叫做「日光江戶村」的主題樂園，"],[2158.36,2165.16,"[音楽] ほうテーマパークそう日光江戸村っていうのは昔の江戸","P2","（音樂）喔～主題樂園！對，日光江戶村是重現以前江戶時代的"],[2167.28,2175.48,"うん江戸の町を再現したうんテーマパークでそこでは忍者とか","P2","嗯，江戶街道的主題樂園，在那裡可以扮成忍者啊、"],[2176.16,2180.72,"うん え商人昔のね","P2","嗯，欸，古代的商人之類的，"],[2181,2186.28,"そう着物とかのコスプレができるの うんふんふんうんそこによく言ってました","P2","對，可以體驗穿和服之類的變裝 Cosplay。嗯嗯，我以前很常去那裡喔！"],[2186.28,2192.36,"なるほどね好きなんだよねやっぱ そこには人べとかもあるの","P2","原來如此，你果然很喜歡這一味呢。那邊也有甚平（日式居家服）可以穿嗎？"],[2192.36,2195.36,"あるかな?人べっていううんあるあるうん服うん","P2","應該有吧？叫做「甚平」的，嗯，有有，嗯，一種衣服，嗯。"],[2196,2202.12,"何でもあるようんふんふんなんか殿様とか ああ","P2","什麼都有喔！嗯嗯，像是藩主大人（殿樣）之類的。啊啊，"],[2202.12,2205.12,"だからその街でその昔のコスプレをしてみんな歩いて楽しむうんうん","P2","大家就在那條古街上換上古裝到處散步玩樂，嗯嗯，"],[2210.44,2215.36,"お団子とか食べてねあいいね楽しそう そうそう楽しいよ刀もさしてね","P2","邊吃糰子之類的。啊，真不錯，聽起來超好玩！對對，超好玩的，腰間還可以佩刀喔！"],[2215.36,2222.08,"おいいね侍だから はいうん侍鳥山","P2","喔，真不錯！畢竟是武士嘛。好，嗯，武士鳥山。"],[2222.08,2225.08,"鳥侍鳥山","P2","鳥武士、鳥山。"],[2227.44,2232.12,"じゃあ1番怖い災害自震津波台風","P2","那你最害怕的自然災害是什麼？地震、海嘯、颱風？"],[2235.76,2242.44,"自信自信が1番怖いうん 自信はねもできない","P2","地震！地震最可怕。嗯，因為地震完全沒辦法預防嘛。"],[2244.4,2247.4,"確かにしかも日本は自信が多い国って言われてるよね","P2","確實，而且日本本來就被說是地震很多的國家呢。"],[2249.92,2255.28,"うん 1ヶ月にさ1回はあるよね","P2","嗯，大概每個月都會震一次對吧？"],[2255.28,2259.88,"うん1回か2回 あるね王自身が来るんじゃない","P2","嗯，一兩次。真的會呢。感覺以後會來一場大地震吧？"],[2261.92,2265.44,"そん時はしょうがないね 死ぬ時は死ぬ","P2","真碰上的時候也沒辦法啦，該死的時候就認命。"],[2265.44,2271.52,"自然だからそうだね自然には勝てないね うん","P2","因為是大自然嘛。沒錯，人類贏不了大自然呢，嗯。"],[2271.72,2274.72,"えっと子供の頃何歳から自転車に乗れた?自転車練習したでしょう","P2","欸，小時候你是幾歲學會騎腳踏車的？有練習過騎腳踏車對吧？"],[2282.24,2289.92,"うん幼稚園かなおお 幼稚園っていうのはうん小学校よりも前の縁だね","P2","嗯，幼稚園的時候吧。喔～「幼稚園」就是比小學更早讀的學前園所呢。"],[2293.16,2301.08,"そうだから6歳とかおお5歳です5歳とか おお早いねうん早かったねあの","P2","對，大概六歲、喔～五歲吧，五歲左右。喔～好早喔！嗯，學得滿快的。那個，"],[2301.08,2308.36,"お母さんにさうん自転車後ろうんうん ウーンって押してもらってあああったね","P2","讓媽媽啊，嗯，在腳踏車後面，嗯嗯，咻地幫忙推著跑！啊～以前真的有那樣過耶！"],[2308.36,2314.44,"あれで覚えたんだうん じゃあ鳥山さんは泳ぎは得意","P2","我就是靠那樣學會的，嗯。那鳥山先生你擅長游泳嗎？"],[2315.16,2322,"泳ぎはうん得意だよおお 昔スイミングスクールに行ってたから","P2","游泳喔，嗯，我很擅長喔！喔～因為以前有去上游泳補習班（Swimming School）。"],[2323.52,2331.28,"英語だねおおスイミングスクール水泳教室 おほほ水泳教室に行ってたから","P2","講英文耶！喔～Swimming School，就是游泳教室。喔喔，因為有去游泳教室學過，"],[2331.28,2336.6,"うん 大体泳げるかなおおうん","P2","嗯，基本上都會游吧。喔～嗯。"],[2336.6,2344,"海でも泳げるもちろん おおすごいね奥まで行けちゃう奥まで行けちゃうそうスイスってな","P2","在海裡也敢游嗎？當然敢！喔～好厲害喔！還可以游到很深的地方喔！游到那麼遠喔？對，咻咻地就游出去了。"],[2346.56,2354.64,"んでも笑うのうんなんでもない じゃあ1日にうん何歩く?何歩","P2","幹嘛笑啊？嗯，沒什麼啦。那你一天大概走幾步路？幾步？"],[2356.12,2359.12,"わかんない数えたことがないです","P2","不知道耶，沒數過。"],[2360.08,2369.28,"大体うんゴルフに行くとね 1万ぐらいゴルフああ","P2","大概呢？去打高爾夫球的時候，嗯，會走到一萬步左右。高爾夫啊～"],[2369.28,2377.16,"その半分ぐらいかな5000歩ぐらい 歩いてないな歩いてないね2000とか","P2","平常大概一半吧，五千步左右。走得很少耶！真的走很少，兩千步之類的，"],[2377.16,2381.76,"うんうんうんわかんない今日は","P2","嗯嗯嗯，不知道耶。今天大概……"],[2382.32,2388.04,"100 ぐらいじゃ富士山に登ったことはある","P2","100 步左右吧。那你有爬過富士山嗎？"],[2393.52,2401,"あるのかな?ああるの?あないかうんふん もう1個山があるでしょ","P2","有嗎……啊，有喔？啊，沒有啦。嗯嗯，還有另一座山對吧？"],[2401,2406.16,"いっぱいあるよ 茨城ああつばさん","P2","山多的是好嗎！在茨城的……啊，筑波山！"],[2406.16,2413.96,"あそうつばさんはあるあそうなのうんへえ 富士山ないな富士山ない行きたいマウント","P2","啊對，筑波山我爬過！啊，真的喔，嗯，欸～富士山就沒爬過了。沒爬過富士山，好想去喔！Mount、"],[2413.96,2419.56,"マウント富士マウン マウンえじゃあ小学校の時に好きな教化は何","P2","Mount Fuji，Mount、Mount。欸，那小學的時候最喜歡的科目是什麼？"],[2424.56,2428.72,"図行 図行図行ってむずいよねこれは物を作るそう授業だね","P2","美勞（圖工）！美勞，日文的「圖工」好難懂對吧，就是動手做東西的那種課呢。"],[2434.8,2437.8,"うん粘土でなんか作ったりあとはなんだろうな絵を描いたりねうん色鉛筆で絵を塗ったり","P2","嗯，用黏土捏東西啊，還有畫畫之類的，嗯，用色鉛筆上色。"],[2444.44,2451.64,"うんそうそれは昔から得意 うん01だもんね01だからうん","P2","嗯，對，那方面我從小就很拿手。嗯，畢竟是 0 到 1 嘛。因為是 0 到 1 啊，嗯。"],[2451.64,2455.44,"じゃあ好きなアニメは 好きなアニメか","P2","那你最喜歡的動畫是什麼？喜歡的動畫喔……"],[2455.44,2460.8,"いっぱいある1番1番","P2","有很多耶。第一名、第一名！"],[2462.04,2468,"1番1番好きなアニメ えハンターハンター","P2","第一名、最喜歡的動畫……欸，《獵人（HUNTER×HUNTER）》！"],[2468.32,2474.76,"おおかなハンターハンターうん先生の と先生の","P2","喔～應該是吧，《獵人》，嗯，老師的、富樫老師的"],[2474.76,2477.76,"ハンターハンターですゆ白書も好きだよ","P2","《獵人》喔！我也喜歡《幽☆遊☆白書》喔。"],[2478.48,2486.32,"ゆ白も面白いね そうもうと先生うんうんうんうんじゃあ好きな映画は","P2","《幽☆遊☆白書》也超好看的！對，我超愛富樫老師，嗯嗯嗯。那最喜歡的電影呢？"],[2486.48,2493,"映画か1番あああれが好きです うん","P2","電影喔，第一名……啊，我喜歡那部，嗯，"],[2493,2500.36,"最強の2人ああていう映画があるんですが はいはい見たことあるよあるある","P2","《逆轉人生（最強のふたり）》！啊～有這部電影呢，好好，我看過喔！有吧有吧，"],[2500.36,2503.36,"この不自由なお金持ちのおじいちゃんとあとお金がないえっと黒人のなんつうんだろうな","P2","講一個行動不便的有錢老爺爺，跟一個沒錢的黑人……該怎麼稱呼呢，"],[2511.96,2515.84,"ヘルパーさんね ヘルパーさんすごい言葉遣いもすごい悪いけどその","P2","看護先生啦。對，看護，雖然他講話超粗魯沒禮貌，但他們"],[2518.2,2521.36,"2人が仲良くなるお話あれすっごい面白い","P2","兩個人變成好朋友的故事。那部真的超好看的！"],[2522.16,2527.72,"いい映画だよねうんいい映画うんもう1 回見たいぐらいうん3回は見たよそんなに","P2","真的是部好電影呢，嗯，好電影，嗯，好想再看一次喔！嗯，我至少看過三遍了！那麼多次喔？"],[2527.72,2534.76,"うんへえじゃあ UFOっているじゃんうんUFOうん","P2","嗯。欸～那，說到 UFO（幽浮），嗯，UFO，嗯，"],[2534.76,2538.4,"UFO 怖い","P2","UFO 你會怕嗎？"],[2538.4,2544.64,"怖くない見たい 見たいね見たことはある","P2","不怕，超想看的！好想看喔。有看過嗎？"],[2544.64,2551.52,"ない?いないと思う うんふんふんふんふんふん","P2","沒看過吧？我覺得這世上沒有 UFO。嗯嗯嗯嗯。"],[2551.6,2558.56,"いやもうすぐ終わらせるじゃん うんどんどん行かないとそうその話好きなのに あそうどう?いいいですどうどう","P2","喂，你也太快想結束這題了吧！嗯，因為要加快進度嘛。是啦，但我超愛聊這個的耶！啊是喔？那你覺得呢？算了算了。說說看嘛！"],[2558.56,2564.76,"あいいうんUFはいない なんでかかる","P2","啊，可以講喔？嗯，沒有 UFO。你知道為什麼嗎？"],[2564.76,2570,"聞かないで UFOがもう地球に来てるよね","P2","別問好了。如果看得到 UFO，代表它早就來到地球了對吧？"],[2572.6,2579.32,"うんUFが見えるんだったらうん だけどまだ地球に来れる技術がない","P2","嗯，如果真的看得到 UFO 的話。嗯，但他們現在還沒有能夠抵達地球的技術。"],[2581.48,2586.84,"うん宇宙人にはいるようん","P2","嗯，外星人是存在的喔，嗯，"],[2587.64,2591.44,"よってUFはまだいないオッケーうん","P2","因此結論是：現在還沒有 UFO。OK，嗯。"],[2595.96,2600.68,"じゃあAI とかロボットのテクノロジーが今どんどん発達してるよね","P2","那現在 AI 和機器人科技越來越發達了對吧？"],[2603.8,2609.76,"はいAIとかねうんテクノロジーはい それは人類にとって怖いと思う","P2","對，AI 那些嘛，嗯，科技，對。你覺得這對人類來說很可怕嗎？"],[2610.84,2613.84,"いきなり難しいお話ですが","P2","突然來個這麼深奧的話題喔！"],[2613.88,2619.64,"うん怖いです ねこれからどんどんもっと発達していくじゃん","P2","嗯，滿可怕的呢。以後還會一直越來越進化嘛。"],[2621.12,2624.92,"うんこれ俺得意分野長いよこれ僕話すと","P3","嗯，這是我擅長的領域耶，我一講起來會超長的喔！"],[2627.16,2630.16,"次行っていい?ちょっとだけ","P3","那我可以跳下一題嗎？讓我講一點點就好！"],[2630.72,2641.16,"うんAIうん今のAIは1段階目ですおお 1段階目1フェーズ目そう初期段階","P3","嗯，AI 啊，現在的 AI 只是第一階段而已。喔～第一階段，Phase 1。對，初期階段。"],[2641.16,2647.36,"初期段階うんで第2 フェーズそろそろ始まります","P3","初期階段，嗯。然後第二階段差不多要開始了。"],[2647.36,2652.96,"おお で第2フェーズっていうのはもう世界が変わるよね例えば医療","P3","喔～到了第二階段，整個世界就會徹底改變喔，比方說醫療領域，"],[2659.4,2664.2,"うん医療が変わる もう変わってそうだけどね第","P3","嗯，醫療會徹底改變。其實感覺第一階段就已經在改變了呢，"],[2664.2,2672.32,"1フェーズでああ少しはねでも第 2フェーズはもっとうんもっと例えば癌癌が治っちゃう","P3","在第一階段。啊，有一點啦，但第二階段會更猛，嗯，猛到像是癌症都能治好！"],[2673.72,2681.4,"治っちゃうんだうんうん あと寿命を伸ばすとかうんうんそういうAIができる 寿命は伸ばしたい","P3","癌症都能治好喔？嗯嗯。還有延長人類壽命之類的，嗯嗯，那種 AI 會誕生。你想延長壽命嗎？"],[2681.4,2689.16,"うん伸ばしたいもちろん え行きたいんだ行きたい行きたい痛いで第","P3","嗯，想啊，當然想！欸，你想活那麼久喔？我想活啊、我想活！然後第三階段，"],[2689.16,2696.52,"3フェーズね第3フェーズうんのAIうん 感情を持ちますほうほうほううん確かにね","P3","第三階段，嗯，的 AI 呢，會擁有感情。喔喔喔，嗯，確實呢，"],[2696.52,2701.4,"AIは感情がないって言われてるからね そう感情と意識を持ちます","P3","現在都說 AI 沒有感情嘛。對，會擁有感情跟自我意識。"],[2701.4,2705.2,"うんもう人間じゃん そうなるとえ終わります","P3","嗯，那根本就是人類了吧！到了那時候，欸，人類就完蛋了。"],[2705.2,2713.48,"[音楽] じゃあAIがこうやってYouTube撮影するかもしれないね もちろんもちろんうん","P3","（音樂）那到時候可能連 YouTube 都是 AI 像這樣在拍片了呢。當然當然，嗯，"],[2713.48,2716.48,"僕らみたいになので人間の脳みそがどんどん対していくんだね","P3","就像我們一樣。所以人類的大腦就會越來越退化呢。"],[2718.84,2723.48,"うんうんうん まそんなとこかな詳しく話すともっとあるけど","P3","嗯嗯嗯，大概就這樣吧，如果要細講還有超多可以講，"],[2724.72,2728.64,"1つの動画にできちゃうからできる うんじゃあ今日はやめとこう","P3","都能單獨拍成一支影片了！真的可以。嗯，那今天就先打住吧。"],[2728.64,2733.8,"うん じゃあ電気ショックの経験はある","P3","嗯。那你有過觸電的經驗嗎？"],[2733.8,2739.56,"どういうことですか ないですよじゃあよくさコンセント","P3","什麼意思啊？沒有啦！就是常常碰插座"],[2739.8,2747.92,"うん とかを触るとピリって静電機みたいになるじゃんうんああああない","P3","嗯，之類的時候，不是會像靜電一樣「嗶」一聲被電到嗎？嗯，啊啊啊，沒有耶。"],[2749.48,2757.97,"ないうん 僕昔洗濯機のコンセント抜いた時にビリビビってきて手が動かなかったの[音楽]","P3","沒有啊，嗯。我以前拔洗衣機插頭的時候，被電到「嗶哩嗶哩嗶哩」，手整個動不了耶！（音樂）"],[2758.84,2765.47,"ああってちょどういう感じ?ちょっと今みたいな感じ本当のそん時の感じでやって [笑い]","P3","啊～等一下，是什麼感覺？像剛剛那樣嗎？你演一下當時真實的樣子給我看！（笑）"],[2768.8,2771.8,"ちょっと洗濯機コンセント抜くかつってか","P3","就想說「來拔個洗衣機插頭吧」的時候——"],[2771.82,2778.4,"[音楽] こんな感じえ?あそう本当に痛かった","P3","（音樂）就大概這樣！欸？啊真的喔？真的超痛的！"],[2778.4,2786.8,"あそうですかはい 以上ですえ何かどこかへ冒険へ出かけるのは好き","P3","啊，這樣喔，好，結束。欸，你喜歡到某個地方去冒險嗎？"],[2788.16,2791.16,"ちょっと待ってこの質問おかしいえどこかにま冒険のようにうん探索探索をしに行くのは好き","P3","等一下，這問題怪怪的吧！欸，就是去某個地方像冒險一樣，嗯，喜歡去探索嗎？"],[2800.04,2803.04,"ああ少年の心かあ好き","P3","啊～保有少年的赤子之心喔？啊，我喜歡！"],[2804.6,2810.16,"うんうん大好きだね初めて行くところに うん行くのが好きとか","P3","嗯嗯，超喜歡的！喜歡去從來沒去過的地方走走之類的？"],[2810.16,2813.16,"ああ好きだしそれこそ異世界とか行くから俺は","P3","啊，超喜歡，而且我還會去異世界冒險呢！"],[2817.56,2821.72,"ああうんだから好き 最近いつ行った","P3","啊～嗯，所以我很喜歡。最近一次是什麼時候去的？"],[2821.72,2829.08,"あでも先月かな先月行ったのうん異世界 異世界行ったうんどんない異世界だったの","P3","啊，大概上個月吧。上個月去的喔？嗯，去異世界。去了異世界喔，嗯，那是什麼樣的異世界？"],[2829.08,2832.08,"あそこはねあのファンタジーが強かったんだよ","P3","那邊啊，奇幻風格超濃厚的喔！"],[2833.92,2840.16,"魔法とか魔法ドラゴン うんあと亡霊とかいた","P3","有魔法之類的嗎？有魔法、有龍，嗯，還有亡靈喔！"],[2840.16,2848.44,"亡霊うんアンデットだねアンデットうんどんどん行っていい","P3","亡靈啊，嗯，就是不死族（Undead）呢。不死族。嗯，我可以繼續下一題嗎？"],[2849.84,2857.6,"じゃあ家の家事ってあるでしょはい家事って炎の家事じゃないよ ああおお掃除とか","P3","那家裡不是有很多「家事（かじ）」要做嗎？好。不是失火的「火災（かじ）」喔！啊～喔～打掃之類的，"],[2857.6,2863.36,"お掃除洗いもそううん まお掃除洗濯皿洗い料理ゴミ捨てどれが","P3","打掃、洗碗那些。對，嗯。打掃、洗衣服、洗碗、做菜、倒垃圾，你最討厭"],[2866.2,2869.36,"1番嫌い","P3","哪一樣？"],[2869.68,2876.44,"1番洗濯お洗濯うん 洗濯ってでも洗濯機のボタンピッ押すだけじゃん","P3","最討厭洗衣服！喔，洗衣服啊，嗯。但洗衣服不就按一下洗衣機按鈕「嗶」就好了嗎？"],[2877.28,2882.88,"干すじゃんあ干すのが嫌なんだ やだわかんないあれどこに干していいかあとこのさこういうのあれでしょ?あの洗濯バサミがいっぱいついてる","P3","還要曬衣服啊！啊，你是討厭曬衣服喔？超討厭，我搞不懂要晾在哪裡。還有那個，就是有很多衣夾的那個晾衣架，"],[2890.8,2896.36,"うんうんなんて言うの?あれ?うん洗濯 洗濯みたいな","P3","嗯嗯，那個叫什麼來著？嗯，曬衣夾架之類的。"],[2896.36,2903.4,"あのバランスがあるじゃん うんあるこっちにズボンを引っかけてさこっちに靴下とかかけるとこうなるじゃん","P3","那個不是要抓平衡嗎？嗯，對。這邊掛了褲子，那邊掛襪子的話，整個就會歪掉對吧！"],[2905.52,2909.28,"うん あれがわかんないどうやって干していいかわかんない","P3","嗯，我完全搞不懂那個，不知道怎麼曬才好。"],[2910.76,2918.44,"なるほどねうんじゃあ選択が 1番嫌いなんだね嫌いうんうん","P3","原來如此，嗯，所以最討厭洗衣服呢。最討厭，嗯嗯。"],[2918.44,2924.2,"えじゃあ鳥山さんの友達 うん何人いますか","P3","欸，那鳥山先生你的朋友，嗯，有幾個人？"],[2928.12,2934.16,"6人おお結構いるじゃん でも友達って何だろうな","P3","六個。喔～滿多的嘛！不過「朋友」的定義到底是什麼呢？"],[2934.16,2939.04,"友達って何だろう よく遊ぶ友達なのか?ま昔からの友達","P3","朋友到底是什麼啊……是指常出來玩的朋友，還是從以前認識的老朋友？"],[2942.6,2949.84,"うんうんよく遊ぶ友達はいないゼ ロうんゼロ","P3","嗯嗯，常一起玩的朋友一個也沒有，零個。嗯，零個。"],[2949.84,2954.68,"ま昔からの友達は 6人ぐらいいるとうんいるうんふんふん","P3","但從以前認識到現在的朋友大概有六個左右。嗯，有六個，嗯嗯。"],[2954.68,2961.88,"この年になるとねうん遊ばないもんね まあねうんうんうんじゃあ天使は信じる","P3","到了這個年紀啊，嗯，真的不太會約出來玩了呢。也是啦，嗯嗯嗯。那你相信有天使嗎？"],[2966.04,2970.8,"天使天使 天使と悪魔っているじゃん信じない","P3","天使？天使。不是常說天使與惡魔嗎？我不信。"],[2970.8,2977.08,"信じないうんこの辺にいるじゃんほら天使 いるの?宮崎さんは","P3","不信喔，嗯，你看這附近就有啊，天使！真的有嗎？宮崎先生你信嗎？"],[2977.08,2981.92,"いない 僕は基本信じない","P3","沒有啦，我基本上也不信。"],[2982.28,2990.48,"悪魔は悪魔信じない神も信じない うんうんうん信じるのは己だけ己だけ","P3","那惡魔呢？惡魔也不信，神也不信。嗯嗯嗯，我只相信我自己！只信自己啊！"],[2990.48,2994.64,"己だけ なるほどねじゃあ鳥山さんの好きな女の子のタイプを教えて","P3","只相信自己。原來如此。那請告訴我鳥山先生喜歡的女生類型！"],[2998.68,3004.52,"おお 筋肉質","P3","喔～肌肉型的！"],[3004.52,3012.16,"筋肉質うん筋肉質がタイプおおそこだけ いや1","P3","肌肉型喔？嗯，喜歡肌肉型的。喔～就這一點而已？不是啦，我想試一次看看，"],[3012.16,3015.16,"回ちょっとやってみたいね筋肉質の人と","P3","想跟肌肉型的女生「做」一次看看呢！"],[3016.28,3021.28,"うんやりたいやりたい 何を?えあれ?アスレチック余裕夜のアスレチック","P3","嗯，好想試、好想試！試什麼啦？欸，那個啊，體能運動……晚上的體能運動啦！"],[3028.6,3031.6,"やめてよ","P3","給我住嘴喔！"],[3034.92,3040.84,"はいじゃあ犬派?猫派 ああどっちも嫌いだね","P3","好，那你是狗派還是貓派？啊～兩個我都討厭呢。"],[3041.72,3046.08,"どっちかと言ったら どっちかって言ったら猫","P3","如果硬要二選一的話呢？硬要選的話，選貓。"],[3046.08,3053.48,"猫かどっちも嫌いだようん 今の質問って椎茸か木クラゲどっちかって言ったらどっちが好きっていう","P3","選貓喔？兩個我都討厭喔，嗯。這題簡直就跟問「香菇跟木耳硬要選的話你喜歡哪一個」"],[3057.84,3065.6,"質問と一緒でうんうんどっちも嫌いおお じゃあ好きな動物はいる?好きなペットでもいいよ","P3","一模一樣，嗯嗯，兩個我都討厭。喔～那你有喜歡的動物嗎？喜歡的寵物也可以喔。"],[3071.52,3078.44,"いないないないんだうんイコとかは インコインコ嫌い","P3","沒有。沒有喔？完全沒有，嗯。那鸚鵡之類的呢？鸚鵡？討厭鸚鵡。"],[3078.44,3083.64,"鳥嫌い全部嫌いじゃん うーん","P3","討厭鳥類。你根本全部都討厭嘛！嗯……"],[3083.64,3088.64,"そうだね じゃあどんな超能力が欲しい","P3","對啊。那你想要什麼樣的超能力？"],[3090.64,3094.64,"おお 好きでしょ?こういうの今なんかだ出てこの辺から出たなこの辺から","P3","喔～你很喜歡這種題目對吧！剛才這邊好像冒出什麼來了，從這邊冒出來了！"],[3099.92,3105.64,"それ超能力か うんな","P3","那算超能力嗎？嗯，是"],[3105.64,3110.12,"んだろうな これかなそれやっぱそれが欲しい","P3","什麼呢……這個吧？對，我果然還是想要那個！"],[3110.12,3116.12,"超能力かなこれうんじゃない ほら簡単に言えばさ人を眠らせるとか","P3","這算超能力嗎？嗯，不算吧。你看，簡單來說像讓人睡著啊、"],[3116.96,3124.8,"うん人の記憶を消すとかさ ああ透明人間はいいね ああ透明人間","P3","嗯，消除別人的記憶之類的。啊～隱形人不錯耶！啊～隱形人！"],[3124.8,3127.8,"透明人間になってどこを覗きに行くの?なんで覗きが全然さんだよ悪いのは透明人間になるってさやっぱ","P3","變成隱形人之後你要去偷窺哪裡啊？為什麼前提就是去偷窺啊！心術不正的是宮崎先生你吧！不過變成隱形人的話啊，"],[3128.11,3135.17,"[笑い]","P3","（笑）"],[3137.84,3145,"1度は考えるじゃんうん全員がうん何する","P3","每個人至少都會想過一次吧，嗯，所有人都是，嗯。那你會拿來幹嘛？"],[3146.64,3152.88,"うんやっぱでもお金稼ぎたいね そっちなんかいらしいことしたくない","P3","嗯，果然還是想拿來賺錢呢！那方面喔？不會想做色色的事嗎？"],[3153.64,3160.48,"ああまあもうこわかんない 嘘うんあんまそういうの考えないからね","P3","啊～嘛，這個我不知道啦。騙人！嗯，我平常不太會想那種事嘛。"],[3160.48,3168.88,"考えるだろ私はそういうの考えませんので 考えたことしかないでしょ宮崎さん本当そればっかうん 本当にね","P3","最好不會想啦！我才不會想那種事呢！你腦子裡根本全都是那種事吧，宮崎先生你真的整天想那種事！嗯，真的，"],[3168.88,3174.6,"顔がもうね顔が顔がちんちんみたいだ [音楽]","P3","你整張臉就已經長得像老二一樣了！（音樂）"],[3174.6,3180.48,"鳥山さんに言われたくねえな はいでは今までで恥ずかしかったことは?恥ずかしかったこと","P3","我才不想被鳥山先生這樣講勒！好，那麼目前為止最丟臉的事是什麼？最丟臉的事。"],[3185.4,3188.4,"うんうわ恥ずかしい恥ずかしいってなったことな","P3","嗯，那種「天啊好丟臉、丟臉死了！」的事。"],[3191.44,3199.32,"何だろうかな?なんだろうかなうん あんまりない初めてのキス","P3","是什麼呢……是什麼呢，嗯，好像沒什麼耶。初吻吧！"],[3199.32,3207.28,"おおうん中学生ですね はファーストキスねファーストキス初めてのキス中 うん","P3","喔～嗯，國中的時候喔。初吻（First Kiss）呢，初吻、第一次接吻，國中，嗯。"],[3207.28,3210.28,"であのこうやってや目つぶって","P3","那時候我就這樣把眼睛閉起來，"],[3212.52,3216.96,"うんここら辺にしちゃった","P3","嗯，結果親到這裡（臉頰附近）去了！"],[3217,3224.76,"ここにしたのうんここら辺にしちゃった それファーストキスじゃないねそれうんで恥ずかしくて帰った思い出があります","P3","親到這邊喔？嗯，親到這附近去了。那不算初吻吧！嗯，然後覺得太丟臉就直接回家了，有這段回憶。"],[3225.24,3232.16,"ああ恥ずかしいそれははいうん じゃあみやあみ鳥山さんが動物になれるとしたら何の動物になりたい","P3","啊～那真的很丟臉耶！好，嗯。那宮……啊，如果鳥山先生可以變成動物，你想變成什麼動物？"],[3236.56,3244.24,"虫でもいいいいよカマキリカマキリうん 強いから","P3","蟲也可以嗎？可以喔。螳螂！螳螂喔？嗯，因為很強嘛。"],[3244.24,3250.44,"でも人間と戦えないよ あ鳥鳥うん鳥になりたい","P3","但打不贏人類喔。啊，那就鳥、鳥，嗯，想變成鳥！"],[3250.44,3258.4,"カラスわしわしうんかっこいいや早いし イーグルイーゴルイーゴルわしいなうん","P3","烏鴉嗎？老鷹、老鷹，嗯，很帥啊，飛得又快。Eagle、Eagle！老鷹真不錯呢，嗯。"],[3258.4,3265.08,"早いし強いし肉も食べれるでしょ うん肉食べたいんだ","P3","又快又強，而且還可以吃肉對吧？嗯，你就是想吃肉嘛！"],[3265.08,3269.64,"わし良くないうんいいね 空飛びたいよね空を自由に飛びたいなうんどこでもど","P3","老鷹不錯吧？嗯，很讚。好想在天上飛喔！「真想在空中自由飛翔啊～」嗯，「任意門～！」"],[3274.48,3279.64,"ひどい えっと迷子になった経験はある","P3","太扯了吧！欸，那你有迷路過的經驗嗎？"],[3279.64,3285.64,"ありますうんう警察もいっぱい来たし 来たんだ","P3","有喔，嗯，那時候連警察都來了一大堆呢。連警察都來了喔！"],[3285.64,3292.16,"小学校ですねああいなくなっちゃったんだ うん迷子になって友達ちに遊び行ったんですよ","P3","小學的時候喔。啊～整個人不見了啊。嗯，迷路了。那時候我去朋友家玩，"],[3295.64,3299,"うん で友達ちに遊び行って帰る時に家がわかんなくなって","P3","嗯，去朋友家玩完要回家的時候，不知道回家的路怎麼走，"],[3302.08,3309,"うんもう夜の12時ぐらいまでおお なんかずっと歩いててで最後警察に","P3","嗯，就一直走到晚上十二點左右，喔～一直在路上亂晃，最後是去警察局"],[3311.88,3316.48,"行ったんだうん行って家に帰れた もうよく帰れたね","P3","自己跑去警局喔？嗯，去了警局才順利回到家。真虧你能平安回家耶！"],[3316.48,3322.16,"うんねうん怖かった怖かったあれはうん へえ","P3","嗯，對啊，嗯，嚇死了，那次真的超可怕的，嗯。欸～"],[3322.16,3330.44,"じゃあ宇宙旅行に行ってみたい行ってみたいです ま例えば月に行くとか火星に行くとか","P3","那你想去宇宙旅行嗎？超想去的！比方說去月球、去火星之類的。"],[3331,3334.56,"うんうんもちろん行ってみたい 宇宙船とか","P3","嗯嗯，當然想去！搭太空船之類的。"],[3334.56,3342.68,"地球は本当に丸いのか おとかね見たい見たい太陽はどんなもんかとか","P3","想確認地球是不是真的是圓的！喔～對呢，好想看、好想看！還有太陽到底長什麼樣子。"],[3342.88,3345.88,"確かに宇宙から見た太陽って眩しいのかなやっぱり","P3","確實，從太空看太陽應該也很刺眼吧？"],[3345.95,3351.44,"[音楽] あああのさ地球があるじゃん","P3","（音樂）啊～你看，地球在這裡對吧，"],[3351.52,3356.44,"うん太陽があるじゃんうん ここに入れられるのかな","P3","嗯，太陽在這裡對吧，嗯，人類到底能不能待在這中間啊？"],[3356.44,3364.52,"ね 入れられるいられるんじゃない?暑さ でも熱そうだよね","P3","對耶，能待嗎？應該可以吧？不過溫度感覺會超熱對吧。"],[3364.52,3369.84,"どこよりも暑いじゃんうんいられる 知らない","P3","應該比哪裡都熱吧？嗯，待得住嗎？不知道耶。"],[3369.84,3375.68,"気になるなそれあ後で聞いてみよう うん先生にうん","P3","好在意喔那個！啊，等一下去問問看好了，嗯，去問老師，嗯。"],[3375.68,3378.68,"じゃあえ死にそうになったことはある","P3","那麼，欸，你有差點死掉過的經歷嗎？"],[3381.88,3385.72,"ないですああ死ぬと思ったって","P3","沒有喔。啊～那種「以為自己死定了」的瞬間？"],[3386.12,3392.88,"ないないうん じゃあ親に嘘をついたことはありますか","P3","沒有沒有，嗯。那你有對父母說過謊嗎？"],[3397.76,3403.72,"あそれはみんなあるんじゃないかな うん何の嘘かは覚えてないけど","P3","啊～這個每個人都有過吧？嗯，雖然不記得說過什麼謊了。"],[3404,3412.04,"親に嘘をつく だいぶあるんじゃないだいぶあるうんたくさん たくさんあるでしょうありますよね","P3","對父母撒謊。應該有超多次吧？超多次，嗯，很多。應該有很多次吧！肯定有的嘛。"],[3413.08,3418.08,"あるねあるよねそれはあるさ うん特に小さい頃なんて","P3","有呢，肯定有的，那當然囉。嗯，尤其是小時候，"],[3418.08,3424.56,"うん嘘つきまくりだよ うんだねうん日本人は特に多いかも","P3","嗯，根本謊話連篇啊！嗯，沒錯，嗯，日本人可能特別多吧？"],[3424.56,3430.56,"かなうん お母さんじゃないじゃんうんそんなにうん","P3","會嗎？嗯，就……跟媽媽不親嘛，嗯，沒那麼親近，嗯。"],[3430.56,3435.6,"反抗機って言ってね うん小さい頃って親が嫌いなんだよね","P3","就是所謂的「叛逆期」啊，嗯，小的時候都會討厭父母嘛。"],[3435.6,3440.56,"うんそうだねうん あと日本のお父さんってあまり異厳がないから","P3","嗯，確實呢，嗯。而且日本的爸爸通常沒什麼威嚴嘛。"],[3441.88,3448.56,"うんうん異厳そう怖い感じがないからね うん確かに","P3","嗯嗯，「威嚴」，對，沒有那種令人害怕的氣勢嘛。嗯，確實。"],[3448.56,3451.56,"じゃあマッチングアプリを利用したことはある","P3","那你有用過交友軟體（Matching App）嗎？"],[3452.8,3460.56,"ないんですよマッチアプ マッチングアプリっていうのは出会い系サイトそうだね まないんですよ実は","P3","沒用過喔！交友軟體？交友軟體就是認識異性的配對網站。對呢，其實我真的沒用過。"],[3460.56,3464.32,"ないんだありそうだけど ないよ本当にないんだよ","P3","沒用過喔？感覺你好像有用過耶。真的沒用過啦，真的沒有！"],[3464.32,3469.72,"すごい使ってそうじゃん でしょうんないのあれへえ","P3","你看起來超像常在用的啊！對吧？嗯，但我沒用過那個。欸～"],[3469.72,3473.92,"わかんない使い方があそううん あれお金かかるからね","P3","我不知道怎麼用。啊，真的喔？嗯，而且那個要花錢嘛。"],[3473.92,3479,"あそうなんだうんやめましょうね男だけ あそうなの","P3","啊，要花錢喔？嗯，算了吧，而且只有男生要付錢。啊，真的假的？"],[3479,3484.48,"男だけかかるの あれ?マッチするのマッチするよ","P3","只有男生要花錢喔？欸，配對得起來嗎？配對得起來喔！"],[3484.48,3489.92,"得意そうじゃん僕はいっぱいやってたから あそっかうんなるほどうん","P3","感覺你很拿手嘛！因為我以前玩過超多次啊。啊，這樣喔，嗯，原來如此，嗯。"],[3489.92,3495.96,"じゃあ外国人と付き合いたい 付き合いたいうんそりゃ付き合いたいわ","P3","那你想跟外國人交往嗎？想啊！嗯，那當然想交往囉！"],[3495.96,3498.96,"何人?どこの国の人がいい","P3","哪一國人？你想跟哪個國家的人交往？"],[3499.8,3505.64,"あどこでも全世界 あそう付き合いたい付き合ってみたいうん","P3","啊，哪裡都可以，全世界都行！啊是喔？想交往、想交往看看，嗯。"],[3505.64,3508.64,"可能ならば付き合って何をしたいの?えだってどこに行きたいとかさ何をしたいとかを見たいの","P3","如果有機會的話！交往之後想做什麼？欸，就看對方想去哪裡玩啊、想做什麼啊，"],[3518.28,3521.36,"体も見たいよね 相性を確かめたい","P3","也想看看身體對吧？想確認一下契合度啦！"],[3521.36,3527.08,"相性を確かめたいあなた小さいね [笑い]","P3","想確認契合度喔？「你好小喔～」（笑）"],[3527.08,3532.2,"なるほどねはい じゃあボランティア活動をしたことある","P3","原來如此，好。那你有做過志工活動嗎？"],[3534.16,3539.6,"ないないないっすね ボランティア活動は日本ではよく見るよね","P3","沒有沒有，沒做過呢。志工活動在日本滿常見的對吧。"],[3540.84,3543.84,"いやお金をもらわずにお手伝いすることうん","P3","就是不拿報酬、免費去幫忙的意思，嗯。"],[3544.64,3551.28,"あないないかうん 何かお手伝いをしたらやっぱお金は欲しい","P3","啊，沒有。沒做過喔？嗯，既然都幫忙了，果然還是會想拿點錢嘛。"],[3552.12,3558,"うん欲しいうんだよね うんそうだね確かにでも興味はあるな","P3","嗯，想要錢。嗯，對吧？嗯，確實沒錯。不過其實我有興趣喔！"],[3559.08,3567.48,"うんうん 例えば自信とかで家が崩れちゃったうん そういうのを直すのを手伝ったり","P3","嗯嗯，比方說因為地震之類的房子倒塌了，嗯，去幫忙修復那種房子，"],[3567.48,3573.04,"うんあるある興味あるあ興味がね 興味はあるうんふんふん","P3","嗯，有有，我有興趣。啊，有興趣啊。有興趣喔，嗯嗯。"],[3573.04,3576.04,"やってもいいかなって思うじゃあ今度引っ越し手伝ってねうん","P3","覺得有機會去試試看也不錯。那下次搬家的時候幫我忙喔！嗯？"],[3578.16,3585.56,"それボランティアですか ボランティアで手伝ってよ困ってたらね困った [笑い]","P3","那個算志工嗎？你就當做志工幫我一下嘛！等你真的走投無路的時候啦！走投無路……（笑）"],[3585.56,3591.96,"困ったら行くよ困ったらね分かった うんじゃあ人の命を救ったことはある","P3","真的有困難我就去幫你！有困難的時候是吧，了解。嗯，那你有救過別人的命嗎？"],[3592.28,3595.28,"いえそれもむずいねば人が倒れてて大丈夫ですか?て助けに行ったことがあるとか","P3","不，這題也太難了吧！就是比方說看到有人倒在路上，跑過去問「你還好嗎？」幫忙急救之類的。"],[3603.64,3607.96,"あるあるあるあんのある僕結構そこら辺は","P3","有有有！真的有喔？有喔！我在這方面其實滿……"],[3608.28,3613.92,"うん慈悲深いおお ど例えばどんなことをしたの","P3","嗯，滿有慈悲心的。喔～比方說你做過什麼事呢？"],[3613.92,3620.1,"例えばあの道端でおばあちゃんが自転車乗ってて転んじゃいました[音楽]","P3","比方說在路邊看到老奶奶騎腳踏車摔倒了，（音樂）"],[3621.88,3628.68,"あたそうそん時はもうすぐさ行くし お大丈夫ってうん","P3","啊，好痛！對，那種時候我都會立刻衝過去問「你還好嗎？」嗯，"],[3628.68,3634.04,"子供が転んだ時とかもすぐ行くし へえ","P3","小朋友跌倒的時候我也會馬上衝過去幫忙。欸～"],[3634.04,3639.08,"意外と優しい面があるんだね でも普通ですよ日本人がそういうのかないだけ","P3","原來你意外地有溫柔的一面呢！這很正常吧，只是現在日本人都不太這樣做而已。"],[3640.68,3645.16,"いや行く人もいる この前びっくりしたのがえっと子供を後ろに乗せたお母さん転んだの","P3","沒啦，也是有會去幫忙的人。前陣子讓我嚇到的是，有個後座載著小孩的媽媽摔車了，"],[3652.12,3659.56,"自転車ねうん子供も乗っけてんだよ うん危ないねで周りには人がいっぱいたんだけどみんなこうやって見てんの","P3","騎腳踏車喔，嗯，而且還載著小孩耶！嗯，好危險！結果周圍明明一堆人，大家卻只是這樣站在那邊看！"],[3660.52,3666.6,"ああうん でどうしたんだ俺行こうとしたんだけどもうちょうどその時に警察が横通りすぎて","P3","啊～嗯，那後來怎麼了？我正準備要衝過去幫忙，剛好那時候有警察從旁邊經過，"],[3669.76,3675.36,"うん警察が助けてたああなるほど けどみんななんか携帯見ながら","P3","嗯，警察就去幫忙了。啊，原來如此。但大家居然還一邊滑手機一邊看，"],[3675.36,3682.84,"ああうわあ日本人気持ち悪ねなるほどねうん","P3","啊～天啊，日本人真讓人反胃耶！原來如此，嗯。"],[3683.24,3686.24,"じゃあ最も嫌いな人間の特徴は今のあ","P3","那你最討厭的人類特徵是什麼？剛才那個……啊，"],[3690.76,3696.64,"人間の嫌いな特徴は あのキノコ頭で","P3","最討厭的人類特徵喔，就是那種留著蘑菇頭，"],[3699.08,3707.56,"出たこうや服をこうやってやってる男 ああこれ嫌い嫌いあと化粧してる男ね ああ","P3","來了來了！還把衣服袖子這樣拉長蓋住手的男生！啊～這個超討厭、超討厭！還有化妝的男生，啊～"],[3707.56,3715.32,"化粧してキノコ頭で服をこうやってやってるうん 男が嫌い","P3","化妝、留蘑菇頭、又搞萌袖那樣的，嗯，這種男生我最討厭！"],[3715.32,3719.96,"めしいよねうん めしい男は嫌いかなもっとかっこよくいよねその日本男事っていう言葉があります","P3","很娘對吧，嗯，我討厭娘娘腔的男生。男人就應該更帥氣一點對吧！不是有「日本男兒」這個詞嗎？"],[3725.24,3733.56,"ね日本男事うんうん日本男事は侍であれ 確かにうん侍は萌え袖などせ","P3","對，日本男兒，嗯嗯。「日本男兒，就該像個武士！」確實呢，嗯。「武士才不搞什麼萌袖！」"],[3733.56,3740.16,"そう男は男であれ うんははじることをするなと","P3","沒錯！「男人就該有男人的樣子！」嗯，「切莫做出令自己蒙羞之舉！」"],[3741.64,3745.56,"今考えたの うんえじゃあ寝る時上を向いて寝るか横なのか下なのかどんな体制で寝る","P3","這句你剛剛現想的喔？嗯。欸，那睡覺的時候你是仰睡、側睡還是趴睡？什麼姿勢睡覺？"],[3755.56,3762.12,"上ですねずっと上はいうんなんで笑ったの いやなんでもない上しか向かもない","P3","仰睡喔，一直都朝上睡。好，嗯。你笑什麼啦？沒有啦沒什麼，就一直都朝上睡。"],[3763.76,3766.76,"まもう疲れてきたねじゃあ最後です","P3","嘛，也差不多累了呢，那最後一題囉！"],[3772.8,3779.76,"あ最後最後はい100個目おお100個目 多分100個目多分100個目はい","P3","啊，最後一題？最後一題，好，第 100 個問題！喔～第 100 題！大概是第 100 題。大概第 100 題，好。"],[3779.76,3786.32,"恐竜は好きあ好きダイナソーそりゃ好きよ ダイナソそりゃ好きよ","P3","你喜歡恐龍嗎？啊，喜歡！Dinosaur，那當然喜歡囉！恐龍當然喜歡！"],[3786.32,3789.32,"じゃあ何の恐竜が好きとか最後にちょっと恐竜について語って終わりにしましょう","P3","那最後就聊聊你喜歡什麼恐龍、稍微談談恐龍來做個結尾吧！"],[3792.6,3798.24,"おお 何の恐竜が好きうんえ何でも好きだけど","P3","喔～喜歡什麼恐龍嗎？嗯，欸，什麼恐龍我都喜歡啦。"],[3798.24,3801.24,"名前分かる","P3","你說得出名字嗎？"],[3801.28,3807.28,"ちょっとだけならうんステゴサウルスとか ステゴサウルスうん","P3","一點點的話可以喔，嗯，像劍龍（Stegosaurus）之類的。劍龍，嗯。"],[3807.28,3812.36,"カルノサウルスとかカルノサウルス プテラノドンとかねプテラノドンでしょ","P3","還有食肉牛龍（Carnotaurus）之類的。食肉牛龍。還有無齒翼龍（Pteranodon）嘛！無齒翼龍對吧，"],[3812.36,3817.08,"知ってる羽の生えたやつね そうそうそうそうそうあとアロサウルスとかね","P3","我知道，長翅膀那隻嘛！對對對對對，還有異特龍（Allosaurus）之類的。"],[3818.72,3823.16,"アロサウルスうん パリキノサウルスとか","P3","異特龍，嗯。還有腫頭龍之類的……"],[3823.16,3831.12,"詳しいねモサウルスとか 色々いますよねえでも何の恐竜がプテラノンは好きかな?一","P3","你還挺懂的嘛！還有滄龍之類的，有很多種呢。欸，那你最喜歡哪一種恐龍？我大概最喜歡無齒翼龍吧。"],[3832.56,3838.44,"番有名なティラノサウルスは ああもう好きだけどあのちっちゃい手がやっぱあんまり好きじゃない","P3","那最有名的暴龍（Tyrannosaurus）呢？啊～我也喜歡啦，但那個短短的小手我果然還是不太喜歡。"],[3840.08,3846.6,"うん可愛いじゃんあれ あんまり好きじゃないんだよなそうなうん そうああなるほどねうん","P3","嗯，那個明明很可愛啊！我就是不太喜歡耶。這樣喔，嗯，對啊。啊，原來如此，嗯。"],[3846.6,3849.6,"だからやっぱ空を飛べる昔の恐竜ってなんかロマンが溢れるよね","P3","所以我果然覺得以前那些能在天空飛的恐龍，充滿了浪漫情懷呢！"],[3854.24,3859.4,"うん ということでうん以上今日鳥山さんに","P3","嗯，那麼，嗯，以上就是今天給鳥山先生的"],[3859.4,3867.88,"100の質問でしたはい感想はどうですか ああ終わってみてああすっごい楽しかったです","P3","100 個問題！好，請問感想如何呢？啊～全部答完之後，啊，真的超級開心的！"],[3869.12,3875.2,"ではい楽しかった すっすごい楽しかったですでこの質問を提供してくれたのがあの視聴者の方なんでありがとうございました","P3","真的喔？好，很開心！超、超級開心的！而且這些問題是觀眾朋友提供的，非常感謝大家！"],[3879.68,3884.36,"はいまこの動画が伸びますように はい楽しんでもらえましたでしょうか","P3","好，希望這支影片點閱率能大爆發！好，大家看得還開心嗎？"],[3884.36,3889.4,"はいはいうん でまつか何日かした後に同じ問で今度は","P3","好好，嗯。然後過幾天之後，我們會用同樣的問題，換成"],[3891.12,3894.8,"宮崎うんパターン 宮崎パターンを今度撮るので","P3","宮崎，嗯，版本！下次會拍宮崎版本，"],[3894.8,3899.64,"うんお楽しみにはい ということで今日はこのここで終わります","P3","嗯，敬請期待！好，那今天節目就到這裡結束囉！"],[3900.24,3906.4,"よっしゃよしゃ 毎週土曜日夜8時からメンバーシップ限定","P3","太棒啦、太棒啦！每週六晚上八點，會員限定"],[3906.4,3916.4,"イマージョンラジオ日本の文化ゲーム アニメ笑える話盛田さん登録してねここで","P3","「沉浸式廣播（Immersion Radio）」，日本文化、遊戲、動畫、搞笑趣事內容超豐富，快加入會員喔！接下來"],[3916.4,3925.08,"CMですInstagram始めました みんな登録してね","P3","是廣告時間！我們開 Instagram 帳號囉，大家快來追蹤喔！"]];
+const CHAPTERS = [[0,"1 基本資料與居住（出身・一軒家・誕生日）"],[215,"2 車子、家庭與血型（兄弟・結婚・B型）"],[360,"3 健康、過敏與性格（喘息・アレルギー・口癖）"],[670,"4 宅家 vs 戶外、專長與日常習慣"],[931,"5 居家習慣二選一（泡澡・拖鞋・棉被）"],[1086,"6 美食與飲食偏好（咖哩辣度・肉 vs 菜）"],[1336,"7 酒量、做菜與奇特食物（義大利麵・鱷魚肉）"],[1698,"8 興趣、早起與通勤（歷史・番茄汁・蕎麥麵）"],[1895,"9 旅遊、夢想與日本文化（歐洲・日光江戶村）"],[2271,"10 童年、動畫、電影與 AI 未來"],[2840,"11 家事、朋友與犬派貓派・超能力"],[3331,"12 宇宙旅行、志工與第 100 題恐龍"]];
+const VOCAB = [{"group":"🏠 一、基本資料、居家與家庭（基本・住まい・家族）","items":[["{出身|しゅっしん}","n.","A1-N5","hometown / birthplace","出身地、老家"],["{一軒家|いっけんや}","n.","A2-N4","detached house","獨棟透天厝"],["{誕生日|たんじょうび}を{祝|いわ}う","phr.","A1-N5","celebrate a birthday","慶祝生日"],["4{人乗|にんの}り","n.","A2-N4","four-seater (car)","四人座（車子）"],["{兄弟|きょうだい}","n.","A1-N5","siblings","兄弟姊妹"],["{結婚式|けっこんしき}","n.","A1-N5","wedding ceremony","婚禮"],["{血液型|けつえきがた}","n.","A2-N4","blood type","血型（日本聊天超愛問！）"],["マイペース","na-adj.","A2-N4","doing things at one\u0027s own pace","照自己步調、我行我素"],["アレルギー","n.","A2-N4","allergy","過敏（注意日語發音不同於英文）"],["{口癖|くちぐせ}","n.","B1-N3","verbal tic / catchphrase","口頭禪"]]},{"group":"🛋️ 二、性格、專長與生活二選一（性格・習慣）","items":[["インドア{派|は}／アウトドア{派|は}","n.","A2-N4","indoor / outdoor person","宅家派／戶外派"],["{特技|とくぎ}","n.","A2-N4","special skill / talent","專長、拿手絕活"],["{継続|けいぞく}","n./v.","B1-N3","continuing / persistence","持續、堅持"],["ルーティン","n.","A2-N4","daily routine","每日例行習慣"],["{欠|か}かさない","phr.","B1-N3","never miss doing","每天必做、絕不間斷"],["{二日酔|ふつかよ}い","n.","B1-N3","hangover","宿醉"],["{達成感|たっせいかん}","n.","B1-N3","sense of accomplishment","成就感"],["お{風呂|ふろ}を{沸|わ}かす","phr.","A2-N4","run / heat a bath","放熱水泡澡"],["{電気代|でんきだい}・{節約|せつやく}","n.","A2-N4","electricity bill / saving money","電費／省錢節約"],["{裸足|はだし}／スリッパ","n.","A1-N5","barefoot / slippers","光腳／拖鞋"]]},{"group":"🍛 三、美食、酒量與日常興趣（食べ物・趣味）","items":[["{甘口|あまくち}／{中辛|ちゅうから}／{辛口|からくち}","n.","A1-N5","mild / medium / spicy","（咖哩）甜口／中辣／辣口"],["{肉食|にくしょく}","n.","B1-N3","meat-lover / carnivorous","無肉不歡、肉食派"],["お{腹|なか}にたまる","phr.","B1-N3","filling (food)","有飽足感"],["お{酒|さけ}が{強|つよ}い／{弱|よわ}い","phr.","A1-N5","can / can\u0027t hold one\u0027s liquor","酒量好／酒量差"],["{飲|の}み{会|かい}","n.","A1-N5","drinking party / get-together","聚餐喝酒"],["{生姜焼|しょうがや}き","n.","A2-N4","ginger pork","薑汁燒肉（日本經典家常菜）"],["{揚|あ}げ{物|もの}","n.","A2-N4","deep-fried food","炸物"],["{珍|めずら}しい","i-adj.","A2-N4","rare / unusual","稀奇的、罕見的"],["{映画鑑賞|えいがかんしょう}","n.","A2-N4","watching movies (formal)","電影欣賞"],["{通勤時間|つうきんじかん}","n.","A2-N4","commute time","通勤時間"]]},{"group":"🌏 四、旅遊、夢想、家事與想像（旅行・夢・家事）","items":[["{方言|ほうげん}（{関西弁|かんさいべん}）","n.","A2-N4","dialect (Kansai dialect)","方言（關西腔）"],["{尊敬|そんけい}する{人|ひと}","phr.","A2-N4","person one respects","尊敬的人"],["{大工|だいく}さん","n.","A2-N4","carpenter","木匠、木工師傅"],["{着物|きもの}・{甚平|じんべい}","n.","A2-N4","kimono / jinbei","和服／甚平（日本夏裝）"],["{地震|じしん}・{津波|つなみ}・{台風|たいふう}","n.","A2-N4","earthquake / tsunami / typhoon","地震／海嘯／颱風"],["{図工|ずこう}","n.","B1-N3","arts and crafts (school subject)","美勞課（日本小學科目）"],["{家事|かじ}・{洗濯物|せんたくもの}を{干|ほ}す","phr.","A2-N4","housework / hang laundry","家事／曬衣服"],["{犬派|いぬは}／{猫派|ねこは}","n.","A1-N5","dog person / cat person","狗派／貓派"],["{迷子|まいご}になる","phr.","A2-N4","get lost (as a child)","迷路、走失"],["{超能力|ちょうのうりょく}・{透明人間|とうめいにんげん}","n.","B1-N3","superpower / invisible person","超能力／透明人"]]}];
+const PHRASES = [["{出身|しゅっしん}はどこですか？","A1-N5","Where are you from?","你是哪裡人？","初次見面最安全好聊的破冰提問之一！"],["{今|いま}{住|す}んでいるところはどちらですか？","A1-N5","Where do you live right now?","請問您現在住在哪裡？","「どちら」比「どこ」更禮貌，熟人可直接說「今どこに住んでる？」。"],["{誕生日|たんじょうび}はいつですか？","A1-N5","When is your birthday?","你的生日是什麼時候？","回答用「〜月〜日です」，例如 4月3日（しがつみっか）。"],["{兄弟|きょうだい}はいますか？","A1-N5","Do you have any siblings?","你有兄弟姊妹嗎？","日語的「兄弟（きょうだい）」男女通用，泛指兄弟姊妹。"],["{血液型|けつえきがた}は{何型|なにがた}ですか？","A1-N5","What\u0027s your blood type?","你是什麼血型？","日本聊天超常問血型，常會接「B型＝マイペース（照自己步調）」等趣味印象！"],["アレルギーはありますか？","A1-N5","Do you have any allergies?","你有什麼過敏嗎？","去餐廳吃飯或交朋友都很實用，注意日語唸作 a-re-ru-gi-。"],["インドア{派|は}ですか？アウトドア{派|は}ですか？","A1-N5","Are you an indoor person or an outdoor person?","你是宅家派還是戶外派？","「A派？B派？」超萬用二選一問法！還可套用「犬派・猫派」「ご飯派・パン派」。"],["{特技|とくぎ}は{何|なん}ですか？／{逆|ぎゃく}に{苦手|にがて}なことは？","A2-N4","What\u0027s your special skill? / On the flip side, what are you bad at?","你的專長是什麼？／相反地，不擅長的是什麼？","「逆に（ぎゃくに）」＝反過來說，讓對話自然延伸超順暢！"],["{毎日|まいにち}{必|かなら}ずするルーティンはありますか？","A2-N4","Do you have a daily routine you never skip?","你有每天一定會做的習慣嗎？","「必ず（かならず）」＝一定、必定。"],["お{風呂|ふろ}とシャワー、どっち{派|は}ですか？","A1-N5","Do you prefer taking a bath or a shower?","泡澡跟淋浴，你是哪一派？","「AとB、どっちが好き／どっち派？」＝A 和 B 你偏向哪邊？"],["お{酒|さけ}は{強|つよ}いですか？{弱|よわ}いですか？","A1-N5","Can you hold your liquor, or are you a lightweight?","你酒量好嗎？還是不太能喝？","日本聚餐聊天必問句，用「強い／弱い」形容酒量！"],["{通勤時間|つうきんじかん}はどのぐらいですか？","A2-N4","How long is your commute?","你的通勤時間大概多久？","「どのぐらい」＝大概多久／多少，問時間、身高、距離都能用。"],["{外国|がいこく}に{行|い}ったことはありますか？","A1-N5","Have you ever been abroad?","你去過國外嗎？","「動詞た形＋ことはありますか？」＝你曾經做過…嗎？本片出現超過 15 次！"],["{子供|こども}の{頃|ころ}の{夢|ゆめ}は{何|なん}でしたか？","A1-N5","What was your childhood dream?","你小時候的夢想是什麼？","接著可以順勢問「今の夢はありますか？（現在的夢想呢？）」。"],["{家事|かじ}の{中|なか}で{何|なに}が{一番|いちばん}{嫌|きら}いですか？","A1-N5","Which household chore do you hate the most?","在家事裡面你最討厭哪一項？","「〜の中で何が一番〜？」＝在…當中最…的是什麼？"],["もし{動物|どうぶつ}になれるとしたら、{何|なん}になりたいですか？","B1-N3","If you could turn into an animal, what would you want to become?","如果可以變成動物，你想變成什麼？","「もし〜としたら」＝假設…的話，聊天變有趣的必備想像句型！"]];
+const SENTS = [["聊生日怎麼慶祝｜不愛吃蛋糕配牛排紅酒","A2-N4","{僕|ぼく}はあまり{甘|あま}いものが{好|す}きじゃないから、{誕生日|たんじょうび}は{奥|おく}さんがステーキを{焼|や}いてくれてワインと{一緒|いっしょ}に{食|た}べます。","I don\u0027t really like sweets, so on my birthday my wife cooks steak for me and we have it with wine.","我不太喜歡吃甜食，所以生日時太太會煎牛排給我，配著紅酒一起吃。","「〜てくれる」表示別人為自己做某事（感謝的心意）；「あまり〜ない」＝不太…。",null,null,181],["聊血型與性格｜日本人的血型印象","B1-N3","{血液型|けつえきがた}を{気|き}にするのって{日本人|にほんじん}だけらしいね。B{型|がた}はマイペースだってよく{言|い}われるよ。","Apparently only Japanese people care about blood types. People often say type Bs do things at their own pace.","聽說會介意血型的只有日本人呢。B 型常常被說是很照自己步調走的人喔。","「〜らしい」＝聽說／據說；「〜ってよく言われる」＝常常被說成…。","{日本人|にほんじん}は{血液型|けつえきがた}の{話|はなし}が{好|す}きです。{私|わたし}はB{型|がた}です。","Japanese people like talking about blood types. I am type B.",337],["聊宅家 vs 戶外｜隨著年齡心境轉變","A2-N4","{少|すこ}し{前|まえ}まではすごくアウトドア{派|は}だったけど、{今|いま}はもうずっと{家|いえ}でゲームばかりしています。","Until a little while ago I was a huge outdoors person, but now I just stay home playing games all the time.","不久前我還是超級戶外派，但現在就只是一直待在家打電動。","「〜ばかりしている」＝老是只做某件事；「少し前までは〜だったけど、今は〜」對比過去與現在超好用！",null,null,699],["聊專長與弱點｜擅長從 0 到 1 但難堅持","B1-N3","{何|なに}もないところから{物|もの}を{作|つく}るのは{得意|とくい}だけど、{一|ひと}つのことを{継続|けいぞく}するのは{苦手|にがて}なんだ。","I\u0027m good at creating things from scratch, but I\u0027m bad at sticking with just one thing.","我擅長從無到有動手做東西，但不擅長持續專注在同一件事上。","「〜のは得意だけど、〜のは苦手」＝擅長 A 但不拿手 B，自我介紹超有層次！","{物|もの}を{作|つく}るのは{得意|とくい}です。でも、ずっと{続|つづ}けるのは{苦手|にがて}です。","I\u0027m good at making things, but I\u0027m bad at keeping them up.",777],["聊泡澡與省電｜日本電費飆漲改淋浴","A2-N4","{本当|ほんとう}は{毎日|まいにち}お{風呂|ふろ}に{浸|つ}かりたいんだけど、{今|いま}{電気代|でんきだい}がすごく{高|たか}いから{節約|せつやく}してシャワーにしました。","I actually want to soak in the tub every day, but electricity bills are super high right now, so I switched to showers to save money.","我其實每天都想泡澡，但現在電費貴到不行，為了省錢就改用淋浴了。","「〜にする」＝決定選擇某項（シャワーにしました＝改成淋浴）；「浸かる（つかる）」＝泡在浴缸裡。",null,null,952],["聊飲食二選一｜年紀大了開始選青菜","B1-N3","{若|わか}い{時|とき}だったら{絶対|ぜったい}お{肉|にく}を{選|えら}ぶけど、{一生|いっしょう}どちらかしか{食|た}べられないなら、{健康|けんこう}のために{野菜|やさい}を{選|えら}ぶかも。","If I were younger I\u0027d definitely pick meat, but if I could only eat one for the rest of my life, I might choose vegetables for my health.","年輕的時候絕對會選肉，但如果一輩子只能吃其中一種，為了健康我可能會選蔬菜耶。","「〜しか〜ない」＝只能…；「〜かも（しれない）」＝說不定會…。","{肉|にく}が{好|す}きですが、{体|からだ}のために{野菜|やさい}を{選|えら}びます。","I like meat, but I choose vegetables for my health.",1174],["聊久違的聚會｜「覺得麻煩」戰勝一切","A2-N4","もちろん{友達|ともだち}と{遊|あそ}びに{行|い}きたいよ。でも、いざとなるといつも「めんどくさい」が{勝|か}っちゃうんだ。","Of course I want to hang out with friends. Still, when it comes down to it, feeling lazy always wins out.","我當然想跟朋友出去玩啊，可是每次到最後「好麻煩」的心情都會佔上風。","「めんどくさいが勝つ」是非常傳神的日本口語，形容懶得出門的心情打敗想玩的心！",null,null,1395],["聊最近的新興趣｜因為海盜愛上歷史","A2-N4","ヨーロッパの{海賊|かいぞく}が{好|す}きになってから、{歴史|れきし}に{興味|きょうみ}が{湧|わ}いて{最近|さいきん}{楽|たの}しく{勉強|べんきょう}しています。","Ever since I got into European pirates, I\u0027ve become interested in history and have been having fun studying it lately.","自從喜歡上歐洲海盜之後，我就對歷史產生興趣，最近正開心地學習中。","「〜てから」＝自從…之後；「興味がある／興味が湧く」＝有興趣／產生興趣。",null,null,1733],["聊未來夢想｜想環遊世界吃遍美食","A1-N5","{今|いま}の{夢|ゆめ}は{海外|かいがい}に{行|い}くことです。いろいろな{国|くに}で{文化|ぶんか}を{知|し}ったり、おいしい{料理|りょうり}を{食|た}べたりしたいです。","My dream right now is to travel abroad. I want to learn about cultures in different countries and try delicious food.","我現在的夢想是去海外旅遊，想到各個國家認識文化、吃遍各種美食。","「〜たり〜たりしたい」＝想做 A 啦、想做 B 啦（列舉多個願望最經典的 N5 句型！）。",null,null,2102],["聊最討厭的家事｜為什麼討厭曬衣服？","A2-N4","{家事|かじ}の{中|なか}で{洗濯|せんたく}が{一番|いちばん}{嫌|きら}い。{洗濯機|せんたくき}のボタンを{押|お}すのはいいけど、バランスよく{干|ほ}すのがわからないんだ。","Laundry is my least favorite chore. Pressing the washing machine button is fine, but I never know how to hang everything evenly.","家事裡我最討厭洗衣服。按洗衣機按鈕還好，但我完全搞不懂要怎麼把衣架曬得平衡。","「洗濯物を干す（ほす）」＝曬衣服；「〜のはいいけど、〜のが嫌」＝做 A 還行，但討厭 B。",null,null,2857],["聊 AI 的未來｜三個階段的想像","B1-N3","AIがもっと{発達|はったつ}すれば{医療|いりょう}が{変|か}わって{寿命|じゅみょう}も{伸|の}びるけど、{感情|かんじょう}と{意識|いしき}を{持|も}ったらちょっと{怖|こわ}いよね。","If AI develops further, medicine will change and lifespans will grow longer, though if it gains emotions and consciousness, that\u0027s a bit scary.","如果 AI 再進一步發展，醫療會改變、壽命也能延長，但如果它有了感情與意識就有點可怕呢。","「〜ば〜けど、〜たら〜」把條件與假設串起來表達正反兩面看法，N3 口說必學結構！","AIはとても{便利|べんり}になります。でも、ちょっと{怖|こわ}いとも{思|おも}います。","AI will become very useful, but I also think it\u0027s a bit scary.",2647],["聊人生經驗｜小時候迷路走到半夜","B1-N3","{小学生|しょうがくせい}のとき{友達|ともだち}の{家|いえ}から{帰|かえ}る{道|みち}がわからなくなって、{夜|よる}の12{時|じ}まで{迷子|まいご}になって{警察|けいさつ}に{助|たす}けられたよ。","In elementary school I lost my way home from a friend\u0027s house, wandered around lost until midnight, and had to be helped by the police.","小學時從朋友家回家迷失方向，一直迷路到半夜 12 點，最後是警察幫我回家的。","「わからなくなる」＝變得不知道；「警察に助けられた」為被動形（被警察救了／幫忙）。","{子供|こども}のとき、{迷子|まいご}になりました。{警察|けいさつ}の{人|ひと}に{家|いえ}まで{送|おく}ってもらいました。","When I was a kid, I got lost, and a police officer helped me get home.",3285]];
+const TIPS = [["1. 萬用破冰三連問（剛認識必用）","A1-N5","「{出身|しゅっしん}はどこですか？」「{今|いま}どこに{住|す}んでいますか？」「{休|やす}みの{日|ひ}はインドア{派|は}？アウトドア{派|は}？」","\u0027Where are you from?\u0027 / \u0027Where do you live now?\u0027 / \u0027Are you an indoor or outdoor person on days off?\u0027","練習重點：不需要背完整 100 題，先練熟這組超自然三連問就能聊開！"],["2. 用「どっち派？」瞬間炒熱話題","A1-N5","「お{風呂|ふろ}とシャワー、どっち{派|は}？」「{犬派|いぬは}？{猫派|ねこは}？」「そばとうどん、どっちが{好|す}き？」","\u0027Bath or shower?\u0027 / \u0027Dog person or cat person?\u0027 / \u0027Soba or udon—which do you like?\u0027","練習重點：二選一問題讓對方超好回答，接著補一句「どうして？（為什麼？）」對話就停不下來！"],["3. 用「〜たことはありますか？」聊人生故事","A2-N4","「{外国|がいこく}に{行|い}ったことはありますか？」「{富士山|ふじさん}に{登|のぼ}ったことはありますか？」「{迷子|まいご}になったことはありますか？」","\u0027Have you ever been abroad?\u0027 / \u0027Have you ever climbed Mt. Fuji?\u0027 / \u0027Have you ever gotten lost?\u0027","練習重點：本支 100 問影片最常出現的句型就是「〜たことはある？」，務必練到隨口就能換動詞造句！"],["4. 進階練習：自己回答其中 10 題！","A2-N4","{動画|どうが}を{止|と}めて、{宮崎|みやざき}さんの{質問|しつもん}に{鳥山|とりやま}さんの{代|か}わりに{自分|じぶん}の{言葉|ことば}で{答|こた}えてみましょう。","Pause the video after Miyazaki asks a question, and answer it in your own words instead of Toriyama.","練習重點：這是本片最強的影子跟讀＋即興口說練法，把 1 小時聽力直接變成自己的口說資料庫！"]];
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
 function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
 function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function lvLabel(lv){ return LV[lv] || lv; }
+function lvPill(lv){
+  const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1";
+  const txt = lv.startsWith("A1")?"入門 "+(LV[lv]||"N5·A1"):lv.startsWith("A2")?"基礎 "+(LV[lv]||"N4·A2"):"進階 "+(LV[lv]||"N3·B1");
+  return '<span class="lv-pill '+cls+'">'+txt+'</span>';
+}
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
 }
 function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
 function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+function fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 
-function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
-function seekVideo(sec){
+/* === YouTube IFrame API 互動播放器與即時字幕同步 === */
+const videoFrameWrap = document.getElementById("videoFrameWrap");
+const videoSubOverlay = document.getElementById("videoSubOverlay");
+const vsubJp = document.getElementById("vsubJp");
+const vsubZh = document.getElementById("vsubZh");
+const liveSubText = document.getElementById("liveSubText");
+const liveSubIndex = document.getElementById("liveSubIndex");
+
+let ytPlayer = null;
+let ytReady = false;
+let activeCueIdx = -1;
+let loopCueIdx = -1;
+let autoFollow = true;
+let activeSubPart = "ALL";
+let subListLangIdx = 0;
+let overlayModeIdx = 0;
+let subBottomPct = 18;
+let subFontPx = 20;
+let lastKnownTime = 0;
+
+const OVERLAY_MODES = [
+  { cls: "", label: "畫面：日+中" },
+  { cls: "mode-jp", label: "畫面：僅日" },
+  { cls: "mode-zh", label: "畫面：僅中" },
+  { cls: "mode-off", label: "畫面：關閉" }
+];
+const SUBLIST_LANGS = [
+  { cls: "", label: "日＋中" },
+  { cls: "lang-jp", label: "僅日文" },
+  { cls: "lang-zh", label: "僅中文" }
+];
+
+function loadSubPrefs(){
+  try {
+    const b = Number(localStorage.getItem("jsi_sub_bottom"));
+    if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+    const f = Number(localStorage.getItem("jsi_sub_fs"));
+    if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+    const m = Number(localStorage.getItem("jsi_sub_omode"));
+    if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+  } catch (e) {}
+  applySubPrefs(false);
+}
+
+function applySubPrefs(save = true){
+  videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+  videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+  const sl = document.getElementById("subPosSlider");
+  const sv = document.getElementById("subPosVal");
+  if (sl) sl.value = String(Math.round(subBottomPct));
+  if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+  videoSubOverlay.classList.remove("mode-jp", "mode-zh", "mode-off");
+  const m = OVERLAY_MODES[overlayModeIdx];
+  if (m.cls) videoSubOverlay.classList.add(m.cls);
+  const mb = document.getElementById("overlayModeBtn");
+  if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+  if (save) {
+    try {
+      localStorage.setItem("jsi_sub_bottom", String(Math.round(subBottomPct)));
+      localStorage.setItem("jsi_sub_fs", String(subFontPx));
+      localStorage.setItem("jsi_sub_omode", String(overlayModeIdx));
+    } catch (e) {}
+  }
+}
+
+function setSubBottom(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); }
+function adjustSubFont(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); }
+function cycleOverlayMode(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); }
+function toggleCustomFullscreen(){
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    videoFrameWrap.classList.remove("web-fs");
+    return;
+  }
+  if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+  const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+  if (req) {
+    try {
+      const p = req.call(videoFrameWrap);
+      if (p && p.catch) p.catch(() => videoFrameWrap.classList.add("web-fs"));
+    } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+  } else { videoFrameWrap.classList.add("web-fs"); }
+}
+
+(function initOverlayDrag(){
+  let dragging = false, startY = 0, startPct = 18;
+  videoSubOverlay.addEventListener("pointerdown", function(e){
+    dragging = true; startY = e.clientY; startPct = subBottomPct;
+    videoSubOverlay.classList.add("dragging");
+    if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+    e.preventDefault(); e.stopPropagation();
+  });
+  videoSubOverlay.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    const h = videoFrameWrap.getBoundingClientRect().height || 300;
+    setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+  });
+  function stopDrag(e){
+    if (!dragging) return;
+    dragging = false; videoSubOverlay.classList.remove("dragging");
+    if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+  }
+  videoSubOverlay.addEventListener("pointerup", stopDrag);
+  videoSubOverlay.addEventListener("pointercancel", stopDrag);
+})();
+
+function ytPost(func, args){
   const f = document.getElementById("ytPlayer");
-  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
-  send("seekTo",[sec,true]); send("playVideo");
+  if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+}
+function getCurrentTime(){
+  if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+  }
+  return lastKnownTime;
+}
+function seekVideo(sec, autoPlay = true){
+  const s = Math.max(0, sec); lastKnownTime = s;
+  if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+    ytPlayer.seekTo(s, true);
+    if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+  } else {
+    ytPost("seekTo", [s, true]);
+    if (autoPlay) ytPost("playVideo");
+  }
+  syncCueForTime(s);
+}
+function stepVideo(delta){ seekVideo(getCurrentTime() + delta, true); }
+function replayCurrentCue(){
+  const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+  if (idx >= 0) seekVideo(SUBS[idx][0], true);
+  else stepVideo(-3);
+}
+function setSpeed(rate, btn){
+  if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+  else ytPost("setPlaybackRate", [rate]);
+  document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+function toggleBlindMode(){
+  const pane = document.getElementById("videoPane");
+  const btn = document.getElementById("blindToggleBtn");
+  const on = pane.classList.toggle("blind-mode");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+}
+function toggleCueLoop(forceIdx){
+  const btn = document.getElementById("loopCueBtn");
+  if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+  else if (loopCueIdx >= 0) loopCueIdx = -1;
+  else {
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    loopCueIdx = idx >= 0 ? idx : 0;
+  }
+  const on = loopCueIdx >= 0;
+  btn.classList.toggle("loop-on", on);
+  btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+  if (on) seekVideo(SUBS[loopCueIdx][0], true);
+  updateSubListHighlights();
+}
+
+function findCueAt(t){
+  let lo = 0, hi = SUBS.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (t < SUBS[mid][0]) hi = mid - 1;
+    else if (t > SUBS[mid][1]) lo = mid + 1;
+    else return mid;
+  }
+  return -1;
+}
+function findLastCueBefore(t){
+  let lo = 0, hi = SUBS.length - 1, ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return ans;
+}
+function syncCueForTime(t){
+  if (loopCueIdx >= 0) {
+    const c = SUBS[loopCueIdx];
+    if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+      else ytPost("seekTo", [c[0], true]);
+      return;
+    }
+  }
+  const idx = findCueAt(t);
+  if (idx !== activeCueIdx) {
+    activeCueIdx = idx;
+    if (idx >= 0) {
+      const c = SUBS[idx];
+      liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + fmtT(c[0]) + "–" + fmtT(c[1]);
+      liveSubText.innerHTML = '<div class="live-sub-jp">'+esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+esc(c[4])+'</div>' : '');
+      vsubJp.textContent = c[2];
+      vsubZh.textContent = c[4] || "";
+      videoSubOverlay.classList.remove("is-empty");
+    } else {
+      liveSubIndex.textContent = "即時同步字幕 · " + fmtT(t);
+      liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+      vsubJp.textContent = ""; vsubZh.textContent = "";
+      videoSubOverlay.classList.add("is-empty");
+    }
+    updateSubListHighlights();
+  }
+}
+
+window.onYouTubeIframeAPIReady = function(){
+  if (!window.YT || !YT.Player) return;
+  ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+};
+setInterval(function(){
+  if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+  const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+  if (st === 1 || st === 2 || st === 3) {
+    const t = ytPlayer.getCurrentTime();
+    if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+  }
+}, 200);
+
+/* === 渲染互動字幕清單 === */
+function setSubPart(part, btn){
+  activeSubPart = part;
+  document.querySelectorAll("#subTabs .sub-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderSubList();
+}
+function cycleSubListLang(btn){
+  subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+  const list = document.getElementById("subList");
+  list.classList.remove("lang-jp", "lang-zh");
+  const cur = SUBLIST_LANGS[subListLangIdx];
+  if (cur.cls) list.classList.add(cur.cls);
+  if (btn) btn.textContent = cur.label;
+}
+function toggleAutoFollow(btn){ autoFollow = !autoFollow; btn.classList.toggle("active", autoFollow); }
+function toggleExpandSubs(btn){
+  const list = document.getElementById("subList");
+  list.classList.remove("collapsed");
+  const exp = list.classList.toggle("expanded");
+  btn.classList.toggle("active", exp);
+  btn.textContent = exp ? "恢復精簡高度" : "展開全部高度";
+}
+function toggleCollapseSubs(btn){
+  const list = document.getElementById("subList");
+  const col = list.classList.toggle("collapsed");
+  btn.classList.toggle("active", col);
+  btn.textContent = col ? "展開清單" : "收合清單";
+}
+
+function renderSubList(){
+  const q = (document.getElementById("subSearchInput").value || "").trim().toLowerCase();
+  const parts = [];
+  SUBS.forEach((c, idx) => {
+    if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+    const zh = c[4] || "";
+    if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+    const isAct = idx === activeCueIdx ? " active" : "";
+    const isLoop = idx === loopCueIdx ? " looping" : "";
+    const cleanJp = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+    parts.push(
+      '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+      + '<span class="sub-time">'+fmtT(c[0])+'</span>'
+      + '<div class="sub-txt"><div class="sub-jp">'+esc(c[2])+'</div>'
+      + (zh ? '<div class="sub-zh zh-text">'+esc(zh)+'</div>' : '')
+      + '</div>'
+      + '<div class="sub-actions">'
+      + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+      + (cleanJp ? '<button class="mini-btn" type="button" data-lang="ja-JP" data-text="'+esc(cleanJp)+'" title="TTS 朗讀這句日文">🔊</button>' : '')
+      + '</div></div>'
+    );
+  });
+  document.getElementById("subList").innerHTML = parts.length
+    ? parts.join("")
+    : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+}
+
+function updateSubListHighlights(){
+  const list = document.getElementById("subList");
+  list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(el => el.classList.remove("active", "looping"));
+  list.querySelectorAll("[data-loop-cue].active").forEach(b => b.classList.remove("active"));
+  if (loopCueIdx >= 0) {
+    const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+    if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+  }
+  if (activeCueIdx >= 0) {
+    const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+    if (el) {
+      el.classList.add("active");
+      if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+        const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+        list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+  }
 }
 
 function render(){
   document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+fmtT(c[0])+' '+esc(c[1])+'</a>').join("");
 
-  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+VOCAB.reduce((n,g)=>n+g.items.length,0)+' 個日常聊天高頻字）</h2><span class="sec-sub">100% 附漢字振假名與日英雙語發音</span></div>';
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+VOCAB.reduce((n,g)=>n+g.items.length,0)+' 個影片高頻單字）</h2><span class="sec-sub">100% 附漢字振假名與日英自然發音</span></div>';
   VOCAB.forEach(g=>{
     h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
     g.items.forEach(v=>{
       h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
-        + '<div class="v-top"><div><span class="v-jp">'+ruby(v[0])+'</span> <span class="v-pos">'+v[1]+'</span></div><span class="v-lv">'+LV[v[2]]+'</span></div>'
+        + '<div class="v-top"><div><span class="v-jp">'+ruby(v[0])+'</span> <span class="v-pos">'+v[1]+'</span></div><span class="v-lv">'+lvLabel(v[2])+'</span></div>'
         + '<div class="v-en">'+esc(v[3])+'</div>'
-        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-zh zh-text">'+ruby(v[4])+'</div>'
         + '<div class="v-btns">'+jpB(v[0])+enB(v[3])+'</div></div>';
     });
     h += '</div></div>';
   });
   document.getElementById("sec-vocab").innerHTML = h;
 
-  h = '<div class="sec-header"><h2>2️⃣ 聊天必背 '+PHRASES.length+' 大萬用問句（Everyday Questions）</h2><span class="sec-sub">從 100 問精選最實用的高頻提問骨架</span></div><div class="phrase-grid">';
+  h = '<div class="sec-header"><h2>2️⃣ 本集必背 '+PHRASES.length+' 大萬用句型（Key Patterns）</h2><span class="sec-sub">道地日本日常口語表達與重點解析</span></div><div class="phrase-grid">';
   PHRASES.forEach(p=>{
     h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
-      + '<div class="p-head"><span class="p-jp">'+ruby(p[0])+'</span><span class="v-lv">'+LV[p[1]]+'</span></div>'
+      + '<div class="p-head"><span class="p-jp">'+ruby(p[0])+'</span><span class="v-lv">'+lvLabel(p[1])+'</span></div>'
       + '<div class="p-en">'+esc(p[2])+'</div>'
       + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
-      + '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>'
-      + '<div class="v-btns">'+jpB(p[0])+enB(p[2])+'</div></div>';
+      + '<div class="p-note zh-text">💡 '+ruby(p[4])+'</div>'
+      + '<div class="v-btns">'+(p[5]!=null?'<button class="ctrl-btn" type="button" data-seek="'+p[5]+'">▶ '+fmtT(p[5])+'</button>':'')+jpB(p[0])+enB(p[2])+'</div></div>';
   });
   h += '</div>';
   document.getElementById("sec-phrases").innerHTML = h;
 
-  h = '<div class="sec-header"><h2>3️⃣ 影片實戰問答例句解析（JP N5–N3 × EN A1–B1）</h2><span class="sec-sub">N3／B1 進階句均附綠色入門 N5 日語／A1 英語輔助句</span></div>';
+  h = '<div class="sec-header"><h2>3️⃣ 影片實戰情境例句解析（JP N5–N4 × EN A1–B1）</h2><span class="sec-sub">N3／B1 以上進階句均附綠色入門 N5／A1 例句與獨立發音</span></div>';
   SENTS.forEach(s=>{
     const lvTxt = s[1].split("-");
     h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
       + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>'
-      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+lvTxt[1]+'</span><div class="jp-text">'+ruby(s[2])+'</div>'+jpB(s[2])+'</div>';
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"N4")+'</span><div class="jp-text">'+ruby(s[2])+'</div>'+jpB(s[2])+'</div>';
     if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
-    h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+lvTxt[0]+'</span><div class="en-text">'+esc(s[3])+'</div>'+enB(s[3])+'</div>';
+    h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"A2")+'</span><div class="en-text">'+esc(s[3])+'</div>'+enB(s[3])+'</div>';
     if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
     h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
-      + '<div class="tip-box zh-text"><strong>🎯 重點解析：</strong>'+esc(s[5])+'</div></article>';
+      + '<div class="tip-box zh-text"><strong>🎯 重點解析：</strong>'+ruby(s[5])+'</div></article>';
   });
   document.getElementById("sec-sentences").innerHTML = h;
 
-  h = '<div class="sec-header"><h2>4️⃣ 邊看影片邊開口：100 問實戰口說攻略</h2><span class="sec-sub">把聽力變成自然流暢的日語對話力</span></div>';
+  h = '<div class="sec-header"><h2>4️⃣ 邊看影片邊開口：實戰跟讀練習</h2><span class="sec-sub">搭配左側 0.85× 慢速與單句循環反覆跟讀</span></div>';
   TIPS.forEach((t,i)=>{
     h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
-      + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+      + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">STEP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
       + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
       + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
       + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
   });
   document.getElementById("sec-practice").innerHTML = h;
+
+  renderSubList();
 }
 
 let currentLevel = "all";
-function setPaneWidth(px, btn){
-  document.getElementById("splitLayout").classList.remove("video-hidden");
-  document.documentElement.style.setProperty("--pane-w", px+"px");
-  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+function setPaneWidth(size, btn){
+  const layout = document.getElementById("splitLayout");
+  layout.classList.remove("video-hidden");
+  const isHalf = (size === "half");
+  layout.classList.toggle("pane-half", isHalf);
+  if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>b.classList.remove("active"));
   if (btn) btn.classList.add("active");
 }
 function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
@@ -287,19 +762,39 @@ function applyFilters(){
   const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
   document.querySelectorAll(".searchable").forEach(el=>{
     const lv = el.getAttribute("data-lv") || "";
-    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    const ok = (currentLevel==="all" || lv===currentLevel || (currentLevel==="B1-N3" && lv.startsWith("B1"))) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
     el.style.display = ok ? "" : "none";
   });
 }
+
+loadSubPrefs();
 render();
+
 document.addEventListener("click", function(e){
-  const sk = e.target.closest("[data-seek]");
-  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const loopBtn = e.target.closest("[data-loop-cue]");
+  if (loopBtn) { e.stopPropagation(); toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
   const b = e.target.closest("button[data-lang]");
-  if (!b) return;
-  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+  if (b) { e.stopPropagation(); if (typeof speakText === "function") speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b); return; }
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); if (loopCueIdx >= 0) toggleCueLoop(-1); seekVideo(Number(sk.getAttribute("data-seek")), true); return; }
+  const subRow = e.target.closest(".sub-item[data-cue]");
+  if (subRow) {
+    const idx = Number(subRow.getAttribute("data-cue"));
+    if (loopCueIdx >= 0 && loopCueIdx !== idx) toggleCueLoop(-1);
+    seekVideo(SUBS[idx][0], true);
+  }
+});
+
+document.addEventListener("keydown", function(e){
+  const tag = (e.target && e.target.tagName || "").toUpperCase();
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.code === "ArrowLeft") { e.preventDefault(); stepVideo(-3); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); stepVideo(3); }
+  else if (e.key === "r" || e.key === "R") { e.preventDefault(); replayCurrentCue(); }
+  else if (e.key === "Escape" && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
 });
 </script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 <script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
 </body>
 </html>
