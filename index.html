@@ -444,10 +444,10 @@
     width: 100%;
     margin: 4px 0 6px;
     padding: 4px 8px;
-    border: 1px solid #67e8f9;
+    border: 1px solid var(--tbd, #67e8f9);
     border-radius: 5px;
     background: #ffffff;
-    color: #0e7490;
+    color: var(--tc, #0e7490);
     font-size: 0.77rem;
     font-weight: 700;
     cursor: pointer;
@@ -465,10 +465,10 @@
     width: 100%;
     margin-top: 6px;
     padding: 5px 8px;
-    border: 1px dashed #67e8f9;
+    border: 1px dashed var(--tbd, #67e8f9);
     border-radius: 5px;
-    background: rgba(255, 255, 255, 0.75);
-    color: #0e7490;
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--tc, #0e7490);
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
@@ -476,7 +476,7 @@
   }
   .fold-toggle-btn:hover {
     background: #ffffff;
-    border-color: #0e7490;
+    border-color: var(--tc, #0e7490);
   }
 
   /* === 下拉折疊（手風琴）模式 === */
@@ -571,7 +571,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 48 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 10:33</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 50 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 10:47</span></span>
     </div>
     <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
   </div>
@@ -580,7 +580,7 @@
 <nav class="filter-bar" aria-label="難易程度與檢視篩選">
   <div class="filter-inner">
     <div class="filter-pills">
-      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (48)</button>
+      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (50)</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv1', this)"><span class="dot dot-1"></span>入門 N5·A1</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv2', this)"><span class="dot dot-2"></span>基礎 N5–N4·A2</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv3', this)"><span class="dot dot-3"></span>進階 N4·A2–B1</button>
@@ -590,7 +590,7 @@
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
         <option value="album-jpbook">📚 獨立專輯：日語越說越地道 (8)</option>
-        <option value="album-jsi">🎙️ 獨立專輯：Japanese Super Immersion (3)</option>
+        <option value="album-jsi">🎙️ 獨立專輯：Japanese Super Immersion (5)</option>
         <option value="kansai">🗺️ 關西與大阪旅遊 (9)</option>
         <option value="car">🚗 租車與駕駛 (5)</option>
         <option value="travel">✈️ 旅遊基礎與交通 (7)</option>
@@ -605,7 +605,7 @@
         <button id="viewAccordionBtn" class="view-btn" type="button" onclick="setViewMode('accordion')">📂 下拉折疊</button>
       </div>
       <button id="accToggleAllBtn" class="acc-all-btn" type="button" onclick="toggleAllAccordions()">全部展開</button>
-      <span id="countStatus" class="count-status">顯示 48 / 48 篇</span>
+      <span id="countStatus" class="count-status">顯示 50 / 50 篇</span>
     </div>
   </div>
 </nav>
@@ -635,7 +635,7 @@
             <option value="book/日語越說越地道_第7冊_301-350句.html">第 7 冊（第 301–350 句）</option>
             <option value="book/日語越說越地道_第8冊_351-389句.html">第 8 冊（第 351–389 句）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="jpbookList">
+          <ul class="headline-list fold-list is-folded" id="jpbookList" data-fold-limit="3" data-fold-unit="冊" data-fold-topic="album-jpbook">
             <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第1冊_1-50句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 1 冊（第 1–50 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
             <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第2冊_51-100句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 2 冊（第 51–100 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
             <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第3冊_101-150句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 3 冊（第 101–150 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
@@ -645,7 +645,7 @@
             <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第7冊_301-350句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 7 冊（第 301–350 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
             <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第8冊_351-389句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 8 冊（第 351–389 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
           </ul>
-          <button type="button" class="fold-toggle-btn" id="jpbookFoldBtn" onclick="toggleJpBookFold()">▾ 展開其餘 5 冊（第 4–8 冊）</button>
+          <button type="button" class="fold-toggle-btn" data-fold-target="jpbookList" onclick="toggleFoldList('jpbookList')">▾ 展開其餘 5 冊（第 4–8 冊）</button>
         </div>
       </section>
 
@@ -866,27 +866,35 @@
       <section class="sec-block theme-jsi" data-topic="album-jsi">
         <div class="sec-head">
           <h2>Japanese Super Immersion</h2>
-          <span class="sec-count">獨立專輯 · 3 篇</span>
+          <span class="sec-count">獨立專輯 · 5 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">沉浸式道地日語對談（宮崎 × 鳥山）</div>
-          <ul class="headline-list">
+          <div class="unit-label">沉浸式道地日語對談（最新在前・顯示 5 篇）</div>
+          <select class="album-mini-select" aria-label="快速跳轉 Japanese Super Immersion 集數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">🎙️ 下拉快速選集（共 5 篇・最新在前）...</option>
+            <option value="youtube_JP/日本車站實用N5會話_JapaneseSuperImmersion.html">EP 5 · 日本車站實用 N5 會話（43 分）</option>
+            <option value="youtube_JP/JLPT_N3必背24名詞_JapaneseSuperImmersion.html">EP 4 · JLPT N3 必背 24 名詞（50 分）</option>
+            <option value="youtube_JP/日語必背100日常提問_JapaneseSuperImmersion.html">EP 3 · 日語必背 100 日常提問（1 小時）</option>
+            <option value="youtube_JP/日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">EP 2 · 日本文化衝擊 9 大驚奇（1 小時）</option>
+            <option value="youtube_JP/日語N5自我介紹_JapaneseSuperImmersion.html">EP 1 · 日語 N5 自我介紹（35 分）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="jsiList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-jsi">
             <li class="headline-item dir-item" data-lv="lv1">
-              <a class="inline-feature" href="youtube_JP/日語N5自我介紹_JapaneseSuperImmersion.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/WJxtbsZrC44/hqdefault.jpg" alt="日語 N5 自我介紹 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="youtube_JP/日本車站實用N5會話_JapaneseSuperImmersion.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/-_eZniHXK_A/hqdefault.jpg" alt="日本車站實用 N5 會話 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-1"></span><span class="h-title">EP 1 · 日語 N5 自我介紹</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
+                  <span class="h-main"><span class="dot dot-1"></span><span class="h-title">EP 5 · 日本車站實用 N5 會話</span></span>
+                  <span class="h-lv">N5–N4·A1–B1</span>
                 </div>
               </a>
             </li>
-            <li class="headline-item dir-item" data-lv="lv4">
-              <a class="inline-feature" href="youtube_JP/日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/nMRnq0OZhDc/hqdefault.jpg" alt="日本文化衝擊 9 大驚奇 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_JP/JLPT_N3必背24名詞_JapaneseSuperImmersion.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/sC63zojIeuM/hqdefault.jpg" alt="JLPT N3 必背 24 名詞 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 2 · 日本文化衝擊 9 大驚奇（1 小時）</span></span>
-                  <span class="h-lv">N3–N2·A1–B1</span>
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 4 · JLPT N3 必背 24 名詞</span></span>
+                  <span class="h-lv">N3·A1–B1</span>
                 </div>
               </a>
             </li>
@@ -899,7 +907,26 @@
                 </div>
               </a>
             </li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="youtube_JP/日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/nMRnq0OZhDc/hqdefault.jpg" alt="日本文化衝擊 9 大驚奇 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 2 · 日本文化衝擊 9 大驚奇（1 小時）</span></span>
+                  <span class="h-lv">N3–N2·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv1">
+              <a class="inline-feature" href="youtube_JP/日語N5自我介紹_JapaneseSuperImmersion.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/WJxtbsZrC44/hqdefault.jpg" alt="日語 N5 自我介紹 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-1"></span><span class="h-title">EP 1 · 日語 N5 自我介紹</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
           </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="jsiList" onclick="toggleFoldList('jsiList')" style="display:none;"></button>
         </div>
       </section>
 
@@ -1073,24 +1100,51 @@
     });
   });
 
-  let jpbookUserFolded = true;
-  function syncJpBookFold(forceOpen) {
-    const list = document.getElementById("jpbookList");
-    const btn = document.getElementById("jpbookFoldBtn");
-    if (!list || !btn) return;
-    const folded = forceOpen ? false : jpbookUserFolded;
-    list.classList.toggle("is-folded", folded);
-    btn.textContent = folded ? "▾ 展開其餘 5 冊（第 4–8 冊）" : "▴ 收合其餘 5 冊（僅顯示前 3 冊）";
+  const foldState = {};
+  function initFoldLists() {
+    document.querySelectorAll(".fold-list[data-fold-limit]").forEach(function (list) {
+      const limit = Number(list.dataset.foldLimit) || 5;
+      const items = list.querySelectorAll(":scope > li");
+      items.forEach(function (li, idx) {
+        li.classList.toggle("fold-extra", idx >= limit);
+      });
+      foldState[list.id] = true;
+    });
   }
-  function toggleJpBookFold() {
-    jpbookUserFolded = !jpbookUserFolded;
-    syncJpBookFold(false);
+  function syncAllFoldLists(q, topic) {
+    document.querySelectorAll(".fold-list[data-fold-limit]").forEach(function (list) {
+      const limit = Number(list.dataset.foldLimit) || 5;
+      const unit = list.dataset.foldUnit || "篇";
+      const listTopic = list.dataset.foldTopic || "";
+      const extras = list.querySelectorAll(":scope > li.fold-extra");
+      const btn = document.querySelector('[data-fold-target="' + list.id + '"]');
+      if (!btn) return;
+      if (extras.length === 0) {
+        btn.style.display = "none";
+        list.classList.remove("is-folded");
+        return;
+      }
+      btn.style.display = "";
+      const forceOpen = Boolean(q) || (topic && topic === listTopic) || (activeLevel !== "all");
+      const folded = forceOpen ? false : (foldState[list.id] !== false);
+      list.classList.toggle("is-folded", folded);
+      btn.textContent = folded
+        ? ("▾ 展開其餘 " + extras.length + " " + unit)
+        : ("▴ 收合其餘 " + extras.length + " " + unit + "（僅顯示前 " + limit + " " + unit + "）");
+    });
   }
+  function toggleFoldList(listId) {
+    foldState[listId] = !(foldState[listId] !== false);
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
+    syncAllFoldLists(q, topic);
+  }
+  initFoldLists();
 
   function applyFilter() {
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
-    syncJpBookFold(Boolean(q) || topic === "album-jpbook");
+    syncAllFoldLists(q, topic);
     const items = document.querySelectorAll(".dir-item");
     let visibleCount = 0;
 
