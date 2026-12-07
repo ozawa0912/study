@@ -182,6 +182,7 @@
   .theme-kr     { --tb:#eef2ff; --tbd:#c7d2fe; --tc:#4338ca; }
   .theme-jpbook { --tb:#ecfeff; --tbd:#a5f3fc; --tc:#0e7490; }
   .theme-jsi    { --tb:#fff7ed; --tbd:#fed7aa; --tc:#c2410c; }
+  .theme-shorts { --tb:#fdf2f8; --tbd:#fbcfe8; --tc:#be185d; }
 
   .sec-head {
     display: flex;
@@ -571,7 +572,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 50 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 10:47</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 51 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-07 13:48</span></span>
     </div>
     <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
   </div>
@@ -580,7 +581,7 @@
 <nav class="filter-bar" aria-label="難易程度與檢視篩選">
   <div class="filter-inner">
     <div class="filter-pills">
-      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (50)</button>
+      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (51)</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv1', this)"><span class="dot dot-1"></span>入門 N5·A1</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv2', this)"><span class="dot dot-2"></span>基礎 N5–N4·A2</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv3', this)"><span class="dot dot-3"></span>進階 N4·A2–B1</button>
@@ -591,6 +592,7 @@
         <option value="all">📑 全部主題</option>
         <option value="album-jpbook">📚 獨立專輯：日語越說越地道 (8)</option>
         <option value="album-jsi">🎙️ 獨立專輯：Japanese Super Immersion (5)</option>
+        <option value="album-shorts">⚡ 獨立專欄：短影音精選 (1)</option>
         <option value="kansai">🗺️ 關西與大阪旅遊 (9)</option>
         <option value="car">🚗 租車與駕駛 (5)</option>
         <option value="travel">✈️ 旅遊基礎與交通 (7)</option>
@@ -605,7 +607,7 @@
         <button id="viewAccordionBtn" class="view-btn" type="button" onclick="setViewMode('accordion')">📂 下拉折疊</button>
       </div>
       <button id="accToggleAllBtn" class="acc-all-btn" type="button" onclick="toggleAllAccordions()">全部展開</button>
-      <span id="countStatus" class="count-status">顯示 50 / 50 篇</span>
+      <span id="countStatus" class="count-status">顯示 51 / 51 篇</span>
     </div>
   </div>
 </nav>
@@ -785,8 +787,35 @@
       </section>
     </div>
 
-    <!-- 第 3 欄：餐飲與咖啡 (8 篇) -->
+    <!-- 第 3 欄：短影音精選（獨立專欄，最新在前・顯示 5 篇）＋ 餐飲與咖啡 (8 篇) -->
     <div class="news-col">
+      <section class="sec-block theme-shorts" data-topic="album-shorts">
+        <div class="sec-head">
+          <h2>短影音精選</h2>
+          <span class="sec-count">獨立專欄 · 1 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">YouTube Shorts 雙語速學（最新在前・顯示 5 篇）</div>
+          <select class="album-mini-select" aria-label="快速跳轉短影音教材" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">⚡ 下拉快速選片（共 1 篇・最新在前）...</option>
+            <option value="shorts/最愛的書單推薦_JackEdwards_RashidaJones.html">#1 · Rashida Jones 最愛書單推薦（Jack Edwards · 1:48）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="shortsList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-shorts">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="shorts/最愛的書單推薦_JackEdwards_RashidaJones.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/dOspjG2Icjg/hqdefault.jpg" alt="Rashida Jones 最愛書單推薦（Jack Edwards）" loading="lazy"><span class="inline-play">⚡ 1:48</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">Rashida Jones 最愛書單推薦（Jack Edwards）</span></span>
+                  <span class="h-lv">N5–N3·A2–B1+</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="shortsList" onclick="toggleFoldList('shortsList')" style="display:none;"></button>
+        </div>
+      </section>
+
       <section class="sec-block theme-food" data-topic="food">
         <div class="sec-head">
           <h2>餐飲與咖啡</h2>
