@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日語必背 100 日常提問｜Everyday Questions（JP N5–N3 × EN A1–B1）</title>
+<style>
+  :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --navy:#0f172a; --primary:#c2410c; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-en .en-row, body.hide-en .v-en, body.hide-en .p-en { display:none; }
+  body.hide-zh .zh-text { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:var(--primary-soft); color:var(--primary); border:1px solid #fed7aa; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#0f172a; color:#f8fafc; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,.16); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.14); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#cbd5e1; }
+  .video-desc { font-size:.78rem; color:#cbd5e1; background:rgba(255,255,255,.06); padding:7px 9px; border-radius:6px; line-height:1.5; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e2e8f0; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#ea580c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(148,163,184,.2); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#e2e8f0; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#ea580c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#94a3b8; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .series-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:7px 11px; margin-bottom:12px; }
+  .series-label { font-size:.76rem; font-weight:800; color:#9a3412; }
+  .ep-pill { text-decoration:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #fdba74; background:#fff7ed; color:#9a3412; }
+  a.ep-pill:hover { background:#ea580c; color:#fff; border-color:#ea580c; }
+  .ep-pill.current { background:#c2410c; color:#fff; border-color:#c2410c; }
+
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  .sec-block { margin-bottom:30px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.15rem; color:var(--navy); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.97rem; color:var(--primary); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:1.02rem; color:var(--jp-color); font-weight:700; line-height:1.88; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#f1f5f9; color:#475569; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.88rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#f8fafc; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .jp-text { flex:1; font-size:1rem; color:var(--jp-color); line-height:1.92; font-weight:600; }
+  .en-text { flex:1; font-size:.92rem; font-weight:600; color:#0f172a; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .video-frame-wrap { max-height:220px; }
+    .sec-block { scroll-margin-top:320px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>🎬 日語必背 100 日常提問（Japanese Super Immersion）</span>
+    <span class="level-pill">JP N5–N4 × EN A1–B1</span>
+  </div>
+  <div class="toolbar-controls">
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋生字、句型、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-en', this, '隱藏英文', '顯示英文')">隱藏英文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap">
+      <iframe id="ytPlayer" src="https://www.youtube.com/embed/r-iRdoRadTU?rel=0&modestbranding=1&enablejsapi=1" title="はじめての日本語会話【N4-5】絶対に覚えるべき質問をマスターしよう！" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱教材</span>
+      <h1 class="video-heading">はじめての日本語会話【N4-5】絶対に覚えるべき"質問"をマスターしよう！</h1>
+      <span class="video-channel">頻道：Japanese super immersion（片長 1:05:23）</span>
+    </div>
+    <div class="video-desc">宮崎對鳥山展開「100 個日常提問」馬拉松！涵蓋出身、居住、家庭、血型、過敏、宅家／戶外、泡澡、美食、酒量、通勤、旅遊、夢想、家事與趣味想像題，一次練熟所有聊天萬用問句！</div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=r-iRdoRadTU" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 16 大必背問句</a>
+      <a href="#sec-sentences">3️⃣ 實戰問答例句</a>
+      <a href="#sec-practice">4️⃣ 開口練習</a>
+    </nav>
+    <div class="embed-note">💡 每個例句右上角皆附「▶ 時間」按鈕，可一鍵跳至 65 分鐘原片對應提問處跟讀！</div>
+  </aside>
+
+  <main class="content-wrap">
+    <nav class="series-bar" aria-label="Japanese Super Immersion 獨立專輯切換">
+      <span class="series-label">🎙️ Japanese Super Immersion 專輯：</span>
+      <a class="ep-pill" href="日語N5自我介紹_JapaneseSuperImmersion.html">EP 1 · 日語 N5 自我介紹</a>
+      <a class="ep-pill" href="日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">EP 2 · 日本文化衝擊 9 大驚奇</a>
+      <span class="ep-pill current">▶ EP 3 · 日語必背 100 日常提問（N5–N4）</span>
+    </nav>
+
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上固定影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const CHAPTERS = [[0, "1 基本資料與居住（出身・一軒家・誕生日）"], [215, "2 車子、家庭與血型（兄弟・結婚・B型）"], [360, "3 健康、過敏與性格（喘息・アレルギー・口癖）"], [670, "4 宅家 vs 戶外、專長與日常習慣"], [931, "5 居家習慣二選一（泡澡・拖鞋・棉被）"], [1086, "6 美食與飲食偏好（咖哩辣度・肉 vs 菜）"], [1336, "7 酒量、做菜與奇特食物（義大利麵・鱷魚肉）"], [1698, "8 興趣、早起與通勤（歷史・番茄汁・蕎麥麵）"], [1895, "9 旅遊、夢想與日本文化（歐洲・日光江戶村）"], [2271, "10 童年、動畫、電影與 AI 未來"], [2840, "11 家事、朋友與犬派貓派・超能力"], [3331, "12 宇宙旅行、志工與第 100 題恐龍"]];
+const VOCAB = [{"group": "🏠 一、基本資料、居家與家庭（基本・住まい・家族）", "items": [["{出身|しゅっしん}", "n.", "A1-N5", "hometown / birthplace", "出身地、老家"], ["{一軒家|いっけんや}", "n.", "A2-N4", "detached house", "獨棟透天厝"], ["{誕生日|たんじょうび}を{祝|いわ}う", "phr.", "A1-N5", "celebrate a birthday", "慶祝生日"], ["4{人乗|にんの}り", "n.", "A2-N4", "four-seater (car)", "四人座（車子）"], ["{兄弟|きょうだい}", "n.", "A1-N5", "siblings", "兄弟姊妹"], ["{結婚式|けっこんしき}", "n.", "A1-N5", "wedding ceremony", "婚禮"], ["{血液型|けつえきがた}", "n.", "A2-N4", "blood type", "血型（日本聊天超愛問！）"], ["マイペース", "na-adj.", "A2-N4", "doing things at one's own pace", "照自己步調、我行我素"], ["アレルギー", "n.", "A2-N4", "allergy", "過敏（注意日語發音不同於英文）"], ["{口癖|くちぐせ}", "n.", "B1-N3", "verbal tic / catchphrase", "口頭禪"]]}, {"group": "🛋️ 二、性格、專長與生活二選一（性格・習慣）", "items": [["インドア{派|は}／アウトドア{派|は}", "n.", "A2-N4", "indoor / outdoor person", "宅家派／戶外派"], ["{特技|とくぎ}", "n.", "A2-N4", "special skill / talent", "專長、拿手絕活"], ["{継続|けいぞく}", "n./v.", "B1-N3", "continuing / persistence", "持續、堅持"], ["ルーティン", "n.", "A2-N4", "daily routine", "每日例行習慣"], ["{欠|か}かさない", "phr.", "B1-N3", "never miss doing", "每天必做、絕不間斷"], ["{二日酔|ふつかよ}い", "n.", "B1-N3", "hangover", "宿醉"], ["{達成感|たっせいかん}", "n.", "B1-N3", "sense of accomplishment", "成就感"], ["お{風呂|ふろ}を{沸|わ}かす", "phr.", "A2-N4", "run / heat a bath", "放熱水泡澡"], ["{電気代|でんきだい}・{節約|せつやく}", "n.", "A2-N4", "electricity bill / saving money", "電費／省錢節約"], ["{裸足|はだし}／スリッパ", "n.", "A1-N5", "barefoot / slippers", "光腳／拖鞋"]]}, {"group": "🍛 三、美食、酒量與日常興趣（食べ物・趣味）", "items": [["{甘口|あまくち}／{中辛|ちゅうから}／{辛口|からくち}", "n.", "A1-N5", "mild / medium / spicy", "（咖哩）甜口／中辣／辣口"], ["{肉食|にくしょく}", "n.", "B1-N3", "meat-lover / carnivorous", "無肉不歡、肉食派"], ["お{腹|なか}にたまる", "phr.", "B1-N3", "filling (food)", "有飽足感"], ["お{酒|さけ}が{強|つよ}い／{弱|よわ}い", "phr.", "A1-N5", "can / can't hold one's liquor", "酒量好／酒量差"], ["{飲|の}み{会|かい}", "n.", "A1-N5", "drinking party / get-together", "聚餐喝酒"], ["{生姜焼|しょうがや}き", "n.", "A2-N4", "ginger pork", "薑汁燒肉（日本經典家常菜）"], ["{揚|あ}げ{物|もの}", "n.", "A2-N4", "deep-fried food", "炸物"], ["{珍|めずら}しい", "i-adj.", "A2-N4", "rare / unusual", "稀奇的、罕見的"], ["{映画鑑賞|えいがかんしょう}", "n.", "A2-N4", "watching movies (formal)", "電影欣賞"], ["{通勤時間|つうきんじかん}", "n.", "A2-N4", "commute time", "通勤時間"]]}, {"group": "🌏 四、旅遊、夢想、家事與想像（旅行・夢・家事）", "items": [["{方言|ほうげん}（{関西弁|かんさいべん}）", "n.", "A2-N4", "dialect (Kansai dialect)", "方言（關西腔）"], ["{尊敬|そんけい}する{人|ひと}", "phr.", "A2-N4", "person one respects", "尊敬的人"], ["{大工|だいく}さん", "n.", "A2-N4", "carpenter", "木匠、木工師傅"], ["{着物|きもの}・{甚平|じんべい}", "n.", "A2-N4", "kimono / jinbei", "和服／甚平（日本夏裝）"], ["{地震|じしん}・{津波|つなみ}・{台風|たいふう}", "n.", "A2-N4", "earthquake / tsunami / typhoon", "地震／海嘯／颱風"], ["{図工|ずこう}", "n.", "B1-N3", "arts and crafts (school subject)", "美勞課（日本小學科目）"], ["{家事|かじ}・{洗濯物|せんたくもの}を{干|ほ}す", "phr.", "A2-N4", "housework / hang laundry", "家事／曬衣服"], ["{犬派|いぬは}／{猫派|ねこは}", "n.", "A1-N5", "dog person / cat person", "狗派／貓派"], ["{迷子|まいご}になる", "phr.", "A2-N4", "get lost (as a child)", "迷路、走失"], ["{超能力|ちょうのうりょく}・{透明人間|とうめいにんげん}", "n.", "B1-N3", "superpower / invisible person", "超能力／透明人"]]}];
+const PHRASES = [["{出身|しゅっしん}はどこですか？", "A1-N5", "Where are you from?", "你是哪裡人？", "初次見面最安全好聊的破冰提問之一！"], ["{今|いま}{住|す}んでいるところはどちらですか？", "A1-N5", "Where do you live right now?", "請問您現在住在哪裡？", "「どちら」比「どこ」更禮貌，熟人可直接說「今どこに住んでる？」。"], ["{誕生日|たんじょうび}はいつですか？", "A1-N5", "When is your birthday?", "你的生日是什麼時候？", "回答用「〜月〜日です」，例如 4月3日（しがつみっか）。"], ["{兄弟|きょうだい}はいますか？", "A1-N5", "Do you have any siblings?", "你有兄弟姊妹嗎？", "日語的「兄弟（きょうだい）」男女通用，泛指兄弟姊妹。"], ["{血液型|けつえきがた}は{何型|なにがた}ですか？", "A1-N5", "What's your blood type?", "你是什麼血型？", "日本聊天超常問血型，常會接「B型＝マイペース（照自己步調）」等趣味印象！"], ["アレルギーはありますか？", "A1-N5", "Do you have any allergies?", "你有什麼過敏嗎？", "去餐廳吃飯或交朋友都很實用，注意日語唸作 a-re-ru-gi-。"], ["インドア{派|は}ですか？アウトドア{派|は}ですか？", "A1-N5", "Are you an indoor person or an outdoor person?", "你是宅家派還是戶外派？", "「A派？B派？」超萬用二選一問法！還可套用「犬派・猫派」「ご飯派・パン派」。"], ["{特技|とくぎ}は{何|なん}ですか？／{逆|ぎゃく}に{苦手|にがて}なことは？", "A2-N4", "What's your special skill? / On the flip side, what are you bad at?", "你的專長是什麼？／相反地，不擅長的是什麼？", "「逆に（ぎゃくに）」＝反過來說，讓對話自然延伸超順暢！"], ["{毎日|まいにち}{必|かなら}ずするルーティンはありますか？", "A2-N4", "Do you have a daily routine you never skip?", "你有每天一定會做的習慣嗎？", "「必ず（かならず）」＝一定、必定。"], ["お{風呂|ふろ}とシャワー、どっち{派|は}ですか？", "A1-N5", "Do you prefer taking a bath or a shower?", "泡澡跟淋浴，你是哪一派？", "「AとB、どっちが好き／どっち派？」＝A 和 B 你偏向哪邊？"], ["お{酒|さけ}は{強|つよ}いですか？{弱|よわ}いですか？", "A1-N5", "Can you hold your liquor, or are you a lightweight?", "你酒量好嗎？還是不太能喝？", "日本聚餐聊天必問句，用「強い／弱い」形容酒量！"], ["{通勤時間|つうきんじかん}はどのぐらいですか？", "A2-N4", "How long is your commute?", "你的通勤時間大概多久？", "「どのぐらい」＝大概多久／多少，問時間、身高、距離都能用。"], ["{外国|がいこく}に{行|い}ったことはありますか？", "A1-N5", "Have you ever been abroad?", "你去過國外嗎？", "「動詞た形＋ことはありますか？」＝你曾經做過…嗎？本片出現超過 15 次！"], ["{子供|こども}の{頃|ころ}の{夢|ゆめ}は{何|なん}でしたか？", "A1-N5", "What was your childhood dream?", "你小時候的夢想是什麼？", "接著可以順勢問「今の夢はありますか？（現在的夢想呢？）」。"], ["{家事|かじ}の{中|なか}で{何|なに}が{一番|いちばん}{嫌|きら}いですか？", "A1-N5", "Which household chore do you hate the most?", "在家事裡面你最討厭哪一項？", "「〜の中で何が一番〜？」＝在…當中最…的是什麼？"], ["もし{動物|どうぶつ}になれるとしたら、{何|なん}になりたいですか？", "B1-N3", "If you could turn into an animal, what would you want to become?", "如果可以變成動物，你想變成什麼？", "「もし〜としたら」＝假設…的話，聊天變有趣的必備想像句型！"]];
+const SENTS = [["聊生日怎麼慶祝｜不愛吃蛋糕配牛排紅酒", "A2-N4", "{僕|ぼく}はあまり{甘|あま}いものが{好|す}きじゃないから、{誕生日|たんじょうび}は{奥|おく}さんがステーキを{焼|や}いてくれてワインと{一緒|いっしょ}に{食|た}べます。", "I don't really like sweets, so on my birthday my wife cooks steak for me and we have it with wine.", "我不太喜歡吃甜食，所以生日時太太會煎牛排給我，配著紅酒一起吃。", "「〜てくれる」表示別人為自己做某事（感謝的心意）；「あまり〜ない」＝不太…。", null, null, 181], ["聊血型與性格｜日本人的血型印象", "B1-N3", "{血液型|けつえきがた}を{気|き}にするのって{日本人|にほんじん}だけらしいね。B{型|がた}はマイペースだってよく{言|い}われるよ。", "Apparently only Japanese people care about blood types. People often say type Bs do things at their own pace.", "聽說會介意血型的只有日本人呢。B 型常常被說是很照自己步調走的人喔。", "「〜らしい」＝聽說／據說；「〜ってよく言われる」＝常常被說成…。", "{日本人|にほんじん}は{血液型|けつえきがた}の{話|はなし}が{好|す}きです。{私|わたし}はB{型|がた}です。", "Japanese people like talking about blood types. I am type B.", 337], ["聊宅家 vs 戶外｜隨著年齡心境轉變", "A2-N4", "{少|すこ}し{前|まえ}まではすごくアウトドア{派|は}だったけど、{今|いま}はもうずっと{家|いえ}でゲームばかりしています。", "Until a little while ago I was a huge outdoors person, but now I just stay home playing games all the time.", "不久前我還是超級戶外派，但現在就只是一直待在家打電動。", "「〜ばかりしている」＝老是只做某件事；「少し前までは〜だったけど、今は〜」對比過去與現在超好用！", null, null, 699], ["聊專長與弱點｜擅長從 0 到 1 但難堅持", "B1-N3", "{何|なに}もないところから{物|もの}を{作|つく}るのは{得意|とくい}だけど、{一|ひと}つのことを{継続|けいぞく}するのは{苦手|にがて}なんだ。", "I'm good at creating things from scratch, but I'm bad at sticking with just one thing.", "我擅長從無到有動手做東西，但不擅長持續專注在同一件事上。", "「〜のは得意だけど、〜のは苦手」＝擅長 A 但不拿手 B，自我介紹超有層次！", "{物|もの}を{作|つく}るのは{得意|とくい}です。でも、ずっと{続|つづ}けるのは{苦手|にがて}です。", "I'm good at making things, but I'm bad at keeping them up.", 777], ["聊泡澡與省電｜日本電費飆漲改淋浴", "A2-N4", "{本当|ほんとう}は{毎日|まいにち}お{風呂|ふろ}に{浸|つ}かりたいんだけど、{今|いま}{電気代|でんきだい}がすごく{高|たか}いから{節約|せつやく}してシャワーにしました。", "I actually want to soak in the tub every day, but electricity bills are super high right now, so I switched to showers to save money.", "我其實每天都想泡澡，但現在電費貴到不行，為了省錢就改用淋浴了。", "「〜にする」＝決定選擇某項（シャワーにしました＝改成淋浴）；「浸かる（つかる）」＝泡在浴缸裡。", null, null, 952], ["聊飲食二選一｜年紀大了開始選青菜", "B1-N3", "{若|わか}い{時|とき}だったら{絶対|ぜったい}お{肉|にく}を{選|えら}ぶけど、{一生|いっしょう}どちらかしか{食|た}べられないなら、{健康|けんこう}のために{野菜|やさい}を{選|えら}ぶかも。", "If I were younger I'd definitely pick meat, but if I could only eat one for the rest of my life, I might choose vegetables for my health.", "年輕的時候絕對會選肉，但如果一輩子只能吃其中一種，為了健康我可能會選蔬菜耶。", "「〜しか〜ない」＝只能…；「〜かも（しれない）」＝說不定會…。", "{肉|にく}が{好|す}きですが、{体|からだ}のために{野菜|やさい}を{選|えら}びます。", "I like meat, but I choose vegetables for my health.", 1174], ["聊久違的聚會｜「覺得麻煩」戰勝一切", "A2-N4", "もちろん{友達|ともだち}と{遊|あそ}びに{行|い}きたいよ。でも、いざとなるといつも「めんどくさい」が{勝|か}っちゃうんだ。", "Of course I want to hang out with friends. Still, when it comes down to it, feeling lazy always wins out.", "我當然想跟朋友出去玩啊，可是每次到最後「好麻煩」的心情都會佔上風。", "「めんどくさいが勝つ」是非常傳神的日本口語，形容懶得出門的心情打敗想玩的心！", null, null, 1395], ["聊最近的新興趣｜因為海盜愛上歷史", "A2-N4", "ヨーロッパの{海賊|かいぞく}が{好|す}きになってから、{歴史|れきし}に{興味|きょうみ}が{湧|わ}いて{最近|さいきん}{楽|たの}しく{勉強|べんきょう}しています。", "Ever since I got into European pirates, I've become interested in history and have been having fun studying it lately.", "自從喜歡上歐洲海盜之後，我就對歷史產生興趣，最近正開心地學習中。", "「〜てから」＝自從…之後；「興味がある／興味が湧く」＝有興趣／產生興趣。", null, null, 1733], ["聊未來夢想｜想環遊世界吃遍美食", "A1-N5", "{今|いま}の{夢|ゆめ}は{海外|かいがい}に{行|い}くことです。いろいろな{国|くに}で{文化|ぶんか}を{知|し}ったり、おいしい{料理|りょうり}を{食|た}べたりしたいです。", "My dream right now is to travel abroad. I want to learn about cultures in different countries and try delicious food.", "我現在的夢想是去海外旅遊，想到各個國家認識文化、吃遍各種美食。", "「〜たり〜たりしたい」＝想做 A 啦、想做 B 啦（列舉多個願望最經典的 N5 句型！）。", null, null, 2102], ["聊最討厭的家事｜為什麼討厭曬衣服？", "A2-N4", "{家事|かじ}の{中|なか}で{洗濯|せんたく}が{一番|いちばん}{嫌|きら}い。{洗濯機|せんたくき}のボタンを{押|お}すのはいいけど、バランスよく{干|ほ}すのがわからないんだ。", "Laundry is my least favorite chore. Pressing the washing machine button is fine, but I never know how to hang everything evenly.", "家事裡我最討厭洗衣服。按洗衣機按鈕還好，但我完全搞不懂要怎麼把衣架曬得平衡。", "「洗濯物を干す（ほす）」＝曬衣服；「〜のはいいけど、〜のが嫌」＝做 A 還行，但討厭 B。", null, null, 2857], ["聊 AI 的未來｜三個階段的想像", "B1-N3", "AIがもっと{発達|はったつ}すれば{医療|いりょう}が{変|か}わって{寿命|じゅみょう}も{伸|の}びるけど、{感情|かんじょう}と{意識|いしき}を{持|も}ったらちょっと{怖|こわ}いよね。", "If AI develops further, medicine will change and lifespans will grow longer, though if it gains emotions and consciousness, that's a bit scary.", "如果 AI 再進一步發展，醫療會改變、壽命也能延長，但如果它有了感情與意識就有點可怕呢。", "「〜ば〜けど、〜たら〜」把條件與假設串起來表達正反兩面看法，N3 口說必學結構！", "AIはとても{便利|べんり}になります。でも、ちょっと{怖|こわ}いとも{思|おも}います。", "AI will become very useful, but I also think it's a bit scary.", 2647], ["聊人生經驗｜小時候迷路走到半夜", "B1-N3", "{小学生|しょうがくせい}のとき{友達|ともだち}の{家|いえ}から{帰|かえ}る{道|みち}がわからなくなって、{夜|よる}の12{時|じ}まで{迷子|まいご}になって{警察|けいさつ}に{助|たす}けられたよ。", "In elementary school I lost my way home from a friend's house, wandered around lost until midnight, and had to be helped by the police.", "小學時從朋友家回家迷失方向，一直迷路到半夜 12 點，最後是警察幫我回家的。", "「わからなくなる」＝變得不知道；「警察に助けられた」為被動形（被警察救了／幫忙）。", "{子供|こども}のとき、{迷子|まいご}になりました。{警察|けいさつ}の{人|ひと}に{家|いえ}まで{送|おく}ってもらいました。", "When I was a kid, I got lost, and a police officer helped me get home.", 3285]];
+const TIPS = [["1. 萬用破冰三連問（剛認識必用）", "A1-N5", "「{出身|しゅっしん}はどこですか？」「{今|いま}どこに{住|す}んでいますか？」「{休|やす}みの{日|ひ}はインドア{派|は}？アウトドア{派|は}？」", "'Where are you from?' / 'Where do you live now?' / 'Are you an indoor or outdoor person on days off?'", "練習重點：不需要背完整 100 題，先練熟這組超自然三連問就能聊開！"], ["2. 用「どっち派？」瞬間炒熱話題", "A1-N5", "「お{風呂|ふろ}とシャワー、どっち{派|は}？」「{犬派|いぬは}？{猫派|ねこは}？」「そばとうどん、どっちが{好|す}き？」", "'Bath or shower?' / 'Dog person or cat person?' / 'Soba or udon—which do you like?'", "練習重點：二選一問題讓對方超好回答，接著補一句「どうして？（為什麼？）」對話就停不下來！"], ["3. 用「〜たことはありますか？」聊人生故事", "A2-N4", "「{外国|がいこく}に{行|い}ったことはありますか？」「{富士山|ふじさん}に{登|のぼ}ったことはありますか？」「{迷子|まいご}になったことはありますか？」", "'Have you ever been abroad?' / 'Have you ever climbed Mt. Fuji?' / 'Have you ever gotten lost?'", "練習重點：本支 100 問影片最常出現的句型就是「〜たことはある？」，務必練到隨口就能換動詞造句！"], ["4. 進階練習：自己回答其中 10 題！", "A2-N4", "{動画|どうが}を{止|と}めて、{宮崎|みやざき}さんの{質問|しつもん}に{鳥山|とりやま}さんの{代|か}わりに{自分|じぶん}の{言葉|ことば}で{答|こた}えてみましょう。", "Pause the video after Miyazaki asks a question, and answer it in your own words instead of Toriyama.", "練習重點：這是本片最強的影子跟讀＋即興口說練法，把 1 小時聽力直接變成自己的口說資料庫！"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+fmtT(c[0])+' '+esc(c[1])+'</a>').join("");
+
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+VOCAB.reduce((n,g)=>n+g.items.length,0)+' 個日常聊天高頻字）</h2><span class="sec-sub">100% 附漢字振假名與日英雙語發音</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div><span class="v-jp">'+ruby(v[0])+'</span> <span class="v-pos">'+v[1]+'</span></div><span class="v-lv">'+LV[v[2]]+'</span></div>'
+        + '<div class="v-en">'+esc(v[3])+'</div>'
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+jpB(v[0])+enB(v[3])+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 聊天必背 '+PHRASES.length+' 大萬用問句（Everyday Questions）</h2><span class="sec-sub">從 100 問精選最實用的高頻提問骨架</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><span class="p-jp">'+ruby(p[0])+'</span><span class="v-lv">'+LV[p[1]]+'</span></div>'
+      + '<div class="p-en">'+esc(p[2])+'</div>'
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>'
+      + '<div class="v-btns">'+jpB(p[0])+enB(p[2])+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>3️⃣ 影片實戰問答例句解析（JP N5–N3 × EN A1–B1）</h2><span class="sec-sub">N3／B1 進階句均附綠色入門 N5 日語／A1 英語輔助句</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = s[1].split("-");
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>'
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+lvTxt[1]+'</span><div class="jp-text">'+ruby(s[2])+'</div>'+jpB(s[2])+'</div>';
+    if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+lvTxt[0]+'</span><div class="en-text">'+esc(s[3])+'</div>'+enB(s[3])+'</div>';
+    if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + '<div class="tip-box zh-text"><strong>🎯 重點解析：</strong>'+esc(s[5])+'</div></article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>4️⃣ 邊看影片邊開口：100 問實戰口說攻略</h2><span class="sec-sub">把聽力變成自然流暢的日語對話力</span></div>';
+  TIPS.forEach((t,i)=>{
+    h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+      + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
+      + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
+      + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+  });
+  document.getElementById("sec-practice").innerHTML = h;
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
+</body>
+</html>
