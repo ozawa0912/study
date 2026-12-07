@@ -38,8 +38,7 @@
   /* 頂部工具列 */
   .toolbar {
     position:sticky; top:0; z-index:150;
-    background:rgba(255,255,255,.97);
-    backdrop-filter:blur(8px);
+    background:#ffffff;
     border-bottom:1px solid var(--border);
     padding:7px 16px;
     display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
@@ -93,7 +92,7 @@
     position:sticky; top:54px;
     background:#0f2424; color:#f8fafc; border-radius:12px; padding:12px;
     box-shadow:0 8px 24px rgba(15,118,110,.22);
-    max-height:calc(100vh - 66px); overflow-y:auto;
+    max-height:calc(100vh - 66px); overflow-y:auto; scrollbar-gutter:stable;
     display:flex; flex-direction:column; gap:9px;
   }
   .split-layout.video-hidden .video-pane { display:none; }
@@ -101,7 +100,7 @@
   .video-frame-wrap {
     width:100%; aspect-ratio:16/9; background:#000; border-radius:9px;
     overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0;
-    position:relative;
+    position:relative; contain:layout style;
     --sub-bottom:18%;
     --sub-fs:14px;
   }
@@ -125,20 +124,21 @@
   /* 影片畫面可拖曳／可調高度英中雙語字幕疊層 */
   .video-sub-overlay {
     position:absolute;
-    left:50%;
+    left:3%;
+    right:3%;
     bottom:var(--sub-bottom, 18%);
-    transform:translateX(-50%);
-    max-width:92%;
-    width:max-content;
+    margin:0 auto;
+    max-width:94%;
+    width:fit-content;
     padding:5px 11px;
     border-radius:7px;
-    background:rgba(15,23,42,.82);
-    backdrop-filter:blur(2px);
+    background:rgba(15,23,42,.88);
     text-align:center;
     z-index:15;
     cursor:ns-resize;
     user-select:none;
     touch-action:none;
+    transform:translateZ(0);
     transition:opacity .12s, outline-color .12s;
     outline:1px solid transparent;
   }
@@ -204,7 +204,7 @@
   /* 即時同步字幕舞台 */
   .live-sub-stage {
     background:#133232; border:1px solid rgba(94,234,212,.34);
-    border-radius:9px; padding:10px 12px; min-height:84px;
+    border-radius:9px; padding:10px 12px; height:102px; flex-shrink:0; overflow-y:auto;
     display:flex; flex-direction:column; justify-content:center; gap:4px;
   }
   .live-sub-meta {
