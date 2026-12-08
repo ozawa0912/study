@@ -84,8 +84,8 @@
     max-width:none;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   }
-  .split-layout.pane-half .vsub-en { font-size:calc(var(--sub-fs, 14px) * 1.18); }
-  .split-layout.pane-half .vsub-zh { font-size:calc(var(--sub-fs, 14px) * 1.05); }
+  .split-layout.pane-half .vsub-en { font-size:calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size:calc(var(--sub-fs, 20px) * 1.02); }
   .split-layout.video-hidden { grid-template-columns:1fr !important; }
 
   .video-pane {
@@ -102,7 +102,7 @@
     overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0;
     position:relative; contain:layout style;
     --sub-bottom:18%;
-    --sub-fs:14px;
+    --sub-fs:20px;
   }
   .video-frame-wrap iframe {
     width:100%; height:100%; border:0; display:block;
@@ -455,7 +455,7 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
   <!-- 左側固定 YouTube 互動播放器 -->
   <aside class="video-pane" id="videoPane">
     <div class="video-frame-wrap" id="videoFrameWrap">
@@ -521,9 +521,9 @@
 
     <div class="pane-controls">
       <button class="dock-btn" type="button" onclick="setPaneWidth(380, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(480, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(480, this)">標準</button>
       <button class="dock-btn" type="button" onclick="setPaneWidth(600, this)">寬版</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
     </div>
 
@@ -853,7 +853,7 @@ let activeSubPart = "ALL";
 let subListLangIdx = 0; // 0: 英+中, 1: 僅英, 2: 僅中
 let overlayModeIdx = 0; // 0: 英+中, 1: 僅英, 2: 僅中, 3: 關
 let subBottomPct = 18;
-let subFontPx = 14;
+let subFontPx = 20;
 let lastKnownTime = 0;
 
 const OVERLAY_MODES = [
@@ -873,7 +873,7 @@ function loadSubPrefs(){
     const b = Number(localStorage.getItem("yt_sub_bottom"));
     if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
     const f = Number(localStorage.getItem("yt_sub_fs"));
-    if (!isNaN(f) && f >= 11 && f <= 24) subFontPx = f;
+    if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
     const m = Number(localStorage.getItem("yt_sub_omode"));
     if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
   } catch (e) {}
@@ -909,7 +909,7 @@ function setSubBottom(pct){
   applySubPrefs(true);
 }
 function adjustSubFont(delta){
-  subFontPx = Math.max(11, Math.min(24, subFontPx + delta));
+  subFontPx = Math.max(12, Math.min(32, subFontPx + delta));
   applySubPrefs(true);
 }
 function cycleOverlayMode(){

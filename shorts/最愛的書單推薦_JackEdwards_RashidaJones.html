@@ -15,7 +15,7 @@
   body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
   body.hide-zh .zh-text { display:none; }
 
-  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
   .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
   .level-pill { background:var(--primary-soft); color:var(--primary); border:1px solid #fbcfe8; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
   .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
@@ -143,6 +143,117 @@
     .sec-block { scroll-margin-top:340px; }
   }
   @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -160,10 +271,56 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe id="ytPlayer" src="https://www.youtube.com/embed/dOspjG2Icjg?rel=0&modestbranding=1&enablejsapi=1" title="Rashida Jones' favourite books — Jack Edwards" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/dOspjG2Icjg?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="Rashida Jones' favourite books — Jack Edwards" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=dOspjG2Icjg" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="video-title-row">
       <span class="video-kicker">⚡ 直式短影音固定播放 · 片長 1:48</span>
@@ -171,16 +328,17 @@
       <span class="video-channel">頻道：Jack Edwards（專訪 Rashida Jones）</span>
     </div>
     <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(300, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(360, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(440, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
-      <a class="dock-btn yt-ext" href="https://www.youtube.com/shorts/dOspjG2Icjg" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="pane-section-label">⏱ 短影音分段快跳</div>
     <nav class="sec-links" id="chapterNav"></nav>
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-summary">🎯 短影音主旨</a>
       <a href="#sec-vocab">1️⃣ 核心生字</a>
       <a href="#sec-phrases">2️⃣ 地道片語</a>
@@ -232,6 +390,29 @@
             <li>Jack 送出的書是 <strong>The Emperor of Gladness</strong>（自動字幕誤聽為 Maladies），結合活動包款 Hug Bag 玩出「a hug in a book」雙關梗！</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 32 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (32)</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
       </div>
     </section>
 
@@ -360,5 +541,389 @@ document.addEventListener("click", function(e){
 });
 </script>
 <script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0,2,"Convince me to read your favorite book.","P1","說服我讀你最愛的一本書。"],[2,7.88,">> Oh god. I would go with like Tony Morrison Beloved, 100 Years of Solitude.","P1","天啊，我可能會選托妮·莫里森的《寵兒》，還有《百年孤寂》。"],[7.88,12.24,">> Yeah, that of magical realism. >> A little magical realism. Actually, I","P1","喔，那種魔幻寫實風格。／帶點魔幻寫實。不過其實我"],[12.24,15.36,"would say Freedom, Jonathan Franzen. I love that book.","P1","會選強納森·法蘭岑的《自由》，我超愛那本書。"],[15.36,17.12,">> I mean Jonathan Franzen is like the guy.","P1","強納森·法蘭岑根本就是殿堂級作家啊。"],[17.12,20.92,"These are These are some all-timers. >> That's what I mean. I don't have to","P1","這些都是不朽經典。／我就是這個意思，我根本不需要"],[20.92,23.56,"I don't have to work so hard to convince you because how","P1","費力說服你，因為"],[23.56,26.12,">> could that be like how could you not want to read that?","P1","這還用問嗎？怎麼可能不想讀這些書呢？"],[26.12,27.24,">> I'm picking up what you're putting down.","P1","我完全懂你的意思，"],[27.24,29.68,"I'm like this is an amazing reading list.","P1","這份書單實在太棒了。"],[29.68,34.8,">> There are times I'll take a a picture of like a stanza or phrase or paragraph","P1","有時候讀到一段詩節、一句話或一個段落，我會特地拍下來，"],[34.8,39.84,"because the words come together in such a way that you just don't want to forget.","P1","因為那些字句組合得太美了，讓人完全捨不得忘記。"],[39.84,42.92,">> Sometimes reading it isn't enough. I'm like I need to take a picture. I need","P1","有時候光是用讀的還不夠，我會覺得我一定要拍下來、"],[42.92,46.92,"this tattooed on my skin. I need to go and show everyone in the street.","P1","刺青在皮膚上，還想跑到街上秀給每個人看。"],[46.92,51.2,">> Totally. I'm really vibing with poetry these days. Like I really love poetry.","P1","完全同意。我最近超迷詩集，真的好愛讀詩。"],[51.2,55.48,">> love David Whyte, John O'Donohue, Mary Oliver.","P1","像是大衛·懷特、約翰·奧唐納休，還有瑪麗·奧利佛。"],[55.48,59.48,">> Oh, Mary Oliver. >> icon. >> Yeah. Do you have dogs cuz I feel like","P1","喔！瑪麗·奧利佛！／傳奇人物。／沒錯。你有養狗嗎？我覺得"],[59.48,61.88,"Mary Oliver's dog poems are just the best.","P1","瑪麗·奧利佛寫狗的詩簡直是最棒的。"],[61.88,67.2,">> She loves animals and nature in a way that make you want to only be in nature and have pets.","P1","她對動物和大自然的那份熱愛，會讓你只想待在大自然裡、養一堆寵物，"],[67.2,70.8,">> just frolic. >> And frolic. >> I want to frolic. Should we frolic after this?","P1","然後盡情撒歡。／盡情撒歡。／我也想撒歡，我們錄完一起去撒歡好不好？"],[70.8,73.56,">> Yeah, we should frolic. We should frolic in that arrangement.","P1","好啊，我們去撒歡，就去那個花藝布置裡面撒歡吧。"],[73.56,75.08,">> Wait. Do you think we'll get kicked out?","P1","等等，你覺得我們會被趕出去嗎？"],[75.08,77.4,"I think >> Yes, I do. >> But it would be worth it. It would be","P1","我覺得……／會，絕對會。／但那樣也很值得啊，絕對"],[77.4,80.04,"worth it. And in exchange for your book racks, I would love to give you one of","P1","超值得。然後為了回報你的書單推薦，我也想送你一本"],[80.04,82.84,"my own. Hold that thought. I have a bag of books.","P1","我自己的私房推薦。等我一下，我帶了一整袋書。"],[82.84,86.2,">> amazing. >> I do. Have you read this book?","P1","太讚了吧。／真的。你讀過這本嗎？"],[86.2,90.24,"Okay, you need to. It's called The Emperor of Maladies. It's so beautiful.","P1","好，你一定要看。書名叫《歡愉之皇》（The Emperor of Gladness），寫得太美了。"],[90.24,93.12,">> She's a beautiful writer. >> And And we're here to talk about the hug","P1","他的文筆真的太動人了。／而且我們今天來聊這款 Hug 包，"],[93.12,97.92,"bag. I was thinking a hug in a book. It's a book where it's about kindness","P1","我就想到「書中的擁抱」。這本書講的是不求回報的善意，"],[97.92,102.6,"without expecting a reward. It's about the little people who make a life worth living.","P1","講的是那些讓人生變得值得活下去的小人物。"],[102.6,107.68,"This is The Emperor of Maladies. Of course. I mean, a book is the perfect accessory, right?","P1","這本就是《歡愉之皇》。當然，書本就是最棒的時尚配件，對吧？"],[107.68,110.16,">> It really is.","P1","真的沒錯。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

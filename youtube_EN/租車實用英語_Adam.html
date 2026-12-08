@@ -15,7 +15,7 @@
   body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
   body.hide-zh .zh-text { display:none; }
 
-  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
   .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
   .level-pill { background:var(--primary-soft); color:var(--primary); font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
   .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
@@ -108,6 +108,117 @@
     .sec-block { scroll-margin-top:320px; }
   }
   @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -125,12 +236,58 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
 
   <!-- 左上方固定影片區：內文往下捲動時，影片固定不動 -->
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe id="ytPlayer" src="https://www.youtube.com/embed/ux9iLl83zF4?rel=0&modestbranding=1" title="English for Real Life: Renting a Car" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/ux9iLl83zF4?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="English for Real Life: Renting a Car" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=ux9iLl83zF4" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="video-title-row">
       <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱內文</span>
@@ -139,14 +296,15 @@
     </div>
     <div class="video-desc">涵蓋車型、租車附加選項、保險、里程與油量規定、取還車地點、年齡與駕照規定，以及取車前的檢查要點。</div>
     <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
-      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=ux9iLl83zF4" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-vocab">1️⃣ 核心生字</a>
       <a href="#sec-phrases">2️⃣ 必背片語</a>
       <a href="#sec-sentences">3️⃣ 實戰例句</a>
@@ -166,6 +324,33 @@
         <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 B1·N3</button>
       </div>
     </div>
+    
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 282 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (282)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–7分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">中段 7–14分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P3', this)">後半 14–22分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
     <section class="sec-block" id="sec-vocab"></section>
     <section class="sec-block" id="sec-phrases"></section>
     <section class="sec-block" id="sec-sentences"></section>
@@ -338,5 +523,389 @@ document.addEventListener("click", function(e){
 });
 </script>
 <script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0,2.8,"Hi, everybody. Welcome to www.engvid.com.","P1","大家好，歡迎來到 www.engvid.com。"],[2.9,8.62,"I'm Adam. In today's video, we're going to talk about renting a car, okay?","P1","我是 Adam。在今天的影片裡，我們要來聊聊租車，好嗎？"],[8.74,14.82,"And all the things you need to keep in mind before you go to the car rental place.","P1","以及在你去租車公司之前，所有需要留意的事情。"],[15.26,19.4,"So, you'll notice here that I wrote \"rent a car\" or \"hire a car\".","P1","你會注意到我這裡寫了「rent a car」或「hire a car」。"],[19.4,22.9,"So, this is North American English; this is British English.","P1","前面這個是北美英語，後面這個是英式英語。"],[23.38,28.74,"In English, you would hire a car; in Canada, US, you would rent a car, just so you know that.","P1","在英國你會說 hire a car；在加拿大、美國則會說 rent a car，讓你知道一下。"],[28.74,35.08,"So, the first thing you're going to have to consider is the type of vehicle you want.","P1","首先，你要考慮的第一件事就是你想要哪一種車款（vehicle）。"],[35.5,37.14,"So, actually, I should write this word here.","P1","其實我應該把這個字寫在這裡。"],[37.64,41.12,"Anything that moves... A little bit mixed.","P1","任何有輪子能移動的東西……有點混在一起了。"],[41.48,45,"Anything that moves on wheels is essentially a vehicle, okay?","P1","任何靠輪子移動的交通工具，基本上都叫 vehicle，懂嗎？"],[45.02,50.06,"For now. So, you're going to have to consider the type or the size of the car that you want.","P1","先這樣理解。所以你要考慮自己想要的車型或大小。"],[50.06,55.94,"So, generally, they move up in price as you get bigger...","P1","一般來說，車子越大，價格就越高……"],[55.94,59.64,"A bigger car or a bigger engine. So, economy.","P1","車身越大或引擎越大就越貴。首先是經濟型（economy）。"],[59.74,61.78,"That's the cheapest car you're going to get.","P1","這是你能租到最便宜的車款。"],[62.18,65.52,"It's also the cheapest on gas, which is a good thing.","P1","它也是最省油的，這是件好事。"],[65.6,70.26,"If you're thinking about saving money, you might want an economy car.","P1","如果你想要省錢，可能會想租經濟型小車。"],[70.64,73.9,"Now, keep in mind that an economy car will be very small.","P1","不過要記住，經濟型車款會非常小。"],[74.64,76.94,"Usually, it will be a hatchback.","P1","通常會是掀背車（hatchback）。"],[77.5,82.5,"A hatchback, there's no trunk; the back door opens.","P1","掀背車沒有獨立的後車廂，而是整片後門往上掀開。"],[83,87.22,"So, usually, you have, like, maybe two doors on the side and the back door opens up, and","P1","通常側面大概有兩個車門，加上後門往上開，"],[87.22,90.24,"it's a very small car, and we call that a hatchback.","P1","車身非常小巧，這種車我們就稱為掀背車。"],[91.02,97.34,"Next, you have a compact car. Compact could be a sedan or a coupe.","P1","接下來是小型車（compact car），小型車可以是四門房車（sedan）或雙門車（coupe）。"],[97.86,101.32,"A sedan has four doors; a coupe has two doors.","P1","四門房車有四個車門，雙門車只有兩個車門。"],[101.32,106.84,"So, a coupe is considered more like a sporty car, but they come in all...","P1","所以雙門車通常比較偏向跑車感，但各種級距都有……"],[106.84,109.96,"The different sizes can be sedans or coupe.","P1","不同大小的車款都可以分成四門或雙門。"],[110.8,115.94,"So, the compact car is also pretty small, has a small engine, usually four cylinders,","P1","小型車也相當小巧，配備小排氣量引擎，通常是四缸引擎，"],[116.26,120.88,"and it's also very good on gas, but it's a little bit bigger than the economy.","P1","同樣非常省油，只是比經濟型稍微大一點點。"],[122.52,123.62,"Then you have the standard.","P1","再來是標準型（standard）。"],[123.86,129.6,"The standard generally is comfortable for five people; two in the front, three in the back.","P1","標準型一般可以舒舒服服地坐五個人，前座兩個、後座三個。"],[130.12,134.14,"It's also generally a four-cylinder, but it has a little bit more power.","P1","它通常也是四缸引擎，但馬力會稍微大一點，"],[134.56,139.74,"It gets more gas into the engine, it can go a little bit faster, a little bit better gas","P1","進入引擎的油氣更多、速度可以快一點，油耗表現也"],[139.74,145.28,"mileage as well, and generally just a little bit more comfortable, but again, just getting","P1","稍微不錯，整體坐起來就是更舒適一點，不過同樣地，車身就"],[145.28,149.71,"bigger and bigger. Then, you have either a full-size car or a","P1","越來越大了。接著是大型房車（full-size car）或"],[149.72,155.78,"crossover, and these are generally considered basically family cars, where you have...","P1","跨界休旅車（crossover），這些基本上都被視為家庭房車，也就是……"],[155.78,158.04,"You can have three people in the back very comfortably.","P1","後座坐三個人也能非常舒適。"],[158.56,163.38,"Here, in the standard, you can have three people in the back, a little bit tight.","P1","前面說的標準型，後座雖然能坐三個人，但會有點擠。"],[164.02,166.82,"In the full-size, they have a little bit more space in the back.","P1","大型房車的後座空間就寬敞多了。"],[167.32,172.08,"It could... It could be a six-cylinder, so the engine might be a little bit bigger by now.","P1","它可能會配六缸引擎，所以到這個級距引擎就會更大一些。"],[172.78,180.58,"A crossover is between a full-size sedan and an SUV, so it's not a full SUV.","P1","跨界休旅車介於大型房車和休旅車（SUV）之間，所以不算完整的休旅車。"],[180.58,185.82,"An SUV, sports utility vehicle, we sometimes call them trucks.","P1","休旅車（SUV，運動型多用途車）有時我們也會稱它們為卡車（trucks）。"],[186.52,191.51,"They're bigger, taller, longer, bigger tires,","P1","它們更大、更高、更長，輪胎也更大，"],[191.52,196.52,"and often they come four-by-four or all-wheel","P1","而且通常配備四輪傳動（4x4）或全時四輪驅動（AWD），"],[196.52,200.2,"drive, meaning all four tires can move together,","P1","意思是四個輪胎可以同時驅動，"],[200.22,203.68,"which is very good if you're going to a place","P1","如果你要去的地方"],[203.68,206.96,"that has a lot of snow on the roads, like in Canada, for example.","P1","路上積雪很多，例如加拿大，這就非常好用。"],[207.56,213.8,"So, an SUV. So, a crossover is somewhere between a full-size car and an SUV.","P1","這就是休旅車。而跨界休旅車就介於大型房車與休旅車之間。"],[214.62,219.82,"Okay. Then, you get into the luxury or premium car types.","P1","好，接著就進入豪華型（luxury）或尊榮型（premium）車款了。"],[220.14,225.46,"These are, like, your BMWs, your Mercedes, your Audis, etc., so it's a bigger car, a","P1","這些就像是 BMW、賓士（Mercedes）、奧迪（Audi）等等，車身更大、"],[225.46,228.72,"bigger engine, more luxurious, more space","P1","引擎更強、更豪華、車內空間"],[228.73,234.7,"inside, maybe leather seats, maybe a sunroof, so more features in the car.","P1","更寬敞，可能還有皮椅、天窗，配備更多功能。"],[234.7,240.76,"And again, obviously, you're getting the name, the brand name to go with it if that's important","P1","而且很明顯地，你也在為品牌名氣買單，如果這對你很重要的話。"],[240.76,245.82,"to you. Then, there are people who rent cars not to go on a trip.","P1","另外，有些人租車並不是為了去旅遊。"],[246.24,252.42,"Maybe they need to move from one house to another, or one apartment to another, and","P1","也許他們要從一棟房子搬到另一棟，或從一間公寓搬到另一間，"],[252.42,257.94,"they just need to move a few things, or they're going on a long vacation with all the family","P1","只是需要搬運幾樣東西；又或者全家人要出遠門度假，"],[257.94,260.3,"and they need more space for all their stuff.","P1","需要更大空間來裝所有行李。"],[261.06,264.18,"They can get a minivan, which is, like, very...","P1","他們可以租休旅廂型車（minivan），也就是非常……"],[264.19,267.12,"which is a very comfortable van, or they can","P1","非常舒適的廂型車；或者他們也可以"],[267.12,271.52,"get a cargo van, which is basically for commercial use.","P1","租商用貨車（cargo van），基本上是商務載貨用的。"],[271.84,276.44,"Again, if you're going to move things around, or if you're going to buy a new couch and","P1","同樣的，如果你要搬東西，或是買了一張新沙發，"],[276.44,281.22,"you just need to move it from the store to your house, you would get a cargo van, to","P1","只需要從賣場運回家，你就會租商用貨車，專門"],[281.22,286.35,"carry cargo. If you're moving a full apartment or a full","P1","用來載貨。如果你要把整間公寓或整棟"],[286.36,289.72,"house to a new location, you may want a cube","P1","房子搬到新地方，你可能會需要廂式貨車（cube"],[289.72,295.4,"truck, which is bigger than a van and it's very square, that's why it's called a cube truck.","P1","truck），它比商用貨車更大而且外型很方正，所以才叫 cube truck。"],[295.8,301.58,"So, these are all the different things you can... you can rent, depending on the purpose","P1","以上這些都是你可以租的不同車款，取決於你這趟行程的"],[301.58,302.38,"of your trip.","P1","目的。"],[303.8,308.72,"It's not so common anymore, but you used to have the option, and in some places you might","P1","現在已經沒那麼常見了，但以前可以選擇，在某些地方現在可能"],[308.72,312.9,"still have the option, of a manual or automatic transmission.","P1","還是能選，就是手排（manual）或自排（automatic）變速箱。"],[313.22,317.06,"So, manual means, like, first, second, third, fourth, fifth, reverse.","P1","手排的意思就是像一檔、二檔、三檔、四檔、五檔、倒車檔，"],[317.06,320.94,"You have to move the gears with a clutch and","P1","你必須踩離合器換檔、"],[320.95,325.52,"do it manually, or most cars these days are automatic.","P1","手動操作；而現在大多數的車都是自排的，"],[326.28,329.16,"Drive, go. Right? It's much easier to do that.","P1","打到 D 檔就能開，對吧？這樣輕鬆多了。"],[329.72,335.9,"Some people like the manuals, and they... these days, they're more common in very high-end","P1","有些人喜歡開手排，而現在手排比較常出現在頂級"],[335.9,341.6,"sports cars; Ferrari, Porsche, Lamborghini, because people want to have that power, they","P1","跑車上，像是法拉利、保時捷、藍寶堅尼，因為人們想要掌握那股動力，"],[341.6,342.84,"want to control the power.","P1","想自己操控馬力。"],[343.44,349.46,"In everyday cars, like family cars, not so common to see manual anymore, at least in","P1","在日常用車上，像是家庭房車，現在已經不太常見手排了，至少在"],[349.46,355.64,"North America. Okay? So, one other type of car is a convertible, means no roof.","P1","北美是這樣，好嗎？另外還有一種車型叫敞篷車（convertible），意思就是沒有車頂。"],[356.04,360.56,"You can take the roof off and just be under the sun, the wind in your hair, if you like","P1","你可以把車頂收起來，直接沐浴在陽光下、讓風吹拂頭髮，如果你喜歡"],[360.56,363.24,"that sort of thing. If you're trying to impress somebody, who knows?","P1","那種感覺的話。或者想向別人耍帥一下，誰知道呢？"],[363.86,369.7,"So, you're going to choose the car or vehicle that you want, and then you may need to add","P1","所以你要先選好自己想要的車款或車種，接著可能需要加購"],[369.7,373.64,"some extras. If you're coming to Canada in the winter,","P1","一些額外配備（extras）。如果你冬天要來加拿大，"],[373.66,379.34,"it is very strongly recommended that the car you rent has winter tires.","P1","強烈建議你租的車一定要配備雪胎（winter tires）。"],[379.9,383.26,"If you don't have winter tires, you may get stuck in the snow.","P1","如果沒有雪胎，你可能會卡在雪地裡。"],[383.46,388.96,"If a... if a heavy snowfall comes and the roads are covered in snow, regular tires,","P1","一旦下起大雪、路面被白雪覆蓋，一般輪胎，"],[389.08,393.1,"like summer tires or even all-season tires, you're going to spin your wheels.","P1","像是夏季胎或甚至是四季胎，輪胎都只會原地空轉打滑。"],[393.28,395,"So, get winter tires.","P1","所以一定要加雪胎。"],[395.68,399.98,"You can get a GPS, Global Positioning Satellite, or navigation.","P1","你也可以加租 GPS（全球定位衛星系統）或導航（navigation）。"],[399.98,405.42,"You might be... you might see it listed either way, same... same thing.","P1","你可能會看到這兩種寫法，都是一樣的東西。"],[406.04,409.86,"If you have a young child, you may need a child seat.","P1","如果你有年幼的小孩，可能需要加租兒童安全座椅（child seat）。"],[410.02,413.4,"Now, it's very important that you do some research.","P1","這點非常重要，你一定要先做點功課。"],[414.02,418.26,"If you have a young child, the rules are different in different places.","P1","如果你帶小孩，不同地區的法規各不相同。"],[418.96,424.14,"In Canada, I believe it's not about the age of the child, it's about the size of the child.","P1","在加拿大，我想這不是看小孩的年齡，而是看小孩的體型。"],[424.14,429.6,"So, if a child is a certain size, you must have a child seat.","P2","只要小孩在特定體型以下，就一定要使用兒童安全座椅。"],[430.22,435.7,"If the police stop you and there's a child in the back seat, and there's no child seat","P2","如果被警察攔下來，發現後座有個體型還小的小孩卻沒有坐安全座椅，"],[435.7,439.18,"and the child is small, you will get a very, very big penalty.","P2","你會吃上一張非常、非常重的罰單。"],[439.84,443.64,"If the child is in the front seat, you'll get an even bigger penalty.","P2","如果小孩坐在前座，罰款會更重。"],[444.24,450.1,"Children should not sit in the front seat unless they're in a child seat facing backwards.","P2","兒童不應該坐前座，除非是坐在面朝後的兒童安全座椅裡。"],[450.38,454.38,"But do the research. And then, you may have some options of technology.","P2","總之一定要先查清楚。再來，你可能還有一些科技配備的選項。"],[454.88,459.28,"If you're renting a minivan for a long trip, let's say you want to go across the country","P2","如果你租了一台休旅廂型車準備長途旅行，好比要橫跨全國"],[459.28,464.82,"on a road trip, you can rent a video screen and you can put videos for the kids in the","P2","公路旅行，你可以租車用螢幕，在後座放影片給小朋友"],[464.82,468.38,"back to watch. You can get an upgraded stereo.","P2","看。你也可以升級高級音響，"],[469.08,474.5,"You can get a satellite radio, which has no commercials, and you can choose the channels","P2","或是加裝衛星廣播（satellite radio），完全沒有廣告，可以自由挑選"],[474.5,477.02,"you want and the content you want.","P2","想聽的頻道和內容。"],[477.02,482.18,"So, all kinds of tech things that you can add to the car, but you're going to have to","P2","車上可以加裝各式各樣的科技配備，不過這些都必須"],[482.18,485.1,"pay more for that. Okay? So, this is the essential.","P2","額外付費，懂嗎？這就是最基本的部分。"],[485.2,488.76,"This is the first thing... The first thing you're going to need to","P2","這是第一件事……在你去租車門市之前，"],[488.77,491.46,"decide on before you go to the rental store.","P2","第一件需要決定的事。"],[491.92,497.56,"Again, if you're not exactly sure what all of these things mean, the best exercise for","P2","再提醒一次，如果你不太確定這些字詞確切代表什麼，最好的練習方式"],[497.56,500.84,"you, actually, is just find some rental companies.","P2","其實就是上網找幾家租車公司。"],[501.44,505,"Just look out... Look, \"Car rental in Canada\", and you'll see","P2","搜尋一下「加拿大租車（Car rental in Canada）」，你就會看到"],[505.01,507.56,"a whole bunch of different companies, and","P2","一大堆不同的公司，而且"],[507.56,513.3,"they will show you pictures and samples of the cars that they offer for each category,","P2","網站上會列出每個車款分類的照片和範例，"],[513.78,517.16,"and then you'll have a better understanding of what these words mean.","P2","這樣你就能更清楚這些單字的意思了。"],[517.44,519.16,"Okay? So, that's the first thing.","P2","好嗎？這就是第一部分。"],[519.68,522.94,"Next, we're going to talk about some essentials of renting a car.","P2","接下來，我們要來談談租車時的幾個重要須知。"],[523.46,526.88,"Okay, so now, we've chosen the car we want to rent.","P2","好，現在我們已經選好想租的車了。"],[526.88,532.78,"Now, there are some things that are very important to consider before you go rent a car.","P2","接下來，在你去租車之前，還有幾件非常重要的事必須考慮。"],[533.12,535,"The first is insurance.","P2","第一件事就是保險（insurance）。"],[535.44,542.48,"Now, in some places, it's mandatory, like you must purchase insurance on the car.","P2","在某些地方保險是強制性的（mandatory），也就是你一定要幫車子買保險。"],[543.08,545.1,"In other places, it's optional.","P2","在另一些地方則是選擇性的（optional）。"],[545.74,551.92,"So, for example, when I rent a car, I don't buy the insurance because I use my credit","P2","舉例來說，我租車時不會另外買保險，因為我用信用卡付款，"],[551.92,556.4,"card, and my credit card company provides insurance on car rental.","P2","而我的信用卡公司就有提供租車保險。"],[556.94,563.18,"If you don't have a credit card that offers insurance, it's very highly recommended that","P2","如果你的信用卡沒有附帶保險，非常強烈建議你"],[563.18,566.88,"you buy some insurance. Now, there are different types of insurance.","P2","一定要買保險。保險也有分成不同種類，"],[567.42,569.6,"Make sure you know what you're getting.","P2","務必確認清楚你買的是哪一種。"],[570.18,575.18,"Make sure that you're getting both collision insurance and liability insurance.","P2","要確保同時涵蓋車體碰撞險（collision insurance）與責任險（liability insurance）。"],[575.86,582.26,"Collision insurance pays for any damage to your car that you rented if you get into an","P2","車體碰撞險會理賠你所租車輛的任何損壞，無論是發生"],[582.26,586.82,"accident or if something falls on it, or a window breaks, or anything like that.","P2","車禍、有東西砸到車子、車窗破裂，或任何類似狀況。"],[588.18,592.52,"Liability insurance pays for any damage that you do to others.","P2","責任險則是理賠你對他人造成的任何損害。"],[593.06,599.04,"So, if you get into an accident, for example, and the accident is your fault, not only will","P2","比方說你出了車禍，而且肇事責任在你，你不僅得"],[599.04,604.48,"your - not only will you have to pay to fix your car, you might have to pay to fix the","P2","花錢修自己的車，可能還得付錢修"],[604.48,605.48,"other person's car.","P2","對方的車。"],[606,609.5,"And if they get physically injured, you may have to pay for their medical bills.","P2","如果對方受了身體上的傷，你可能還得負擔他們的醫藥費。"],[610.08,612.76,"If you have insurance, they pay for all of that.","P2","只要有保險，這些費用都會由保險公司支付。"],[612.92,617.62,"So, make sure you understand what you're getting, what you have, what you don't have.","P2","所以務必弄清楚自己買了什麼、有什麼保障、沒有什麼保障。"],[618.2,621.9,"Now, most insurance policies will give you","P2","另外，大多數保單都會讓你"],[621.91,625.8,"an option about the deductible or the copay.","P2","選擇自負額（deductible）或部分負擔（copay），"],[626.06,626.8,"Same idea.","P2","兩者概念相同。"],[627.4,632.88,"This means that even if there's an accident and you have insurance, you may still need","P2","意思是就算發生事故且你有保險，你可能還是得"],[632.88,638.76,"to pay a little bit of money. The higher the deductible, the cheaper the insurance.","P2","自己付一點錢。自負額越高，保費就越便宜；"],[639.14,642.26,"The lower the deductible, the higher the insurance.","P2","自負額越低，保費就越高。"],[642.56,648.62,"Which means, if you want to only pay, let's say, $500, if there's an accident and the","P2","也就是說，假設你只想負擔 500 美元，如果發生車禍造成"],[648.62,653.02,"damage is like $10,000, you will have to pay $500.","P2","一萬美元的損失，你只需要付 500 美元，"],[653.48,656.88,"That's your share. That's what comes off your insurance.","P2","那就是你自付的部分，也就是保險不給付的扣除額。"],[657.28,662.02,"If you want to pay zero deductible, like you don't want to pay anything, the insurance","P2","如果你想選零自負額，也就是完全不用自己出錢，全由保險"],[662.02,667.5,"pays everything, that's possible, but the insurance policy will be more expensive.","P2","買單，這也是可以的，但保費就會比較貴。"],[667.9,669.46,"Find out what you're getting.","P2","務必查清楚你買的方案內容。"],[670.24,677.02,"Now, make sure that you know what is in the rental agreement or the rental contract.","P2","再來，一定要搞清楚租賃協議或租車合約裡的條款。"],[678.14,681.46,"Read it, basically. Don't trust them to tell you what it is.","P2","基本上就是自己讀一遍，別光聽店員口頭說明。"],[681.56,686.78,"Make sure you know exactly what the relationship is that you have with the rental company.","P2","要確切明白你與租車公司之間的權利義務關係，"],[687,690.26,"Very important. It's a legal document, so keep that in mind.","P2","這非常重要，它是一份具法律效力的文件，切記這點。"],[691.12,697.42,"You may have to sign a waiver, which means that if there's any problem with the car that","P2","你可能會需要簽一份免責聲明（waiver），意思是如果車子本身有什麼"],[697.42,703.68,"they didn't know about, but it causes you problems, you cannot hold the rental company","P2","他們原本不知道的問題，卻造成你的困擾，你不能追究租車公司的"],[703.68,707.2,"responsible. Right? So, you waive...","P2","責任。對吧？也就是你放棄（waive）……"],[707.2,709.84,"It's like \"waive\", but it's not; obviously, different spelling.","P2","發音跟揮手的「wave」一樣，但當然拼法不同。"],[710.28,712.86,"You waive their responsibility.","P2","你放棄追究他們的責任，"],[713.08,718.6,"You say, \"Okay, I accept that you are not responsible for anything that we don't know","P2","等於你同意：「好，我接受對於這台車上我們雙方都不知道的任何問題，你們不負責任。」"],[718.6,724.98,"about in this car.\" But then, before you take your car from the parking...","P2","不過，在你把車從停車場開走之前……"],[724.98,730.8,"Wherever the car is, the parking lot or the garage or whatever, make sure that you do","P2","不管車停在停車場、車庫還是哪裡，一定要做一次"],[730.8,735.68,"the visual inspection. Another way to say it is to do a walk-around.","P2","外觀檢查（visual inspection），另一種說法是繞車檢查一圈（do a walk-around）。"],[736.38,740.1,"Walk all the way around the car and look for","P2","繞著車子走完整整一圈，仔細查看有沒有"],[740.11,743.76,"scratches, look for dents, look for cracked","P2","刮痕、凹痕，以及有沒有破裂的"],[744.42,747.62,"glass, like windshield or mirrors or anything like that.","P2","玻璃，例如擋風玻璃、後照鏡等等。"],[748.38,753.78,"Any damage that you see, they will write down, and you're not responsible for it.","P2","只要你看到任何損傷，他們就會記錄下來，你就不用為此負責。"],[754.2,760.16,"If you don't do this and there's a big scratch on the car, when you bring the car back, they","P2","如果沒先檢查，車身上卻有一道大刮痕，等你還車時，他們"],[760.16,766.22,"will make you pay to fix that scratch because you didn't say it was there before.","P2","就會要求你付錢修復那道刮痕，因為你事前沒說原本就有。"],[766.52,771.74,"If it's not there, if you don't understand what was there before, every damage to the","P2","如果沒記錄下來、沒搞清楚原本的車況，車上的每一處損傷"],[771.74,777.56,"car is your fault. So, make sure that they know of any problems before you take the car.","P2","都會算在你頭上。所以取車前務必讓他們知道所有既有問題。"],[778.7,784.63,"Next, consider mileage. Now, most rental companies will give you unlimited","P2","接下來要考慮里程數（mileage）。現在多數租車公司都會提供不限"],[784.64,787.94,"mileage, means you can drive as much as you want.","P2","里程（unlimited mileage），意思就是你想開多遠都可以。"],[788.64,792.36,"Some companies will give you a cheaper rental rate.","P2","但有些公司會開出比較便宜的租金費率。"],[792.74,799.4,"A cheaper rate, actually, is a rate, means how much you're paying per day or per hour.","P2","費率（rate）其實就是你每天或每小時要付多少錢，"],[799.52,800.74,"Some places rent per hour.","P2","有些地方是按小時計費的。"],[801.34,807.42,"So, make sure you understand, if your rate is very cheap, make sure to find out what","P2","所以務必注意，如果你的租金非常便宜，一定要查清楚"],[807.42,809.66,"the mileage allowance is.","P2","里程限額（mileage allowance）是多少。"],[810.32,814.06,"An allowance means how much you're allowed to drive, basically.","P2","限額（allowance）基本上就是允許你開的距離上限。"],[814.98,819.66,"Unlimited, you can drive 10,000 miles, 10,000 kilometers if you want.","P2","如果是不限里程，你想開一萬英里或一萬公里都沒問題。"],[820.34,826.66,"But some places will say you have 200 miles free, and then it's 50 cents per kilometer","P2","但有些公司會規定免費額度是 200 英里，超過之後每公里加收 50 美分"],[826.66,831.5,"after that, or 20 cents per kilometer after that, which can get very, very expensive.","P2","或 20 美分，累積下來可能會變得非常、非常昂貴。"],[832.36,837.38,"Unlimited mileage is your best option, even if you're paying a higher rate initially.","P2","不限里程會是最好的選擇，就算一開始的租金看起來高一點也值得。"],[838.48,843.5,"Then, make sure you know where you're picking up the car, where you're returning it or dropping","P2","再來，要確認你在哪裡取車（pick up）、在哪裡還車（return 或 drop"],[843.5,849.36,"it off. Return, drop off, same idea. So, in some places with some companies, you","P2","off）。Return 和 drop off 意思相同。在某些地方、某些公司，你可以"],[849.37,852.4,"can pick up the car at the airport and return","P3","在機場取車，然後在市區還車，"],[852.4,858.48,"it in the city, or if you want, pick it up at the airport, drive it, bring it back to","P3","或者也可以在機場取車、開去玩，最後再開回"],[858.48,862.7,"the airport. So, find out what the pickup/return policy is.","P3","機場還。所以要查清楚取還車政策，"],[862.84,864.52,"It's very different for each company.","P3","每家公司的規定差異很大。"],[866.44,871.5,"Some rental companies will offer a shuttle service, meaning that they will come pick","P3","有些租車公司會提供接駁車服務（shuttle service），意思是他們會開車來"],[871.5,876.32,"you up from your hotel, take you to where the car is, and then when you return the car,","P3","飯店接你，載你去取車地點；等你還車之後，"],[876.76,878.66,"they will drive you back to your hotel.","P3","再載你回飯店。"],[879.14,883.58,"This is a nice service. Make sure if you need it, ask them if they do that.","P3","這是很貼心的服務，如果你有需要，記得問一下他們有沒有提供。"],[884.58,890.06,"Then, consider, in some countries or different cities or states, there are different rules,","P3","另外也要留意，雖然不同國家、城市或州的規定不盡相同，"],[890.18,896.92,"but generally, car rental companies want at least the driver in the car.","P3","但一般而言，租車公司會要求至少開車的那位駕駛——"],[897.06,898.46,"Doesn't matter who's paying for the car.","P3","不管實際付錢的是誰——"],[899.08,904.08,"Somebody who's going to be driving, and they will take your driver's license, must be 25","P3","只要是要開車的人（他們會登記你的駕照），年齡必須年滿 25"],[904.6,905.58,"years or older.","P3","歲以上。"],[906.3,911.96,"Now, some companies will not give a car to anyone under 25.","P3","有些公司完全不租車給 25 歲以下的人；"],[912.74,919.06,"Some companies will give a car to somebody under 25 years old, but they will charge a premium.","P3","有些公司願意租給未滿 25 歲的駕駛，但會加收額外費用（charge a premium），"],[919.22,925.56,"They will charge a higher rate because they consider you statistically more of a dangerous","P3","也就是收更高的費率，因為在統計上他們認為年輕駕駛風險比較高。"],[925.56,929.46,"driver. So, hopefully you have somebody over 25 years old.","P3","所以希望同行的人裡有人年滿 25 歲。"],[929.46,935.86,"Make sure you have a license for the area, and if you're coming from another country,","P3","務必確保你持有當地認可的駕照，如果你是從國外來的，"],[936.26,939.64,"make sure that you have an international driver's license.","P3","一定要準備好國際駕照（international driver's license）。"],[940.16,944.38,"If you don't have an international driver's license, they will not rent you the car.","P3","如果沒有國際駕照，他們是不會把車租給你的。"],[945.12,948.45,"An international driver's license must have","P3","國際駕照上必須載明"],[948.46,951.88,"the details of your regular driver's license","P3","你原本駕照的詳細資訊，"],[952.42,955.12,"in the language of the place you're renting from.","P3","並且使用你租車當地的語言。"],[955.72,962,"So, if you're coming to Canada from, let's say, France, well, not France because we have","P3","舉例來說，如果你從法國來加拿大——嗯，法國不算，因為我們這裡也用"],[962,965.96,"French here, too. Let's say you're coming from Portugal, and in","P3","法文。假設你是從葡萄牙來的，而在"],[965.97,971.42,"Portugal they speak Portuguese, the driver's license is all in Portuguese, you must be","P3","葡萄牙說葡萄牙文，駕照上全是葡萄牙文，那你就必須"],[971.43,974.2,"able to show the information of the Portuguese","P3","能出示這張葡萄牙駕照的"],[974.2,978.72,"license in English, in Canada, otherwise they won't rent you a car.","P3","英文版資訊（在加拿大），否則他們不會租車給你。"],[978.98,981.52,"Okay? So, these are the things you need to consider.","P3","好嗎？這些都是你在租車前需要考慮的事項。"],[982.16,987.66,"Lastly, we're going to look at some questions you may be asked when you go to rent a car.","P3","最後，我們來看看你去租車時，可能會被問到哪些問題。"],[987.9,988.46,"Let's look at that.","P3","一起來看一下。"],[988.88,993.74,"Okay, so now we're going to look at some basic questions that may be asked...","P3","好，現在我們來看一些可能會被問到的基本問題……"],[993.74,997.48,"That you may be asked when you inquire about renting a car.","P3","當你詢問租車時可能會被問到的問題。"],[997.82,1001.96,"And again, remember, this is just an example.","P3","再提醒一次，這些只是範例。"],[1002.42,1006.24,"They may ask you other questions, they may ask you these questions in different ways.","P3","他們可能會問其他問題，或用不同方式來問這些問題。"],[1006.52,1008.4,"This is just to give you a basic idea.","P3","這裡只是讓你先有個基本概念。"],[1008.92,1016.08,"So, first of all, you're going to inquire about availability, so you're going to find","P3","首先，你要詢問空車狀況（availability），也就是確認"],[1016.08,1020.06,"out if they even have cars. Do you have any cars available for rent?","P3","他們到底還有沒有車可租：「Do you have any cars available for rent?」"],[1020.72,1022.64,"So, first of all, do you have any cars?","P3","所以第一步就是問：你們還有車嗎？"],[1023.18,1029.18,"During peak season, peak tourist season, you will be shocked to find out that a lot of","P3","在旺季、旅遊高峰期，你可能會驚訝地發現，很多"],[1029.18,1032.56,"the rental cars, car companies, don't have any cars.","P3","租車公司根本一台車都沒剩，"],[1032.78,1036.2,"They're all out on the roads. Make sure you call ahead of time.","P3","全都被租出去上路了。一定要提前打電話預約。"],[1036.2,1040.42,"So, you call to find out about availability, whether they're available.","P3","所以要先致電確認空車狀況、看看是否還有車可租。"],[1040.88,1044.18,"They may ask you, \"How long will you be needing the car?\"","P3","他們可能會問你：「How long will you be needing the car?（你需要租多久？）」"],[1044.18,1046.5,"Notice here the \"needing\", just a little grammar point.","P3","注意這裡的「needing」，補充一個小文法點。"],[1046.94,1052.46,"People say this all the time. Technically, not correct, but commonly used, so it's accepted.","P3","大家平常都這麼說，嚴格來講文法不算正確，但因為太常用了，所以已被接受。"],[1052.74,1056.1,"Or \"How long will you need the car for?\" is also okay.","P3","或者問「How long will you need the car for?」也可以。"],[1057.28,1061.34,"Basically, how much time, and they may ask you, \"When do you want to pick it up?\"","P3","基本上就是問租期多長，他們也可能會問：「When do you want to pick it up?（你想什麼時候取車？）」"],[1061.34,1066.08,"So, pick up, when do you need to pick it up, and how long will you need it for?","P3","也就是取車時間，你要什麼時候取車、以及要租多久。"],[1066.78,1070.06,"Do you need a shuttle service or do you need us to pick you up?","P3","「Do you need a shuttle service or do you need us to pick you up?（需要接駁車服務或我們去接您嗎？）」"],[1070.92,1074.22,"A lot of companies will come get you. If not, not.","P3","很多公司會派車來接你，沒有的話就沒有，"],[1074.3,1076.02,"You have to find a way to get to them.","P3","你就得自己想辦法過去。"],[1076.7,1079.36,"Will you return the car to the same location?","P3","「Will you return the car to the same location?（您會在同一個地點還車嗎？）」"],[1079.62,1083.4,"This is for sure they're going to ask you, because they need to know, they need to keep","P3","他們一定會問這個問題，因為他們必須掌握情況、做好"],[1083.4,1085.02,"an inventory of their cars.","P3","車輛庫存調度（inventory）。"],[1085.4,1089.62,"So, if you're going to get the car at the airport and leave it at the city, then the","P3","如果你在機場取車、卻在市區還車，那"],[1089.62,1096.86,"airport lot has one fewer cars, one less car, and the city lot has extra cars, so","P3","機場據點就會少一台車，而市區據點會多出一台，所以"],[1096.86,1101.28,"they have to balance this out. Do you require insurance coverage?","P3","他們必須平衡各據點的車輛數。「Do you require insurance coverage?（您需要保險方案嗎？）」"],[1101.52,1107.04,"Now, again, some places will ask you if you require it, some places will ask you what","P3","同樣地，有些公司會問你需不需要保險，有些會問你要哪一種"],[1107.04,1109.32,"type of insurance coverage do you want, because","P3","保險保障，因為"],[1109.33,1112.16,"there are going to be different levels, different prices.","P3","會有不同的等級和不同的價格。"],[1113.94,1116.72,"Is the driver 25 years of age or older?","P3","「Is the driver 25 years of age or older?（駕駛年滿 25 歲了嗎？）」"],[1117.24,1119.62,"So, they're very strict about the age thing.","P3","他們對年齡這點非常嚴格，"],[1119.96,1125.82,"Make sure somebody is at that age or just be prepared to pay a little bit more.","P3","確保有人達到這個年齡，或是做好多付一點費用的心理準備。"],[1126.16,1129.88,"So, again, these are just some basic questions that you may be asked.","P3","總之，以上這些只是你可能會被問到的一些基本問題，"],[1130.06,1131.12,"There may be other ones.","P3","可能還會有其他問題，"],[1131.44,1135.88,"They may ask these questions in different ways, but I just wanted to give you an idea","P3","對方也可能換個方式問，我只是想讓你知道"],[1135.88,1141.44,"of what to expect. Now, aside from all of this, you really should","P3","大概會遇到什麼狀況。除此之外，你真的應該"],[1141.45,1146.32,"go online and do some research if you're going to go someplace and rent a car.","P3","先上網做點功課，如果你打算去某個地方租車的話。"],[1146.56,1152.04,"Not only about the car rental company and all their rules and what they have to offer,","P3","不只要了解租車公司的各項規定和提供的服務，"],[1152.56,1155.92,"make sure that you also understand the culture","P3","也要確保自己了解當地的駕駛文化"],[1155.93,1161.91,"or the etiquette of driving in the place you're going to, because different cities, different","P3","與行車禮儀，因為不同城市、不同"],[1161.92,1166.89,"countries, different driving styles. Maybe on the other side of the road, maybe","P3","國家有不同的開車習慣。也許靠路的另一側行駛，也許"],[1166.9,1171.72,"aggressive drivers, maybe defensive drivers, make sure you know all of that.","P3","當地駕駛開得比較兇、或比較保守，這些都務必先搞清楚。"],[1172.28,1177.38,"Make sure you know a little bit about cars, because at the end of the day, you don't know","P3","同時也要對車子本身有一點基本認識，因為說到底，你不知道"],[1177.38,1179.22,"what you're getting from the car rental company.","P3","租車公司給你的車況會如何。"],[1179.66,1184.42,"I'm sure they take care of their cars, but just in case, you don't want to get stuck somewhere.","P3","我相信他們都會保養車輛，但以防萬一，你可不想半路拋錨受困。"],[1184.96,1189.56,"And if you're not too sure about cars or how to speak about them, I'll link a couple of","P3","如果你對車子不太熟，或不知道怎麼用英文談論汽車，我會附上幾支"],[1189.56,1194.4,"videos that I made about driving and about cars, just to give you a little basic introduction","P3","我拍過關於開車和汽車的影片連結，讓你先有個基本認識，"],[1194.4,1200.52,"to that. Also, make sure that you a little bit learn the signage of the place you're going to,","P3","多了解一點。此外，也務必稍微認識一下你要去的地方的交通標誌（signage），"],[1201.04,1203.68,"the different things you're going to see on the road, etc.","P3","以及路上會看到的各種號誌等等。"],[1203.82,1205.56,"It's very important for you to do that.","P3","這麼做非常重要。"],[1206.06,1212.02,"Also, just make sure you're prepared for anything that's coming, because at the end of the day,","P3","總而言之，做好萬全準備去應對各種狀況，因為歸根究柢，"],[1212.38,1214.3,"it's very important that you enjoy your trip.","P3","玩得開心才是最重要的。"],[1214.4,1216.56,"You don't want to have stress, you don't want to have problems.","P3","你不會想要滿懷壓力，也不想惹上麻煩。"],[1217.18,1219.58,"Do all the research you need to do. Okay?","P3","把該做的功課都做好，好嗎？"],[1219.92,1225.56,"Now, as far as this lesson is concerned, I hope it was informative, but the key here","P3","至於這堂課，希望內容對你很有幫助，但這裡的重點"],[1225.56,1226.82,"is English, of course.","P3","當然還是學英文。"],[1227.34,1230.56,"So, I hope you got some new vocabulary and I hope you got some new expressions.","P3","希望你學到了一些新單字和實用的表達方式。"],[1231.18,1236.22,"And if you want to make sure you understood what I was talking about, go to www.engvid.com","P3","如果你想確認自己有沒有聽懂我剛剛講的內容，歡迎到 www.engvid.com"],[1236.22,1240.19,"and take the quiz that's there. If you have any questions about any of this,","P3","做裡面的小測驗。如果你對這些內容有任何問題——"],[1240.2,1242.3,"I would love to help you with actual renting","P3","我也很樂意幫大家解決實際租車的"],[1242.3,1245.36,"cars, but try to keep the questions to the English.","P3","疑問，不過提問盡量以英文學習為主，"],[1245.74,1247.82,"I'll be happy to help with either way.","P3","當然不管哪一種我都很樂意幫忙。"],[1248.5,1250.62,"And that's it. I hope you liked this video.","P3","今天就到這裡，希望你喜歡這支影片。"],[1251.2,1252.4,"Please give me a like if you did.","P3","如果喜歡的話，請幫我按個讚。"],[1252.74,1256.74,"Don't forget to subscribe to my channel and ring the little bell if you want to get","P3","別忘了訂閱我的頻道並開啟小鈴鐺，就能收到"],[1256.74,1259.9,"notifications of future videos. And come back soon.","P3","未來新影片的通知。記得常回來看看，"],[1259.98,1264.74,"I hope... Hopefully we'll be able to give you some more tips on enjoying your English life.","P3","希望能再分享更多實用小技巧，陪你享受英文生活。"],[1265.38,1269.36,"Oh, and by the way, if you are going somewhere on a trip, bon voyage.","P3","喔對了，如果你正準備要去某個地方旅行，祝你旅途愉快（bon voyage）！"],[1269.98,1270.5,"Bye-bye.","P3","掰掰！"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

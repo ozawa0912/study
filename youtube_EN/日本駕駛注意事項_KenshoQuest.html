@@ -15,7 +15,7 @@
   body.hide-jp .jp-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
   body.hide-zh .zh-text { display:none; }
 
-  .toolbar { position:sticky; top:0; z-index:150; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
   .toolbar-title { font-weight:800; color:var(--navy); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
   .level-pill { background:var(--primary-soft); color:var(--primary); font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
   .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
@@ -108,6 +108,117 @@
     .sec-block { scroll-margin-top:320px; }
   }
   @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -125,12 +236,58 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
 
   <!-- 左上方固定影片區：內文往下捲動時，影片固定不動 -->
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe id="ytPlayer" src="https://www.youtube.com/embed/bePZ4KGTTR8?rel=0&modestbranding=1" title="Japan Driving Laws: What You Don&#39;t Know Will Cost You" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/bePZ4KGTTR8?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="Japan Driving Laws: What You Don&#39;t Know Will Cost You" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=bePZ4KGTTR8" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="video-title-row">
       <span class="video-kicker">📌 固定左上方播放 · 右側捲動查閱內文</span>
@@ -139,14 +296,15 @@
     </div>
     <div class="video-desc">遊客在日本開車常犯的 10 大錯誤：迷路、駕照、酒駕、停止標誌、平交道、箭頭號誌、紅燈左轉、禮讓行人、ETC 卡與超車道。</div>
     <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
-      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=bePZ4KGTTR8" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-vocab">1️⃣ 核心生字</a>
       <a href="#sec-phrases">2️⃣ 必背片語</a>
       <a href="#sec-sentences">3️⃣ 實戰例句</a>
@@ -166,6 +324,32 @@
         <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 B1·N3</button>
       </div>
     </div>
+    
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 82 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (82)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–4分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半 4–9分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
     <section class="sec-block" id="sec-vocab"></section>
     <section class="sec-block" id="sec-phrases"></section>
     <section class="sec-block" id="sec-sentences"></section>
@@ -337,5 +521,389 @@ document.addEventListener("click", function(e){
 });
 </script>
 <script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.01,9.84,"Driving on the left side of the road in Japan is hard enough, but there are 10 crucial mistakes that you must avoid. Skip number two, well, you can't drive at all.","P1","在日本靠左行駛本身就已經夠難了，但還有 10 個你絕對不能犯的關鍵錯誤。漏掉第 2 點，你根本沒辦法上路；"],[12.12,15.8,"And do number three, that could cost you five years in jail.","P1","要是犯了第 3 點，最高可能會讓你吃上五年牢飯。"],[15.8,24.44,"Mistake number one, not allowing enough buffer time when you get lost, because it's gonna happen, especially when you're in a busy city like Tokyo.","P1","第一個錯誤：迷路時沒預留足夠的緩衝時間。因為迷路一定會發生，特別是在像東京這樣交通繁忙的大城市。"],[24.48,29.84,"Try not to have a rental pickup place that's in the heart of the city or somewhere that's really crowded,","P1","租車取車點盡量不要選在市中心或太擁擠的地方，"],[30.72,44.39,"but that's probably unavoidable, so just give yourself extra time, because even though I've driven in Japan many times, and I even have Heidi helping me with the navigation, it's oftentimes I get off at the wrong off-ramp or I don't get on an on-ramp","P1","但有時候難免避不掉，所以一定要多預留一點時間。就算我在日本開過很多次車，而且還有 Heidi 在旁邊幫我看導航，我還是常常下錯交流道，或錯過閘道入口"],[44.39,46.2,"or something like that.","P1","之類的。"],[46.2,54.22,"And whenever this happens, you lose 10 to 15 minutes every single time, because it's not so easy as just to loop right back around and get back where you were going.","P1","而且只要一開錯，每次至少就得浪費 10 到 15 分鐘，因為並不是隨便迴個轉就能輕鬆接回原路。"],[54.24,61.7,"Instead, sometimes you have to go down some narrow streets or just take some really bizarre way to get back to where you wanna go.","P1","相反地，有時候你得鑽進狹窄的小巷子，或繞一條莫名其妙的遠路才能回到原本的路線。"],[61.7,71.17,"For instance, we just came back from the Mount Fuji area and we allotted ourselves four hours, even though it should really only take us about two and a half, and I just missed my exit.","P1","舉例來說，我們剛剛從富士山地區回來，原本大概只需要兩個半小時，我們特地預留了四小時，結果我剛剛又錯過出口了。"],[71.18,76.66,"So here we are, going again. Mistake two, not having the proper license.","P1","所以又得重繞一圈啦。第二個錯誤：沒帶齊正確的駕照文件。"],[76.66,86.16,"In order to drive in Japan, you must come prepared with the following information, an international driver's permit, valid driver's license from your home country.","P1","想在日本合法開車，你必須備妥以下證件：國際駕照、你本國的有效駕照，"],[86.18,89.42,"This cannot be a digital version on your phone.","P1","而且不能是手機裡的電子版，"],[89.42,91.5,"It must be a physical card.","P1","必須是實體駕照正本。"],[91.5,96.06,"You also need to have a temporary visitor stamp in your passport.","P1","此外，你的護照上也必須有「短期滯在」的入境貼紙或章戳，"],[96.06,100.38,"So when you go through immigration upon arrival, make sure you get that stamp.","P1","所以抵達通關入境時，務必確認有拿到那個章。"],[100.38,114.72,"Next, to be sure your international driver permit is valid in Japan, it must be issued from a country that has joined the 1949 Geneva Convention, not any other year, such as the 1968 Vienna Convention.","P1","再來，要確保你的國際駕照在日本有效，發照國家必須是《1949 年日內瓦道路交通公約》的締約國，其他年份的公約（例如《1968 年維也納公約》）是不被承認的。"],[114.74,117.92,"An international driver permit is valid for one year.","P1","國際駕照的有效期限為一年。"],[117.92,126.54,"If you are from the United States, you can easily get an international driver permit from AAA by visiting your nearby office or even by mail.","P1","如果你來自美國，可以很輕鬆地去附近的 AAA 據點或透過郵寄申辦國際駕照，"],[126.56,128.08,"You don't need to be a member.","P1","不需要是會員也能辦。"],[128.08,132.02,"For other countries, look for your national automobile organization.","P1","其他國家的旅客，請查詢你們國家的全國性汽車協會，"],[132.04,135.2,"It's probably something similar to AAA in the United States.","P1","通常都有類似美國 AAA 的單位可以申請。"],[135.2,138.26,"Tourists whose licenses were issued from Switzerland,","P1","至於駕照核發地為瑞士、"],[138.26,155.2,"Germany, France, Belgium, Monaco, and Taiwan do not require an international driver permit. Instead, you need to bring your original driver's license along with an official Japanese translation issued by the Japan Automobile Federation or embassy.","P1","德國、法國、比利時、摩納哥以及台灣的旅客，則不需要國際駕照，而是必須攜帶本國駕照正本，外加日本自動車聯盟（JAF）或駐外使館核發的官方日文譯本。"],[155.22,166.6,"If your country is not listed as eligible for an international driver permit or translation, you cannot legally drive in Japan unless you obtain an actual Japanese driver's license.","P1","如果你的國家不在國際駕照或譯本的適用名單內，除非取得日本正式駕照，否則無法在日本合法開車。"],[166.6,171.52,"I'll link to the Japan Automobile Federation website where you can get more information,","P1","我會把日本自動車聯盟（JAF）的網站連結放在資訊欄，裡面有更詳細的規定，"],[172.16,175.98,"including road safety tips. Mistake three, drinking and driving.","P1","也包含道路安全須知。第三個錯誤：酒後駕車。"],[175.98,179.92,"Japan has a zero-tolerance approach to impaired driving.","P1","日本對酒駕採取完全零容忍政策。"],[179.92,186.04,"Even one beer can lead to a five-year prison sentence and or massive fines.","P1","就算只喝一瓶啤酒，最高也可能面臨五年有期徒刑及／或高額罰金。"],[186.04,189.44,"Even the person who offered you the drink could be liable.","P1","甚至連勸酒或提供酒類給你的人都可能要負連帶責任。"],[189.44,193.36,"So if you will be driving, just don't drink, period.","P1","所以只要準備開車，就絕對滴酒不沾，沒有例外。"],[193.36,200,"There are zero alcohol alternatives, including Asahi Dry, Zero, and Suntory All Free.","P1","日本有很多無酒精啤酒替代品，像是 Asahi Dry Zero 和 Suntory All-Free。"],[200,202.88,"Mistake four, not knowing the stop sign.","P1","第四個錯誤：看不懂「停車再開」標誌。"],[202.88,212.6,"The most important traffic sign that you must know is the stop sign. Japan does not follow the typical octagonal red sign found in many countries.","P1","你在日本最必須認識的交通標誌，就是停車標誌。日本不像許多國家使用紅色八角形標誌，"],[212.6,216.24,"Instead, they use a bright red inverted triangle.","P1","而是採用鮮紅色的倒三角形。"],[216.24,222.5,"The newer signs also have the word stop written on them in English, but many of the older ones do not.","P1","較新的標誌上面會加註英文的「STOP」，但很多舊款標誌上並沒有英文。"],[222.5,228.58,"And if you're wondering what the Japanese writing on these signs mean, it says tomare, which means stop.","P1","如果你好奇標誌上的日文寫的是什麼，那是「止まれ」（tomare），意思就是「停車」。"],[228.6,235.41,"But take note that Japan has a similar inverted triangle that is white with a red border.","P1","不過要注意，日本還有另一種長得很像的倒三角形標誌，是白底紅框的。"],[235.44,239.62,"This is not a stop sign, but instead means to slow down.","P1","那不是停車標誌，而是「減速慢行」的意思。"],[239.62,244.02,"Mistake five, not making a complete stop at the train track.","P1","第五個錯誤：經過平交道時沒有完全停下。"],[244.02,249,"You must completely stop at every crossing, even with no train in sight.","P1","經過每個鐵路平交道前都必須完全停車，就算放眼望去完全沒看到火車也一樣。"],[249,254.2,"There are tons of train tracks all over Japan, and you will surely cross them.","P1","日本各地到處都是鐵路軌道，你開車幾乎一定會經過平交道。"],[254.2,258.48,"Some trains are quiet and others can be hidden by blind spots.","P2","有些列車行駛聲非常安靜，有些則可能被視線死角擋住。"],[259.32,268.36,"Therefore, at every single train track, you must come to a complete stop before proceeding. Mistake six, not understanding arrow lights.","P2","因此，在每個平交道前都務必先完全停穩確認安全，再繼續前進。第六個錯誤：看不懂箭頭號誌燈。"],[268.36,273.52,"In Japan, you will often see signals that are horizontal with two rows of lights.","P2","在日本，你經常會看到上下兩排的橫式紅綠燈。"],[273.54,284.22,"The top set is usually green, bluish on the left, yellow in the middle, and red on the right. But below, you might see a few more lights with arrows.","P2","上排通常是左邊綠燈（偏藍綠色）、中間黃燈、右邊紅燈；但下排可能還會多出幾個箭頭燈。"],[284.22,287.66,"All you need to remember is to always follow the arrows.","P2","你只需要記住一點：一律照箭頭指示行駛。"],[287.66,294.53,"If the main light above is yellow or red, and the green straight arrow is lit, then you can go straight.","P2","如果上方主燈是黃燈或紅燈，但下方的綠色直行箭頭亮起，就可以直行。"],[294.54,298.8,"If the green left arrow is lit, then you can make a left turn.","P2","如果綠色左轉箭頭亮起，就可以左轉。"],[298.8,301.46,"Mistake number seven, left turn on red.","P2","第七個錯誤：紅燈時直接左轉。"],[301.46,316.8,"This is a major habit for Americans that can lead to an instant ticket. If there is only one signal, meaning no directional lights, like we just discussed, and the main signal is yellow or red, you cannot make a left turn, period.","P2","這對美國駕駛來說是個很容易不小心犯的習慣，一犯就會當場吃罰單。如果路口只有一組紅綠燈，也就是沒有剛才說的方向箭頭燈，當主號誌是黃燈或紅燈時，絕對不能左轉，沒有例外。"],[316.82,328.34,"A red light means a complete stop, no turning left or right unless a green arrow specifically permits. Mistake eight, not giving pedestrians the right-of-way.","P2","紅燈就代表完全停車，除非有專屬的綠色箭頭燈亮起，否則禁止左轉或右轉。第八個錯誤：沒有禮讓行人優先通行。"],[328.34,332.33,"Never turn on a green light while pedestrians are also crossing.","P2","千萬不要在綠燈時搶在正在過馬路的行人前面轉彎。"],[332.34,334.94,"Oftentimes, crosswalks won't even be marked.","P2","日本很多路口甚至沒有劃設斑馬線，"],[334.94,340.58,"You still need to give pedestrians the right-of-way and stop, even if they haven't entered the crosswalk.","P2","但就算行人還沒踏上斑馬線，你仍然必須停下來禮讓他們優先通過。"],[340.58,344.62,"Just remember, pedestrians always have the right-of-way.","P2","只要記住一句話：行人永遠擁有優先路權。"],[344.62,347.66,"Mistake nine, not getting an ETC.","P2","第九個錯誤：沒租借 ETC 卡。"],[347.66,354.82,"Not asking for the physical toll card at the rental car counter could cost you extra time, gas, and money.","P2","取車時如果沒跟租車櫃檯要實體 ETC 通行卡，可能會讓你多花不少時間、油錢和過路費。"],[354.86,361.38,"If you plan to travel long distances or use the expressway, then I highly recommend that you get an ETC card.","P2","如果你打算長途自駕或走高速公路，我強烈建議一定要租一張 ETC 卡。"],[361.42,367.86,"An ETC card, electronic toll card, is a smart card used to pay for tolls in Japan automatically.","P2","ETC 卡（電子收費卡）是一種智慧卡，用來自動繳納日本的高速公路過路費。"],[367.86,375.46,"You insert the card into the slot in your rental car and it allows you to pass through the ETC lanes without having to stop and pay manually.","P2","只要把卡片插進租車上的讀卡槽，就能直接通過 ETC 車道，不用停下來人工繳費。"],[375.46,388.68,"Express lanes are toll roads that allow you to get to your destination much quicker. For instance, we'll be going to the Mount Fuji Five Lakes area for a night, and the fastest and best route is to use the toll expressway.","P2","高速公路是收費道路，能讓你更快抵達目的地。像我們接下來要去富士五湖住一晚，最快最順的路線就是走收費高速公路。"],[388.68,396.3,"But even better, if you travel during off-peak hours, usually between midnight and 4 a.m., there are time-based discounts.","P2","更棒的是，如果你在離峰時段行駛（通常是午夜 0 點到清晨 4 點），還有時段折扣，"],[396.3,398.98,"You can save as much as 30% on tolls.","P2","過路費最高可以省下 30%。"],[398.98,402.82,"And similarly, discounts apply for weekends and holidays.","P2","週末和國定假日同樣也享有優惠折扣。"],[402.82,406.24,"Of course, there are some exclusions and restrictions.","P2","當然其中會有一些除外條款和限制。"],[406.24,410.82,"So when you rent a car, always include the ETC during the rental process.","P2","所以租車時，記得順便把 ETC 卡加進租賃方案裡。"],[410.86,414.7,"ETC rental usually costs around 330 yen a day.","P2","租一張 ETC 卡的費用通常一天約 330 日圓，"],[414.7,417.42,"You will settle the bill when you return your car.","P2","過路費會在你還車時一併結算。"],[417.42,421.14,"When you approach the toll gates, look for the purple ETC line.","P2","接近收費站時，記得認明紫色的 ETC 專用車道。"],[421.16,427.36,"There might also be a hybrid lane, one that accepts both ETC and other forms of payments.","P2","有時也會有混合車道，同時支援 ETC 和其他付款方式。"],[427.38,435.34,"If you don't or you can't get an ETC card, you can still use the toll roads as they also accept cash, credit cards, and sometimes even IC cards.","P2","如果沒租到或無法租用 ETC 卡，還是可以開收費道路，因為收費站也收現金、信用卡，有些甚至能刷 IC 卡。"],[435.36,437.84,"But this means you're gonna have to stop at every single toll booth.","P2","只是這代表你每個收費站都得停下來繳費。"],[437.84,445.36,"So I recommend that you carry a lot of yen if you can't get an ETC card, just in case your credit card is declined.","P2","所以萬一沒辦法借到 ETC 卡，我建議多帶點日圓現金在身上，以防信用卡刷不過。"],[445.4,448.58,"Mistake 10, camping out in the passing lane.","P2","第十個錯誤：長時間佔用超車道。"],[448.58,454.6,"In Japan, you drive on the left side, which means the far right lane is strictly for passing.","P2","在日本是靠左行駛，這代表最右側的車道專供超車使用。"],[454.62,461.52,"If you are on a two-lane expressway, the left lane is for driving while the right is for passing only.","P2","在雙線道的高速公路上，左側是行駛車道，右側則僅限超車使用。"],[462.34,468.62,"Tourists who are used to driving on the right, like us Americans, sometimes camp out in the right lane.","P2","像我們美國人這種習慣靠右行駛的遊客，有時會不自覺一直開在右邊車道上。"],[468.64,482.8,"In Japan, cruising in this passing lane is illegal and local drivers might start tailgating you if you block it. So once you've passed a slower moving vehicle, immediately signal and move back to the left lane.","P2","在日本，持續佔用超車道是違法的，如果你擋住後方來車，當地駕駛可能會緊貼在你車尾逼車。所以一超越慢車後，請立刻打方向燈切回左側車道。"],[482.8,486.16,"You should spend most of your time in the left lane.","P2","大部分時間都應該乖乖開在左側車道，"],[486.16,490.23,"Let all the other cars who are obeying the speed limit pass you.","P2","讓其他「遵守速限」的車從旁邊超過去吧。"],[490.24,504.4,"The roads are clean, drivers are courteous, and the signage is better than you think. Avoid these 10 mistakes and driving Japan is one of the best ways to see the country. 20 years of Japan trips and we're still learning something new every time.","P2","日本的道路乾淨、駕駛很有禮貌，而且路標也比你想像的清楚許多。避開這 10 個錯誤，自駕絕對是探索日本最棒的方式之一。來了日本旅遊 20 年，我們每次還是都能學到新東西。"],[504.44,505.56,"Subscribe for more.","P2","歡迎訂閱看更多影片！"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

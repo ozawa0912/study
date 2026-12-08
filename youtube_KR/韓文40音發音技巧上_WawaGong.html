@@ -44,8 +44,7 @@
     position: sticky;
     top: 0;
     z-index: 150;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
+    background: #ffffff;
     border-bottom: 1px solid var(--border);
     padding: 7px 16px;
     display: flex;
@@ -111,7 +110,11 @@
     gap: 20px;
     align-items: start;
   }
-  .split-layout.video-hidden { grid-template-columns: 1fr; }
+  .split-layout.pane-half {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
 
   .video-pane {
     position: sticky;
@@ -123,6 +126,7 @@
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
     max-height: calc(100vh - 68px);
     overflow-y: auto;
+    scrollbar-gutter: stable;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -731,7 +735,7 @@
     .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 1020px) {
-    .split-layout { grid-template-columns: 1fr; padding: 10px 14px 64px; }
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr; padding: 10px 14px 64px; }
     .video-pane { top: 52px; z-index: 100; max-height: none; }
     .video-frame-wrap { max-height: 220px; }
     .sec-block { scroll-margin-top: 320px; }
@@ -757,7 +761,7 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
 
   <!-- 左上方固定影片區 -->
   <aside class="video-pane" id="videoPane">
@@ -772,8 +776,9 @@
     <div class="video-desc">專為完全零基礎設計：先認識 10 個單母音與 9 個基礎子音（平聲＋鼻音＋流音），看懂韓文拼字規則，馬上就能唸出真實韓文單字！</div>
     <div class="pane-controls">
       <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(430, this)">標準</button>
       <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
       <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=YAS3k8FYOsA" target="_blank" rel="noopener">▶ 原片</a>
     </div>
@@ -1388,8 +1393,11 @@ function playCurrentQuiz() {
 
 /* === 介面控制與搜尋 === */
 function setPaneWidth(px, btn) {
-  document.getElementById("splitLayout").classList.remove("video-hidden");
-  document.documentElement.style.setProperty("--pane-w", px + "px");
+  const layout = document.getElementById("splitLayout");
+  layout.classList.remove("video-hidden");
+  const isHalf = (px === "half");
+  layout.classList.toggle("pane-half", isHalf);
+  if (!isHalf) document.documentElement.style.setProperty("--pane-w", px + "px");
   document.querySelectorAll(".pane-controls .dock-btn").forEach(b => {
     if (!b.classList.contains("yt-ext")) b.classList.remove("active");
   });

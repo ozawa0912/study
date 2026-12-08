@@ -42,8 +42,7 @@
     position: sticky;
     top: 0;
     z-index: 150;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
+    background: #ffffff;
     border-bottom: 1px solid var(--border);
     padding: 7px 16px;
     display: flex;
@@ -314,6 +313,117 @@
     .vocab-grid, .phrase-grid { grid-template-columns: 1fr; }
     .lang-row { flex-direction: column; }
   }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -331,19 +441,65 @@
   </div>
 </header>
 
-<div class="split-layout" id="splitLayout">
+<div class="split-layout pane-half" id="splitLayout">
 
   <!-- 左上方固定影片區：內文往下捲動時，影片永遠固定在左上方！ -->
   <aside class="video-pane" id="videoPane">
-    <div class="video-frame-wrap">
-      <iframe
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe
         id="ytPlayer"
-        src="https://www.youtube.com/embed/a8hsKlzc01A?rel=0&modestbranding=1"
+        src="https://www.youtube.com/embed/a8hsKlzc01A?rel=0&modestbranding=1&enablejsapi=1&playsinline=1"
         title="Order FOOD in English: Daily Life English"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=a8hsKlzc01A" target="_blank" rel="noopener">▶ 原片</a>
     </div>
 
     <div class="video-title-row">
@@ -355,15 +511,16 @@
     <div class="video-desc">從進門帶位、禮貌點餐、詢問今日特餐、更換配菜、醬料另放，一路到打包與結帳的完整美式餐廳會話。</div>
 
     <div class="pane-controls">
-      <button class="dock-btn" type="button" onclick="setPaneWidth(340, this)">精簡</button>
-      <button class="dock-btn active" type="button" onclick="setPaneWidth(430, this)">標準</button>
-      <button class="dock-btn" type="button" onclick="setPaneWidth(540, this)">寬版</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
       <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
-      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=a8hsKlzc01A" target="_blank" rel="noopener">▶ 原片</a>
     </div>
 
     <div class="pane-section-label">📑 教材目錄快轉</div>
     <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
       <a href="#sec-vocab">1️⃣ 16 核心生字</a>
       <a href="#sec-phrases">2️⃣ 10 必背片語</a>
       <a href="#sec-sentences">3️⃣ 7 大實戰例句</a>
@@ -384,6 +541,33 @@
         <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 B1·N3</button>
       </div>
     </div>
+
+    
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 332 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (332)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半 0–8分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">中段 8–17分</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P3', this)">後半 17–25分</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
 
     <section class="sec-block" id="sec-vocab">
       <div class="sec-header">
@@ -709,5 +893,389 @@
   }
 </script>
 <script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.1,4.3,"Are you ready to do something very American with me? Today I'm going to","P1","準備好跟我一起體驗一件超美式的事情了嗎？今天我要"],[4.3,10.1,"take you to three fast food restaurants in the US, so that you can learn how to","P1","帶大家去美國的三間速食店，讓你們學會怎麼"],[10.1,14.3,"order, what it's going to be like, and have some fun along the way. Now I have","P1","點餐、了解現場會是什麼樣子，順便一起找點樂子。現在我有"],[14.3,18.1,"a little secret. One of these places I'm going to take you to I have not been to","P1","一個小秘密：今天要帶你們去的其中一間店，我已經"],[18.1,24,"for 30 years. It's McDonald's, but the first place I'm going to take you to is","P1","三十年沒去過了，那就是麥當勞。不過第一間要帶你們去的地方，"],[24,28.7,"one of my favorite fast food restaurants in the US. So you will see that in just","P1","是我在美國最喜歡的速食店之一，馬上就會"],[28.7,34.3,"a minute. But if you're new here, hi, I'm Vanessa from speakenglishwithvanessa.com.","P1","看到了。如果你是新朋友，嗨，我是來自 speakenglishwithvanessa.com 的 Vanessa。"],[34.3,37.99,"Today I'm doing something very embarrassing, filming in public.","P1","今天我要做一件非常尷尬的事——在公共場合拍影片。"],[37.99,43,"[laughter] But I'm doing this for you, and I have been teaching real life English here on","P1","但這都是為了你們！過去十多年來，我一直在這個"],[43,49.2,"my YouTube channel for over the past 10 years to now more than 7 million of you.","P1","YouTube 頻道上教大家真實生活英語，現在已經有超過七百萬名學員了。"],[49.2,54,"Thank you so much for learning English with me. And like always, I have created","P1","非常感謝大家跟我一起學英文。而且跟往常一樣，我為你們製作了"],[54,58.8,"a free PDF worksheet for you, but today this one is very special because it's","P1","一份免費的 PDF 學習單，但今天這份非常特別，因為裡面"],[58.8,63.6,"going to include 50 questions and answers that you need to be able to","P1","收錄了 50 組問答，讓你在美國速食店點餐時"],[63.6,69.7,"understand and answer in order to order at a fast food restaurant in the US. So","P1","能聽得懂並順利回答店員的問題。所以"],[69.7,73.2,"make sure that you get that free PDF worksheet. All you need to do is click","P1","一定要領取這份免費的 PDF 學習單，只要點擊"],[73.2,77.5,"the link in the description, enter your name and email address, and this free","P1","說明欄的連結，輸入姓名和電子信箱，就能免費拿到"],[77.5,81.7,"PDF worksheet. Plus, I've included a bonus speaking practice so that you can","P1","這份 PDF 學習單。此外我還附贈了口說練習，讓你能"],[81.7,85.8,"practice all of these questions in advance. You will be armed and ready to","P1","提前練習這些常見問題，做好萬全準備，"],[85.8,89.8,"get yourself some American fast food. And just click the link in the","P1","輕鬆買到美式速食。只要點擊說明欄的"],[89.8,93.8,"description so that you can get this PDF. It will land in your email inbox.","P1","連結就能領取這份 PDF，它會直接寄到你的信箱裡，"],[93.8,99,"It is my gift to you. All right, you might be wondering where we are. This is","P1","這是我送給你們的禮物。好了，你可能會好奇我們現在在哪裡。這是"],[99,104.2,"one of the most mhm, one of the most. It's not the most, but one of the most popular fast food","P1","最……嗯，其中一間……雖然不是唯一，但絕對是美國南方"],[104.2,109.1,"restaurants that exist only in the south of the US. Well, it used to only exist","P1","最受歡迎的速食店之一。嗯，它以前只在"],[109.1,113.6,"in the south of the US. Now it has expanded a bit, and it is Chick-fil-A.","P1","美國南方才有，現在稍微往外擴張了，那就是 Chick-fil-A。"],[113.6,117.1,"Let me tell you something very special about Chick-fil-A.","P1","讓我告訴你 Chick-fil-A 一件非常特別的事："],[117.1,123.39,"They are known for the nicest The people who work here are known for","P1","他們以超親切聞名，在這裡工作的店員全都"],[123.39,129.29,"just being so nice. And we're going to go in and order and see how it goes. Are","P1","以超級友善出名。我們等一下要進去點餐，看看實際情況如何。"],[129.29,133.89,"you ready? Let's do it. Something famous about Chick-fil-A is","P1","準備好了嗎？我們走吧。Chick-fil-A 還有一件很有名的事，"],[133.89,138.29,"that they are closed on Sunday. So I was going to make this video","P1","就是他們星期天公休。我原本打算明天再來拍這支影片，"],[138.29,140.83,"tomorrow, which is Sunday, and I forgot.","P1","結果明天就是星期天，我整個忘了。"],[140.83,142.85,"[laughter]","P1","（笑聲）"],[145.29,151.39,"So we have a little line. It's okay. You can see that there's a menu up here.","P1","現在稍微排了一點隊，沒關係。可以看到上方有菜單，"],[151.39,157.49,"And this is where you go up to order. Um but I will see you once I get to the","P1","等一下就要走到前面點餐。等我排到"],[157.49,163.69,"front of the line. Okay, I would like to get two","P1","隊伍最前面再跟大家見面。好，我想要點兩個"],[163.69,167.39,"Chick-fil-A chicken sandwiches. >> Two Chick-fil-A chicken sandwiches.","P1","Chick-fil-A 招牌雞肉漢堡。／兩個 Chick-fil-A 招牌雞肉漢堡。"],[167.39,172.69,">> Yeah, just the meal or just the entree, just the sandwich, yeah. And","P1","對，只要……只要單點就好，單點漢堡，對。還有"],[172.69,174.99,"uh chicken and waffle sandwich, please.","P1","一個雞肉鬆餅堡，麻煩你。"],[174.99,178.39,">> Chicken and waffle sandwich. Would you like that as a meal or just the entree today?","P1","雞肉鬆餅堡。今天要搭配套餐還是單點呢？"],[178.39,181.79,">> Just the entree is fine. >> Of course. And what else can I get for you today?","P1","單點就可以了。／沒問題，今天還需要點些什麼嗎？"],[181.79,186.59,">> And can I get three count chicken strips?","P1","可以再來一份三塊裝的嫩雞柳條嗎？"],[186.59,191.89,">> Three count chicken strips? >> And eight count chicken nuggets, please.","P1","三塊裝嫩雞柳條？／還有一份八塊裝雞塊，謝謝。"],[191.89,196.79,">> Eight count chicken nuggets. >> Yeah. Okay, I think","P1","八塊裝雞塊。／對，好，我想……"],[196.79,198.49,">> And what was a good name for your order today?","P1","請問今天餐點要留哪位的大名呢？"],[198.49,203.49,">> Vanessa. >> Vanessa, fantastic. Are we going to be dining or carrying out today?","P1","Vanessa。／Vanessa，太棒了。今天是要內用還是外帶呢？"],[203.49,207.29,">> Uh I'll eat here. >> Of course.","P1","呃，我要在這裡吃。／好的沒問題。"],[208.69,214.09,"There you go. Fantastic. Just to make sure I've got it right. You got the two Chick-fil-A","P1","給你號碼牌，太棒了。我跟你確認一下餐點：兩個 Chick-fil-A 招牌"],[214.09,219.89,"sandwiches. You got the chicken and waffles lunch sandwich. You've got the","P1","雞肉漢堡、一個午餐時段的雞肉鬆餅堡、"],[219.89,224.09,"three count strips. And you have the eight count nugget as well.","P1","一份三塊裝雞柳條，還有一份八塊裝雞塊。"],[224.09,227.39,">> That's great. >> And were there any sauces that you wanted today as well?","P1","太好了。／今天有需要任何沾醬嗎？"],[227.39,230.29,">> Do you want any kind of sauces with that?","P1","你想要配什麼沾醬嗎？"],[230.29,234.59,">> Buffalo sauce. >> Okay. >> [laughter] >> Anything else?","P1","水牛城辣醬。／好的。／還需要其他東西嗎？"],[234.59,237.59,">> That's all. >> And did you have an app that you wanted to scan today?","P1","這樣就好。／請問今天有會員 App 要掃描集點嗎？"],[237.59,243.29,">> I don't. >> That'll come out to $30.33 today.","P1","沒有。／那今天總共是 30.33 美元，"],[243.29,246.29,"Just tap right on here whenever you're ready.","P1","準備好隨時在這裡感應付款就可以了。"],[246.29,250.09,"Fantastic, Vanessa. You're all set. Here's that receipt for you.","P1","太棒了，Vanessa，都好了，這是你的收據。"],[250.09,254.99,">> so much. I appreciate it. >> I sure hope you guys have fun with the rest of your day.","P1","非常感謝，太謝謝你了。／祝你們今天接下來玩得愉快！"],[254.99,259.29,">> you. So we got a couple typical things here","P1","也祝你愉快。我們點了幾樣這裡經典的餐點，"],[259.29,264.19,"that are typical Chick-fil-A things. These two are the same. This is for our","P1","都是 Chick-fil-A 很有代表性的品項。這兩個是一樣的，這個要給"],[264.19,267.09,"neighbor who's watching our kids right now, so I'm not going to open it, but","P1","現在幫我們顧小孩的鄰居，所以我先不打開，不過"],[267.09,269.79,"it's the same as this. This is a","P1","它跟這個一模一樣。這就是"],[269.79,275.59,"Chick-fil-A chicken sandwich and it's what they're famous for.","P1","Chick-fil-A 招牌雞肉漢堡，也是他們最出名的餐點。"],[275.59,280.09,"I think they have a tagline that's like we didn't invent fried chicken, we just","P1","我記得他們的宣傳標語大概是「我們沒有發明炸雞，"],[280.09,283.69,"invented the chicken sandwich or something like that.","P1","我們只是發明了炸雞漢堡」之類的。"],[283.69,289.09,"And inside it's very simple. There is piece of fried chicken","P1","裡面的配料非常簡單，就是一塊炸雞排"],[289.09,295.49,"and two pickles. But you can choose to put some","P1","和兩片酸黃瓜，不過你可以自己加"],[295.49,299.29,"sauce on it. So they have a special like Chick-fil-A sauce, barbecue sauce. You","P1","醬料。他們有特製的 Chick-fil-A 招牌醬、烤肉醬，你也可以"],[299.29,303.59,"can put ketchup on it. That's pretty typical.","P1","加番茄醬，那都很常見。"],[303.59,307.09,"In here we have","P1","這一盒裡面裝的是"],[307.09,312.29,"chicken nuggets. Now chicken nuggets are","P1","雞塊。雞塊是……"],[312.99,317.49,">> Or if the kids would say nugs. >> small","P1","小孩都簡稱它「nugs」。／小小塊的"],[317.49,322.29,"and very juicy. These are usually what","P1","而且非常多汁，通常是"],[322.29,325.99,"kids like to eat. This is what Dan requested.","P1","小朋友最愛吃的。這個是 Dan 指定要點的，"],[325.99,331.29,"These are chicken tenders and they are longer.","P1","這些是雞柳條，形狀比較長條。"],[331.29,337.39,"And some I don't know how they do it. They have a magic secret sauce, but they are so","P1","我真不知道他們怎麼做的，大概有什麼神奇秘方吧，吃起來超級"],[337.39,343.89,"tender and moist. Kind of hot.","P1","鮮嫩多汁，還蠻燙的。"],[345.29,349.19,"I think it's very good. It's also fast food, so obviously you","P1","我覺得真的很好吃，不過它畢竟是速食，顯然"],[349.19,353.29,"don't want to eat it a lot. Now this I'm curious about. This is their special","P1","不適合太常吃。接下來這個我超好奇，這是他們現在的限定新品，"],[353.29,357.69,"right now and it is a classic Southern","P1","也是美國南方很經典的"],[357.69,364.09,"treat because in the South sometimes with fried chicken oh my gosh.","P1","美食，因為在南方有時候炸雞會配……喔天啊。"],[364.09,370.1,">> Oh man, I'm >> excited about that. >> Wow. You get >> What?","P1","喔天啊，我……／超期待這個的！／哇，你看看……／什麼？"],[370.19,375.6,">> Chicken and waffles is a thing. So, this is a waffle. Usually you have this with","P1","炸雞配鬆餅可是一道名菜。這就是格子鬆餅，平常大家早餐"],[375.6,381.5,"breakfast like maple syrup, but you can put","P1","都會配楓糖漿吃，但你也可以把"],[381.5,387.3,"chicken on it and I think it's a little weird, but a lot of people like it.","P1","炸雞夾進去。我覺得有點怪，可是很多人超愛。"],[387.3,390.69,"Um you got to dip it in the the >> there bacon on that?","P1","嗯，這個要沾著那個……／裡面還有培根嗎？"],[390.69,394.1,">> There's bacon on this too, and you have to dip it in the syrup","P1","裡面還有培根呢，而且要沾著楓糖漿吃，"],[394.1,399.69,"as if it's like a breakfast waffle. I think it's a little","P1","就像吃早餐鬆餅那樣。我覺得這對我來說有點……"],[399.69,403.39,"It's a little too decadent for me. I kind of I'm not a I'm not a fast food","P1","有點太罪惡、太重口味了。大家今天應該會發現，我其實不太吃速食，"],[403.39,408.8,"fan as you'll find out today, but they give you this nice little carrier","P1","但他們給了這個很貼心的小盒架。"],[408.8,414.5,"thing. There is bacon, fried chicken, and a waffle. And you dip","P1","裡面有培根、炸雞和鬆餅，你可以拿去沾"],[414.5,419,"it in this little sauce, or you can I guess pour the sauce on it.","P1","這個小糖漿，或是直接淋上去也行。"],[419,421.5,"All right, let's see.","P1","好，來看看吧。"],[427.89,432.8,"It should look good. [laughter] You might have known that or recognized","P1","看起來應該不錯。大家剛才可能注意到或聽出來了，"],[432.8,435.6,"that when he when I ordered, he asked, do you want any sauces [music] to go","P1","在我點餐的時候，店員問「需要配什麼沾醬嗎？」"],[435.6,441.1,"with that? Ketchup is always free at Chick-fil-A, but they have a ton of sauces. So,","P1","在 Chick-fil-A 番茄醬永遠是免費的，但他們有超多種沾醬，"],[441.1,446.5,"you can get buffalo sauce, barbecue sauce, Chick-fil-A special sauce, but you can","P1","可以點水牛城辣醬、烤肉醬、Chick-fil-A 招牌醬，而且因為太受歡迎了，"],[446.5,449.5,"actually buy at the grocery store too because it's so famous. You can just buy","P1","你甚至在一般超市也買得到，直接就能買"],[449.5,454.69,"a bottle of Chick-fil-A sauce. Yeah, special recipe, I guess.","P1","一整瓶 Chick-fil-A 招牌醬，大概是獨家配方吧。"],[454.69,460.6,"Um and you have to pay extra for these, but for all of this um take a look at our","P1","嗯，這些（外購的）當然要另外花錢買，不過看看我們這一整桌的"],[460.6,466.3,"receipt. The receipt, it was $30 >> That's one I bought","P1","收據，總共是 30 美元。／那是我買的那份。"],[466.3,472.1,">> uh for all of this. And if we had our kids here,","P1","這全部加起來只要 30 美元。如果小孩今天也在場，"],[472.1,474.8,"I think this would feed our family. Maybe we'd need a little bit more like","P1","我覺得這樣就夠我們一家人吃了，也許只需要再加點一些"],[474.8,476.89,"some french fries, which we did not get.","P1","薯條，我們今天沒有點薯條。"],[476.89,480.19,"Sorry, you're missing out on the Chick-fil-A experience.","P1","抱歉，讓你們錯過了 Chick-fil-A 的經典體驗——"],[480.19,484.5,"That they have waffle fries. I'll put a little picture up here.","P1","他們賣的是格子薯條，我放一張小圖片在這邊給大家看，"],[484.5,489.2,"And they look like crisscross patterns, and they're pretty","P1","形狀是網格交叉的，吃起來相當"],[489.2,493.9,"good. We are going to get some fries at our next stop, which is McDonald's, and","P1","不錯。不過我們下一站去麥當勞時會點薯條，而且"],[493.9,498.9,"those fries, I have very low expectations. In fact, I'm a little bit scared.","P1","對麥當勞的薯條我期待值很低，老實說還有點害怕。"],[498.9,504.1,">> Oh, they're popular, though. >> Um, I have not been to McDonald's in 30","P1","喔，不過他們家薯條很受歡迎耶。／我已經三十年沒去過麥當勞了，"],[504.1,507.6,"years, maybe since I was like 9 years old.","P2","大概從九歲之後就再也沒去過。"],[507.6,512.5,"Um, [laughter] I have had opportunities to go there, and I have refused to eat there because","P2","過去也有過機會去，但我都拒絕在裡面吃東西，因為"],[512.5,516.8,"I just I just don't want to eat at McDonald's, but I'm going to go there for you.","P2","我就是不想吃麥當勞。不過為了你們，我今天豁出去了！"],[516.8,520.9,"I'm going to show you what it's like, and who knows? Maybe you'll want to have","P2","我要帶大家看看裡面長什麼樣，而且誰知道呢？也許你們想體驗看看"],[520.9,525.2,"that classic American experience, and maybe my mind will be changed. Maybe it","P2","這份經典的美式文化，說不定我也會改觀，也許它"],[525.2,528.9,"will actually be great. Who knows? [laughter] Okay, so that's going to be","P2","其實超好吃呢，誰知道呢？好，那就是"],[528.9,534.5,"our next stop, but before that, I'm going to ask Dan a couple questions about this.","P2","我們的下一站，但出發之前，我先問 Dan 幾個關於這餐的問題。"],[534.5,537.8,"All right, Dan. What are you the most excited to try?","P2","好了 Dan，你最期待試吃哪一樣？"],[537.8,542.1,">> Well, I'll tell you one thing I'm not excited about. They gave me the wrong sauce.","P2","嗯，我先說一件我不期待的事——他們給錯沾醬了。"],[542.1,546.2,">> Oh, what did you order? >> I ordered buffalo sauce, and they gave me barbecue sauce.","P2","喔，你原本點什麼？／我點水牛城辣醬，他們給我烤肉醬。"],[546.2,548.7,">> What is buffalo sauce? Is it full of buffaloes?","P2","水牛城辣醬是什麼？裡面裝滿水牛嗎？"],[548.7,552.9,">> spicy sauce that's like buttery and yummy.","P2","是一種帶有奶油香氣、很好吃的辣醬，"],[552.9,557.6,"I don't know. I like it with chicken, but it's okay. I We could go up there and","P2","我也不知道，配炸雞很讚，但沒關係。我們可以走去櫃檯"],[557.6,562.7,"switch it out, but it's not necessary, especially when I have this.","P2","換掉，但沒這個必要，尤其是我眼前還有這個呢！"],[562.7,566.3,"I can't believe this exists. This is totally new to me.","P2","真不敢相信居然有這道餐點，我完全沒見過，"],[566.3,572.1,"It looks so good. Oh my gosh. >> seasonal item?","P2","看起來也太好吃了，我的天。／季節限定品項嗎？"],[572.1,577,">> This is so great. I'm just going to try it without the maple syrup first.","P2","太讚了，我先試吃一口不沾楓糖漿的。"],[578.2,581.8,">> I think the maple syrup made it go over the edge. Like I think that's","P2","我覺得楓糖漿才是畫龍點睛的關鍵，真的讓它"],[581.8,585.8,"actually what made it really good. >> That is great.","P2","變得超好吃。／真的太棒了，"],[585.8,591.3,"I hope they have this forever. >> [laughter] >> Okay, we're going to","P2","希望他們永遠不要下架。／好，我們再"],[591.3,595.2,"have a couple more bites and then go to fast food restaurant number two, which","P2","吃個幾口，就要前往第二間速食店了，"],[595.2,597.9,"I'm a little bit nervous about, but we're going to do [music] it just for","P2","老實說我有點緊張，不過為了你們，我們還是要去！"],[597.9,602.5,"you. I'll see you over at McDonald's. Dun dun dun.","P2","我們麥當勞見，登登登！"],[602.5,607.7,">> Mickey D's. [laughter] >> All right, here we are at McDonald's,","P2","麥噹噹！／好了，我們來到麥當勞了，"],[607.7,611.12,"one of America's most unfortunate exports.","P2","美國最令人遺憾的輸出文化之一。"],[611.12,614.4,"[laughter] Um, we're going to go inside and order and see how it's different","P2","我們要進去點餐，看看跟剛才在 Chick-fil-A 的體驗"],[614.4,617.8,"from our previous experience at Chick-fil-A. Maybe it'll be quite","P2","有什麼不同。也許其實蠻"],[617.8,622.7,"similar. Maybe all my fears will be unfounded.","P2","相似的，說不定我的恐懼全是白擔心一場。"],[622.7,626.8,"I got to tell you some stories about McDonald's, but I'll tell you after we","P2","我還有幾個關於麥當勞的故事要跟你們分享，等點完餐再說。"],[626.8,631.9,"order. Let's go. Oh, they have this like e-order thing.","P2","走吧。喔，他們有這種自助點餐機耶。"],[631.9,636.9,">> What? >> What? Okay, this did not exist the last time we were in a McDonald's.","P2","什麼？／什麼？好吧，我們上次來麥當勞時還沒有這種東西。"],[636.9,640.3,">> Um, but I'm not going to use that. I'm going to use a human, but if you feel a","P2","不過我不會用機器點，我要找真人店員點餐。如果你覺得"],[640.3,646,"little scared, you can use this, but test your English. Try to talk to someone.","P2","有點害怕，當然可以用機器，但建議考驗一下英文，試著開口跟人對話。"],[646,649.9,"Um, okay, so we're going to get a number one.","P2","嗯，好，我們要點一號餐。"],[649.9,655,">> Okay. And would you like that as just the sandwich or the meal as well?","P2","好的，請問只要單點漢堡還是要搭配套餐呢？"],[655,659.4,">> The meal. >> All right. And what size would you like that meal?","P2","套餐。／好的，請問套餐要什麼尺寸？"],[659.4,664,">> Meal. >> That's small? >> Small meal.","P2","套餐……／小份的嗎？／小份套餐。"],[668,670.7,">> That that one and it's not balanced.","P2","呃，那個選項好像沒辦法選。"],[670.7,674.7,">> Okay. >> Um, would a medium be okay?","P2","好。／嗯，改成中份套餐可以嗎？"],[674.7,677.7,">> That's great. >> Don't know why I did that. So sorry.","P2","沒問題。／不知道系統怎麼會那樣，真抱歉。"],[677.7,679.9,">> It's okay. >> What would we like to drink?","P2","沒關係。／請問飲料要喝什麼呢？"],[679.9,685.5,">> To have Coke? >> Um, Coke?","P2","要點可樂嗎？／嗯，可樂好了。"],[686.1,690.3,">> Coke? Anything else for you? >> Yeah, can I get one chicken nuggets","P2","可樂？還需要其他餐點嗎？／對，可以再點一份雞塊"],[690.3,695.5,"happy meal? Just four piece is fine. >> Okay.","P2","快樂兒童餐嗎？四塊裝就好。／好的，"],[696,699.5,"Do you want any And what kind of sauce would you like?","P2","請問想要什麼沾醬呢？"],[699.5,705.9,">> Uh, ketchup is fine. >> And would you like a regular fountain","P2","呃，番茄醬就好。／那飲料要一般的汽水、"],[705.9,709.1,"drink, a milk, chocolate milk, or an apple juice with that?","P2","鮮奶、巧克力牛奶還是蘋果汁呢？"],[709.1,714.7,">> Oh, chocolate milk. [music] Sure. >> All right.","P2","喔，巧克力牛奶吧，好。／好的。"],[714.7,718.5,">> Okay, that's all. >> And would that be for here or to go?","P2","這樣就好了。／請問要內用還是外帶呢？"],[718.5,721,">> Uh, for here.","P2","呃，內用。"],[725.3,730.5,">> Okay. Put in here.","P2","好的，幫你設定內用。"],[730.5,733.3,"All right, I got your total is 14 16 K.","P2","好的，總共是 14.16 美元，好嗎？"],[733.3,735.5,">> Thanks.","P2","謝謝。"],[736.8,742.6,">> All right. So we got our order and we got some fries,","P2","好了，我們拿到餐點了，有薯條，"],[742.6,748.1,"a bunch of ketchup packets. This is the number one meal. You heard","P2","還有一大堆番茄醬包。這就是一號餐，你們剛才聽見"],[748.1,753.2,"me order that and it means that you can order you can just choose like a set meal deal.","P2","我這樣點，意思就是可以直接選固定搭配好的套餐組合。"],[753.2,755.8,"And this is [music] the","P2","而這個就是"],[755.8,760,"Big Mac. It has a bun, a burger,","P2","大麥克，有一片麵包、一塊肉排、"],[760,764.5,"bun, [music] another burger, [snorts] and another bun.","P2","又一片麵包、另一塊肉排，再加上一片麵包。"],[764.5,770.1,"It's pretty wild. Um at least for my [music] healthy sensibilities.","P2","真是太狂了，至少對注重健康的我來說是這樣。"],[770.1,776.3,"And we got this large medium medium sized Coke.","P2","然後這是一杯大杯……中杯的可樂。"],[776.3,781.6,"Okay. I also bought a Happy Meal because this is like my","P2","好，我還買了一份快樂兒童餐，因為我小時候"],[781.6,785.4,"the one time [music] I remember going to McDonald's as a kid","P2","印象中去麥當勞的那一次，"],[785.4,790.9,"is getting a Happy Meal because the only reason was I wanted the toy that was in","P2","就是點快樂兒童餐，唯一的理由就是我想要"],[790.9,794.9,"the Happy [music] Meal. When I was a kid, Beanie Babies were","P2","快樂兒童餐裡附的玩具。我小時候，豆豆娃（Beanie Babies）"],[794.9,798.45,"like a huge craze and you could get these tiny Beanie Babies at McDonald's.","P2","風靡一時，在麥當勞就能拿到這種迷你豆豆娃。"],[799.3,805.5,"So we would go to McDonald's and get a Happy Meal just [music] to get the Beanie Babies.","P2","所以我們去麥當勞買快樂兒童餐，純粹是為了收集豆豆娃。"],[805.5,809.7,"Um let's see what are what we got. We got these miniature","P2","嗯，來看看裡面有什麼：有一小包迷你"],[809.7,814.7,"french fries. That's kind of cute. Uh some","P2","薯條，還蠻可愛的；還有"],[814.7,820.3,"Pokémon apple slices. [laughter] It says Pokémon apple slices.","P2","寶可夢蘋果切片，上面印著寶可夢蘋果切片呢。"],[820.3,826.5,"Okay. Some chicken nuggets.","P2","好，還有幾塊雞塊。"],[826.8,832.1,"Okay. And this is the toy.","P2","好的，這就是附贈的玩具："],[832.1,835.4,"Stranger Things Activity [music] Book.","P2","《怪奇物語》遊戲互動書。"],[835.4,838,"Okay. Well, I haven't seen that TV show.","P2","好吧，我沒看過這部影集，"],[838,840.5,"I kind of feel like it's not for kids, right? It's kind of scary.","P2","但我總覺得它不太適合小孩看吧？不是有點恐怖嗎？"],[840.5,847,">> No, it's not. >> It's not for kids? Well, apparently there's [laughter]","P2","對，不適合。／不適合小孩看嗎？結果居然出了"],[847,852.4,"Children's Activity [music] Book. Okay. Little like games and stuff in","P2","兒童遊戲互動書。好吧，裡面是一些小遊戲之類"],[852.4,858.5,"here. Not as good as a Beanie Baby toy, but, you know, you know I do so much.","P2","的內容。不如豆豆娃玩具好玩，但你也知道，別強求太多。"],[858.5,861.8,"Um, so this is technically like for kids.","P2","嗯，所以這份餐點照理說是給小朋友吃的。"],[861.8,866.2,"But I have to tell you a little story about","P2","但我一定要跟你分享一個關於"],[866.2,870,"McDonald's while I try >> Yeah, first you got to take a bite, right?","P2","麥當勞的小故事，趁我試吃……／對，你得先咬一口吧？"],[870,875.3,">> Mac. Okay. So I need I need ketchup on it because ugh, you have to have ketchup, right?","P2","大麥克。好，我得加點番茄醬，因為不加怎麼行呢，對吧？"],[875.3,877.6,"So they give you a handful of these little ketchup packets.","P2","所以他們給了一大把這種小包番茄醬。"],[877.6,879.3,">> I think this doesn't already have ketchup on there?","P2","我還以為裡面本來就有加番茄醬？"],[879.3,882.7,">> Uh, no, it doesn't. >> It does. >> No, let's take a look.","P2","呃，沒有耶。／有吧。／沒有，我們來看看。"],[882.7,884.9,">> Somewhere. >> There's no ketchup. >> Oh.","P2","應該在某處吧。／真的沒有番茄醬。／喔。"],[884.9,887.5,">> No. There's like a mayo kind of thing.","P2","沒有，裡面只有類似美乃滋的醬。"],[887.5,890.1,">> Special sauce. >> Like you can see in here.","P2","那是特製招牌醬。／就像你在這裡看到的，"],[890.1,896.6,"There's like mayo. >> It's beautiful. >> And the ketchup and the bun. Oh my gosh,","P2","很像美乃滋。／真美。／還有番茄醬跟麵包，喔我的天，"],[896.6,901.2,"this is [laughter] Uh, when Dan makes burgers at home, it","P2","這真是……Dan 在家自己做的漢堡"],[901.2,906.6,"is so good. I'm not against burgers, but this is more bread than burger. Let's","P2","超級好吃。我不反對吃漢堡，但這根本麵包比肉還多，"],[906.6,909.3,"just be honest.","P2","我們實話實說吧。"],[915.7,920.6,"[music] It tastes like exactly how I remember from 30 years ago.","P2","吃起來的味道跟我三十年前記憶裡一模一樣，"],[920.6,925.4,"Nothing's changed. Hm, I mean it's okay.","P2","一點都沒變。嗯，我是說還可以，"],[925.4,928.7,"It's okay. Nothing amazing. >> She likes it.","P2","還算過得去，沒有特別驚豔。／她其實蠻喜歡的。"],[928.7,934.1,">> No offense to McDonald's. But uh, that's my my first McDonald's in","P2","無意冒犯麥當勞啦，但這是我三十年來"],[934.1,936.8,"30 years. I'm going to try their french fries, too.","P2","第一次吃麥當勞。我也來試試他們的薯條，"],[936.8,938.8,"I do like french [music] fries usually.","P2","我平常其實蠻喜歡吃薯條的。"],[938.8,945.2,"But I have to tell you when I was in [music] France. So I was a nanny","P2","不過我得跟你說一段我在法國的故事。我曾經在法國當過一年的"],[945.2,951,"in France for one year. And they call McDonald's Macdo.","P2","家庭保母，法國人都把麥當勞叫做「Macdo」。"],[951,956.6,"And my host mother gave us gave me some money to take the","P2","有一次寄宿家庭的媽媽給我一些錢，讓我帶我照顧的"],[956.6,960.6,"children that I was watching, her kids, to McDonald's as like a special","P2","小孩，也就是她的孩子們，去吃麥當勞當作特別的"],[960.6,966.8,"afternoon treat. And there was extra there was money for me to eat there as well. But I chose","P2","下午茶點心。她還多給了讓我自己也能在那裡吃的餐費，但我選擇"],[966.8,971.1,"to buy the children food and I didn't eat that food. I brought food from home","P2","只買餐點給小孩吃，自己不吃速食，我從家裡帶了食物去，"],[971.1,974.8,"cuz I didn't I didn't want to eat fast food. I wanted to eat the good food that","P2","因為我不想吃速食，我想吃家裡準備的"],[974.8,978.3,"we had at the house. So I packed myself a lunch.","P2","健康好菜，所以我自己帶了便當。"],[978.3,982.1,"And then, the moment that the kids saw their mom that night, what was the first","P2","結果那天晚上小孩一看到媽媽，開口說的"],[982.1,986.9,"thing they said? Mom, Vanessa didn't eat McDonald's with","P2","第一句話是什麼？「媽媽，Vanessa 沒有跟我們一起吃麥當勞！」"],[986.9,992.2,"us. And I was [snorts] the first American that had ever lived in their house, the","P2","而且我是第一個住在他們家的美國人，也是他們真正認識的"],[992.2,998.2,"first American that they really knew. So for me to not eat the like classic","P2","第一個美國人，所以我竟然不吃這種最經典、"],[998.2,1003.47,"American stereotypical food, it was like shocking. It was like a bomb went off.","P2","最符合刻板印象的美式食物，簡直像投下震撼彈一樣讓大家震驚。"],[1003.47,1007.5,"[laughter] Um but yeah, it's just not my thing.","P3","嗯，但沒辦法，我就是不愛這一味。"],[1007.5,1013.3,"And if given the chance, I would rather go to Chick-fil-A. But you know what?","P3","如果有得選，我寧願去吃 Chick-fil-A。但你知道嗎？"],[1013.3,1018.2,"It's okay. It's okay. I also opted to get this chocolate milk","P3","還算可以啦，不難吃。我這份快樂兒童餐還選了巧克力牛奶，"],[1018.2,1023.5,"for the Happy Meal, and we'll just give this to our kids. They are going to be","P3","等一下就直接帶回去給我們家小孩，他們一定會"],[1023.5,1026.9,"over the moon. [laughter] They get to eat plenty of treats and fun","P3","樂翻天！他們平常也吃得到很多點心和好玩的"],[1026.9,1033.3,"food, but we've never taken them to McDonald's before. In fact, one time my [music]","P3","食物，但我們從來沒帶他們去過麥當勞。事實上，有一次"],[1033.3,1036.7,"their grandparents took them to Burger King, which is another fast food","P3","阿公阿嬤帶他們去漢堡王，那是另一間速食店，"],[1036.7,1038.8,"restaurant. We're not going to take you there.","P3","我們今天不會帶你們去那裡。"],[1038.8,1041.9,"But they got ice cream at Burger King.","P3","他們在漢堡王吃了冰淇淋，"],[1041.9,1045.6,"And from then on, they called it the ice cream place.","P3","從那之後，孩子們都管漢堡王叫「冰淇淋店」，"],[1045.6,1049.3,"Even though it's like McDonald's, it's not an ice cream place. [laughter]","P3","明明它跟麥當勞一樣，根本不是冰淇淋專賣店啊！"],[1049.3,1052.9,"It's kind of sad. Um all right, Dan, you want to give this a try? [music] Tell me","P3","有點可愛又好笑。好了，Dan，你要試吃看看嗎？告訴我"],[1052.9,1058.8,"what you think. >> [laughter] >> Well, first of all,","P3","你覺得怎麼樣。／嗯，首先，"],[1058.8,1061.1,"I feel like you defiled it with the ketchup.","P3","我覺得你加番茄醬簡直玷汙了這個漢堡。"],[1061.1,1064,">> With the ketchup? >> I just I just want the sauce on the bottom.","P3","加番茄醬會嗎？／我只想要底層原本的醬就好。"],[1064,1069.3,">> Well >> That's just me anyways. >> Take your bite.","P3","好吧……／這只是我個人偏好啦。／你快咬一口。"],[1071.1,1075.3,">> I got a big pickle. Mm.","P3","我咬到一大片酸黃瓜。嗯，"],[1075.5,1078.1,"Taste good to me.","P3","我覺得還不錯吃耶。"],[1081.2,1086.1,"Nah, it's all right. [laughter] It tasted good for a second, and then it was like","P3","算了，就普通而已。剛入口那一秒覺得不錯，但接著就覺得"],[1086.1,1089.4,"pretty mediocre. >> Um I want to tell you one other thing","P3","非常平庸。／我想再告訴大家另一件"],[1089.4,1093.7,"about fast food restaurants, and that is tipping because we talked a lot about","P3","關於速食店的事，那就是「小費」，因為我們在另一支影片裡"],[1093.7,1098.7,"tipping in the other video where I took you into a pizza restaurant","P3","聊了很多小費文化，那支影片是我帶你們去我家鄉、"],[1098.7,1103.2,"in my hometown um or in my town where I live. And we talked a lot about tipping and how","P3","也就是我住的小鎮上的一間披薩餐廳。我們當時強調給小費"],[1103.2,1109.3,"that's essential, 20% but at a fast-food restaurant, you do not tip. There's no","P3","非常重要，通常要給 20%，但在速食店是不用給小費的！完全不用"],[1109.3,1113.3,"tipping. There's not even a jar that says [music] tips appreciated, nothing.","P3","給小費，櫃檯甚至不會放寫著「歡迎給小費」的小費箱，什麼都沒有。"],[1113.3,1118.7,"In fact, I think even at Chick-fil-A it says no [music] tips, please. [laughter] Like usually","P3","事實上，我記得 Chick-fil-A 甚至還標明「請勿給小費」，通常"],[1118.7,1125.1,"it's not a thing at all. So if I am wrong, please correct me in the comments, but","P3","速食店完全沒有這回事。如果我說錯了歡迎在留言區糾正我，但"],[1125.1,1129.9,"I saw when I was checking out, I saw no option to give a tip. There was no","P3","我剛才結帳時，完全沒看到給小費的選項，螢幕上也沒有"],[1129.9,1134.4,"screen that [music] said choose a tip, nothing. No pot that said please give us","P3","跳出「請選擇小費比例」的畫面，也沒有擺出請給小費的"],[1134.4,1139.3,"a tip. You just go in and you order. So in that way it is easy, [music] but","P3","罐子，直接走進去點餐就好。就這點來說很輕鬆，不過"],[1139.3,1144.2,"unless it's a fast-food restaurant, you do need to give a 20% tip in the US.","P3","只要不是速食店，在美國餐廳用餐就一定要給 20% 的小費。"],[1144.2,1150.7,"Let's take a look at this receipt and you can see how much our order costs today.","P3","來看看這張收據，你可以看到我們這餐花了多少錢。"],[1150.7,1156.9,"Second time we are breaking all sorts of records for ourselves, $15.","P3","今天第二次打破我們自己的紀錄，總共 15 美元。"],[1156.9,1161.4,"And then we're going to go to our third and final location where you will see a","P3","接下來我們要去第三個、也是最後一個地點，在那裡你們會看到"],[1161.4,1167.6,"dessert that I had as a child [music] that I am a little excited to try again. It's","P3","一款我小時候吃過的甜點，我其實有點期待再次品嚐。它"],[1167.6,1172.3,"nothing gourmet, but it's another fast-food restaurant that's famous for","P3","算不上什麼精緻美食，是另一間速食店，但以這款"],[1172.3,1176.5,"this dessert. All right, we'll [music] see you there. We are going to another","P3","甜點聞名。好了，我們那裡見！我們正前往另一間"],[1176.5,1180.2,"fast-food place. This is the third and final place and we're going to show you","P3","速食店，這是第三間也是最後一間，這次要帶大家體驗"],[1180.2,1183.7,"the drive-through. >> Okay.","P3","「得來速」。／好喔。"],[1183.7,1188.9,">> Hey there. I'd like two medium Frostys, please.","P3","哈囉，我想要兩杯中杯的 Frosty 冰淇淋奶昔，謝謝。"],[1188.9,1194,">> What flavor? >> Chocolate. And then I'll also get a large french","P3","什麼口味呢？／巧克力。然後我還要一份大份薯條。"],[1194,1199.8,"fry. >> Anything else? >> That's it. >> 9.92","P3","還需要其他的嗎？／就這樣。／總共 9.92 美元。"],[1199.8,1203.1,">> All right, thank you. >> You're welcome.","P3","好的，謝謝。／不客氣。"],[1203.2,1206.4,">> All right. >> I look like I've been to a drive-through before.","P3","好了。／我看起來很像常逛得來速的老手吧？"],[1206.4,1212.2,">> So what is a Frosty, Dan? >> It's a conglomeration.","P3","所以 Dan，Frosty 到底是什麼？／它是一種奇妙的綜合體……"],[1212.4,1218.6,"Please drive ahead. It's a it's a it's an amalgamation of dessert.","P3","請往前開。它是一種甜點的大雜燴。"],[1218.6,1223.4,">> 9.92 >> All righty. Oh, you got the card. Here you go.","P3","9.92 美元。／好的，喔你有帶卡，給您。"],[1223.4,1229.61,"Partially ice cream, milk byproducts, fats, uh, maybe chocolate was harmed in the","P3","裡面有一部分冰淇淋、乳製品副產物、油脂，製作過程裡說不定還有巧克力受了點委屈。"],[1229.61,1232.31,"making. >> Ice cream adjacent type of product.","P3","一種「類冰淇淋」產品。"],[1232.31,1238.01,">> Yes, but uh, a classic American tradition is dipping French fries in the Frosty.","P3","對，不過有個很經典的美式傳統，就是把薯條沾進 Frosty 裡吃。"],[1238.01,1240.9,">> You're about to see that. >> we're going to try that.","P3","大家馬上就會看到了。／我們等一下就要來試試看。"],[1240.9,1245.01,"Um, I personally haven't had this in probably 10 years.","P3","我自己大概有十年沒吃過這個了。"],[1245.01,1247.61,"Thank you.","P3","謝謝。"],[1249.51,1252.81,">> Yeah, this is the kind of thing that were >> Oh, thanks.","P3","對，這種東西就是……／喔，謝謝。"],[1252.81,1258.81,">> Yeah, of course. >> Are these? All right.","P3","不客氣。／這些是嗎？好的。"],[1258.81,1261.7,"Thank you. >> Thank you too. >> Here we go.","P3","謝謝。／也謝謝你們。／來囉！"],[1261.7,1264.31,"Now here's the thing. This >> food right now.","P3","重點來了，這……／現在有食物吃了。"],[1264.31,1269.51,">> You see the little little curl on top? That's an essential feature","P3","你看上面那個小小的螺旋尖角嗎？那是 Frosty"],[1269.51,1273.51,"of a Frosty. It lets you know that the Frosty is not","P3","不可或缺的招牌特徵，它直接告訴你 Frosty 根本不是"],[1273.51,1279.31,"a real food product. [laughter] It has a unrealistic curly cue on top.","P3","真正的天然食品，居然有個超不真實的小捲尖。"],[1279.31,1281.4,">> All right. Well, let's just sit over here and try it.","P3","好啦，我們停在旁邊坐下來試吃看看吧。"],[1281.4,1284.51,">> Yeah, let's try it. >> So we are going to do another classic","P3","好，來試吃吧！／所以我們接下來要體驗另一件很經典的"],[1284.51,1288.01,"American thing, which is eating fast food in your car.","P3","美式文化——直接在車上吃速食。"],[1288.01,1292.31,">> I'll tell you right now, the French fries smell better than the McDonald's.","P3","我現在就可以告訴你，這家薯條聞起來比麥當勞的香多了。"],[1292.31,1294.4,">> Yeah, so they gave us this little bag here.","P3","對，他們給了我們這個小紙袋。"],[1294.4,1296.9,">> All right. >> And >> Okay, here's our spoon.","P3","好。／還有……／好，這是我們的湯匙。"],[1296.9,1300.61,">> You get your spoon. >> Okay. >> You going to try?","P3","你拿湯匙。／好。／你要先吃吃看嗎？"],[1300.61,1303.31,">> Yeah, I'll I'll try it first just with the spoon.","P3","好，我先單純用湯匙挖一口吃吃看。"],[1303.31,1309.61,">> Now just to be clear, we have taken bites of everything we've gotten so far, but","P3","先澄清一下，我們今天點的所有東西都只各吃幾口而已，"],[1309.61,1315.21,"we haven't eaten like three meals for this video.","P3","我們沒有為了拍這支影片真的吞下三大份餐點喔。"],[1315.61,1317.9,"How is it? >> It's pretty yummy. >> Can I try a bite?","P3","味道怎麼樣？／蠻好吃的耶。／我可以吃一口嗎？"],[1317.9,1324.11,">> Yeah. >> Mm. >> I mean, that's just nice.","P3","可以啊。／嗯……／我是說，這味道真的很不錯。"],[1324.11,1328.51,">> It it tastes like >> Oh. >> soft serve ice cream.","P3","吃起來很像……／喔！／霜淇淋。"],[1328.51,1333.01,">> Mhm. >> All right, do the American classic and show them.","P3","嗯哼。／好了，示範一下經典美式吃法給大家看吧。"],[1333.01,1336.11,">> I mean, you dip it in the fry or dip it dip it in the Frosty?","P3","你是說沾薯條……把薯條沾進 Frosty 裡嗎？"],[1336.11,1342.61,">> Yeah. >> Mm. Oh. I mean, that's pretty good.","P3","對！／嗯，喔，老實說還挺好吃的耶。"],[1342.61,1345.31,">> All right. Well, we got this other one for our neighbors watching our kids.","P3","好，我們還多買了一杯要帶回去給幫我們顧小孩的鄰居。"],[1345.31,1350.11,">> are good. I like that better than McDonald's.","P3","這薯條很好吃，我比麥當勞的更喜歡這家。"],[1350.11,1355.61,">> let's get one. So, we got these french fries in here. They look like this.","P3","拿一根吧，紙袋裡裝的就是這些薯條，長這個樣子。"],[1355.61,1359.21,"I'm going to try I just grabbed two, so I'm going to try two.","P3","我來試試看，不小心一次抓了兩根，那就兩根一起沾吧。"],[1359.21,1362.01,">> Mhm. >> All right, let's see.","P3","嗯哼。／好了，來試試看。"],[1364.21,1368.01,"I think it's better just by itself. If I just the ice cream.","P3","我覺得單吃比較好吃，就單純吃冰淇淋就好。"],[1368.01,1370.11,">> Mhm. >> the ice cream by itself. All right.","P3","嗯哼。／單吃冰淇淋最棒。好了，"],[1370.11,1375.41,"Well, [laughter] I am going to conclude this conclude this lesson","P3","嗯，我要來為今天的課程做個總結了，"],[1375.41,1379.61,"by thanking you so much for joining us as we went to three I can't believe we","P3","非常感謝大家陪我們跑了三間……真不敢相信我們今天"],[1379.61,1382.81,"went to three fast food restaurants today.","P3","竟然連跑了三間速食店！"],[1382.81,1386.71,"I met my yearly quota for fast food. Um but it was interesting. It was","P3","我今年一整年的速食額度都用光了。不過真的很有趣，"],[1386.71,1390.41,"interesting to be able to see different places and kind of compare and contrast","P3","能夠逛逛不同的店家、稍微比較對照一下，"],[1390.41,1393.61,"them. Do something I haven't done in 30 years.","P3","還做了件我三十年沒做過的事。"],[1393.61,1397.51,"But also when you visit the US, you're probably going to try some fast food.","P3","此外，大家來美國旅遊時，很有可能會想試試看美式速食，"],[1397.51,1400.91,"Maybe it's because you want to try it or maybe it's just because nothing else is","P3","也許是因為好奇想嚐鮮，也許只是因為深夜別的店都"],[1400.91,1405.71,"open late at night and you're hungry and that's all that there is. So,","P3","打烊了，你肚子很餓又只剩速食店可選。所以，"],[1405.71,1409.81,"give uh a Frosty a try. [laughter] Uh give Chick-fil-A a try if","P3","有機會可以試試看 Frosty，如果想吃也可以試試 Chick-fil-A，"],[1409.81,1413.11,"you want. There's a lot of other fast food restaurants. Um you're welcome to","P3","美國還有很多其他速食店。歡迎大家去"],[1413.11,1417.01,"try them and I want you to be prepared though when you walk in or if you go","P3","嚐鮮，但我希望當你走進店裡或開進"],[1417.01,1420.91,"through the drive-through, I want you to be able to answer the questions they're going to","P3","得來速車道時，都能做好準備、順利回答店員會問的"],[1420.91,1426.31,"ask. I want you to have the phrases that you need. So, make sure that you click","P3","問題，並掌握所有實用的句型。所以請務必點擊"],[1426.31,1429.81,"the link in the description to download today's free PDF worksheet. It's going","P3","說明欄的連結，下載今天這份免費的 PDF 學習單。裡面"],[1429.81,1436.01,"to include 50 questions and answers that you will be able to use when you go to a","P3","收錄了 50 組實用問答，讓你去美國速食店點餐時"],[1436.01,1441.61,"fast food restaurant in the US. This is different from walking into a regular","P3","派上用場。速食店的點餐流程跟在美國一般的內用"],[1441.61,1447.01,"dining in sit-down type of restaurant in the US. So, make sure you download that","P3","餐廳坐下來點餐不太一樣，所以一定要下載這份"],[1447.01,1451.61,"free PDF worksheet and I will also include a bonus speaking practice in","P3","免費的 PDF 學習單，而且裡面還附贈了口說練習，"],[1451.61,1455.01,"that worksheet so that you can practice speaking out loud and using those","P3","讓你可以大聲唸出來練習這些"],[1455.01,1457.71,"questions and answers and be prepared.","P3","問答，做好萬全準備，"],[1457.71,1461.41,"Be prepared for your Frosty experience.","P3","準備好迎接你的 Frosty 體驗！"],[1461.41,1464.71,"All you need to do is click the link in the description, enter your name and","P3","只要點擊說明欄的連結，輸入你的姓名和"],[1464.71,1470.21,"email address and voila, it will land in your email inbox. Well, thank you so","P3","電子信箱，登登！它就會立刻寄到你的信箱裡。非常感謝"],[1470.21,1474.11,"much for joining me today. I hope that you will subscribe and join me every","P3","大家今天跟我一起學習，希望你們訂閱頻道，每週五準時"],[1474.11,1478.51,"Friday for a new lesson here on my YouTube channel. Bye.","P3","鎖定我的 YouTube 頻道收看新課程。掰掰！"],[1478.51,1483.01,"Do you want more? I recommend watching this video next where you will go into a","P3","還想學更多嗎？推薦你接著看這支影片，跟我一起走進一間"],[1483.01,1489.21,"sit-down American pizza restaurant with me. You will learn how to order and you","P3","美式內用披薩餐廳，你將學會如何點餐，"],[1489.21,1493.91,"will learn about an important tip that you need to know for going into","P3","還會學到一項在美國餐廳用餐時必知的重要小費觀念。"],[1493.91,1498.51,"restaurants in the US. I'll see you there.","P3","我們在那支影片見！"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
