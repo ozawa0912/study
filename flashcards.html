@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="雙語閃卡">
-<link rel="manifest" href="manifest.json?v=202612091554">
-<link rel="apple-touch-icon" sizes="180x180" href="pic/pwa-icon-180.png?v=202612091554">
+<link rel="manifest" href="manifest.json?v=202612092316">
+<link rel="apple-touch-icon" sizes="180x180" href="pic/pwa-icon-180.png?v=202612092316">
 <style>
   :root {
     --navy: #002f6c;
@@ -734,6 +734,69 @@
     line-height: 1.55;
   }
 
+  .voice-diag-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .voice-diag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .voice-diag-name {
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .voice-tier-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .voice-tier-tag.high {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .voice-tier-tag.std {
+    background: #e2e8f0;
+    color: #475569;
+  }
+  .voice-diag-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .voice-mini-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .voice-mini-btn:active { background: #e2e8f0; }
+  .voice-diag-tip {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -908,6 +971,26 @@
     </div>
 
     <div class="setting-group">
+      <div class="setting-group-title">🔊 目前系統發音語音（高音質優先排序）</div>
+      <div class="voice-diag-box">
+        <div class="voice-diag-row">
+          <span>🇬🇧 英文：<span class="voice-diag-name" id="voiceDiagEn">偵測中…</span></span>
+          <span class="voice-tier-tag std" id="voiceTierEn">—</span>
+        </div>
+        <div class="voice-diag-row">
+          <span>🇯🇵 日文：<span class="voice-diag-name" id="voiceDiagJp">偵測中…</span></span>
+          <span class="voice-tier-tag std" id="voiceTierJp">—</span>
+        </div>
+        <div class="voice-diag-actions">
+          <button type="button" class="voice-mini-btn" id="btnTestEnVoice">🔊 試聽英文</button>
+          <button type="button" class="voice-mini-btn" id="btnTestJpVoice">🔊 試聽日文</button>
+          <button type="button" class="voice-mini-btn" id="btnRefreshVoices">🔄 重新偵測</button>
+        </div>
+        <div class="voice-diag-tip" id="voiceDiagMeta">iPhone 下載「進階／優質」語音後，請上滑完全關閉 Safari／閃卡再重開。</div>
+      </div>
+    </div>
+
+    <div class="setting-group">
       <div class="setting-group-title">🎛️ 卡片顯示與發音偏好（自動記憶）</div>
       <label class="setting-row">
         <span>🔀 隨機洗牌（Shuffle）</span>
@@ -1032,6 +1115,14 @@
     importFileInput: document.getElementById("importFileInput"),
     persistStatus: document.getElementById("persistStatus"),
     ratePills: document.getElementById("ratePills"),
+    voiceDiagEn: document.getElementById("voiceDiagEn"),
+    voiceTierEn: document.getElementById("voiceTierEn"),
+    voiceDiagJp: document.getElementById("voiceDiagJp"),
+    voiceTierJp: document.getElementById("voiceTierJp"),
+    voiceDiagMeta: document.getElementById("voiceDiagMeta"),
+    btnTestEnVoice: document.getElementById("btnTestEnVoice"),
+    btnTestJpVoice: document.getElementById("btnTestJpVoice"),
+    btnRefreshVoices: document.getElementById("btnRefreshVoices"),
     chkShuffle: document.getElementById("chkShuffle"),
     chkFurigana: document.getElementById("chkFurigana"),
     chkAutoSpeakBack: document.getElementById("chkAutoSpeakBack"),
@@ -1135,11 +1226,97 @@
     }
   }
 
-  // === 2. 防呆高音質雙語發音引擎（MP3 優先 + 4 段語速 + iOS Safari 防卡死） ===
+  // === 2. 防呆高音質雙語發音引擎（MP3 優先 + 分級語音排序 + 4 段語速 + iOS Safari 防卡死） ===
+  const NOVELTY_VOICE_RE = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+
+  function scoreVoice(voice, langCode) {
+    const vLang = (voice.lang || "").toLowerCase().replace("_", "-");
+    const vName = (voice.name || "").toLowerCase();
+    const target = String(langCode || "en-US").toLowerCase();
+    const prefix = target.slice(0, 2);
+
+    if (!vLang.startsWith(prefix)) return -1;
+
+    let score = 50;
+    if (vLang === target) score += 30;
+    else if (prefix === "en" && vLang === "en-gb") score += 15;
+
+    if (NOVELTY_VOICE_RE.test(vName)) score -= 120;
+
+    // 語音品質分級（確保 Premium / Enhanced / Alex / Neural 絕對高於一般 Compact 語音）
+    if (vName.includes("natural") && vName.includes("online")) score += 220;
+    else if (vName.includes("natural") || vName.includes("neural")) score += 200;
+    else if (vName.includes("premium")) score += 190;
+    else if (vName.startsWith("google ")) score += 170;
+    else if (vName.includes("enhanced")) score += 160;
+    else if (prefix === "en" && /\balex\b/.test(vName)) score += 155;
+    else if (vName.includes("siri")) score += 150;
+
+    // 同等級內依人聲自然度微調排序
+    if (prefix === "en") {
+      if (/\bava\b/.test(vName)) score += 25;
+      else if (/\bzoe\b/.test(vName)) score += 22;
+      else if (/\bsamantha\b/.test(vName)) score += 18;
+      else if (/\b(allison|susan|tom|evan|aria|jenny|guy)\b/.test(vName)) score += 15;
+    } else if (prefix === "ja") {
+      if (vName.includes("kyoko")) score += 25;
+      else if (vName.includes("o-ren")) score += 20;
+      else if (/\b(hattori|nanami|keita)\b/.test(vName)) score += 18;
+    }
+
+    if (voice.localService) score += 5;
+    if (voice.default) score += 2;
+    return score;
+  }
+
+  function isHighQualityVoice(voice) {
+    if (!voice) return false;
+    const n = (voice.name || "").toLowerCase();
+    return /natural|neural|premium|enhanced|siri|\balex\b|^google /i.test(n);
+  }
+
+  function renderVoiceDiagnostics() {
+    if (!el.voiceDiagEn || !el.voiceDiagJp) return;
+    if (!("speechSynthesis" in window)) {
+      el.voiceDiagEn.textContent = "瀏覽器不支援";
+      el.voiceDiagJp.textContent = "瀏覽器不支援";
+      return;
+    }
+    const enVoice = pickBestVoice("en-US");
+    const jpVoice = pickBestVoice("ja-JP");
+
+    const applyRow = (voice, nameEl, tagEl) => {
+      if (!voice) {
+        nameEl.textContent = "系統預設（未列出名稱）";
+        tagEl.textContent = "預設";
+        tagEl.className = "voice-tier-tag std";
+        return;
+      }
+      nameEl.textContent = `${voice.name} (${voice.lang})`;
+      if (isHighQualityVoice(voice)) {
+        tagEl.textContent = "✨ 高音質";
+        tagEl.className = "voice-tier-tag high";
+      } else {
+        tagEl.textContent = "標準版";
+        tagEl.className = "voice-tier-tag std";
+      }
+    };
+
+    applyRow(enVoice, el.voiceDiagEn, el.voiceTierEn);
+    applyRow(jpVoice, el.voiceDiagJp, el.voiceTierJp);
+
+    if (el.voiceDiagMeta) {
+      const enCount = cachedVoices.filter((v) => (v.lang || "").toLowerCase().startsWith("en")).length;
+      const jpCount = cachedVoices.filter((v) => (v.lang || "").toLowerCase().startsWith("ja")).length;
+      el.voiceDiagMeta.textContent = `已偵測系統語音：英文 ${enCount} 個、日文 ${jpCount} 個（共 ${cachedVoices.length} 個）。iPhone 下載「進階／優質」語音後，請上滑完全關閉 Safari／閃卡再重開。`;
+    }
+  }
+
   function refreshVoices() {
     if ("speechSynthesis" in window) {
       cachedVoices = window.speechSynthesis.getVoices() || [];
     }
+    renderVoiceDiagnostics();
   }
   if ("speechSynthesis" in window) {
     refreshVoices();
@@ -1147,14 +1324,24 @@
   }
 
   function pickBestVoice(langCode) {
-    if (!cachedVoices.length) refreshVoices();
-    const prefix = langCode.toLowerCase().slice(0, 2);
-    const exact = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase() === langCode.toLowerCase());
-    const family = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-    const pool = exact.length ? exact : family;
-    if (!pool.length) return null;
-    const preferred = pool.find((v) => /enhanced|premium|kyoko|o-ren|samantha|siri|natural/i.test(v.name));
-    return preferred || pool.find((v) => v.localService) || pool[0];
+    if ("speechSynthesis" in window) {
+      const latest = window.speechSynthesis.getVoices() || [];
+      if (latest.length > cachedVoices.length || !cachedVoices.length) {
+        cachedVoices = latest;
+      }
+    }
+    if (!cachedVoices.length) return null;
+
+    let best = null;
+    let bestScore = -1;
+    for (const v of cachedVoices) {
+      const s = scoreVoice(v, langCode);
+      if (s > bestScore) {
+        bestScore = s;
+        best = v;
+      }
+    }
+    return best;
   }
 
   function sanitizeJapaneseForSpeech(text) {
@@ -1818,8 +2005,23 @@
       }
       rebuildQueue(20);
     });
-    el.openSettingsBtn.addEventListener("click", () => el.settingsModal.classList.add("open"));
+    el.openSettingsBtn.addEventListener("click", () => {
+      refreshVoices();
+      el.settingsModal.classList.add("open");
+    });
     el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("open"));
+    el.btnRefreshVoices.addEventListener("click", () => {
+      refreshVoices();
+      showToast(`🔄 已重新偵測系統語音（共 ${cachedVoices.length} 個）`);
+    });
+    el.btnTestEnVoice.addEventListener("click", () => {
+      stopAllAudio();
+      speakTTS("Hello! Let's practice English together.", "en-US", null);
+    });
+    el.btnTestJpVoice.addEventListener("click", () => {
+      stopAllAudio();
+      speakTTS("こんにちは。日本語の発音をテストしています。", "ja-JP", null);
+    });
     el.settingsModal.addEventListener("click", (e) => {
       if (e.target === el.settingsModal) el.settingsModal.classList.remove("open");
     });
@@ -1858,7 +2060,7 @@
     requestPersistentStorage();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=202612091554").then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=202612092316").then((reg) => reg.update()).catch(() => {});
     }
 
     try {
