@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>節日自然妝容與日常保養｜Vogue Beauty Secrets（EN A1–B1 × JP N5–N3）</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --primary: #2563eb; --primary-soft: #eff6ff;
+    --pane-w: 50vw; --sub-fs: 20px; --sub-bottom: 18%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height: 1.62; font-size: 15px; scrollbar-gutter: stable;
+  }
+  ruby rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 150; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 8px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .toolbar-title { font-weight: 800; font-size: 0.95rem; color: #0f172a; }
+  .toolbar-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ctrl-btn {
+    background: #fff; border: 1px solid #cbd5e1; color: var(--text);
+    padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .split-layout {
+    max-width: 1640px; margin: 0 auto; padding: 14px 18px 64px;
+    display: grid; grid-template-columns: var(--pane-w) minmax(0, 1fr); gap: 20px; align-items: start;
+  }
+  .split-layout.pane-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-layout.video-hidden { grid-template-columns: 1fr; }
+  .video-pane {
+    position: sticky; top: 54px; background: #0f172a; color: #f8fafc;
+    border-radius: 12px; padding: 12px; max-height: calc(100vh - 66px); overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .split-layout.video-hidden .video-pane { display: none; }
+  .video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+  .video-stage iframe { width: 100%; height: 100%; border: 0; }
+  .sub-overlay {
+    position: absolute; left: 4%; right: 4%; bottom: var(--sub-bottom);
+    text-align: center; pointer-events: auto; cursor: ns-resize; user-select: none;
+    background: rgba(15, 23, 42, 0.82); color: #fff; padding: 6px 10px; border-radius: 8px;
+    font-size: var(--sub-fs); line-height: 1.4; font-weight: 700;
+  }
+  .sub-overlay .ov-zh { display: block; font-size: 0.82em; color: #fde68a; margin-top: 2px; }
+  .dock-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn {
+    background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .dock-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .dock-btn.yt-ext { background: #dc2626; border-color: #ef4444; color: #fff; }
+  .live-sub-stage {
+    background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px;
+    min-height: 82px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .live-sub-stage.blind .live-sub-text { filter: blur(6px); }
+  .live-sub-stage.blind:hover .live-sub-text { filter: none; }
+  .video-heading { margin: 0; font-size: 0.96rem; color: #fff; }
+  .video-desc { font-size: 0.8rem; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 8px; border-radius: 6px; }
+  .sec-block { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .sec-block h2 { margin: 0 0 12px; font-size: 1.06rem; color: #0f172a; }
+  .sub-list { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .sub-item {
+    padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
+    display: flex; gap: 10px; align-items: baseline;
+  }
+  .sub-item:hover, .sub-item.active { background: #eff6ff; }
+  .sub-time { font-size: 0.75rem; color: var(--primary); font-weight: 800; flex-shrink: 0; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .vocab-card, .phrase-card, .sent-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; margin-bottom: 10px;
+  }
+  .lang-row { display: flex; align-items: baseline; gap: 8px; margin: 5px 0; flex-wrap: wrap; }
+  .tag { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: #e2e8f0; }
+  .speak-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px;
+    padding: 2px 9px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  @media (max-width: 960px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr; }
+    .video-pane { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-title">節日自然妝容與日常保養｜Vogue Beauty Secrets（EN A1–B1 × JP N5–N3）</div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" onclick="document.body.classList.toggle('hide-rt')">切換假名</button>
+    <span id="voiceStatus" style="font-size:0.76rem;color:#64748b;">🔊 語音就緒</span>
+  </div>
+</div>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane">
+    <div class="video-stage" id="videoStage">
+      <div id="ytPlayer"></div>
+      <div class="sub-overlay" id="subOverlay" title="上下拖曳調整字幕高度">按下播放開始同步雙語字幕</div>
+    </div>
+    <div class="dock-row">
+      <label style="font-size:0.72rem;">↕ 高度 <input id="subPosSlider" type="range" min="4" max="75" value="18" style="width:76px;vertical-align:middle;"></label>
+      <button class="dock-btn" type="button" onclick="adjSubFs(-2)">A-</button>
+      <button class="dock-btn" type="button" onclick="adjSubFs(2)">A+</button>
+      <button class="dock-btn" type="button" onclick="toggleFull()">⛶ 全螢幕</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=O4fh5_m3G78" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="dock-row" style="justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:0.72rem;color:#94a3b8;" id="liveIdx">即時同步字幕</span>
+        <button class="dock-btn" type="button" onclick="document.getElementById('liveSubStage').classList.toggle('blind')">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText">點擊下方任一句字幕即可跳播</div>
+    </div>
+    <div class="dock-row">
+      <button class="dock-btn" type="button" onclick="stepSec(-3)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCue()">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepSec(3)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopBtn" onclick="toggleLoop()">🔒 單句循環</button>
+      <button class="dock-btn" type="button" onclick="setRate(0.75)">0.75×</button>
+      <button class="dock-btn active" type="button" onclick="setRate(1)">1.0×</button>
+    </div>
+    <h1 class="video-heading">Brittany Snow’s “Home for the Holidays” Makeup Look | Beauty Secrets | Vogue</h1>
+    <div style="font-size:0.76rem;color:#94a3b8;">頻道：Vogue</div>
+    <div class="video-desc">跟著演員 Brittany Snow 在 Vogue Beauty Secrets 示範居家節日自然妝容，學齊保濕、身體油、刷具上妝與睫毛膏等實用美妝英語與日語。</div>
+    <div class="dock-row" id="chapterBar"></div>
+    <div class="dock-row">
+      <button class="dock-btn" type="button" onclick="setPane(360)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPane(460)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPane(580)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPane('half')">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="document.getElementById('splitLayout').classList.toggle('video-hidden')">收合</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="sec-block" id="sec-subtitles">
+      <h2>🎬 全片互動同步字幕（共 291 句｜英文＋繁體中文）</h2>
+      <input id="subSearch" type="search" placeholder="搜尋字幕關鍵字…" oninput="renderSubs()" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:8px;">
+      <div class="sub-list" id="subList"></div>
+    </section>
+    <section class="sec-block" id="sec-vocab"><h2>1️⃣ 核心生字</h2><div id="vocabMount"></div></section>
+    <section class="sec-block" id="sec-phrases"><h2>2️⃣ 必背片語</h2><div id="phrasesMount"></div></section>
+    <section class="sec-block" id="sec-sents"><h2>3️⃣ 實戰例句</h2><div id="sentsMount"></div></section>
+  </main>
+</div>
+
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+<script>
+const VIDEO_ID = "O4fh5_m3G78";
+const LANG_SHORT = "英";
+const LANG_FULL = "英文";
+const CHAPTERS = [[0, "1 開場與冬季保養心得（0:00）"], [134, "2 身體油與妝前保濕（2:14）"], [314, "3 最後一道乳液打底步驟（5:14）"], [438, "4 用大刷具自然上妝（7:18）"], [625, "5 必備睫毛膏與唇色收尾（10:25）"]];
+const VOCAB = [{"group": "💄 一、彩妝品與工具（Makeup & Tools）", "items": [["makeup", "n.", "A1-N5", "メイク・お{化粧|けしょう}", "彩妝／化妝"], ["brush", "n.", "A1-N5", "ブラシ", "化妝刷"], ["mascara", "n.", "A2-N4", "マスカラ", "睫毛膏"], ["body oil", "n.", "A2-N4", "ボディオイル", "身體保養油"], ["lip color", "n.", "A2-N4", "リップカラー", "唇彩／口紅顏色"], ["moisturizer", "n.", "A2-N4", "{保湿|ほしつ}クリーム", "保濕乳液／保濕霜"]]}, {"group": "✨ 二、膚況與上妝動作（Skin & Actions）", "items": [["put on", "phr.", "A1-N5", "塗る（{ぬ|ぬ}る）・つける", "塗抹／擦上（保養品或妝）"], ["skin", "n.", "A1-N5", "{肌|はだ}", "皮膚／肌膚"], ["last step", "n.", "A1-N5", "{最後|さいご}のステップ", "最後一個步驟"], ["natural look", "n.", "A2-N4", "ナチュラルメイク", "自然妝感"], ["notice a change", "phr.", "A2-N4", "{変化|へんか}に{気|き}づく", "注意到變化"], ["holiday", "n.", "A1-N5", "ホリデー・{休日|きゅうじつ}", "節日／假期"]]}];
+const PHRASES = [["put on body oil", "A1-N5", "ボディオイルを{塗|ぬ}る", "擦上身體保養油", "擦保養品、化妝品一律用 put on，簡單自然！"], ["get into makeup", "A2-N4", "メイクにハマる・{興味|きょうみ}を{持|も}つ", "開始迷上化妝", "get into + 嗜好表示「開始喜歡上、迷上」。"], ["at least I have mascara", "A2-N4", "{少|すく}なくともマスカラだけは{欠|か}かせない", "至少我一定要擦睫毛膏", "at least 表示「至少」。"], ["use a big brush", "A1-N5", "{大|おお}きめのブラシを{使|つか}う", "使用大支的化妝刷", "上蜜粉或腮紅時的常見動作描述。"], ["the last step of my routine", "A2-N4", "スキンケアの{最後|さいご}のステップ", "我日常保養的最後一步", "介紹步驟順序超好用的過渡語。"]];
+const SENTS = [["擦上身體保養油", "A1-N5", "I put on this body oil after my shower.", "シャワーのあと、このボディオイルを{塗|ぬ}ります。", "我洗完澡後會擦這瓶身體油。", "put on + 保養品，A1 必學日常句。"], ["察覺膚況變化", "A2-N4", "I definitely notice a change in my skin when I am busy working.", "{仕事|しごと}が{忙|いそが}しいと、やっぱり{肌|はだ}の{変化|へんか}を{感|かん}じます。", "工作忙碌的時候，我明顯會感覺到皮膚狀況有變化。", "notice a change in... 表示「注意到…的變化」。"], ["介紹最後一道保濕", "A2-N4", "The last step I do is applying a light milk moisturizer.", "{最後|さいご}のステップは、{軽|かる}めの{乳液|にゅうえき}を{塗|ぬ}ることです。", "我做的最後一步是擦上清爽的乳液。", "日文「乳液（にゅうえき）」是日本藥妝店必看關鍵字。"], ["必備單品睫毛膏", "A2-N4", "Even if I wear no other makeup, at least I put on mascara.", "ほかにメイクをしなくても、せめてマスカラだけはつけます。", "就算我其他什麼妝都沒畫，至少一定會刷睫毛膏。", "wear makeup 表示「化妝」。"], ["詢問專櫃色號", "A1-N5", "Can I try this lip color? It looks very natural.", "このリップカラーを{試|ため}してもいいですか？とても{自然|しぜん}に見えますね。", "我可以試試這個唇色嗎？看起來非常自然。", "在百貨美妝專櫃試色必備句！"]];
+const SUBS = [[0.09, 0.92, "- Hi, Vogue.", "P1", ""], [0.92, 2.97, "I'm Brittany Snow, and today I'm going to walk you through", "P1", ""], [2.97, 5.34, "my lengthy skincare routine", "P1", ""], [5.34, 7.05, "and my holiday makeup look.", "P1", ""], [8.16, 9.49, "Hand sanitizer", "P1", ""], [11.4, 13.83, "and washing my hands.", "P1", ""], [13.83, 18.83, "We are going to apply my Skin Melting Butter Cleanser", "P1", ""], [19.11, 20.37, "from Drunk Elephant.", "P1", ""], [20.37, 22.05, "I use my hands for everything.", "P1", ""], [22.05, 25.75, "And this gets off all of the makeup", "P1", ""], [26.82, 28.05, "and it feels so good.", "P1", ""], [28.05, 30.64, "[mellow music]", "P1", ""], [32.22, 33.93, "I'm going to take off my rings", "P1", ""], [33.93, 37.59, "because I don't like to do my skincare with my rings on.", "P1", ""], [37.59, 39.6, "I am a sucker for anything cute.", "P1", ""], [40.92, 42.78, "This toner that I put on my face,", "P1", ""], [42.78, 45.84, "it's the Everyday Spa Glow Toner.", "P1", ""], [45.84, 47.7, "Wow, it smells like a spa.", "P1", ""], [49.08, 51.18, "And then I'm going to do my undereye situation,", "P1", ""], [51.18, 53.58, "which is this 111.", "P1", ""], [53.58, 55.58, "Who knows? It could be a cool band name.", "P1", ""], [56.85, 58.95, "My mom really cared about skincare", "P1", ""], [58.95, 61.56, "and she was always a stickler for sunscreen", "P1", ""], [61.56, 64.35, "and making sure that we had lotion on our faces.", "P1", ""], [64.35, 67.14, "I'm from Florida, so that was a big topic of conversation.", "P1", ""], [67.14, 68.84, "I bought these off of Amazon", "P1", ""], [68.84, 71.88, "and I like that they give me a little jolt of energy", "P1", ""], [71.88, 75.84, "because they're actually called Cooling Eye Mask Iced Latte.", "P1", ""], [77.73, 78.96, "The next thing that I'm going to do", "P1", ""], [78.96, 80.97, "is my good friend, Hailey Bieber,", "P1", ""], [80.97, 82.32, "I'm just kidding, I've never met her,", "P1", ""], [82.32, 83.67, "but I can't wait to one day,", "P1", ""], [83.67, 86.37, "I'm going to use her Rhode Glazing Milk.", "P1", ""], [89.94, 94.59, "I'm about to use a tool that really needs the glide.", "P1", ""], [94.59, 96.63, "Pause because I'm looking at myself", "P1", ""], [96.63, 99.54, "and I want to fluff my eyebrows.", "P1", ""], [99.54, 102.09, "And I use this weird little brush", "P1", ""], [102.09, 104.49, "that someone used on set with me one day.", "P1", ""], [104.49, 105.81, "And the next thing I do,", "P1", ""], [105.81, 109.59, "this very cool TheraFace Depuffing Wand.", "P1", ""], [111.57, 112.41, "When I was younger,", "P1", ""], [112.41, 117.12, "I was much more wanting to change the skin that I had", "P1", ""], [117.12, 119.01, "to make it different in some way,", "P1", ""], [119.01, 122.85, "or I wanted to make it feel younger.", "P1", ""], [122.85, 125.67, "And now I kind of like the skin that I have.", "P1", ""], [125.67, 127.02, "I'm trying to do things", "P1", ""], [127.02, 130.86, "to just kind of revitalize the skin that I already have.", "P1", ""], [130.86, 133.2, "These are my Seed probiotics.", "P1", ""], [134.58, 137.61, "By the way, I put on this body oil from Soap Cherie.", "P1", ""], [137.61, 139.89, "I am obsessed with this stuff.", "P1", ""], [139.89, 141.09, "I put it everywhere.", "P1", ""], [143.07, 144.6, "While my eye patches are drying,", "P1", ""], [144.6, 149.6, "I use this really cool tool that I got off of TikTok Shop", "P1", ""], [149.82, 153.69, "that sort of helps with muscle relaxation in my neck,", "P1", ""], [153.69, 157.14, "and the other side, which is sort of like a little massager.", "P1", ""], [157.14, 159.99, "Anything to really relax these muscles in my neck", "P1", ""], [159.99, 161.46, "that sort of really like to flare up,", "P1", ""], [161.46, 162.72, "especially when I'm stressed,", "P1", ""], [162.72, 165.06, "and I hold all of my tension in here.", "P1", ""], [166.11, 168.3, "I think a lot of people think that I've had plastic surgery,", "P1", ""], [168.3, 169.8, "which I have not.", "P1", ""], [171.24, 173.1, "Thank you for thinking that I have.", "P1", ""], [173.1, 174.46, "No plastic surgery yet.", "P1", ""], [174.46, 175.83, "You know, you never know.", "P1", ""], [175.83, 178.02, "So I'm going to take these little puppies off.", "P1", ""], [178.02, 180.06, "They really worked their magic.", "P1", ""], [180.06, 184.05, "I'm going to do the SkinCeuticals Peptide Serum,", "P1", ""], [184.05, 185.94, "and I love peptides.", "P1", ""], [185.94, 190.5, "And I've been hearing lately that you don't rub it in,", "P1", ""], [190.5, 193.14, "you dab it in like this.", "P1", ""], [194.19, 195.36, "Seems legit.", "P1", ""], [195.36, 197.31, "Dr. Diamond Plasma.", "P1", ""], [200.82, 203.85, "I definitely notice a change in my skin when I'm working,", "P1", ""], [203.85, 207.0, "when I'm doing a lot of hours on set,", "P1", ""], [207.0, 208.11, "when I'm wearing a lot of makeup.", "P1", ""], [208.11, 210.36, "My skin is very, very dry", "P1", ""], [210.36, 212.34, "and also prone to acne,", "P1", ""], [212.34, 213.81, "so I have to be really careful", "P1", ""], [213.81, 215.49, "with the things that I'm putting on my face.", "P1", ""], [215.49, 217.08, "It's also really sensitive", "P1", ""], [217.08, 218.91, "and also I have rosacea a little bit.", "P1", ""], [218.91, 221.19, "And when I'm traveling, I am that crazy girl", "P1", ""], [221.19, 224.85, "that has eye patches on or like a full face mask.", "P1", ""], [224.85, 225.75, "I do not care.", "P1", ""], [225.75, 229.05, "The flight attendants, I guess, are used to it.", "P1", ""], [229.05, 233.52, "I am now putting on this Infusion from Dr. Diamond.", "P1", ""], [233.52, 236.67, "I have gotten a couple of people looking at me", "P1", ""], [236.67, 237.96, "with the full face mask on,", "P1", ""], [237.96, 240.69, "but I did get a couple, like, respect nods.", "P1", ""], [240.69, 242.04, "Game respects game.", "P1", ""], [242.04, 243.33, "I don't know if they recognize me,", "P1", ""], [243.33, 245.98, "but I really like when my girlies sort of realize like,", "P1", ""], [245.98, 247.47, "\"Oh, I should have brought a face mask too.\"", "P1", ""], [247.47, 248.76, "And maybe I should just bring more", "P1", ""], [248.76, 249.78, "so we can do it all together.", "P1", ""], [249.78, 253.11, "I think I get noticed mostly for \"Pitch Perfect.\"", "P1", ""], [253.11, 255.9, "I think that was such a seminal part", "P1", ""], [255.9, 257.43, "of a lot of people's childhoods", "P1", ""], [257.43, 259.29, "or in their teens and 20s.", "P1", ""], [259.29, 261.96, "And I really love that because it's such a feel-good movie.", "P1", ""], [261.96, 264.0, "A lot of people watch it on the plane.", "P1", ""], [264.0, 265.17, "But now with \"Hunting Wives,\"", "P1", ""], [265.17, 267.45, "obviously that character is vastly different.", "P1", ""], [267.45, 270.36, "And really, no matter what audience you subscribe to,", "P1", ""], [270.36, 272.28, "people seem to like what I'm in.", "P1", ""], [272.28, 274.98, "This is the Super Peptide Face Oil.", "P1", ""], [274.98, 277.74, "I love oily things.", "P1", ""], [277.74, 278.79, "I don't put a lot on.", "P1", ""], [278.79, 281.22, "I think because my skin is so dry, I need it.", "P1", ""], [284.73, 288.45, "Jill Tashjian at Skin Thesis has been doing my skin", "P1", ""], [288.45, 289.8, "since I was 23 years old.", "P1", ""], [289.8, 294.45, "She introduced me to lasers and PRF, PRP.", "P1", ""], [294.45, 297.3, "I didn't start doing PRF or PRP until like two years ago,", "P1", ""], [297.3, 301.14, "but I highly, highly recommend that for our aging girls.", "P1", ""], [301.14, 302.82, "They take your blood, they spin it,", "P1", ""], [302.82, 304.59, "and then they inject it back into your face", "P1", ""], [304.59, 306.39, "with either microneedling", "P1", ""], [306.39, 309.03, "or they kind of do a little plumping around your eyes.", "P1", ""], [309.03, 311.64, "And I do that instead of anything else.", "P1", ""], [311.64, 314.55, "Shout out to Jill, who has changed my face.", "P1", ""], [314.55, 319.55, "So the last step that I do is this Tirtir Ceramic Milk.", "P1", ""], [319.89, 321.33, "I am obsessed with this.", "P1", ""], [321.33, 323.37, "I don't know how I got my hands on this.", "P1", ""], [323.37, 327.48, "When I put it on, it actually gives me", "P1", ""], [327.48, 329.64, "the most glow underneath makeup,", "P1", ""], [329.64, 332.04, "and I put it on right before I do my makeup.", "P1", ""], [335.19, 336.75, "Also, isn't that so satisfying?", "P1", ""], [339.39, 342.24, "Let's get into my holiday makeup look.", "P1", ""], [342.24, 344.88, "I'm going to start with some hand sanitizer again,", "P1", ""], [344.88, 347.07, "because I'm about to work a lot with my hands.", "P1", ""], [347.07, 348.75, "The Forever Skin Glow from Dior.", "P1", ""], [348.75, 351.42, "When I'm not tan, I do a 2N.", "P1", ""], [351.42, 355.14, "When I'm a little bit more tan, I go up to a 2.5N.", "P1", ""], [356.49, 357.32, "I'm crazy.", "P1", ""], [357.32, 358.83, "You can't even tell the difference between the two.", "P1", ""], [358.83, 360.03, "There is no difference.", "P1", ""], [360.03, 362.07, "And I kind of just go in.", "P1", ""], [362.07, 364.77, "I mean, look at that, all the redness gone.", "P1", ""], [366.57, 370.29, "My first memory of getting my makeup done", "P1", ""], [370.29, 373.02, "is when I was on \"American Dreams,\" which I was...", "P1", ""], [373.02, 375.57, "I go down here too because look how red that is.", "P1", ""], [375.57, 376.4, "That's crazy.", "P1", ""], [376.4, 379.62, "I just remember loving those hair and makeup ladies so much.", "P1", ""], [379.62, 381.12, "They became like family to me.", "P1", ""], [381.12, 385.35, "I was a teenager and was getting into makeup", "P1", ""], [385.35, 388.38, "and sort of wanted to know what colors we were using.", "P2", ""], [388.38, 390.21, "And it was also a show in the '60s,", "P2", ""], [390.21, 392.94, "so I got to do really cool, like, winged eyeliner", "P2", ""], [392.94, 394.83, "and cool eyeshadow", "P2", ""], [394.83, 396.48, "and I had so much fun on that show.", "P2", ""], [396.48, 399.33, "I remember getting the script for \"John Tucker Must Die\"", "P2", ""], [399.33, 400.41, "and knowing that it was going", "P2", ""], [400.41, 402.6, "to be a really cool teen movie.", "P2", ""], [402.6, 403.92, "I was very lucky to get the part.", "P2", ""], [403.92, 405.66, "I had to work really hard to get that part", "P2", ""], [405.66, 407.31, "and audition many times.", "P2", ""], [407.31, 409.56, "And so that was exciting to me", "P2", ""], [409.56, 411.75, "to get to be a part of something that was huge at that time.", "P2", ""], [411.75, 414.48, "I'm now using my favorite thing in the world,", "P2", ""], [414.48, 415.95, "Laura Mercier Concealer.", "P2", ""], [415.95, 418.98, "You cannot find this anymore.", "P2", ""], [418.98, 420.69, "I am so sad.", "P2", ""], [420.69, 424.44, "Many things make me sad, but this makes me the most sad.", "P2", ""], [424.44, 427.92, "I went on eBay and I bought out this poor girl", "P2", ""], [427.92, 430.38, "because I love this stuff so much", "P2", ""], [430.38, 433.17, "and it's the only thing that stays on my face.", "P2", ""], [433.17, 434.82, "And yes, I'm using my fingers.", "P2", ""], [434.82, 437.34, "Armani bronzing powder.", "P2", ""], [438.9, 440.13, "I kind of use this big brush", "P2", ""], [440.13, 442.38, "to sort of put it everywhere", "P2", ""], [442.38, 445.41, "just to sort of lock in the foundation.", "P2", ""], [447.24, 448.53, "I have to put on sunscreen", "P2", ""], [448.53, 450.36, "because sunscreen is so important to me.", "P2", ""], [450.36, 453.96, "The foundation, the Dior Skin Glow, does have SPF in it,", "P2", ""], [453.96, 455.49, "so that's already really helping.", "P2", ""], [455.49, 458.61, "And I kind of go in with a brush and just sort of put this.", "P2", ""], [462.18, 464.97, "It kind of gives that little sun-kissed glow that you need.", "P2", ""], [464.97, 468.36, "And I'm feeling like I want to be snatched.", "P2", ""], [468.36, 469.8, "This is Fair Bronzed.", "P2", ""], [472.47, 475.27, "That's kind of the only sculpting that I know how to do.", "P2", ""], [481.05, 482.88, "The newest season of \"Hunting Wives,\"", "P2", ""], [482.88, 485.22, "I tried to do something different", "P2", ""], [485.22, 488.1, "and I dyed my eyebrows like a darker color.", "P2", ""], [488.1, 490.77, "I'm not going to lie, you guys, they look crazy.", "P2", ""], [490.77, 493.17, "But hopefully people will be thinking about my acting", "P2", ""], [493.17, 495.21, "and not how insane my eyebrows look.", "P2", ""], [495.21, 496.53, "And I also am going to put on top", "P2", ""], [496.53, 500.07, "this Kristie Streicher Sheer Tinted Brow Gel", "P2", ""], [500.07, 502.08, "to kind of just seal them into place,", "P2", ""], [502.08, 504.57, "and it's a little bit brown.", "P2", ""], [504.57, 505.98, "Music sort of came about", "P2", ""], [505.98, 508.05, "because I grew up singing and dancing when I was a kid.", "P2", ""], [508.05, 511.23, "My mom got me into dance classes and singing classes", "P2", ""], [511.23, 512.13, "when I was really young,", "P2", ""], [512.13, 514.17, "and so it was always something that I could do.", "P2", ""], [514.17, 516.03, "I didn't feel like I did it very well.", "P2", ""], [516.03, 517.2, "It kind of came about", "P2", ""], [517.2, 520.68, "because of initially \"Hairspray,\" I think.", "P2", ""], [520.68, 521.51, "I auditioned for it.", "P2", ""], [521.51, 525.03, "I knew I could sing and that was a really hard part to get,", "P2", ""], [525.03, 527.37, "but I was really, really grateful that I was a part of that", "P2", ""], [527.37, 528.84, "because I loved the cast,", "P2", ""], [528.84, 530.37, "I loved the musical \"Hairspray,\"", "P2", ""], [530.37, 531.78, "I love the movie \"Hairspray.\"", "P2", ""], [531.78, 534.66, "And so I was excited and honored to be a part of it.", "P2", ""], [534.66, 537.35, "And then I guess \"Pitch Perfect\" kind of came off of that.", "P2", ""], [537.35, 539.49, "Let me do a little highlight with Rare Beauty.", "P2", ""], [539.49, 540.57, "I always found it really interesting", "P2", ""], [540.57, 543.87, "that people kept thinking that I'm this singing girl", "P2", ""], [543.87, 545.28, "when that was never my intention,", "P2", ""], [545.28, 548.85, "but I'm very grateful that people associate that with me.", "P2", ""], [550.59, 552.3, "One of my biggest fears in life", "P2", ""], [552.3, 554.49, "is singing in front of a bunch of people.", "P2", ""], [554.49, 556.86, "In \"Pitch Perfect,\" we sang in a booth.", "P2", ""], [556.86, 559.47, "It was something that we were doing privately", "P2", ""], [559.47, 560.3, "in a weird way.", "P2", ""], [560.3, 561.99, "And sometimes Anna Camp would come with me", "P2", ""], [561.99, 563.31, "and sit in the booth with me,", "P2", ""], [563.31, 564.14, "or Anna Kendrick,", "P2", ""], [564.14, 565.68, "and we would sort of dance around and have fun.", "P2", ""], [565.68, 569.01, "And then we were lip syncing to our recordings", "P2", ""], [569.01, 571.23, "and so that made it a lot less intimidating.", "P2", ""], [571.23, 573.03, "And now I'm going to put this little blush", "P2", ""], [573.03, 575.16, "from my girls at Armani, who I love.", "P2", ""], [579.93, 582.78, "I'm going to go in with shadow.", "P2", ""], [587.04, 587.87, "I'm going to use this powder", "P2", ""], [587.87, 588.71, "because I'm getting a little sweaty.", "P2", ""], [588.71, 589.71, "It's really hot in here.", "P2", ""], [594.27, 597.12, "I am going to do my eyeshadow,", "P2", ""], [597.12, 599.52, "and tonight we're doing a sparkly eye", "P2", ""], [599.52, 601.35, "with sort of a bold lip.", "P2", ""], [601.35, 602.43, "Maybelline.", "P2", ""], [602.43, 605.28, "I've had this compact of colors", "P2", ""], [605.28, 608.07, "since I was a teenager pretty much, and I love it.", "P2", ""], [608.07, 610.41, "This first all over the lid.", "P2", ""], [613.26, 614.7, "This is the thing I put on top,", "P2", ""], [614.7, 618.87, "which is Urban Decay Moondust Space Cowboy.", "P2", ""], [618.87, 620.59, "These names are crazy.", "P2", ""], [620.59, 621.42, "Ooh.", "P2", ""], [623.82, 625.23, "Mascara is my everything.", "P2", ""], [625.23, 627.48, "If I have nothing, at least I have mascara.", "P2", ""], [627.48, 629.37, "Sometimes I just go out in the world", "P2", ""], [629.37, 631.56, "with mascara and lip gloss on", "P2", ""], [631.56, 632.39, "and that is okay", "P2", ""], [632.39, 635.43, "because my eyelashes are very, very blonde", "P2", ""], [635.43, 636.42, "and they always have been", "P2", ""], [636.42, 638.16, "and I am too much of a scaredy cat", "P2", ""], [638.16, 640.32, "to sit through eyelash tinting again,", "P2", ""], [640.32, 642.45, "because I did it once and had a breakdown.", "P2", ""], [642.45, 645.66, "Because when people tell me to not open my eyes,", "P2", ""], [645.66, 647.04, "all I want to do is open my eyes.", "P2", ""], [647.04, 650.61, "So, anyway, I start at the base of my eyelashes", "P2", ""], [650.61, 653.1, "and sort of just chill out there for a while", "P2", ""], [653.1, 654.63, "and kind of wiggle around.", "P2", ""], [654.63, 657.57, "My mom gave me her eyelashes and they are long.", "P2", ""], [657.57, 659.4, "I also don't curl my eyelashes,", "P2", ""], [659.4, 661.38, "which is a fun, weird fact.", "P2", ""], [663.69, 665.84, "I'm going to do a little freckle pen thing.", "P2", ""], [668.23, 671.18, "If you know me, you know that I can't ever decide on a lip.", "P2", ""], [674.58, 676.32, "That color just sort of shaped my lips,", "P2", ""], [676.32, 678.45, "and now we're going to go in with sort of a color,", "P2", ""], [678.45, 681.48, "which is going to be a reddish,", "P2", ""], [681.48, 685.29, "more coral-y red instead of a bluish red.", "P2", ""], [685.29, 688.2, "So I'm going to go in with this little liner.", "P2", ""], [695.19, 696.93, "This is called Slow Burn.", "P2", ""], [701.97, 705.66, "Last year, we celebrated Thanksgiving and sort of Christmas", "P2", ""], [705.66, 706.86, "while we were shooting season two,", "P2", ""], [706.86, 708.57, "so I love doing that.", "P2", ""], [708.57, 710.7, "I love decorating our apartments together", "P2", ""], [710.7, 712.2, "and it just feels fun.", "P2", ""], [712.2, 714.81, "It's like a built-in family that you get to work with, so.", "P2", ""], [714.81, 717.48, "I'm going to put on top my favorite lipstick,", "P2", ""], [717.48, 720.12, "which is Carina's Star from Charlotte Tilbury.", "P2", ""], [720.12, 721.14, "This is my tried and true.", "P2", ""], [721.14, 724.92, "I wear her every day because she kind of gives a coral.", "P2", ""], [724.92, 728.7, "For some reason, my eyes and the color like each other.", "P2", ""], [728.7, 732.54, "And then if I wanted to go back in with any liner on top,", "P2", ""], [732.54, 734.22, "I just kind of do it again.", "P2", ""], [735.15, 736.95, "Oh, I kind of look like the Joker.", "P2", ""], [736.95, 738.33, "Glow Balm.", "P2", ""], [738.33, 739.29, "And give her like a little...", "P2", ""], [739.29, 740.49, "Oh my God, she's melted.", "P2", ""], [742.73, 743.57, "I guess I could take these out.", "P2", ""], [743.57, 745.18, "I can't go out in the world like this.", "P2", ""], [746.07, 748.56, "So this is the final holiday look.", "P2", ""], [748.56, 750.3, "I hope you guys had fun hanging out with me.", "P2", ""], [750.3, 752.25, "I had so much fun hanging out with you,", "P2", ""], [752.25, 753.93, "and I have to go because I'm sweating.", "P2", ""], [753.93, 755.04, "I will see you guys next time,", "P2", ""], [755.04, 755.91, "and I love you \"Vogue.\"", "P2", ""], [755.91, 757.21, "Thanks for having me. Bye.", "P2", ""]];
+
+function rubyHtml(s) {
+  return String(s || "").replace(/\{([^|{}]+)\|([^|{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+}
+function plainRuby(s) {
+  return String(s || "").replace(/\{([^|{}]+)\|[^|{}]+\}/g, "$1");
+}
+function kanaRuby(s) {
+  return String(s || "").replace(/\{[^|{}]+\|([^|{}]+)\}/g, "$1");
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+// 渲染章節快跳
+document.getElementById("chapterBar").innerHTML = CHAPTERS.map(
+  (c) => `<button class="dock-btn" type="button" onclick="seekTo(${c[0]})">⏱ ${c[1]}</button>`
+).join("");
+
+// 渲染單字 / 片語 / 例句
+document.getElementById("vocabMount").innerHTML = VOCAB.map((g) =>
+  `<h3 style="margin:10px 0 8px;font-size:0.94rem;">${g.group}</h3><div class="vocab-grid">` +
+  g.items.map((it) => `
+    <div class="vocab-card" data-lv="${it[2]}">
+      <div><strong class="v-en">${rubyHtml(it[0])}</strong> <span class="v-pos">${it[1]}</span> <span class="tag">${it[2]}</span></div>
+      <div class="v-jp jp-text" style="margin:4px 0;">${rubyHtml(it[3])}</div>
+      <div class="v-zh zh-text" style="color:#475569;font-size:0.86rem;">${it[4]}</div>
+    </div>`).join("") + `</div>`
+).join("");
+
+document.getElementById("phrasesMount").innerHTML = PHRASES.map((p) => `
+  <div class="phrase-card" data-lv="${p[1]}">
+    <div class="lang-row"><span class="tag">${p[1]}</span><span class="en-text"><strong>${rubyHtml(p[0])}</strong></span></div>
+    <div class="lang-row"><span class="jp-text">${rubyHtml(p[2])}</span></div>
+    <div class="lang-row"><span class="zh-text" style="color:#475569;">${p[3]}</span></div>
+    ${p[4] ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">💡 ${p[4]}</div>` : ""}
+  </div>`).join("");
+
+document.getElementById("sentsMount").innerHTML = SENTS.map((s) => `
+  <div class="sent-card" data-lv="${s[1]}">
+    <div style="font-size:0.8rem;font-weight:800;color:var(--primary);margin-bottom:4px;">${s[0]} · ${s[1]}</div>
+    <div class="lang-row"><span class="en-text"><strong>${rubyHtml(s[2])}</strong></span>
+      <button class="speak-btn" onclick="speakText(${JSON.stringify(plainRuby(s[2]))}, "en-US", ${JSON.stringify(kanaRuby(s[2]))}, this)">🔊 發音</button></div>
+    <div class="lang-row"><span class="jp-text">${rubyHtml(s[3])}</span>
+      <button class="speak-btn" onclick="speakText(${JSON.stringify(plainRuby(s[3]))}, "ja-JP", ${JSON.stringify(kanaRuby(s[3]))}, this)">🔊 對照</button></div>
+    <div class="lang-row"><span class="zh-text" style="color:#475569;">${s[4]}</span></div>
+    ${s[5] ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">💡 ${s[5]}</div>` : ""}
+  </div>`).join("");
+
+// 互動同步字幕
+let player = null, activeIdx = -1, loopCue = false, subFs = 20;
+function renderSubs() {
+  const q = (document.getElementById("subSearch").value || "").trim().toLowerCase();
+  document.getElementById("subList").innerHTML = SUBS.map((c, i) => {
+    if (q && !c[2].toLowerCase().includes(q) && !(c[4] || "").toLowerCase().includes(q)) return "";
+    return `<div class="sub-item" id="sub-${i}" onclick="seekTo(${c[0]})">
+      <span class="sub-time">${fmtTime(c[0])}</span>
+      <div><div>${c[2]}</div>${c[4] ? `<div style="font-size:0.85em;color:#64748b;">${c[4]}</div>` : ""}</div>
+    </div>`;
+  }).join("");
+}
+renderSubs();
+
+function seekTo(sec) { if (player && player.seekTo) { player.seekTo(sec, true); player.playVideo(); } }
+function stepSec(d) { if (player && player.getCurrentTime) seekTo(Math.max(0, player.getCurrentTime() + d)); }
+function replayCue() { if (activeIdx >= 0) seekTo(SUBS[activeIdx][0]); }
+function toggleLoop() { loopCue = !loopCue; document.getElementById("loopBtn").classList.toggle("active", loopCue); }
+function setRate(r) { if (player && player.setPlaybackRate) player.setPlaybackRate(r); }
+function setPane(w) {
+  const el = document.getElementById("splitLayout");
+  el.classList.remove("video-hidden", "pane-half");
+  if (w === "half") el.classList.add("pane-half");
+  else document.documentElement.style.setProperty("--pane-w", w + "px");
+}
+function adjSubFs(d) { subFs = Math.max(12, Math.min(32, subFs + d)); document.documentElement.style.setProperty("--sub-fs", subFs + "px"); }
+function toggleFull() {
+  const st = document.getElementById("videoStage");
+  if (document.fullscreenElement) document.exitFullscreen(); else st.requestFullscreen && st.requestFullscreen();
+}
+document.getElementById("subPosSlider").addEventListener("input", (e) => {
+  document.documentElement.style.setProperty("--sub-bottom", e.target.value + "%");
+});
+
+window.onYouTubeIframeAPIReady = function() {
+  if (!VIDEO_ID) return;
+  player = new YT.Player("ytPlayer", {
+    videoId: VIDEO_ID,
+    playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+    events: {
+      onReady: () => setInterval(() => {
+        if (!player || !player.getCurrentTime) return;
+        const t = player.getCurrentTime();
+        if (loopCue && activeIdx >= 0 && t >= SUBS[activeIdx][1]) { player.seekTo(SUBS[activeIdx][0], true); return; }
+        const idx = SUBS.findIndex((c) => t >= c[0] && t <= c[1] + 0.35);
+        if (idx !== -1 && idx !== activeIdx) {
+          activeIdx = idx;
+          const c = SUBS[idx];
+          document.getElementById("liveIdx").textContent = `第 ${idx + 1} / ${SUBS.length} 句 · ${fmtTime(c[0])}`;
+          document.getElementById("liveSubText").innerHTML = `<div>${c[2]}</div><div style="color:#fde68a;font-size:0.88em;">${c[4] || ""}</div>`;
+          document.getElementById("subOverlay").innerHTML = `${c[2]}${c[4] ? `<span class="ov-zh">${c[4]}</span>` : ""}`;
+          document.querySelectorAll(".sub-item.active").forEach((n) => n.classList.remove("active"));
+          const row = document.getElementById("sub-" + idx);
+          if (row) row.classList.add("active");
+        }
+      }, 250)
+    }
+  });
+};
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+</script>
+</body>
+</html>

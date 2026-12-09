@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出發去旅行！搭巴士漫遊 N4 聽力練習｜KenSan（JP N5–N4 × EN A1–A2）</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --primary: #c2410c; --primary-soft: #eff6ff;
+    --pane-w: 50vw; --sub-fs: 20px; --sub-bottom: 18%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height: 1.62; font-size: 15px; scrollbar-gutter: stable;
+  }
+  ruby rt { font-size: 0.62em; color: #9a3412; font-weight: 500; }
+  body.hide-rt rt { display: none; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 150; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 8px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .toolbar-title { font-weight: 800; font-size: 0.95rem; color: #0f172a; }
+  .toolbar-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ctrl-btn {
+    background: #fff; border: 1px solid #cbd5e1; color: var(--text);
+    padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .split-layout {
+    max-width: 1640px; margin: 0 auto; padding: 14px 18px 64px;
+    display: grid; grid-template-columns: var(--pane-w) minmax(0, 1fr); gap: 20px; align-items: start;
+  }
+  .split-layout.pane-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-layout.video-hidden { grid-template-columns: 1fr; }
+  .video-pane {
+    position: sticky; top: 54px; background: #0f172a; color: #f8fafc;
+    border-radius: 12px; padding: 12px; max-height: calc(100vh - 66px); overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .split-layout.video-hidden .video-pane { display: none; }
+  .video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+  .video-stage iframe { width: 100%; height: 100%; border: 0; }
+  .sub-overlay {
+    position: absolute; left: 4%; right: 4%; bottom: var(--sub-bottom);
+    text-align: center; pointer-events: auto; cursor: ns-resize; user-select: none;
+    background: rgba(15, 23, 42, 0.82); color: #fff; padding: 6px 10px; border-radius: 8px;
+    font-size: var(--sub-fs); line-height: 1.4; font-weight: 700;
+  }
+  .sub-overlay .ov-zh { display: block; font-size: 0.82em; color: #fde68a; margin-top: 2px; }
+  .dock-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn {
+    background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .dock-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .dock-btn.yt-ext { background: #dc2626; border-color: #ef4444; color: #fff; }
+  .live-sub-stage {
+    background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px;
+    min-height: 82px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .live-sub-stage.blind .live-sub-text { filter: blur(6px); }
+  .live-sub-stage.blind:hover .live-sub-text { filter: none; }
+  .video-heading { margin: 0; font-size: 0.96rem; color: #fff; }
+  .video-desc { font-size: 0.8rem; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 8px; border-radius: 6px; }
+  .sec-block { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .sec-block h2 { margin: 0 0 12px; font-size: 1.06rem; color: #0f172a; }
+  .sub-list { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .sub-item {
+    padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
+    display: flex; gap: 10px; align-items: baseline;
+  }
+  .sub-item:hover, .sub-item.active { background: #eff6ff; }
+  .sub-time { font-size: 0.75rem; color: var(--primary); font-weight: 800; flex-shrink: 0; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .vocab-card, .phrase-card, .sent-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; margin-bottom: 10px;
+  }
+  .lang-row { display: flex; align-items: baseline; gap: 8px; margin: 5px 0; flex-wrap: wrap; }
+  .tag { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: #e2e8f0; }
+  .speak-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px;
+    padding: 2px 9px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  @media (max-width: 960px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr; }
+    .video-pane { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-title">出發去旅行！搭巴士漫遊 N4 聽力練習｜KenSan（JP N5–N4 × EN A1–A2）</div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" onclick="document.body.classList.toggle('hide-rt')">切換假名</button>
+    <span id="voiceStatus" style="font-size:0.76rem;color:#64748b;">🔊 語音就緒</span>
+  </div>
+</div>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane">
+    <div class="video-stage" id="videoStage">
+      <div id="ytPlayer"></div>
+      <div class="sub-overlay" id="subOverlay" title="上下拖曳調整字幕高度">按下播放開始同步雙語字幕</div>
+    </div>
+    <div class="dock-row">
+      <label style="font-size:0.72rem;">↕ 高度 <input id="subPosSlider" type="range" min="4" max="75" value="18" style="width:76px;vertical-align:middle;"></label>
+      <button class="dock-btn" type="button" onclick="adjSubFs(-2)">A-</button>
+      <button class="dock-btn" type="button" onclick="adjSubFs(2)">A+</button>
+      <button class="dock-btn" type="button" onclick="toggleFull()">⛶ 全螢幕</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=n5EZh_WiwoY" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="dock-row" style="justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:0.72rem;color:#94a3b8;" id="liveIdx">即時同步字幕</span>
+        <button class="dock-btn" type="button" onclick="document.getElementById('liveSubStage').classList.toggle('blind')">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText">點擊下方任一句字幕即可跳播</div>
+    </div>
+    <div class="dock-row">
+      <button class="dock-btn" type="button" onclick="stepSec(-3)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCue()">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepSec(3)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopBtn" onclick="toggleLoop()">🔒 單句循環</button>
+      <button class="dock-btn" type="button" onclick="setRate(0.75)">0.75×</button>
+      <button class="dock-btn active" type="button" onclick="setRate(1)">1.0×</button>
+    </div>
+    <h1 class="video-heading">Let’s go on a trip! 🚌 | N4 Japanese Listening Practice (25 min)</h1>
+    <div style="font-size:0.76rem;color:#94a3b8;">頻道：けんさんおかえり Japanese</div>
+    <div class="video-desc">跟著 Ken 搭巴士展開 25 分鐘日本小鎮一日遊！用溫柔自然的 N4 日語學會搭公車、逛公園與老建築、品嚐美食、感受小鎮氛圍與回飯店的實用會話。</div>
+    <div class="dock-row" id="chapterBar"></div>
+    <div class="dock-row">
+      <button class="dock-btn" type="button" onclick="setPane(360)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPane(460)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPane(580)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPane('half')">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="document.getElementById('splitLayout').classList.toggle('video-hidden')">收合</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="sec-block" id="sec-subtitles">
+      <h2>🎬 全片互動同步字幕（共 264 句｜日文＋繁體中文）</h2>
+      <input id="subSearch" type="search" placeholder="搜尋字幕關鍵字…" oninput="renderSubs()" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:8px;">
+      <div class="sub-list" id="subList"></div>
+    </section>
+    <section class="sec-block" id="sec-vocab"><h2>1️⃣ 核心生字</h2><div id="vocabMount"></div></section>
+    <section class="sec-block" id="sec-phrases"><h2>2️⃣ 必背片語</h2><div id="phrasesMount"></div></section>
+    <section class="sec-block" id="sec-sents"><h2>3️⃣ 實戰例句</h2><div id="sentsMount"></div></section>
+  </main>
+</div>
+
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+<script>
+const VIDEO_ID = "n5EZh_WiwoY";
+const LANG_SHORT = "日";
+const LANG_FULL = "日文";
+const CHAPTERS = [[0, "1 搭巴士出發去旅行！（0:00）"], [250, "2 窗外田園風光與稻田（4:10）"], [501, "3 漫步美麗公園與小鎮（8:21）"], [1005, "4 氛圍超棒的歷史建築群（16:45）"], [1373, "5 盡興而歸：準備回飯店（22:53）"]];
+const VOCAB = [{"group": "🚌 一、搭車旅行與城鎮風景（Bus Trip & Town）", "items": [["バス", "n.", "A1-N5", "bus", "巴士／公車"], ["{貸切|かしきり}", "n.", "A2-N4", "chartered / private booking", "包車／包場"], ["{公園|こうえん}", "n.", "A1-N5", "park", "公園"], ["{建物|たてもの}", "n.", "A1-N5", "building", "建築物"], ["{雰囲気|ふんいき}", "n.", "A2-N4", "atmosphere / vibe", "氛圍／氣氛"], ["ホテル", "n.", "A1-N5", "hotel", "飯店"]]}, {"group": "🌿 二、旅途日常與動作（Travel Actions）", "items": [["{早|はや}めに", "adv.", "A2-N4", "early / ahead of time", "提早一點"], ["{探|さが}す", "v.", "A2-N4", "look for / search", "尋找"], ["{味|あじ}わう", "v.", "A2-N4", "enjoy / savor", "細細品味／感受"], ["お{昼|ひる}ご{飯|はん}", "n.", "A1-N5", "lunch", "午餐"], ["{帰|かえ}る", "v.", "A1-N5", "return / go back", "回去／返回"], ["だいたい", "adv.", "A2-N4", "roughly / mostly", "大概／差不多"]]}];
+const PHRASES = [["{早|はや}めに{行|い}きますね", "A2-N4", "I'll head out a little early.", "我提早一點出發喔。", "「形容詞い去い＋めに」表示「稍微…一點」，如早め、多め。"], ["{雰囲気|ふんいき}もいいし、{建物|たてもの}もきれい", "A2-N4", "The atmosphere is great, and the buildings are beautiful too.", "氛圍很棒，而且建築物也很美。", "「〜し、〜し」列舉多個優點，N4 超高頻句型！"], ["ちょっと{探|さが}しに{行|い}きます", "A2-N4", "I'll go look for it for a bit.", "我去稍微找一下。", "「動詞ます形＋に行く」表示「去做某事」。"], ["{雰囲気|ふんいき}を{味|あじ}わう", "A2-N4", "enjoy the local atmosphere", "細細感受當地氛圍", "不只吃美食，體驗氣氛也可以用「味わう」。"], ["ホテルに{帰|かえ}ります", "A1-N5", "I'm heading back to the hotel.", "我要回飯店了。", "旅遊結束一天行程時最常用的一句。"]];
+const SENTS = [["開玩笑說不是包車", "A2-N4", "このバスは{貸切|かしきり}じゃないですよ。たまたま{空|す}いているだけです。", "This bus isn't chartered—it just happens to be empty!", "這台巴士不是包車喔，只是剛好很空而已。", "餐廳包場或旅遊包車都叫「貸切（かしきり）」。"], ["提早出發搭車", "A2-N4", "{道|みち}が{混|こ}むかもしれないので、{早|はや}めに{行|い}きますね。", "The road might be busy, so I'll leave a bit early.", "路上可能會塞車，所以我提早一點出門喔。", "「〜かもしれない」表示「也許、可能」。"], ["稱讚小鎮與建築", "A2-N4", "ここは{雰囲気|ふんいき}もいいし、{建物|たてもの}もすごいきれいです。", "The atmosphere here is great, and the buildings are super pretty too.", "這裡的氛圍很好，而且建築物也非常漂亮。", "旅遊打卡形容景點最道地的讚美句！"], ["出門找午餐", "A1-N5", "おなかがすいたので、お{昼|ひる}ご{飯|はん}を{探|さが}しに{行|い}きます。", "I'm hungry, so I'm going to look for lunch.", "肚子餓了，我去附近找午餐吃。", "「おなかがすいた」＋「〜しに行く」超實用組合。"], ["滿足地回飯店", "A2-N4", "だいたい{雰囲気|ふんいき}を{味|あじ}わったので、そろそろホテルに{帰|かえ}ります。", "I've pretty much soaked in the atmosphere, so I'll head back to the hotel soon.", "差不多把這裡的氛圍都感受過了，差不多要回飯店囉。", "「そろそろ」表示「差不多該…了」。"]];
+const SUBS = [[0.0, 3.54, "みなさん、こんにちは！ Kenです！", "P1", ""], [3.54, 7.55, "今、僕は台北にいます。", "P1", ""], [7.55, 12.95, "今日は家族と一緒に旅行に行きます。", "P1", ""], [12.95, 20.06, "台湾の中の旅行ですけど、田舎の方に行きますよ。", "P1", ""], [20.06, 22.98, "きれいな場所にも行く予定です。", "P1", ""], [22.98, 26.98, "皆さん、一緒に行きましょう！", "P1", ""], [26.98, 39.07, "今、僕はバス停にいます。２時にバスが発車します。", "P1", ""], [39.07, 43.36, "「発車」はバスが出るの意味です。", "P1", ""], [43.36, 56.0, "２時にバスが発車します。今１時５５分です。あと５分ですね。", "P1", ""], [56.0, 58.34, "ここに来るのを待っています。", "P1", ""], [58.34, 64.54, "バスが来たら、そのバスに乗って、田舎の方に行きますよ！", "P1", ""], [64.54, 67.76, "今、バスに乗っています。", "P1", ""], [67.76, 70.44, "今日は日曜日なんですけど、", "P1", ""], [70.44, 78.62, "このバス、僕たち以外に誰もいません。", "P1", ""], [78.62, 82.84, "日曜日は忙しいと思いましたけどね。", "P1", ""], [82.84, 91.84, "普通、日曜日は休みの人が多いから、旅行に行くバスにたくさん人がいますよね。", "P1", ""], [91.84, 99.53, "でも、今、僕たち以外に誰もいません。", "P1", ""], [99.53, 104.19, "僕の家族はこっちにいます。", "P1", ""], [104.19, 110.5, "他の人がいません。ラッキーですね。", "P1", ""], [110.5, 115.74, "このバスは貸切じゃないですよ。", "P1", ""], [115.74, 127.15, "「貸切」の意味は僕たち以外に誰もいません、このサービスは僕たちだけのものです。", "P1", ""], [127.15, 129.8, "その意味ですね。", "P1", ""], [129.8, 132.21, "このバスは貸切じゃないですよ。", "P1", ""], [132.21, 136.83, "ここから、だいたい１時間ぐらいかかります。", "P1", ""], [136.83, 139.37, "今日、僕たちが行く場所まで、", "P1", ""], [139.37, 143.3, "ここからだいたい１時間ぐらいかかりますね。", "P1", ""], [143.3, 147.87, "結構 途中の道もきれいだと思いますよ。", "P1", ""], [147.87, 151.58, "きれいなところがあったら、また動画を撮ります。", "P1", ""], [151.58, 159.31, "ちなみに、今、僕はちゃんとシートベルトを締めています。", "P1", ""], [159.31, 171.33, "これですね。これ、日本語でシートベルトって言います。", "P1", ""], [171.33, 174.73, "シートベルトを閉める。", "P1", ""], [174.73, 180.68, "今、僕はシートベルトを閉めています。", "P1", ""], [180.68, 189.38, "ここは街ですね。建物がたくさんあります。", "P1", ""], [189.38, 195.14, "たぶん、ここは学校ですね。", "P1", ""], [195.14, 199.49, "この辺は道が結構きれいですよ。", "P1", ""], [199.49, 208.12, "この辺はお店がたくさんありますね。", "P1", ""], [208.12, 211.81, "山の景色が見えてきましたね。", "P1", ""], [211.81, 218.92, "すごい、この辺は山がきれいです。緑ですね。", "P1", ""], [218.92, 225.87, "今日は天気がいいので、山がすごいきれいに見えますよ。", "P1", ""], [225.87, 229.64, "見てください。きれいですよね。", "P1", ""], [229.64, 236.53, "景色がだいぶ変わりましたよ。その下の緑は米ですね。", "P1", ""], [236.53, 240.84, "米を作っている畑ですね。", "P1", ""], [240.84, 244.54, "台湾人もたくさん米を食べます。", "P1", ""], [244.54, 250.96, "日本人もたくさん米を食べますね。皆さんはどうですか？", "P1", ""], [250.96, 257.58, "皆さんが住んでいる場所にも米の畑がたくさんありますか？", "P1", ""], [257.58, 262.74, "今ちょうど、バスを降りたところです。", "P1", ""], [262.74, 270.27, "今から、まず、ホテルに行きます。チェックインしますね。", "P1", ""], [270.27, 274.3, "とりあえず、ホテルに行って、チェックインします。", "P1", ""], [274.3, 276.58, "皆さん、また後で！", "P1", ""], [276.58, 280.81, "はい、今、チェックインしました。", "P1", ""], [280.81, 286.34, "すごいきれいですね。広くてきれいです。", "P1", ""], [286.34, 290.37, "２つあって、その２つとも、広いですね。", "P1", ""], [290.37, 292.49, "これはよかったです。", "P1", ""], [292.49, 295.81, "あと、ここに水がたくさん置いてあります。", "P1", ""], [295.81, 302.01, "水が４本も置いてあります。嬉しいです。", "P1", ""], [302.01, 308.52, "僕たちはたくさん水を飲むので、これは本当にいいと思います。", "P1", ""], [308.52, 312.78, "この後、ちょっと時間があるので、外に行ってきます。", "P1", ""], [312.78, 316.26, "散歩してきますね。", "P1", ""], [316.26, 322.5, "今、午後４時３０分ぐらいです。", "P1", ""], [322.5, 325.01, "今ちょっと時間があるので、", "P1", ""], [325.01, 332.13, "ホテルの近くにある公園に来ました。", "P1", ""], [332.13, 347.97, "今日の夜ご飯はおいしい台湾料理のお店に行く予定です。", "P1", ""], [347.97, 353.14, "電車が来ましたね。", "P1", ""], [353.14, 361.34, "この隣に電車の線路があります。", "P1", ""], [361.34, 368.58, "今日の夜ご飯はおいしい台湾料理のお店に行きます。", "P1", ""], [368.58, 374.82, "たぶん、５時半ぐらいに行こうと思います。", "P1", ""], [374.82, 377.09, "早めに行きますね。", "P1", ""], [377.09, 380.81, "ちょっと早い夜ご飯ですけど、", "P1", ""], [380.81, 387.48, "僕たちは赤ちゃんがいるのでいつも夜ご飯が早いです。", "P1", ""], [387.48, 393.63, "昔は夜７時ぐらいに夜ご飯を食べてたんですけど、", "P1", ""], [393.63, 398.75, "最近は５時半ぐらいに食べ始めます。", "P1", ""], [398.75, 404.93, "夜ご飯、たぶん、早いですね。５時半ぐらいに食べます。", "P1", ""], [404.93, 411.09, "だから、今日もたぶん５時半ぐらいにレストランに行きます。", "P1", ""], [411.09, 415.3, "レストランに行くまで、あと１時間ぐらいかな。", "P1", ""], [415.3, 422.94, "時間があるので、この公園で散歩しようと思いました。", "P1", ""], [422.94, 429.06, "この公園ね、すごいきれいなので、ちょっと皆さんに見せますよ。", "P1", ""], [429.06, 436.63, "今日は本当に天気がいいので、すごいきれいに見えます。", "P1", ""], [436.63, 439.2, "ここに大きい池がありますけど、", "P1", ""], [439.2, 446.54, "この池がすごいきれい見えますよね！", "P1", ""], [446.54, 456.61, "この公園、歩道がすごい歩きやすいです。", "P1", ""], [456.61, 462.25, "すごいきれいにしてありますね。だから歩きやすいです。", "P1", ""], [462.25, 467.09, "車椅子の人でもいいと思います。", "P1", ""], [467.09, 471.87, "赤ちゃん、ベビーカーでもいいと思います。", "P1", ""], [471.87, 479.64, "今ちょうど僕の横を車椅子に乗った人が通りましたね。", "P1", ""], [479.64, 483.39, "やっぱりね、すごい道が平らです。", "P1", ""], [483.39, 488.36, "道が平らだから、すごい歩きやすいですよ。", "P1", ""], [488.36, 495.61, "今日は晴れだけど、なんか... そんなに暑く感じないです。", "P1", ""], [495.61, 501.93, "すごい気持ちいいですね。僕はこの公園が好きです。", "P1", ""], [501.93, 508.24, "皆さんの街にもこういうきれいな公園がありますか？", "P1", ""], [508.24, 515.52, "あっちの方にかわいい動物がいます。見えるかな？", "P1", ""], [515.52, 523.7, "ちょっと遠くて見にくいけど、あの辺に鳥がいます。", "P1", ""], [523.7, 527.49, "カモですね。カモっていう鳥がいます。", "P1", ""], [527.49, 529.25, "あの辺、見えますか？", "P1", ""], [529.25, 533.76, "ちょっと遠い。今、飛んでいきましたね。", "P1", ""], [533.76, 535.98, "今、あっちの方に飛んでいきましたけど、", "P1", ""], [535.98, 538.66, "まだ あそこに ちょっといますよ。", "P1", ""], [538.66, 544.22, "小さくて見にくいけど、かわいいです。", "P1", ""], [544.22, 549.88, "最近、僕が公園を歩くと、いつも鳥が来ますね。", "P1", ""], [549.88, 553.6, "たぶん僕はたまたまですけど、", "P1", ""], [553.6, 557.67, "鳥がよくいる公園に行くんだと思います。", "P1", ""], [557.67, 560.56, "たまたまですけどね。", "P1", ""], [560.56, 566.44, "ここはすごいゆっくりできます。", "P1", ""], [566.44, 571.71, "めっちゃリラックスできますね。こういう公園いいですね。", "P1", ""], [571.71, 577.39, "僕はこういう公園が好きです。皆さんはどうですか？", "P1", ""], [577.39, 586.19, "こんなにきれいで穏やかな公園、来たことがありますか？", "P1", ""], [586.19, 592.86, "僕は公園が好きなので、旅行の時にもよく公園に行きます。", "P1", ""], [592.86, 599.64, "いろんな公園に行きましたけど、この公園すごいね。", "P1", ""], [599.64, 611.0, "今まで僕が行ったことがある公園の中で、１番２番３番ぐらいの好きな公園です。", "P1", ""], [611.0, 617.05, "皆さんも旅行の時に公園に行きますか？", "P1", ""], [617.05, 623.74, "僕は旅行の時もこういう自然がある場所に行くのが好きです。", "P1", ""], [623.74, 625.73, "皆さんはどうですか？", "P1", ""], [625.73, 630.35, "旅行の時に、街に行くのが好きですか？", "P1", ""], [630.35, 637.24, "それとも、こういう自然がきれいな場所に行くのが好きですか？", "P1", ""], [637.24, 643.78, "そろそろ夜ご飯を食べに行きましょう！", "P1", ""], [643.78, 648.05, "今、僕は一人で歩いていますけど、", "P1", ""], [648.05, 655.32, "家族と待ち合わせは５時半にレストランで。", "P1", ""], [655.32, 666.04, "「待ち合わせ」は人と会う時に、どこで会いますか？ 何時に会いますか？ そのこと。", "P1", ""], [666.04, 676.05, "僕たちの待ち合わせは５時３０分にそのレストランで、です。", "P1", ""], [676.05, 680.57, "もうそろそろ５時半ですね。", "P1", ""], [680.57, 692.83, "だから、今、僕はそのレストランに向かっています。", "P1", ""], [692.83, 703.34, "「向かう」の意味はその場所に行きます、その場所を目指して行きます。", "P1", ""], [703.34, 710.03, "目的地があってそこに行きます、の意味です。", "P1", ""], [710.03, 715.6, "今、僕はそのレストランに向かっています。", "P1", ""], [715.6, 720.46, "もうすぐ着きますよ。楽しみですね。", "P1", ""], [720.46, 727.58, "おなかがすいてきました。おいしい台湾料理が食べれますよ。", "P1", ""], [727.58, 730.12, "はい、今、レストランにいます。", "P1", ""], [730.12, 732.16, "すごい、めっちゃおいしそうですよ！", "P1", ""], [732.16, 735.15, "食べ物がたくさん来ました。", "P1", ""], [735.15, 745.79, "ご飯も麺も野菜も豆腐も。あ、この豆腐はね、臭い豆腐です。", "P1", ""], [745.79, 749.76, "台湾の有名な食べ物ですね。", "P1", ""], [749.76, 753.22, "すごい臭いけど、おいしいですよ。", "P1", ""], [753.22, 757.98, "あと、これ！ あ、これこれ！ 麺。牛肉の麺。", "P1", ""], [757.98, 759.94, "これもね、おいしいですよ。", "P2", ""], [759.94, 764.8, "台湾にたくさんあります。すごいおいしいです。", "P2", ""], [764.8, 769.01, "じゃあ、みんなでいただきます！", "P2", ""], [769.01, 771.94, "はい、ごちそうさまでした。", "P2", ""], [771.94, 774.69, "すごいおいしかったです。", "P2", ""], [774.69, 779.12, "この後はちょっと予定がないです。", "P2", ""], [779.12, 783.31, "赤ちゃんがいるので、たぶんホテルに帰ります。", "P2", ""], [783.31, 789.81, "皆さん、おはようございます。今、僕は市場に来ています。", "P2", ""], [789.81, 792.86, "すごいね、人がたくさんいます。", "P2", ""], [792.86, 801.5, "すいません、ちょっとね、今日、天気がよすぎて眩しいので、サングラスしてます。", "P2", ""], [801.5, 805.98, "でも、ここは日陰だから、大丈夫です。", "P2", ""], [805.98, 811.6, "ここ、すごいね。人がたくさんいます。", "P2", ""], [811.6, 818.24, "あとバイクに乗っている人もたくさんいます。見えますか？", "P2", ""], [818.24, 821.7, "僕の後ろ、バイクが来ていますね。", "P2", ""], [821.7, 831.65, "すごいね。なんか、この市場は食べ物もあるし日用品もあります。", "P2", ""], [831.65, 838.91, "日用品は普通の生活で使うものです。", "P2", ""], [838.91, 849.86, "例えば、服とかタオルとか。なんか、小さいもの日用品って言います。", "P2", ""], [849.86, 855.3, "掃除する道具とかね。日用品って言います。", "P2", ""], [855.3, 861.56, "食べ物もありますよ。これ、食べ物ですね。", "P2", ""], [861.56, 871.9, "焼き芋。ここに焼き芋があります。おいしそうですね！", "P2", ""], [871.9, 877.96, "この市場はたぶん伝統的な市場だと思います。", "P2", ""], [877.96, 882.77, "地元の人がよく来る市場だと思います。", "P2", ""], [882.77, 886.72, "こんな感じですよ！", "P2", ""], [886.72, 892.67, "皆さんの街にもこういう地元の市場がありますか？", "P2", ""], [892.67, 899.04, "今、タクシーに乗っています。", "P2", ""], [899.04, 904.44, "今ちょうどタクシーを降りたところです。", "P2", ""], [904.44, 911.46, "今乗ったタクシーの運転手さん、すごい、いい人でした！", "P2", ""], [911.46, 916.8, "めっちゃ親切で優しい人でした。", "P2", ""], [916.8, 921.85, "で、あと、ちょっと日本語を話してくれました。", "P2", ""], [921.85, 925.12, "僕たちはびっくりしました。", "P2", ""], [925.12, 932.18, "台湾人は日本語を勉強している人がたくさんいますね。", "P2", ""], [932.18, 937.06, "今から、ちょっと面白い場所に行きます。", "P2", ""], [937.06, 939.37, "ここに行くんですけど、", "P2", ""], [939.37, 949.38, "この中にいろいろな芸術とか伝統的なこととか、いろんな面白いものがあるみたいです。", "P2", ""], [949.38, 953.48, "それを見に行きますよ。", "P2", ""], [953.48, 957.09, "今日はね、月曜日ですよ。", "P2", ""], [957.09, 963.86, "月曜日なんですけど、観光客がたくさんいます。", "P2", ""], [963.86, 968.42, "すごいね、子供たちもたくさんいますね。", "P2", ""], [968.42, 974.37, "たぶん、子供たちは学校の遠足ですね。", "P2", ""], [974.37, 978.4, "遠足は学校で行く旅行。", "P2", ""], [978.4, 985.66, "学校の友達と学校の先生と行く旅行のことです。", "P2", ""], [985.66, 991.81, "たぶん、さっきの子供たちは遠足でここに来ていますね。", "P2", ""], [991.81, 997.01, "ここはすごい雰囲気がいいです。", "P2", ""], [997.01, 1005.02, "もちろん観光地なので、きれいですよね。", "P2", ""], [1005.02, 1010.14, "雰囲気もいいし、建物もすごいきれいです。", "P2", ""], [1010.14, 1016.24, "まぁ、きれいっていうよりオシャレですね。いい感じです。", "P2", ""], [1016.24, 1020.26, "本当に雰囲気がいいです。", "P2", ""], [1020.26, 1025.71, "この建物はレンガで できていますね。", "P2", ""], [1025.71, 1030.18, "これ、日本語でレンガって言います。", "P2", ""], [1030.18, 1038.59, "赤いレンガを使って、この建物を建てましたね。", "P2", ""], [1038.59, 1042.21, "すごい、いい感じですよ！", "P2", ""], [1042.21, 1046.37, "この場所にはお店がたくさんありますね。", "P2", ""], [1046.37, 1049.57, "食べ物のお店もありますね。", "P2", ""], [1049.57, 1054.39, "あそこは食べ物のお店ですね。", "P2", ""], [1054.39, 1065.25, "いろんな台湾の食べ物があります。あとはデザートもありますね。", "P2", ""], [1065.25, 1070.42, "皆さんの街にもこういう雰囲気がいい場所がありますか？", "P2", ""], [1070.42, 1079.9, "提灯がたくさん飾ってありますね。", "P2", ""], [1079.9, 1083.79, "これこれ！ 日本語で提灯って言います。", "P2", ""], [1083.79, 1094.36, "赤い提灯が飾ってありますね。ここ、いい感じですね。", "P2", ""], [1094.36, 1098.09, "ここ、すごい！ なんか、台湾らしい場所ですね！", "P2", ""], [1098.09, 1104.45, "ここにも。提灯が飾ってあります。", "P2", ""], [1104.45, 1109.17, "たぶん、ここで写真を撮るといいと思います。", "P2", ""], [1109.17, 1115.65, "皆さんは旅行の時によく写真を撮りますか？", "P2", ""], [1115.65, 1122.05, "僕は旅行の時によく写真を撮ります。", "P2", ""], [1122.05, 1125.75, "えっとね、今、１人なんですよ。", "P2", ""], [1125.75, 1131.03, "僕の妻と息子はお店の中にいます。", "P2", ""], [1131.03, 1134.14, "ちょっと探しに行きます。", "P2", ""], [1134.14, 1144.37, "で、その後、僕の妻と息子をここに連れてきて、一緒に写真を撮ろうと思います。", "P2", ""], [1144.37, 1150.76, "でもその前に、僕１人で自撮りします。", "P2", ""], [1150.76, 1158.53, "「自撮り」の意味は自分１人で写真を撮るということです。", "P2", ""], [1158.53, 1164.27, "これ、日本語で自撮りって言います。", "P2", ""], [1164.27, 1166.91, "今、自撮りしました。", "P2", ""], [1166.91, 1172.14, "皆さんも旅行する時によく自撮りしますか？", "P2", ""], [1172.14, 1175.69, "じゃあ、今から昼ご飯を食べます。", "P2", ""], [1175.69, 1182.34, "僕たちはたくさん歩いたので、今、おなかがすいています。", "P2", ""], [1182.34, 1184.11, "台湾の食べ物です。", "P2", ""], [1184.11, 1189.26, "じゃあ、食べましょう。いただきます。", "P2", ""], [1189.26, 1194.7, "はい、今、お昼ご飯を食べ終わりました。", "P2", ""], [1194.7, 1197.92, "おいしかったですよ。", "P2", ""], [1197.92, 1202.21, "この後は何をしますか？", "P2", ""], [1202.21, 1207.56, "ちょっと分かりません。僕の妻が決めますね。", "P2", ""], [1207.56, 1214.05, "この後、何をするか、僕の妻が決めます。", "P2", ""], [1214.05, 1223.04, "ここ、すごいきれいですね。川があります。", "P2", ""], [1223.04, 1227.63, "あそこに鳥がいますね。アヒルかな？たぶんアヒル。", "P2", ""], [1227.63, 1232.99, "それから... お！ カモだ！", "P2", ""], [1232.99, 1240.22, "お！ かわいい！ 見て！ カモ！ カモさん！", "P2", ""], [1240.22, 1247.68, "こんにちは！ ここにカモがいますね。", "P2", ""], [1247.68, 1255.71, "かわいい。かわいい。カモさん、何してるんですか？", "P2", ""], [1255.71, 1261.97, "カモさんもお昼ご飯、食べましたか？ かわいいね！", "P2", ""], [1261.97, 1264.51, "あとね、ここに魚もいますよ。", "P2", ""], [1264.51, 1273.22, "ちょっと見えるかどうかわかりませんけど、魚もいます。", "P2", ""], [1273.22, 1281.03, "かわいいね！ カモさん、この後、何するんですか？", "P2", ""], [1281.03, 1284.65, "僕はこの後、何するか分かりません。", "P2", ""], [1284.65, 1288.31, "カモさん、何か予定がありますか？", "P2", ""], [1288.31, 1291.04, "かわいいね！ めっちゃかわいいですよ！", "P2", ""], [1291.04, 1296.68, "僕は動物が大好きです。皆さんはどうですか？", "P2", ""], [1296.68, 1303.74, "今、夜市にいますよ。夜市に来ましたよ。", "P2", ""], [1303.74, 1309.25, "今、僕の妻が息子を見てくれています。", "P2", ""], [1309.25, 1315.98, "２人は今ホテルにいますね。僕の息子はもう寝ました。", "P2", ""], [1315.98, 1319.14, "今、寝ています。", "P2", ""], [1319.14, 1321.44, "僕の妻がさっき僕に", "P2", ""], [1321.44, 1326.47, "「いいよ、ちょっとだけ夜市に行ってきていいよ」って言ってくれました。", "P2", ""], [1326.47, 1330.02, "だから、今、僕は夜市を歩いています。", "P2", ""], [1330.02, 1338.37, "うわ〜、夜遅い時間に外を歩くのはすごい久しぶりです。", "P2", ""], [1338.37, 1342.88, "すごい、本当に、たぶん１年ぶりですよ！", "P2", ""], [1342.88, 1352.24, "子供が生まれてから、夜遅い時間に全然 最近 外を歩きませんでした。", "P2", ""], [1352.24, 1357.39, "今８時過ぎですけどね、", "P2", ""], [1357.39, 1362.6, "赤ちゃんを夜市に連れてくるのはたぶん無理です。", "P2", ""], [1362.6, 1368.58, "時間も遅すぎるし、人も多すぎるし。", "P2", ""], [1368.58, 1373.12, "僕はここで何も食べたり飲んだりしてないけど、", "P2", ""], [1373.12, 1379.47, "だいたい雰囲気を味わったので、ホテルに帰ります。", "P2", ""], [1379.47, 1383.53, "ホテルに帰って、妻と交代します。", "P2", ""], [1383.53, 1389.68, "僕の妻もこの夜市にちょっと来たいみたいです。", "P2", ""], [1389.68, 1394.85, "なので、僕がホテルに帰って、交代しますね。", "P2", ""], [1394.85, 1399.53, "僕の妻がその後ここに来ると思います。", "P2", ""], [1399.53, 1402.34, "じゃあ、ホテルに帰りましょう！", "P2", ""], [1402.34, 1405.12, "みなさん、また後で。", "P2", ""], [1405.12, 1412.09, "みなさん、おはようございます。今バス停にいます。", "P2", ""], [1412.09, 1420.05, "今日、家に帰ります。見えますか？バスが並んでいます。", "P2", ""], [1420.05, 1426.44, "結構たくさんの人が並んで待っていますね。", "P2", ""], [1426.44, 1431.86, "今回の旅行は２泊３日。", "P2", ""], [1431.86, 1442.02, "２泊３日の意味は２回ホテルに泊まります。そして全部で３日間の旅行です。", "P2", ""], [1442.02, 1446.64, "今回、僕たちの旅行は２泊３日ですね。", "P2", ""], [1446.64, 1453.26, "この後、あのバスに乗って帰ります。", "P2", ""], [1453.26, 1459.04, "ちょっと今回は忙しかったけど、楽しかったです！", "P2", ""], [1459.04, 1464.26, "皆さんは次いつ旅行に行きますか？", "P2", ""], [1464.26, 1468.78, "たぶん、時々旅行に行くのはいいと思います。", "P2", ""], [1468.78, 1475.46, "仕事が忙しくても、旅行に行くのはいいと思います。", "P2", ""], [1475.46, 1481.57, "結構リラックスできますし、気分が変わります。", "P2", ""], [1481.57, 1485.15, "それはすごくいいと思います。", "P2", ""], [1485.15, 1489.02, "皆さんも次の旅行を楽しんでください！", "P2", ""], [1489.02, 1493.09, "じゃあ、僕たちは家に帰ります。またね！", "P2", ""]];
+
+function rubyHtml(s) {
+  return String(s || "").replace(/\{([^|{}]+)\|([^|{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+}
+function plainRuby(s) {
+  return String(s || "").replace(/\{([^|{}]+)\|[^|{}]+\}/g, "$1");
+}
+function kanaRuby(s) {
+  return String(s || "").replace(/\{[^|{}]+\|([^|{}]+)\}/g, "$1");
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+// 渲染章節快跳
+document.getElementById("chapterBar").innerHTML = CHAPTERS.map(
+  (c) => `<button class="dock-btn" type="button" onclick="seekTo(${c[0]})">⏱ ${c[1]}</button>`
+).join("");
+
+// 渲染單字 / 片語 / 例句
+document.getElementById("vocabMount").innerHTML = VOCAB.map((g) =>
+  `<h3 style="margin:10px 0 8px;font-size:0.94rem;">${g.group}</h3><div class="vocab-grid">` +
+  g.items.map((it) => `
+    <div class="vocab-card" data-lv="${it[2]}">
+      <div><strong class="v-en">${rubyHtml(it[0])}</strong> <span class="v-pos">${it[1]}</span> <span class="tag">${it[2]}</span></div>
+      <div class="v-jp jp-text" style="margin:4px 0;">${rubyHtml(it[3])}</div>
+      <div class="v-zh zh-text" style="color:#475569;font-size:0.86rem;">${it[4]}</div>
+    </div>`).join("") + `</div>`
+).join("");
+
+document.getElementById("phrasesMount").innerHTML = PHRASES.map((p) => `
+  <div class="phrase-card" data-lv="${p[1]}">
+    <div class="lang-row"><span class="tag">${p[1]}</span><span class="en-text"><strong>${rubyHtml(p[0])}</strong></span></div>
+    <div class="lang-row"><span class="jp-text">${rubyHtml(p[2])}</span></div>
+    <div class="lang-row"><span class="zh-text" style="color:#475569;">${p[3]}</span></div>
+    ${p[4] ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">💡 ${p[4]}</div>` : ""}
+  </div>`).join("");
+
+document.getElementById("sentsMount").innerHTML = SENTS.map((s) => `
+  <div class="sent-card" data-lv="${s[1]}">
+    <div style="font-size:0.8rem;font-weight:800;color:var(--primary);margin-bottom:4px;">${s[0]} · ${s[1]}</div>
+    <div class="lang-row"><span class="en-text"><strong>${rubyHtml(s[2])}</strong></span>
+      <button class="speak-btn" onclick="speakText(${JSON.stringify(plainRuby(s[2]))}, "ja-JP", ${JSON.stringify(kanaRuby(s[2]))}, this)">🔊 發音</button></div>
+    <div class="lang-row"><span class="jp-text">${rubyHtml(s[3])}</span>
+      <button class="speak-btn" onclick="speakText(${JSON.stringify(plainRuby(s[3]))}, "en-US", ${JSON.stringify(kanaRuby(s[3]))}, this)">🔊 對照</button></div>
+    <div class="lang-row"><span class="zh-text" style="color:#475569;">${s[4]}</span></div>
+    ${s[5] ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">💡 ${s[5]}</div>` : ""}
+  </div>`).join("");
+
+// 互動同步字幕
+let player = null, activeIdx = -1, loopCue = false, subFs = 20;
+function renderSubs() {
+  const q = (document.getElementById("subSearch").value || "").trim().toLowerCase();
+  document.getElementById("subList").innerHTML = SUBS.map((c, i) => {
+    if (q && !c[2].toLowerCase().includes(q) && !(c[4] || "").toLowerCase().includes(q)) return "";
+    return `<div class="sub-item" id="sub-${i}" onclick="seekTo(${c[0]})">
+      <span class="sub-time">${fmtTime(c[0])}</span>
+      <div><div>${c[2]}</div>${c[4] ? `<div style="font-size:0.85em;color:#64748b;">${c[4]}</div>` : ""}</div>
+    </div>`;
+  }).join("");
+}
+renderSubs();
+
+function seekTo(sec) { if (player && player.seekTo) { player.seekTo(sec, true); player.playVideo(); } }
+function stepSec(d) { if (player && player.getCurrentTime) seekTo(Math.max(0, player.getCurrentTime() + d)); }
+function replayCue() { if (activeIdx >= 0) seekTo(SUBS[activeIdx][0]); }
+function toggleLoop() { loopCue = !loopCue; document.getElementById("loopBtn").classList.toggle("active", loopCue); }
+function setRate(r) { if (player && player.setPlaybackRate) player.setPlaybackRate(r); }
+function setPane(w) {
+  const el = document.getElementById("splitLayout");
+  el.classList.remove("video-hidden", "pane-half");
+  if (w === "half") el.classList.add("pane-half");
+  else document.documentElement.style.setProperty("--pane-w", w + "px");
+}
+function adjSubFs(d) { subFs = Math.max(12, Math.min(32, subFs + d)); document.documentElement.style.setProperty("--sub-fs", subFs + "px"); }
+function toggleFull() {
+  const st = document.getElementById("videoStage");
+  if (document.fullscreenElement) document.exitFullscreen(); else st.requestFullscreen && st.requestFullscreen();
+}
+document.getElementById("subPosSlider").addEventListener("input", (e) => {
+  document.documentElement.style.setProperty("--sub-bottom", e.target.value + "%");
+});
+
+window.onYouTubeIframeAPIReady = function() {
+  if (!VIDEO_ID) return;
+  player = new YT.Player("ytPlayer", {
+    videoId: VIDEO_ID,
+    playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+    events: {
+      onReady: () => setInterval(() => {
+        if (!player || !player.getCurrentTime) return;
+        const t = player.getCurrentTime();
+        if (loopCue && activeIdx >= 0 && t >= SUBS[activeIdx][1]) { player.seekTo(SUBS[activeIdx][0], true); return; }
+        const idx = SUBS.findIndex((c) => t >= c[0] && t <= c[1] + 0.35);
+        if (idx !== -1 && idx !== activeIdx) {
+          activeIdx = idx;
+          const c = SUBS[idx];
+          document.getElementById("liveIdx").textContent = `第 ${idx + 1} / ${SUBS.length} 句 · ${fmtTime(c[0])}`;
+          document.getElementById("liveSubText").innerHTML = `<div>${c[2]}</div><div style="color:#fde68a;font-size:0.88em;">${c[4] || ""}</div>`;
+          document.getElementById("subOverlay").innerHTML = `${c[2]}${c[4] ? `<span class="ov-zh">${c[4]}</span>` : ""}`;
+          document.querySelectorAll(".sub-item.active").forEach((n) => n.classList.remove("active"));
+          const row = document.getElementById("sub-" + idx);
+          if (row) row.classList.add("active");
+        }
+      }, 250)
+    }
+  });
+};
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+</script>
+</body>
+</html>
