@@ -839,8 +839,8 @@
     </article>
 
     <div class="empty-state hidden" id="doneBox">
-      <h2>🎉 太棒了！目前篩選題庫已複習完畢</h2>
-      <p>你可以切換程度／類型／主題，或點擊下方再練 20 張新卡片。</p>
+      <h2 id="doneTitle">🎉 太棒了！目前篩選題庫已複習完畢</h2>
+      <p id="doneDesc">你可以切換程度／類型／主題，或點擊下方再練 20 張新卡片。</p>
       <button type="button" class="primary-btn" id="btnStudyExtra">再練 20 張新卡</button>
     </div>
   </main>
@@ -1002,6 +1002,8 @@
     loadingBox: document.getElementById("loadingBox"),
     flashcard: document.getElementById("flashcard"),
     doneBox: document.getElementById("doneBox"),
+    doneTitle: document.getElementById("doneTitle"),
+    doneDesc: document.getElementById("doneDesc"),
     cardLvBadge: document.getElementById("cardLvBadge"),
     cardTypeBadge: document.getElementById("cardTypeBadge"),
     cardDeckTag: document.getElementById("cardDeckTag"),
@@ -1476,6 +1478,22 @@
       el.btnFlip.classList.add("hidden");
       el.rateGrid.classList.add("hidden");
       el.doneBox.classList.remove("hidden");
+
+      const poolCount = getFilteredCards().length;
+      if (poolCount === 0) {
+        const typeLabel = userPrefs.type === "ALL" ? "全部類型" : (TYPE_META[userPrefs.type]?.label || userPrefs.type);
+        const lvLabel = userPrefs.level === "ALL" ? "全部程度" : userPrefs.level;
+        const topicLabel = userPrefs.topic === "ALL" ? "全部主題" : userPrefs.topic;
+        el.doneTitle.textContent = "🔍 目前篩選交集為 0 張";
+        el.doneDesc.textContent = `條件「${lvLabel} ＋ ${typeLabel} ＋ ${topicLabel}」沒有符合的卡片。點擊下方即可保留主題並重設程度／類型為「全部」。`;
+        el.btnStudyExtra.textContent = "🔄 顯示此主題全部卡片";
+        el.btnStudyExtra.dataset.action = "resetFilters";
+      } else {
+        el.doneTitle.textContent = "🎉 太棒了！目前篩選題庫已複習完畢";
+        el.doneDesc.textContent = "你可以切換程度／類型／主題，或點擊下方再練 20 張新卡片。";
+        el.btnStudyExtra.textContent = "再練 20 張新卡";
+        el.btnStudyExtra.dataset.action = "extra";
+      }
       return;
     }
 
@@ -1739,6 +1757,13 @@
     });
     el.topicSelect.addEventListener("change", () => {
       userPrefs.topic = el.topicSelect.value;
+      // 若切換主題後因舊的「類型／程度」條件導致 0 張，自動放寬為全部，避免顯示空畫面
+      if (getFilteredCards().length === 0 && (userPrefs.type !== "ALL" || userPrefs.level !== "ALL")) {
+        userPrefs.type = "ALL";
+        if (getFilteredCards().length === 0) userPrefs.level = "ALL";
+        syncPrefsUI();
+        showToast(`💡 已自動切為「全部類型」顯示「${userPrefs.topic}」卡片`);
+      }
       saveUserPrefs();
       rebuildQueue(20);
     });
@@ -1778,7 +1803,18 @@
       saveUserPrefs();
     });
 
-    el.btnStudyExtra.addEventListener("click", () => rebuildQueue(20));
+    el.btnStudyExtra.addEventListener("click", () => {
+      if (el.btnStudyExtra.dataset.action === "resetFilters") {
+        userPrefs.level = "ALL";
+        userPrefs.type = "ALL";
+        if (getFilteredCards().length === 0) userPrefs.topic = "ALL";
+        saveUserPrefs();
+        syncPrefsUI();
+        rebuildQueue(20);
+        return;
+      }
+      rebuildQueue(20);
+    });
     el.openSettingsBtn.addEventListener("click", () => el.settingsModal.classList.add("open"));
     el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("open"));
     el.settingsModal.addEventListener("click", (e) => {
