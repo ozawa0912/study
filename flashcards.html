@@ -274,7 +274,70 @@
   .pill.lv-A2 { background: #dbeafe; color: #1e40af; }
   .pill.lv-B1 { background: #fef3c7; color: #92400e; }
   .pill.kind-vocab { background: #f3e8ff; color: #6b21a8; }
+  .pill.kind-phrase { background: #e0f2fe; color: #0369a1; }
+  .pill.kind-pattern { background: #fce7f3; color: #9d174d; }
   .pill.kind-sentence { background: #f1f5f9; color: #334155; }
+  .pill.kind-qa { background: #ffedd5; color: #9a3412; }
+  .pill.kind-place { background: #dcfce7; color: #166534; }
+  .pill.kind-brand { background: #fef3c7; color: #92400e; }
+
+  /* 背面實戰雙語短例句區塊 */
+  .ex-card {
+    margin-top: 10px;
+    background: #fafafa;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #f59e0b;
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .ex-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 6px;
+  }
+  .ex-en {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.48;
+  }
+  .ex-zh {
+    font-size: 0.84rem;
+    color: #475569;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .ex-jp {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-top: 5px;
+    line-height: 1.75;
+  }
+  .ex-jp ruby rt {
+    font-size: 0.56em;
+    color: #3b82f6;
+  }
+  .ex-audio-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .ex-speak-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ex-speak-btn.en { border-color: #86efac; color: #065f46; background: #f0fdf4; }
+  .ex-speak-btn.jp { border-color: #93c5fd; color: #1d4ed8; background: #eff6ff; }
+  .ex-speak-btn.playing { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.7); }
 
   .deck-tag {
     overflow: hidden;
@@ -460,10 +523,39 @@
     font-weight: 700;
   }
 
-  /* === 底部操作區 === */
+  /* === 底部操作區（分兩排防誤觸：上排跳過／捨棄，下排翻面或評分） === */
   .bottom-dock {
     padding: 6px 12px calc(12px + var(--safe-bottom));
     background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quick-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .quick-action-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .quick-action-btn:active { background: #f1f5f9; transform: scale(0.98); }
+  .quick-action-btn.discard {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fff5f5;
   }
 
   .flip-btn {
@@ -701,7 +793,12 @@
         <select id="typeSelect" class="ctrl-select" aria-label="類型篩選">
           <option value="ALL">全部類型</option>
           <option value="vocab">🔤 單字</option>
+          <option value="phrase">🧩 片語</option>
+          <option value="pattern">📐 句型</option>
           <option value="sentence">💬 例句</option>
+          <option value="qa">🗣️ 問答</option>
+          <option value="place">📍 地名景點</option>
+          <option value="brand">🏷️ 品牌術語</option>
         </select>
         <select id="topicSelect" class="ctrl-select" aria-label="主題篩選">
           <option value="ALL">全部主題…</option>
@@ -749,6 +846,12 @@
   </main>
 
   <footer class="bottom-dock">
+    <!-- 上排：正面與反面皆常駐的快速過濾列（與下方主操作分排防誤觸） -->
+    <div class="quick-filter-row hidden" id="quickFilterRow">
+      <button type="button" class="quick-action-btn" id="btnSkipCard">⏭️ 跳過</button>
+      <button type="button" class="quick-action-btn discard" id="btnDiscardCard">🗑️ 捨棄</button>
+    </div>
+    <!-- 下排：正面顯示翻卡鍵，反面顯示 Anki 四鍵評分 -->
     <button type="button" class="flip-btn hidden" id="btnFlip">👀 翻看背面解答</button>
     <div class="rate-grid hidden" id="rateGrid">
       <button type="button" class="rate-btn again" data-q="1">
@@ -822,10 +925,10 @@
     </div>
 
     <div class="setting-group">
-      <div class="setting-group-title">🔗 切換頁面與進度管理</div>
+      <div class="setting-group-title">🗑️ 已捨棄題目與進度管理</div>
       <div class="btn-stack">
-        <a class="sheet-btn" href="flashcards_a1.html">🟢 A1 專屬閃卡</a>
-        <a class="sheet-btn" href="index.html">📚 教材總目錄</a>
+        <a class="sheet-btn" href="index.html">📚 回到教材總目錄</a>
+        <button type="button" class="sheet-btn" id="btnRestoreDiscarded">♻️ 復原捨棄 (<span id="discardedCount">0</span>)</button>
       </div>
       <div style="margin-top:8px;">
         <button type="button" class="sheet-btn danger" id="btnResetProgress" style="width:100%;">🗑️ 重置全部學習進度</button>
@@ -843,11 +946,22 @@
   const STORAGE_KEY_PROGRESS = "bilingual_flashcards_sm2_v1";
   const STORAGE_KEY_USER_PREFS = "flashcards_user_prefs";
   const STORAGE_KEY_DAILY = "bilingual_flashcards_daily_v1";
+  const STORAGE_KEY_DISCARDED = "bilingual_flashcards_discarded_v1";
   const DAY_MS = 24 * 60 * 60 * 1000;
   const VALID_RATES = [0.7, 0.8, 0.9, 1.0];
   const VALID_LEVELS = ["ALL", "A1", "A2", "B1+"];
-  const VALID_TYPES = ["ALL", "vocab", "sentence"];
+  const VALID_TYPES = ["ALL", "vocab", "phrase", "pattern", "sentence", "qa", "place", "brand"];
   const VALID_MODES = ["zh_to_target", "en_to_jp", "jp_to_en", "listen_only"];
+
+  const TYPE_META = {
+    vocab: { label: "🔤 單字", cls: "kind-vocab" },
+    phrase: { label: "🧩 片語", cls: "kind-phrase" },
+    pattern: { label: "📐 句型", cls: "kind-pattern" },
+    sentence: { label: "💬 例句", cls: "kind-sentence" },
+    qa: { label: "🗣️ 問答", cls: "kind-qa" },
+    place: { label: "📍 地名景點", cls: "kind-place" },
+    brand: { label: "🏷️ 品牌術語", cls: "kind-brand" }
+  };
 
   const DEFAULT_PREFS = {
     majorLang: "en",
@@ -865,6 +979,7 @@
   let allCards = [];
   let deckMeta = [];
   let progressMap = loadJSON(STORAGE_KEY_PROGRESS, {});
+  let discardedSet = new Set(loadJSON(STORAGE_KEY_DISCARDED, []));
   let userPrefs = loadUserPrefs();
   let daily = loadDailyStats();
 
@@ -894,6 +1009,9 @@
     mp3Badge: document.getElementById("mp3Badge"),
     cardSourceName: document.getElementById("cardSourceName"),
     cardSourceLink: document.getElementById("cardSourceLink"),
+    quickFilterRow: document.getElementById("quickFilterRow"),
+    btnSkipCard: document.getElementById("btnSkipCard"),
+    btnDiscardCard: document.getElementById("btnDiscardCard"),
     btnFlip: document.getElementById("btnFlip"),
     rateGrid: document.getElementById("rateGrid"),
     intAgain: document.getElementById("intAgain"),
@@ -913,6 +1031,8 @@
     chkFurigana: document.getElementById("chkFurigana"),
     chkAutoSpeakBack: document.getElementById("chkAutoSpeakBack"),
     chkPreferMp3: document.getElementById("chkPreferMp3"),
+    btnRestoreDiscarded: document.getElementById("btnRestoreDiscarded"),
+    discardedCount: document.getElementById("discardedCount"),
     btnResetProgress: document.getElementById("btnResetProgress"),
     toast: document.getElementById("toast")
   };
@@ -1045,7 +1165,7 @@
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
-    document.querySelectorAll(".speak-btn.playing").forEach((b) => b.classList.remove("playing"));
+    document.querySelectorAll(".speak-btn.playing, .ex-speak-btn.playing").forEach((b) => b.classList.remove("playing"));
   }
 
   function speakTTS(text, langCode, btnEl) {
@@ -1154,9 +1274,13 @@
   // === 4. 篩選、隨機洗牌與佇列 ===
   function getFilteredCards() {
     return allCards.filter((c) => {
+      if (discardedSet.has(c.id)) return false;
       if (userPrefs.level !== "ALL" && c.level !== userPrefs.level) return false;
       if (userPrefs.type !== "ALL" && c.type !== userPrefs.type) return false;
-      if (userPrefs.topic !== "ALL" && c.deck !== userPrefs.topic) return false;
+      if (userPrefs.topic !== "ALL") {
+        const topics = Array.isArray(c.topics) && c.topics.length ? c.topics : [c.deck];
+        if (!topics.includes(userPrefs.topic)) return false;
+      }
       return true;
     });
   }
@@ -1229,6 +1353,23 @@
       </div>`;
   }
 
+  function renderExampleBlock(card) {
+    if (!card.ex_en) return "";
+    const zhLine = card.ex_zh ? `<div class="ex-zh">💬 ${escapeHTML(card.ex_zh)}</div>` : "";
+    const jpLine = card.ex_jp_html ? `<div class="ex-jp">🇯🇵 ${card.ex_jp_html}</div>` : "";
+    return `
+      <div class="ex-card">
+        <div class="ex-kicker">📝 實戰雙語短例句（附獨立發音）</div>
+        <div class="ex-en">🇬🇧 ${escapeHTML(card.ex_en)}</div>
+        ${zhLine}
+        ${jpLine}
+        <div class="ex-audio-row">
+          <button type="button" class="ex-speak-btn en" data-ex-speak="en">🔊 聽英文例句</button>
+          <button type="button" class="ex-speak-btn jp" data-ex-speak="jp">🔊 聽日文例句</button>
+        </div>
+      </div>`;
+  }
+
   function renderCardContent() {
     if (!currentCard) return;
     const card = currentCard;
@@ -1275,29 +1416,40 @@
         el.btnFlip.textContent = "👀 揭曉完整雙語與中文";
       }
     } else {
-      // === 背面（依主修語言決定呈現順序） ===
+      // === 背面（依主修語言決定呈現順序，單字/片語/品牌/地名卡片自動附帶雙語短例句） ===
       const enBlock = renderEnBlock(card, isMajorEn ? "🇬🇧 英文（主修優先）" : "🇬🇧 附加英語對照");
       const jpBlock = renderJpBlock(card, isMajorEn ? "🇯🇵 附加日語（含平假名）" : "🇯🇵 日文（主修優先）");
       const zhBlock = card.zh ? `<div class="box-zh compact">💬 中文：${escapeHTML(card.zh)}</div>` : "";
+      const exBlock = renderExampleBlock(card);
 
       if (mode === "en_to_jp") {
-        html = `${jpBlock}${zhBlock}${enBlock}`;
+        html = `${jpBlock}${zhBlock}${enBlock}${exBlock}`;
       } else if (mode === "jp_to_en") {
-        html = `${enBlock}${zhBlock}${jpBlock}`;
+        html = `${enBlock}${zhBlock}${jpBlock}${exBlock}`;
       } else if (isMajorEn) {
-        html = `${enBlock}${zhBlock}${jpBlock}`;
+        html = `${enBlock}${zhBlock}${jpBlock}${exBlock}`;
       } else {
-        html = `${jpBlock}${zhBlock}${enBlock}`;
+        html = `${jpBlock}${zhBlock}${enBlock}${exBlock}`;
       }
     }
 
     el.cardBody.innerHTML = html;
 
-    // 綁定卡片內動態生成的發音、語速、提示按鈕
+    // 綁定卡片內動態生成的發音、例句發音、語速、提示按鈕
     el.cardBody.querySelectorAll("[data-speak]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const lang = btn.dataset.speak === "jp" ? "ja-JP" : "en-US";
         playCardAudio(lang, btn, true);
+      });
+    });
+    el.cardBody.querySelectorAll("[data-ex-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAllAudio();
+        if (btn.dataset.exSpeak === "jp") {
+          speakTTS(card.ex_jp_speech || card.ex_jp_html, "ja-JP", btn);
+        } else {
+          speakTTS(card.ex_en, "en-US", btn);
+        }
       });
     });
     el.cardBody.querySelectorAll("[data-speed]").forEach((btn) => {
@@ -1320,6 +1472,7 @@
     if (!sessionQueue.length) {
       currentCard = null;
       el.flashcard.classList.add("hidden");
+      el.quickFilterRow.classList.add("hidden");
       el.btnFlip.classList.add("hidden");
       el.rateGrid.classList.add("hidden");
       el.doneBox.classList.remove("hidden");
@@ -1331,16 +1484,17 @@
 
     el.doneBox.classList.add("hidden");
     el.flashcard.classList.remove("hidden");
+    el.quickFilterRow.classList.remove("hidden");
     el.btnFlip.classList.remove("hidden");
     el.rateGrid.classList.add("hidden");
 
-    // 徽章
+    // 徽章（7 大類型清晰標示）
     const lvCls = currentCard.level === "A1" ? "lv-A1" : (currentCard.level === "B1+" ? "lv-B1" : "lv-A2");
     el.cardLvBadge.className = `pill ${lvCls}`;
     el.cardLvBadge.textContent = currentCard.level || "A2";
-    const isVocab = currentCard.type === "vocab";
-    el.cardTypeBadge.className = `pill ${isVocab ? "kind-vocab" : "kind-sentence"}`;
-    el.cardTypeBadge.textContent = isVocab ? "🔤 單字" : "💬 例句";
+    const tm = TYPE_META[currentCard.type] || TYPE_META.sentence;
+    el.cardTypeBadge.className = `pill ${tm.cls}`;
+    el.cardTypeBadge.textContent = tm.label;
     el.cardDeckTag.textContent = currentCard.deck;
 
     el.mp3Badge.classList.toggle("hidden", !currentCard.mp3);
@@ -1373,6 +1527,26 @@
       const btn = el.cardBody.querySelector(`[data-speak="${targetLang === "ja-JP" ? "jp" : "en"}"]`);
       playCardAudio(targetLang, btn, false);
     }
+  }
+
+  function skipCurrentCard() {
+    if (!currentCard) return;
+    stopAllAudio();
+    sessionQueue.shift();
+    showToast("⏭️ 已跳過此卡");
+    showNextCard();
+  }
+
+  function discardCurrentCard() {
+    if (!currentCard) return;
+    stopAllAudio();
+    discardedSet.add(currentCard.id);
+    saveJSON(STORAGE_KEY_DISCARDED, Array.from(discardedSet));
+    sessionQueue.shift();
+    syncPrefsUI();
+    updateStats();
+    showToast("🗑️ 已捨棄此卡（不再出現，可於設定復原）");
+    showNextCard();
   }
 
   function rateCurrentCard(quality) {
@@ -1429,6 +1603,9 @@
     el.ratePills.querySelectorAll(".rate-pill-btn").forEach((b) => {
       b.classList.toggle("active", Number(b.dataset.rate) === userPrefs.speechRate);
     });
+    if (el.discardedCount) {
+      el.discardedCount.textContent = String(discardedSet.size);
+    }
 
     // 更新卡片內所有語速鈕顯示
     const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
@@ -1443,10 +1620,11 @@
   function exportBackup() {
     const payload = {
       app: "bilingual-flashcards",
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       daily,
       flashcards_user_prefs: userPrefs,
+      discardedIds: Array.from(discardedSet),
       progress: progressMap
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1476,6 +1654,10 @@
           daily = parsed.daily;
           saveJSON(STORAGE_KEY_DAILY, daily);
         }
+        if (Array.isArray(parsed.discardedIds)) {
+          discardedSet = new Set(parsed.discardedIds);
+          saveJSON(STORAGE_KEY_DISCARDED, Array.from(discardedSet));
+        }
         const importedPrefs = parsed.flashcards_user_prefs || parsed.prefs;
         if (importedPrefs && typeof importedPrefs === "object") {
           userPrefs = sanitizePrefs(importedPrefs);
@@ -1502,6 +1684,22 @@
 
   function bindEvents() {
     el.btnFlip.addEventListener("click", flipToBack);
+    el.btnSkipCard.addEventListener("click", skipCurrentCard);
+    el.btnDiscardCard.addEventListener("click", discardCurrentCard);
+
+    el.btnRestoreDiscarded.addEventListener("click", () => {
+      if (discardedSet.size === 0) {
+        showToast("目前沒有已捨棄的卡片");
+        return;
+      }
+      if (!confirm(`確定要復原全部 ${discardedSet.size} 張已捨棄的卡片嗎？`)) return;
+      discardedSet.clear();
+      saveJSON(STORAGE_KEY_DISCARDED, []);
+      syncPrefsUI();
+      rebuildQueue(20);
+      el.settingsModal.classList.remove("open");
+      showToast("♻️ 已復原所有捨棄卡片");
+    });
 
     el.rateGrid.querySelectorAll(".rate-btn").forEach((btn) => {
       btn.addEventListener("click", () => rateCurrentCard(Number(btn.dataset.q)));

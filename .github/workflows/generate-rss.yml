@@ -8,7 +8,6 @@ on:
       - "**/*.html"
       - "tools/generate_rss.py"
       - "tools/build_cards.py"
-      - "tools/build_cards_a1.py"
       - ".github/workflows/generate-rss.yml"
   workflow_dispatch:
 
@@ -33,20 +32,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate rss.xml, cards.json, and cards_a1.json
+      - name: Generate rss.xml and cards.json
         run: |
           python tools/generate_rss.py
           python tools/build_cards.py
-          python tools/build_cards_a1.py
 
       - name: Commit and push generated files if changed
         run: |
-          if git diff --quiet rss.xml cards.json cards_a1.json && [ -z "$(git ls-files --others --exclude-standard rss.xml cards.json cards_a1.json)" ]; then
-            echo "All generated files are already up to date."
+          if git diff --quiet rss.xml cards.json && [ -z "$(git ls-files --others --exclude-standard rss.xml cards.json)" ]; then
+            echo "rss.xml and cards.json are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rss.xml cards.json cards_a1.json
-          git commit -m "chore: auto-update rss.xml, cards.json, and cards_a1.json [skip ci]"
+          git add rss.xml cards.json
+          git commit -m "chore: auto-update rss.xml and cards.json [skip ci]"
           git push
