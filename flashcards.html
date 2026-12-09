@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>雙語閃卡｜英日有聲間隔複習</title>
 <meta name="description" content="專為 iPhone 加入主畫面設計的英日雙語間隔重複（SM-2）有聲閃卡 Web App，支援英日主修切換、出題方向切換、隨機洗牌與自動記憶設定">
 <meta name="theme-color" content="#002f6c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="雙語閃卡">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="pic/pwa-icon-180.png">
+<link rel="manifest" href="manifest.json?v=202612091554">
+<link rel="apple-touch-icon" sizes="180x180" href="pic/pwa-icon-180.png?v=202612091554">
 <style>
   :root {
     --navy: #002f6c;
@@ -1855,11 +1858,17 @@
     requestPersistentStorage();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=202612091554").then((reg) => reg.update()).catch(() => {});
     }
 
     try {
-      const res = await fetch("./cards.json", { cache: "no-store" });
+      const fetchUrl = navigator.onLine ? `./cards.json?v=${Date.now()}` : "./cards.json";
+      let res;
+      try {
+        res = await fetch(fetchUrl, { cache: "no-store" });
+      } catch {
+        res = await fetch("./cards.json");
+      }
       if (!res.ok) throw new Error("無法載入 cards.json");
       const data = await res.json();
       allCards = Array.isArray(data.cards) ? data.cards : [];

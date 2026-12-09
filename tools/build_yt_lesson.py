@@ -138,6 +138,7 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
     channel = spec.get("channel") or (timed_data or {}).get("channel") or ""
     desc = spec.get("desc") or ""
     created_at = spec.get("created_at") or dt.datetime.now(TZ_TAIPEI).strftime("%Y-%m-%d %H:%M")
+    cache_ver = dt.datetime.now(TZ_TAIPEI).strftime("%Y%m%d%H%M")
 
     chapters = spec.get("chapters") or []
     vocab = spec.get("vocab") or []
@@ -177,6 +178,7 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
         "{{TOOLBAR_TITLE}}": html.escape(toolbar_title),
         "{{LEVEL_BADGE}}": html.escape(level_badge),
         "{{CREATED_AT}}": html.escape(created_at),
+        "{{CACHE_VER}}": cache_ver,
         "{{VIDEO_ID}}": html.escape(video_id),
         "{{HEADING}}": html.escape(heading),
         "{{CHANNEL}}": html.escape(channel),
