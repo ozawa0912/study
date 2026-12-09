@@ -1,8 +1,11 @@
-const CACHE_NAME = "bilingual-flashcards-v2";
+const CACHE_NAME = "bilingual-flashcards-v3";
 const PRECACHE_ASSETS = [
   "./flashcards.html",
+  "./flashcards_a1.html",
   "./manifest.json",
+  "./manifest_a1.json",
   "./cards.json",
+  "./cards_a1.json",
   "./pic/pwa-icon-180.png",
   "./pic/pwa-icon-192.png",
   "./pic/pwa-icon-512.png"
@@ -37,8 +40,11 @@ self.addEventListener("fetch", (event) => {
 
   const isDynamicData =
     url.pathname.endsWith("/cards.json") ||
+    url.pathname.endsWith("/cards_a1.json") ||
     url.pathname.endsWith("/flashcards.html") ||
-    url.pathname.endsWith("/manifest.json");
+    url.pathname.endsWith("/flashcards_a1.html") ||
+    url.pathname.endsWith("/manifest.json") ||
+    url.pathname.endsWith("/manifest_a1.json");
 
   if (isDynamicData) {
     // Network-First：有網路時強制向伺服器抓最新題庫（繞過瀏覽器舊 HTTP 快取），離線時立即回傳快取

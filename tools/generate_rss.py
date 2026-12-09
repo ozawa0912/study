@@ -33,7 +33,7 @@ FEED_LANGUAGE = "zh-Hant"
 FEED_FILENAME = "rss.xml"
 
 EXCLUDED_DIRS = {".git", ".github", "tools", "transcripts", "pic", "__pycache__"}
-EXCLUDED_FILES = {"index.html", "flashcards.html"}
+EXCLUDED_FILES = {"index.html", "flashcards.html", "flashcards_a1.html"}
 
 CATEGORY_MAP = {
     "osaka": "關西與大阪旅遊",
