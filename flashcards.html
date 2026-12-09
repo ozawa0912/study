@@ -92,6 +92,26 @@
     gap: 6px;
   }
 
+  .sync-meta-bar {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-variant-numeric: tabular-nums;
+  }
+  .sync-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
   .icon-btn {
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.14);
@@ -553,6 +573,9 @@
         <button class="icon-btn" type="button" id="openSettingsBtn">⚙️ 設定</button>
       </div>
     </div>
+    <div class="sync-meta-bar">
+      <span class="sync-meta-pill" id="bankSyncMeta">📦 題庫同步中…</span>
+    </div>
     <div class="deck-row">
       <select id="deckSelect" class="deck-select" aria-label="選擇教材分類">
         <option value="ALL">全部題庫（載入中...）</option>
@@ -732,6 +755,7 @@
   // DOM 參照
   const el = {
     deckSelect: document.getElementById("deckSelect"),
+    bankSyncMeta: document.getElementById("bankSyncMeta"),
     statDue: document.getElementById("statDue"),
     statNew: document.getElementById("statNew"),
     statDone: document.getElementById("statDone"),
@@ -1313,11 +1337,16 @@
     }
 
     try {
-      const res = await fetch("./cards.json", { cache: "no-cache" });
+      const res = await fetch("./cards.json", { cache: "no-store" });
       if (!res.ok) throw new Error("無法載入 cards.json");
       const data = await res.json();
       allCards = Array.isArray(data.cards) ? data.cards : [];
       deckMeta = Array.isArray(data.decks) ? data.decks : [];
+
+      const rawTime = String(data.generated_at || "").replace(/\s*\+\d{4}$/, "");
+      const shortTime = rawTime ? rawTime.slice(5, 16) : "未知";
+      const netTag = navigator.onLine ? "🟢" : "📴 離線快取";
+      el.bankSyncMeta.textContent = `${netTag} 題庫 ${allCards.length.toLocaleString()} 張 · 更新 ${shortTime}`;
 
       el.deckSelect.innerHTML = `<option value="ALL">全部題庫（共 ${allCards.length} 張）</option>`;
       for (const d of deckMeta) {

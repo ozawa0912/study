@@ -375,9 +375,10 @@ def detect_page_mp3(
     return ""
 
 
-def make_card_id(rel_posix: str, en: str, jp_speech: str) -> str:
-    digest = hashlib.sha1(f"{rel_posix}|{en.lower()}|{jp_speech}".encode("utf-8")).hexdigest()
-    return digest[:12]
+def make_card_id(en: str, jp_speech: str) -> str:
+    """以「英文句子＋日文句子」內容的 SHA-256 前 10 碼作為永久固定 ID（不受檔名或順序變動影響）。"""
+    digest = hashlib.sha256(f"{en.strip().lower()}||{jp_speech.strip()}".encode("utf-8")).hexdigest()
+    return digest[:10]
 
 
 def collect_html_files(repo_root: pathlib.Path) -> list[pathlib.Path]:
@@ -425,7 +426,7 @@ def build_cards(repo_root: pathlib.Path) -> tuple[pathlib.Path, int, int]:
             seen_global.add(dedup_key)
 
             card_obj = {
-                "id": make_card_id(rel_posix, en, jp_speech),
+                "id": make_card_id(en, jp_speech),
                 "deck": deck,
                 "source": source_title,
                 "source_url": source_url,

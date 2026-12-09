@@ -1,4 +1,4 @@
-const CACHE_NAME = "bilingual-flashcards-v1";
+const CACHE_NAME = "bilingual-flashcards-v2";
 const PRECACHE_ASSETS = [
   "./flashcards.html",
   "./manifest.json",
@@ -41,9 +41,9 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/manifest.json");
 
   if (isDynamicData) {
-    // 網路優先，確保有網路時自動取得最新題庫；離線時立即回傳快取
+    // Network-First：有網路時強制向伺服器抓最新題庫（繞過瀏覽器舊 HTTP 快取），離線時立即回傳快取
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req, { cache: "no-store" }))
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
