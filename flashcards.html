@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>雙語閃卡｜英日有聲間隔複習</title>
-<meta name="description" content="專為 iPhone 加入主畫面設計的英日雙語間隔重複（SM-2）有聲閃卡 Web App">
+<meta name="description" content="專為 iPhone 加入主畫面設計的英日雙語間隔重複（SM-2）有聲閃卡 Web App，支援英日主修切換、出題方向切換、隨機洗牌與自動記憶設定">
 <meta name="theme-color" content="#002f6c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,6 +22,8 @@
     --border: #e2e8f0;
     --blue: #2563eb;
     --blue-soft: #eff6ff;
+    --green: #065f46;
+    --green-soft: #ecfdf5;
     --amber: #f59e0b;
     --again: #dc2626;
     --again-bg: #fef2f2;
@@ -59,94 +61,141 @@
     background: var(--bg);
   }
 
-  /* === 頂部導覽列（支援 iPhone 動態島 / 瀏海安全區） === */
+  /* === 頂部導覽與主控列 === */
   .topbar {
     background: linear-gradient(135deg, var(--navy), var(--navy-dark));
     color: #ffffff;
-    padding: calc(10px + var(--safe-top)) 14px 12px;
+    padding: calc(10px + var(--safe-top)) 12px 10px;
     border-bottom: 3px solid var(--amber);
     position: sticky;
     top: 0;
     z-index: 20;
+  }
+  body.major-jp .topbar {
+    background: linear-gradient(135deg, #1e3a8a, #172554);
   }
 
   .topbar-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .brand-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
-  }
-
-  .sync-meta-bar {
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.82);
-    font-variant-numeric: tabular-nums;
-  }
-  .sync-meta-pill {
-    display: inline-flex;
-    align-items: center;
     gap: 5px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
   .icon-btn {
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-size: 0.82rem;
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
+    white-space: nowrap;
   }
   .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
+  .icon-btn.active-shuffle {
+    background: rgba(245, 158, 11, 0.26);
+    border-color: rgba(251, 191, 36, 0.7);
+    color: #fef3c7;
+  }
 
-  .deck-row {
-    margin-top: 10px;
+  /* 主修語言切換器 + 同步狀態 */
+  .major-sync-row {
+    margin-top: 7px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
-  .deck-select {
-    flex: 1;
+  .major-switch {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.24);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .major-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .major-btn.active {
+    background: #ffffff;
+    color: var(--navy-dark);
+  }
+
+  .sync-meta-pill {
+    font-size: 0.69rem;
+    color: rgba(255, 255, 255, 0.86);
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 出題方向切換器 + 篩選列 */
+  .controls-grid {
+    margin-top: 7px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .mode-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .filter-triple {
+    display: grid;
+    grid-template-columns: 0.85fr 0.85fr 1.3fr;
+    gap: 5px;
+  }
+
+  .ctrl-select {
+    width: 100%;
     min-width: 0;
-    padding: 7px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.79rem;
+    font-weight: 700;
     outline: none;
   }
-  .deck-select option {
+  .ctrl-select option {
     color: #0f172a;
     background: #ffffff;
   }
@@ -155,8 +204,8 @@
     display: flex;
     justify-content: space-between;
     gap: 6px;
-    padding: 8px 14px 4px;
-    font-size: 0.78rem;
+    padding: 8px 12px 2px;
+    font-size: 0.76rem;
     font-weight: 700;
   }
   .stat-pill {
@@ -165,12 +214,12 @@
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 5px 6px;
+    padding: 5px 4px;
     color: var(--muted);
   }
   .stat-pill strong {
     display: block;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     color: var(--text);
   }
   .stat-pill.due strong { color: var(--again); }
@@ -182,7 +231,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 10px 14px 12px;
+    padding: 8px 12px 10px;
     justify-content: center;
   }
 
@@ -191,127 +240,178 @@
     border-radius: 20px;
     border: 1px solid var(--border);
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    padding: 18px 18px 16px;
+    padding: 16px 16px 14px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    min-height: 360px;
-    position: relative;
-    transition: transform 0.16s ease;
+    gap: 12px;
+    min-height: 350px;
   }
 
   .card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 0.76rem;
+    gap: 6px;
+    font-size: 0.74rem;
     color: var(--muted);
   }
 
-  .side-badge {
+  .badge-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-weight: 800;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
-  .side-badge.front { background: #e0e7ff; color: #1e40af; }
-  .side-badge.back { background: #dbeafe; color: #1d4ed8; }
+  .pill.lv-A1 { background: #d1fae5; color: #065f46; }
+  .pill.lv-A2 { background: #dbeafe; color: #1e40af; }
+  .pill.lv-B1 { background: #fef3c7; color: #92400e; }
+  .pill.kind-vocab { background: #f3e8ff; color: #6b21a8; }
+  .pill.kind-sentence { background: #f1f5f9; color: #334155; }
 
   .deck-tag {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 62%;
+    max-width: 44%;
     font-weight: 600;
   }
 
-  .zh-context {
-    background: #f8fafc;
-    border-left: 3px solid var(--amber);
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 0.92rem;
-    color: #334155;
-    line-height: 1.5;
+  .prompt-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
   }
-  .zh-context.hidden { display: none; }
 
-  .en-box {
-    font-size: 1.32rem;
+  .box-zh {
+    background: #f8fafc;
+    border-left: 4px solid var(--amber);
+    border-radius: 11px;
+    padding: 12px 13px;
+    font-size: 1.18rem;
     font-weight: 800;
     color: #0f172a;
-    line-height: 1.48;
-    letter-spacing: -0.01em;
-    padding: 4px 2px;
+    line-height: 1.5;
+  }
+  .box-zh.compact {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    padding: 8px 11px;
   }
 
-  .jp-box {
-    background: var(--blue-soft);
-    border-left: 4px solid var(--blue);
+  .box-en {
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    border-left: 5px solid var(--green);
     border-radius: 12px;
-    padding: 14px 14px;
-    font-size: 1.26rem;
+    padding: 13px 13px;
+  }
+  .box-en .lang-kicker {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 5px;
+  }
+  .box-en .lang-main {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: #064e3b;
+    line-height: 1.45;
+  }
+
+  .box-jp {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--blue);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .box-jp .lang-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    margin-bottom: 5px;
+  }
+  .box-jp .lang-main {
+    font-size: 1.18rem;
     font-weight: 700;
     color: #1e3a8a;
-    line-height: 1.9;
+    line-height: 1.85;
   }
-  .jp-box ruby rt {
+  .box-jp ruby rt {
     font-size: 0.56em;
     color: #3b82f6;
     font-weight: 600;
   }
-  body.hide-furigana .jp-box rt,
-  body.hide-furigana .jp-box rp {
+  body.hide-furigana ruby rt,
+  body.hide-furigana ruby rp {
     display: none;
   }
 
-  .back-ref-en {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: #334155;
-    padding: 8px 10px;
-    background: #f8fafc;
+  .hint-box {
+    margin-top: 8px;
+    padding: 9px 11px;
+    background: #fffbeb;
+    border: 1px dashed #f59e0b;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #92400e;
+  }
+
+  .listen-stage {
+    text-align: center;
+    padding: 26px 14px;
+    background: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 16px;
+  }
+  .listen-stage p {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #475569;
   }
 
   .audio-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 6px;
+    gap: 7px;
+    margin-top: 10px;
   }
 
   .speak-btn {
     flex: 1;
     border: none;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 0.96rem;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 0.92rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: transform 0.1s, opacity 0.15s;
+    gap: 5px;
   }
   .speak-btn:active { transform: scale(0.98); }
-  .speak-btn.en {
-    background: var(--navy);
-    color: #ffffff;
-  }
-  .speak-btn.jp {
-    background: var(--blue);
-    color: #ffffff;
+  .speak-btn.en { background: var(--green); color: #ffffff; }
+  .speak-btn.jp { background: var(--blue); color: #ffffff; }
+  .speak-btn.ghost {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
   }
   .speak-btn.playing {
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55);
@@ -321,13 +421,14 @@
     border: 1px solid var(--border);
     background: #f8fafc;
     color: var(--text);
-    border-radius: 14px;
-    padding: 12px 12px;
-    font-size: 0.85rem;
+    border-radius: 12px;
+    padding: 11px 9px;
+    font-size: 0.82rem;
     font-weight: 800;
     cursor: pointer;
-    min-width: 78px;
+    min-width: 66px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   .speed-btn.slow {
     background: #fef3c7;
@@ -335,27 +436,16 @@
     color: #92400e;
   }
 
-  .mini-speak-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--navy);
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
   .card-footer-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--muted);
     border-top: 1px solid #f1f5f9;
     padding-top: 8px;
+    margin-top: auto;
   }
   .card-footer-meta a {
     color: var(--blue);
@@ -365,14 +455,14 @@
   .mp3-badge {
     background: #fef3c7;
     color: #92400e;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 6px;
     font-weight: 700;
   }
 
-  /* === 底部操作區（翻卡 / Anki 四鍵評分） === */
+  /* === 底部操作區 === */
   .bottom-dock {
-    padding: 8px 14px calc(14px + var(--safe-bottom));
+    padding: 6px 12px calc(12px + var(--safe-bottom));
     background: var(--bg);
   }
 
@@ -382,7 +472,7 @@
     border-radius: 16px;
     background: linear-gradient(135deg, #002f6c, #1d4ed8);
     color: #ffffff;
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     font-weight: 800;
     padding: 15px 16px;
     cursor: pointer;
@@ -393,7 +483,7 @@
   .rate-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 7px;
   }
   .rate-btn {
     border-radius: 14px;
@@ -404,13 +494,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    transition: transform 0.1s;
+    gap: 2px;
   }
   .rate-btn:active { transform: scale(0.96); }
-  .rate-btn .r-label { font-size: 0.9rem; }
-  .rate-btn .r-int { font-size: 0.7rem; font-weight: 700; opacity: 0.85; }
-
+  .rate-btn .r-label { font-size: 0.88rem; }
+  .rate-btn .r-int { font-size: 0.69rem; font-weight: 700; opacity: 0.85; }
   .rate-btn.again { background: var(--again-bg); color: var(--again); border-color: #fecaca; }
   .rate-btn.hard  { background: var(--hard-bg);  color: var(--hard);  border-color: #fde68a; }
   .rate-btn.good  { background: var(--good-bg);  color: var(--good);  border-color: #bbf7d0; }
@@ -418,25 +506,25 @@
 
   .empty-state {
     text-align: center;
-    padding: 36px 20px;
+    padding: 34px 18px;
     background: #ffffff;
     border-radius: 20px;
     border: 1px solid var(--border);
   }
-  .empty-state h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--navy); }
-  .empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+  .empty-state h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--navy); }
+  .empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
   .primary-btn {
     border: none;
     background: var(--navy);
     color: #ffffff;
     border-radius: 12px;
     padding: 11px 18px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
   }
 
-  /* === 設定彈窗（iOS Bottom Sheet 風格） === */
+  /* === 設定彈窗 === */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -458,7 +546,6 @@
     padding: 16px 18px calc(20px + var(--safe-bottom));
     box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
   }
-
   .sheet-head {
     display: flex;
     align-items: center;
@@ -467,7 +554,7 @@
     border-bottom: 1px solid var(--border);
     margin-bottom: 14px;
   }
-  .sheet-head h2 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+  .sheet-head h2 { margin: 0; font-size: 1.04rem; color: var(--navy); }
   .close-btn {
     border: none;
     background: #f1f5f9;
@@ -480,17 +567,13 @@
     cursor: pointer;
   }
 
-  .setting-group {
-    margin-bottom: 16px;
-  }
+  .setting-group { margin-bottom: 15px; }
   .setting-group-title {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 800;
     color: var(--muted);
     margin-bottom: 8px;
-    letter-spacing: 0.04em;
   }
-
   .setting-row {
     display: flex;
     align-items: center;
@@ -501,8 +584,30 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     margin-bottom: 8px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
+  }
+
+  .rate-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .rate-pill-btn {
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .rate-pill-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
   }
 
   .btn-stack {
@@ -516,25 +621,17 @@
     color: var(--text);
     border-radius: 12px;
     padding: 11px 10px;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
     text-align: center;
     text-decoration: none;
   }
-  .sheet-btn.primary {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #ffffff;
-  }
-  .sheet-btn.danger {
-    background: var(--again-bg);
-    border-color: #fecaca;
-    color: var(--again);
-  }
+  .sheet-btn.primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .sheet-btn.danger { background: var(--again-bg); border-color: #fecaca; color: var(--again); }
 
   .persist-note {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--muted);
     background: #f8fafc;
     border-radius: 10px;
@@ -545,13 +642,13 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(88px + var(--safe-bottom));
+    bottom: calc(84px + var(--safe-bottom));
     transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.92);
     color: #ffffff;
     padding: 9px 16px;
     border-radius: 999px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 700;
     z-index: 200;
     opacity: 0;
@@ -569,17 +666,47 @@
     <div class="topbar-row">
       <div class="brand-title">🃏 雙語閃卡</div>
       <div class="topbar-actions">
-        <a class="icon-btn" href="index.html" style="text-decoration:none;">📚 目錄</a>
-        <button class="icon-btn" type="button" id="openSettingsBtn">⚙️ 設定</button>
+        <button type="button" class="icon-btn active-shuffle" id="btnShuffleToggle" title="切換隨機洗牌">🔀 隨機開</button>
+        <a class="icon-btn" href="index.html">📚 目錄</a>
+        <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ 設定</button>
       </div>
     </div>
-    <div class="sync-meta-bar">
-      <span class="sync-meta-pill" id="bankSyncMeta">📦 題庫同步中…</span>
+
+    <!-- 主修語言切換（英文優先 / 日文優先） + 右上角題庫總張數與最後更新時間 -->
+    <div class="major-sync-row">
+      <div class="major-switch" role="group" aria-label="主修語言切換">
+        <button type="button" class="major-btn active" data-major="en">🇬🇧 英文優先</button>
+        <button type="button" class="major-btn" data-major="jp">🇯🇵 日文優先</button>
+      </div>
+      <span class="sync-meta-pill" id="bankSyncMeta">📦 同步中…</span>
     </div>
-    <div class="deck-row">
-      <select id="deckSelect" class="deck-select" aria-label="選擇教材分類">
-        <option value="ALL">全部題庫（載入中...）</option>
-      </select>
+
+    <!-- 出題方向切換器 + 程度 / 類型 / 主題篩選 -->
+    <div class="controls-grid">
+      <div class="mode-row">
+        <select id="cardModeSelect" class="ctrl-select" aria-label="出題方向切換器">
+          <option value="zh_to_target">🧭 出題方向：中文出題 → 測主修語言</option>
+          <option value="en_to_jp">🧭 出題方向：英文出題 → 測日文＋中文</option>
+          <option value="jp_to_en">🧭 出題方向：日文出題 → 測英文＋中文</option>
+          <option value="listen_only">🧭 出題方向：純聽力盲聽 → 測雙語＋中文</option>
+        </select>
+      </div>
+      <div class="filter-triple">
+        <select id="levelSelect" class="ctrl-select" aria-label="程度篩選">
+          <option value="ALL">全部程度</option>
+          <option value="A1">A1 入門</option>
+          <option value="A2">A2 基礎</option>
+          <option value="B1+">B1+ 進階</option>
+        </select>
+        <select id="typeSelect" class="ctrl-select" aria-label="類型篩選">
+          <option value="ALL">全部類型</option>
+          <option value="vocab">🔤 單字</option>
+          <option value="sentence">💬 例句</option>
+        </select>
+        <select id="topicSelect" class="ctrl-select" aria-label="主題篩選">
+          <option value="ALL">全部主題…</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -589,58 +716,40 @@
     <div class="stat-pill done">今日完成<strong id="statDone">0</strong></div>
   </div>
 
-  <main class="stage" id="stageArea">
+  <main class="stage">
     <div class="empty-state" id="loadingBox">
-      <h2>正在載入雙語題庫…</h2>
-      <p>首次開啟會自動快取題庫，之後離線也能隨時複習。</p>
+      <h2>正在載入最新雙語題庫…</h2>
+      <p>自動套用上次的學習設定，支援離線與全螢幕主畫面操作。</p>
     </div>
 
     <article class="card hidden" id="flashcard">
       <div class="card-header">
-        <span class="side-badge front" id="sideBadge">🇬🇧 正面 · A2 英文</span>
+        <div class="badge-group">
+          <span class="pill lv-A2" id="cardLvBadge">A2</span>
+          <span class="pill kind-sentence" id="cardTypeBadge">💬 例句</span>
+        </div>
         <span class="deck-tag" id="cardDeckTag"></span>
       </div>
 
-      <!-- 正面內容 -->
-      <div id="frontView">
-        <div class="zh-context" id="frontZh"></div>
-        <div class="en-box" id="frontEn" style="margin-top:12px;"></div>
-        <div class="audio-bar">
-          <button type="button" class="speak-btn en" id="btnSpeakEn">🔊 朗讀英文</button>
-          <button type="button" class="speed-btn" id="btnSpeedFront">1.0x 正常</button>
-        </div>
-      </div>
-
-      <!-- 背面內容 -->
-      <div id="backView" class="hidden">
-        <div class="jp-box" id="backJp"></div>
-        <div class="audio-bar">
-          <button type="button" class="speak-btn jp" id="btnSpeakJp">🔊 朗讀日文</button>
-          <button type="button" class="speed-btn" id="btnSpeedBack">1.0x 正常</button>
-        </div>
-        <div class="back-ref-en" style="margin-top:12px;">
-          <span id="backEnText"></span>
-          <button type="button" class="mini-speak-btn" id="btnSpeakEnMini">🔊 EN</button>
-        </div>
-        <div class="zh-context" id="backZh" style="margin-top:10px;"></div>
-      </div>
+      <!-- 動態渲染正反面內容區 -->
+      <div id="cardBody"></div>
 
       <div class="card-footer-meta">
-        <span id="mp3Badge" class="mp3-badge hidden">🎧 MP3 語音優先</span>
+        <span id="mp3Badge" class="mp3-badge hidden">🎧 MP3 優先</span>
         <span id="cardSourceName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
         <a id="cardSourceLink" href="#" target="_blank" rel="noopener" style="flex-shrink:0;">原文 ↗</a>
       </div>
     </article>
 
     <div class="empty-state hidden" id="doneBox">
-      <h2>🎉 太棒了！今日待複習已完成</h2>
-      <p id="doneSummary">目前分類中沒有到期卡片。你可以切換其他分類，或提前練習新卡片。</p>
+      <h2>🎉 太棒了！目前篩選題庫已複習完畢</h2>
+      <p>你可以切換程度／類型／主題，或點擊下方再練 20 張新卡片。</p>
       <button type="button" class="primary-btn" id="btnStudyExtra">再練 20 張新卡</button>
     </div>
   </main>
 
   <footer class="bottom-dock">
-    <button type="button" class="flip-btn hidden" id="btnFlip">👀 翻看背面（N5–N4 日文解答）</button>
+    <button type="button" class="flip-btn hidden" id="btnFlip">👀 翻看背面解答</button>
     <div class="rate-grid hidden" id="rateGrid">
       <button type="button" class="rate-btn again" data-q="1">
         <span class="r-label">重來</span>
@@ -666,15 +775,15 @@
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet">
     <div class="sheet-head">
-      <h2 id="settingsTitle">⚙️ 學習設定與資料備份</h2>
+      <h2 id="settingsTitle">⚙️ 學習設定與進度備份</h2>
       <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="關閉">✕</button>
     </div>
 
     <div class="setting-group">
-      <div class="setting-group-title">📦 學習進度雙重保險（JSON 備份／還原）</div>
+      <div class="setting-group-title">📦 學習進度＋個人設定雙重保險（JSON 備份／還原）</div>
       <div class="btn-stack">
-        <button type="button" class="sheet-btn primary" id="btnExport">📤 匯出進度備份</button>
-        <button type="button" class="sheet-btn" id="btnImportTrigger">📥 匯入還原進度</button>
+        <button type="button" class="sheet-btn primary" id="btnExport">📤 匯出進度與設定</button>
+        <button type="button" class="sheet-btn" id="btnImportTrigger">📥 匯入還原備份</button>
       </div>
       <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
       <div class="persist-note" id="persistStatus" style="margin-top:8px;">
@@ -683,37 +792,43 @@
     </div>
 
     <div class="setting-group">
-      <div class="setting-group-title">🎛️ 卡片顯示與發音偏好</div>
+      <div class="setting-group-title">🎚️ 語音播放語速（自動記憶）</div>
+      <div class="rate-pills" id="ratePills">
+        <button type="button" class="rate-pill-btn" data-rate="0.7">0.7x</button>
+        <button type="button" class="rate-pill-btn" data-rate="0.8">0.8x</button>
+        <button type="button" class="rate-pill-btn" data-rate="0.9">0.9x</button>
+        <button type="button" class="rate-pill-btn" data-rate="1.0">1.0x</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-group-title">🎛️ 卡片顯示與發音偏好（自動記憶）</div>
+      <label class="setting-row">
+        <span>🔀 隨機洗牌（Shuffle）</span>
+        <input type="checkbox" id="chkShuffle" checked>
+      </label>
       <label class="setting-row">
         <span>顯示日文平假名（振假名）</span>
         <input type="checkbox" id="chkFurigana" checked>
       </label>
       <label class="setting-row">
-        <span>正面顯示中文情境提示</span>
-        <input type="checkbox" id="chkFrontZh" checked>
+        <span>翻面時自動朗讀主修語言</span>
+        <input type="checkbox" id="chkAutoSpeakBack" checked>
       </label>
       <label class="setting-row">
         <span>有 MP3 音檔時優先播放 MP3</span>
         <input type="checkbox" id="chkPreferMp3" checked>
       </label>
-      <label class="setting-row">
-        <span>翻面自動朗讀日文</span>
-        <input type="checkbox" id="chkAutoSpeakJp">
-      </label>
-    </div>
-
-    <div class="setting-group" id="iosInstallHint">
-      <div class="setting-group-title">📱 iPhone 加入主畫面（全螢幕離線使用）</div>
-      <div class="persist-note">
-        在 iPhone Safari 點擊下方「分享（↑）」按鈕 → 選擇「加入主畫面」，即可像原生 App 一樣全螢幕、離線隨時背單字！
-      </div>
     </div>
 
     <div class="setting-group">
-      <div class="setting-group-title">⚠️ 進度管理</div>
+      <div class="setting-group-title">🔗 切換頁面與進度管理</div>
       <div class="btn-stack">
-        <a class="sheet-btn" href="index.html">📚 回到教材總目錄</a>
-        <button type="button" class="sheet-btn danger" id="btnResetProgress">🗑️ 重置全部進度</button>
+        <a class="sheet-btn" href="flashcards_a1.html">🟢 A1 專屬閃卡</a>
+        <a class="sheet-btn" href="index.html">📚 教材總目錄</a>
+      </div>
+      <div style="margin-top:8px;">
+        <button type="button" class="sheet-btn danger" id="btnResetProgress" style="width:100%;">🗑️ 重置全部學習進度</button>
       </div>
     </div>
   </div>
@@ -726,24 +841,31 @@
   "use strict";
 
   const STORAGE_KEY_PROGRESS = "bilingual_flashcards_sm2_v1";
-  const STORAGE_KEY_PREFS = "bilingual_flashcards_prefs_v1";
+  const STORAGE_KEY_USER_PREFS = "flashcards_user_prefs";
   const STORAGE_KEY_DAILY = "bilingual_flashcards_daily_v1";
   const DAY_MS = 24 * 60 * 60 * 1000;
+  const VALID_RATES = [0.7, 0.8, 0.9, 1.0];
+  const VALID_LEVELS = ["ALL", "A1", "A2", "B1+"];
+  const VALID_TYPES = ["ALL", "vocab", "sentence"];
+  const VALID_MODES = ["zh_to_target", "en_to_jp", "jp_to_en", "listen_only"];
+
+  const DEFAULT_PREFS = {
+    majorLang: "en",
+    level: "ALL",
+    type: "ALL",
+    topic: "ALL",
+    cardMode: "zh_to_target",
+    shuffleEnabled: true,
+    speechRate: 1.0,
+    showFurigana: true,
+    preferMp3: true,
+    autoSpeakBack: true
+  };
 
   let allCards = [];
   let deckMeta = [];
   let progressMap = loadJSON(STORAGE_KEY_PROGRESS, {});
-  let prefs = Object.assign(
-    {
-      deck: "ALL",
-      rate: 1.0,
-      showFurigana: true,
-      showFrontZh: true,
-      preferMp3: true,
-      autoSpeakJp: false
-    },
-    loadJSON(STORAGE_KEY_PREFS, {})
-  );
+  let userPrefs = loadUserPrefs();
   let daily = loadDailyStats();
 
   let sessionQueue = [];
@@ -752,33 +874,26 @@
   let currentAudio = null;
   let cachedVoices = [];
 
-  // DOM 參照
   const el = {
-    deckSelect: document.getElementById("deckSelect"),
+    btnShuffleToggle: document.getElementById("btnShuffleToggle"),
     bankSyncMeta: document.getElementById("bankSyncMeta"),
+    cardModeSelect: document.getElementById("cardModeSelect"),
+    levelSelect: document.getElementById("levelSelect"),
+    typeSelect: document.getElementById("typeSelect"),
+    topicSelect: document.getElementById("topicSelect"),
     statDue: document.getElementById("statDue"),
     statNew: document.getElementById("statNew"),
     statDone: document.getElementById("statDone"),
     loadingBox: document.getElementById("loadingBox"),
     flashcard: document.getElementById("flashcard"),
     doneBox: document.getElementById("doneBox"),
-    sideBadge: document.getElementById("sideBadge"),
+    cardLvBadge: document.getElementById("cardLvBadge"),
+    cardTypeBadge: document.getElementById("cardTypeBadge"),
     cardDeckTag: document.getElementById("cardDeckTag"),
-    frontView: document.getElementById("frontView"),
-    backView: document.getElementById("backView"),
-    frontZh: document.getElementById("frontZh"),
-    frontEn: document.getElementById("frontEn"),
-    backJp: document.getElementById("backJp"),
-    backEnText: document.getElementById("backEnText"),
-    backZh: document.getElementById("backZh"),
+    cardBody: document.getElementById("cardBody"),
     mp3Badge: document.getElementById("mp3Badge"),
     cardSourceName: document.getElementById("cardSourceName"),
     cardSourceLink: document.getElementById("cardSourceLink"),
-    btnSpeakEn: document.getElementById("btnSpeakEn"),
-    btnSpeakEnMini: document.getElementById("btnSpeakEnMini"),
-    btnSpeakJp: document.getElementById("btnSpeakJp"),
-    btnSpeedFront: document.getElementById("btnSpeedFront"),
-    btnSpeedBack: document.getElementById("btnSpeedBack"),
     btnFlip: document.getElementById("btnFlip"),
     rateGrid: document.getElementById("rateGrid"),
     intAgain: document.getElementById("intAgain"),
@@ -793,11 +908,11 @@
     btnImportTrigger: document.getElementById("btnImportTrigger"),
     importFileInput: document.getElementById("importFileInput"),
     persistStatus: document.getElementById("persistStatus"),
+    ratePills: document.getElementById("ratePills"),
+    chkShuffle: document.getElementById("chkShuffle"),
     chkFurigana: document.getElementById("chkFurigana"),
-    chkFrontZh: document.getElementById("chkFrontZh"),
+    chkAutoSpeakBack: document.getElementById("chkAutoSpeakBack"),
     chkPreferMp3: document.getElementById("chkPreferMp3"),
-    chkAutoSpeakJp: document.getElementById("chkAutoSpeakJp"),
-    iosInstallHint: document.getElementById("iosInstallHint"),
     btnResetProgress: document.getElementById("btnResetProgress"),
     toast: document.getElementById("toast")
   };
@@ -814,9 +929,33 @@
   function saveJSON(key, val) {
     try {
       localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) {
-      showToast("⚠️ 儲存空間不足，建議匯出 JSON 備份");
+    } catch {
+      showToast("⚠️ 儲存空間不足，請匯出 JSON 備份");
     }
+  }
+
+  function sanitizePrefs(raw) {
+    const merged = Object.assign({}, DEFAULT_PREFS, raw || {});
+    if (merged.majorLang !== "en" && merged.majorLang !== "jp") merged.majorLang = "en";
+    if (!VALID_LEVELS.includes(merged.level)) merged.level = "ALL";
+    if (!VALID_TYPES.includes(merged.type)) merged.type = "ALL";
+    if (!VALID_MODES.includes(merged.cardMode)) merged.cardMode = "zh_to_target";
+    merged.shuffleEnabled = Boolean(merged.shuffleEnabled);
+    const rateNum = Number(merged.speechRate);
+    merged.speechRate = VALID_RATES.includes(rateNum) ? rateNum : 1.0;
+    merged.showFurigana = merged.showFurigana !== false;
+    merged.preferMp3 = merged.preferMp3 !== false;
+    merged.autoSpeakBack = merged.autoSpeakBack !== false;
+    return merged;
+  }
+
+  function loadUserPrefs() {
+    const saved = loadJSON(STORAGE_KEY_USER_PREFS, null);
+    return sanitizePrefs(saved);
+  }
+
+  function saveUserPrefs() {
+    saveJSON(STORAGE_KEY_USER_PREFS, userPrefs);
   }
 
   function getTodayKey() {
@@ -827,8 +966,7 @@
   function loadDailyStats() {
     const today = getTodayKey();
     const saved = loadJSON(STORAGE_KEY_DAILY, { date: today, count: 0 });
-    if (saved.date !== today) return { date: today, count: 0 };
-    return saved;
+    return saved.date === today ? saved : { date: today, count: 0 };
   }
 
   function showToast(msg) {
@@ -838,31 +976,46 @@
     showToast._timer = setTimeout(() => el.toast.classList.remove("show"), 2200);
   }
 
-  // === 1. 持久儲存保護（navigator.storage.persist） ===
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // === 1. 持久儲存保護 ===
   async function requestPersistentStorage() {
     if (!navigator.storage || !navigator.storage.persist) {
-      el.persistStatus.textContent = "ℹ️ 此瀏覽器不支援 StorageManager API，建議定期點擊上方「匯出進度備份」。";
+      el.persistStatus.textContent = "ℹ️ 建議定期點擊上方「匯出進度與設定」保存至手機檔案。";
       return;
     }
     try {
       let persisted = await navigator.storage.persisted();
-      if (!persisted) {
-        persisted = await navigator.storage.persist();
-      }
+      if (!persisted) persisted = await navigator.storage.persist();
       el.persistStatus.textContent = persisted
-        ? "✅ 已啟用瀏覽器持久儲存保護（Persistent Storage），資料不易被系統自動清除；仍建議定期匯出 JSON 備份。"
-        : "🛡️ 已申請持久儲存保護（iOS 加入主畫面後系統會自動保護資料），建議定期匯出 JSON 存至「檔案」App。";
+        ? "✅ 已啟用瀏覽器持久儲存保護（Persistent Storage），仍建議定期匯出 JSON 備份。"
+        : "🛡️ 已申請持久儲存保護（加入 iPhone 主畫面後系統會自動保護），建議定期匯出 JSON。";
     } catch {
-      el.persistStatus.textContent = "🛡️ 進度儲存於本機 localStorage，建議定期匯出 JSON 備份。";
+      el.persistStatus.textContent = "🛡️ 進度與設定已自動記憶於本機 localStorage，建議定期匯出 JSON。";
     }
   }
 
-  // === 2. 防呆高音質雙語發音引擎（MP3 優先 + iOS Safari speechSynthesis 防卡死） ===
+  // === 2. 防呆高音質雙語發音引擎（MP3 優先 + 4 段語速 + iOS Safari 防卡死） ===
   function refreshVoices() {
-    if (!("speechSynthesis" in window)) return;
-    cachedVoices = window.speechSynthesis.getVoices() || [];
+    if ("speechSynthesis" in window) {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
   }
-
   if ("speechSynthesis" in window) {
     refreshVoices();
     window.speechSynthesis.onvoiceschanged = refreshVoices;
@@ -875,36 +1028,24 @@
     const family = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
     const pool = exact.length ? exact : family;
     if (!pool.length) return null;
-
-    // 優先選 iOS / macOS 高品質人聲（Enhanced / Premium / Kyoko / Samantha / O-Ren）
     const preferred = pool.find((v) => /enhanced|premium|kyoko|o-ren|samantha|siri|natural/i.test(v.name));
     return preferred || pool.find((v) => v.localService) || pool[0];
   }
 
   function sanitizeJapaneseForSpeech(text) {
-    // 雙重過濾：先移除 HTML 標籤，再以正則過濾括號內平假名注音 (xxx) 與 （xxx）
     const noTags = String(text || "").replace(/<rt>[\s\S]*?<\/rt>/gi, "").replace(/<[^>]+>/g, "");
-    return noTags
-      .replace(/[\(（][^\)）]*[\)）]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+    return noTags.replace(/[\(（][^\)）]*[\)）]/g, "").replace(/\s+/g, " ").trim();
   }
 
   function stopAllAudio() {
     if (currentAudio) {
-      try {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-      } catch {}
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
       currentAudio = null;
     }
     if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
+      try { window.speechSynthesis.cancel(); } catch {}
     }
-    el.btnSpeakEn.classList.remove("playing");
-    el.btnSpeakJp.classList.remove("playing");
+    document.querySelectorAll(".speak-btn.playing").forEach((b) => b.classList.remove("playing"));
   }
 
   function speakTTS(text, langCode, btnEl) {
@@ -915,19 +1056,16 @@
     const clean = langCode === "ja-JP" ? sanitizeJapaneseForSpeech(text) : String(text || "").trim();
     if (!clean) return;
 
-    // 每次點擊必先執行 cancel()，避免 iPhone Safari 佇列卡死無聲
     window.speechSynthesis.cancel();
-
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = langCode;
-    utter.rate = prefs.rate;
+    utter.rate = userPrefs.speechRate;
     const voice = pickBestVoice(langCode);
     if (voice) utter.voice = voice;
 
     if (btnEl) btnEl.classList.add("playing");
     utter.onend = () => { if (btnEl) btnEl.classList.remove("playing"); };
     utter.onerror = () => { if (btnEl) btnEl.classList.remove("playing"); };
-
     window.speechSynthesis.speak(utter);
   }
 
@@ -935,22 +1073,17 @@
     if (!currentCard) return;
     stopAllAudio();
 
-    if (allowMp3 && prefs.preferMp3 && currentCard.mp3) {
+    if (allowMp3 && userPrefs.preferMp3 && currentCard.mp3 && langCode === "en-US") {
       const audio = new Audio(currentCard.mp3);
-      audio.playbackRate = prefs.rate;
+      audio.playbackRate = userPrefs.speechRate;
       currentAudio = audio;
       if (btnEl) btnEl.classList.add("playing");
       audio.onended = () => { if (btnEl) btnEl.classList.remove("playing"); };
       audio.onerror = () => {
         if (btnEl) btnEl.classList.remove("playing");
-        // 若 MP3 離線未快取或失敗，自動無縫退回瀏覽器語音
-        const fallbackText = langCode === "ja-JP" ? (currentCard.jp_speech || currentCard.jp_html) : currentCard.en;
-        speakTTS(fallbackText, langCode, btnEl);
+        speakTTS(currentCard.en, "en-US", btnEl);
       };
-      audio.play().catch(() => {
-        const fallbackText = langCode === "ja-JP" ? (currentCard.jp_speech || currentCard.jp_html) : currentCard.en;
-        speakTTS(fallbackText, langCode, btnEl);
-      });
+      audio.play().catch(() => speakTTS(currentCard.en, "en-US", btnEl));
       return;
     }
 
@@ -958,23 +1091,32 @@
     speakTTS(text, langCode, btnEl);
   }
 
-  function toggleSpeed() {
-    prefs.rate = prefs.rate === 1.0 ? 0.8 : 1.0;
-    saveJSON(STORAGE_KEY_PREFS, prefs);
-    syncSpeedButtons();
-    showToast(prefs.rate === 0.8 ? "🐢 已切換慢速 0.8x" : "▶️ 已切換正常 1.0x");
+  function cycleSpeechRate() {
+    // 1.0 -> 0.9 -> 0.8 -> 0.7 -> 1.0
+    const order = [1.0, 0.9, 0.8, 0.7];
+    const idx = order.indexOf(userPrefs.speechRate);
+    userPrefs.speechRate = order[(idx + 1) % order.length];
+    saveUserPrefs();
+    syncPrefsUI();
+    showToast(`🎚️ 語速已切換為 ${userPrefs.speechRate.toFixed(1)}x`);
   }
 
-  function syncSpeedButtons() {
-    const isSlow = prefs.rate === 0.8;
-    const label = isSlow ? "0.8x 慢速" : "1.0x 正常";
-    [el.btnSpeedFront, el.btnSpeedBack].forEach((b) => {
-      b.textContent = label;
-      b.classList.toggle("slow", isSlow);
-    });
+  function buildFirstLetterHint(card) {
+    if (userPrefs.majorLang === "jp") {
+      const jp = card.jp_speech || "";
+      return jp.length > 3 ? `${jp.slice(0, 2)}${"＿".repeat(Math.min(6, jp.length - 2))}` : jp;
+    }
+    return card.en
+      .split(/\s+/)
+      .map((w) => {
+        const m = w.match(/^([A-Za-z])([A-Za-z']*)(.*)$/);
+        if (!m) return w;
+        return m[1] + "_".repeat(Math.min(5, Math.max(1, m[2].length))) + m[3];
+      })
+      .join(" ");
   }
 
-  // === 3. Anki SM-2 間隔重複演算法 ===
+  // === 3. Anki SM-2 演算法 ===
   function computeSM2(prev, quality) {
     const now = Date.now();
     let reps = prev ? (prev.reps || 0) : 0;
@@ -983,75 +1125,61 @@
     let lapses = prev ? (prev.lapses || 0) : 0;
 
     if (quality < 3) {
-      // 重來 (Again)：重置連續次數，10 分鐘後再出現
       reps = 0;
       interval = 0;
       lapses += 1;
       ef = Math.max(1.3, ef - 0.2);
-      return {
-        reps,
-        interval,
-        ef: Number(ef.toFixed(2)),
-        lapses,
-        due: now + 10 * 60 * 1000,
-        lastReview: now
-      };
+      return { reps, interval, ef: Number(ef.toFixed(2)), lapses, due: now + 10 * 60 * 1000, lastReview: now };
     }
 
-    if (reps === 0) {
-      interval = quality === 5 ? 4 : 1;
-    } else if (reps === 1) {
-      interval = quality === 3 ? 2 : (quality === 5 ? 7 : 6);
-    } else {
+    if (reps === 0) interval = quality === 5 ? 4 : 1;
+    else if (reps === 1) interval = quality === 3 ? 2 : (quality === 5 ? 7 : 6);
+    else {
       const mult = quality === 3 ? 1.2 : (quality === 5 ? ef * 1.3 : ef);
       interval = Math.max(1, Math.round(interval * mult));
     }
 
     reps += 1;
-    ef = ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-    ef = Math.max(1.3, Number(ef.toFixed(2)));
-
-    return {
-      reps,
-      interval,
-      ef,
-      lapses,
-      due: now + interval * DAY_MS,
-      lastReview: now
-    };
+    ef = Math.max(1.3, Number((ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))).toFixed(2)));
+    return { reps, interval, ef, lapses, due: now + interval * DAY_MS, lastReview: now };
   }
 
   function formatIntervalLabel(days, quality) {
     if (quality < 3 || days === 0) return "<10分";
     if (days === 1) return "1天";
     if (days < 30) return `${days}天`;
-    const months = Math.round(days / 30);
-    return `${months}個月`;
+    return `${Math.round(days / 30)}個月`;
   }
 
-  // === 4. 牌組篩選與佇列建構 ===
+  // === 4. 篩選、隨機洗牌與佇列 ===
   function getFilteredCards() {
-    if (prefs.deck === "ALL") return allCards;
-    return allCards.filter((c) => c.deck === prefs.deck);
+    return allCards.filter((c) => {
+      if (userPrefs.level !== "ALL" && c.level !== userPrefs.level) return false;
+      if (userPrefs.type !== "ALL" && c.type !== userPrefs.type) return false;
+      if (userPrefs.topic !== "ALL" && c.deck !== userPrefs.topic) return false;
+      return true;
+    });
   }
 
   function rebuildQueue(extraNewCount = 20) {
     const pool = getFilteredCards();
     const now = Date.now();
-    const dueCards = [];
-    const newCards = [];
+    let dueCards = [];
+    let newCards = [];
 
     for (const c of pool) {
-      const state = progressMap[c.id];
-      if (!state) {
-        newCards.push(c);
-      } else if ((state.due || 0) <= now) {
-        dueCards.push(c);
-      }
+      const st = progressMap[c.id];
+      if (!st) newCards.push(c);
+      else if ((st.due || 0) <= now) dueCards.push(c);
     }
 
-    // 到期卡依到期時間排序，新卡依原順序取一批
-    dueCards.sort((a, b) => (progressMap[a.id].due || 0) - (progressMap[b.id].due || 0));
+    if (userPrefs.shuffleEnabled) {
+      dueCards = shuffleArray(dueCards);
+      newCards = shuffleArray(newCards);
+    } else {
+      dueCards.sort((a, b) => (progressMap[a.id].due || 0) - (progressMap[b.id].due || 0));
+    }
+
     sessionQueue = dueCards.concat(newCards.slice(0, extraNewCount));
     updateStats();
     showNextCard();
@@ -1060,8 +1188,7 @@
   function updateStats() {
     const pool = getFilteredCards();
     const now = Date.now();
-    let dueCnt = 0;
-    let newCnt = 0;
+    let dueCnt = 0, newCnt = 0;
     for (const c of pool) {
       const st = progressMap[c.id];
       if (!st) newCnt++;
@@ -1070,6 +1197,120 @@
     el.statDue.textContent = String(dueCnt);
     el.statNew.textContent = String(newCnt);
     el.statDone.textContent = String(daily.count);
+  }
+
+  // === 5. 依「出題方向 + 主修語言」動態渲染卡片正反面 ===
+  function renderEnBlock(card, labelText) {
+    const posHtml = card.pos ? `<span>${escapeHTML(card.pos)}</span>` : "";
+    const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
+    const slowCls = userPrefs.speechRate < 1.0 ? " slow" : "";
+    return `
+      <div class="box-en">
+        <div class="lang-kicker"><span>${labelText}</span>${posHtml}</div>
+        <div class="lang-main">${escapeHTML(card.en)}</div>
+        <div class="audio-bar">
+          <button type="button" class="speak-btn en" data-speak="en">🔊 朗讀英文</button>
+          <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderJpBlock(card, labelText) {
+    const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
+    const slowCls = userPrefs.speechRate < 1.0 ? " slow" : "";
+    return `
+      <div class="box-jp">
+        <div class="lang-kicker">${labelText}</div>
+        <div class="lang-main">${card.jp_html || escapeHTML(card.jp_speech)}</div>
+        <div class="audio-bar">
+          <button type="button" class="speak-btn jp" data-speak="jp">🔊 朗讀日文</button>
+          <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderCardContent() {
+    if (!currentCard) return;
+    const card = currentCard;
+    const isMajorEn = userPrefs.majorLang === "en";
+    const mode = userPrefs.cardMode;
+    const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
+    const slowCls = userPrefs.speechRate < 1.0 ? " slow" : "";
+
+    let html = "";
+
+    if (!isFlipped) {
+      // === 正面 ===
+      if (mode === "zh_to_target") {
+        const targetLabel = isMajorEn ? "🇬🇧 英文" : "🇯🇵 日文";
+        const kindWord = card.type === "vocab" ? "單字" : "例句";
+        html = `
+          <div class="prompt-label">🎯 想一想，這個${kindWord}用 ${targetLabel} 怎麼說？</div>
+          <div class="box-zh">${escapeHTML(card.zh || "（此卡無中文提示，請點下方盲聽或翻面）")}</div>
+          <div class="hint-box hidden" id="inlineHintBox"></div>
+          <div class="audio-bar">
+            <button type="button" class="speak-btn ghost" id="btnInlineHint">💡 首字提示</button>
+            <button type="button" class="speak-btn ${isMajorEn ? "en" : "jp"}" data-speak="${isMajorEn ? "en" : "jp"}">🔊 先聽${isMajorEn ? "英文" : "日文"}</button>
+            <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
+          </div>`;
+        el.btnFlip.textContent = isMajorEn ? "👀 揭曉英文解答（＋附加日語）" : "👀 揭曉日文解答（＋附加英語）";
+      } else if (mode === "en_to_jp") {
+        html = renderEnBlock(card, "🇬🇧 正面 · 英文題目");
+        el.btnFlip.textContent = "👀 翻看背面（日文＋中文）";
+      } else if (mode === "jp_to_en") {
+        html = renderJpBlock(card, "🇯🇵 正面 · 日文題目");
+        el.btnFlip.textContent = "👀 翻看背面（英文＋中文）";
+      } else {
+        // listen_only
+        const targetLang = isMajorEn ? "en" : "jp";
+        const targetName = isMajorEn ? "🇬🇧 英文" : "🇯🇵 日文";
+        html = `
+          <div class="listen-stage">
+            <p>🎧 純聽力盲聽練習：點擊聆聽 ${targetName}，試著說出意思與對應語句</p>
+            <div class="audio-bar">
+              <button type="button" class="speak-btn ${targetLang}" data-speak="${targetLang}">🔊 播放 ${targetName}</button>
+              <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
+            </div>
+          </div>`;
+        el.btnFlip.textContent = "👀 揭曉完整雙語與中文";
+      }
+    } else {
+      // === 背面（依主修語言決定呈現順序） ===
+      const enBlock = renderEnBlock(card, isMajorEn ? "🇬🇧 英文（主修優先）" : "🇬🇧 附加英語對照");
+      const jpBlock = renderJpBlock(card, isMajorEn ? "🇯🇵 附加日語（含平假名）" : "🇯🇵 日文（主修優先）");
+      const zhBlock = card.zh ? `<div class="box-zh compact">💬 中文：${escapeHTML(card.zh)}</div>` : "";
+
+      if (mode === "en_to_jp") {
+        html = `${jpBlock}${zhBlock}${enBlock}`;
+      } else if (mode === "jp_to_en") {
+        html = `${enBlock}${zhBlock}${jpBlock}`;
+      } else if (isMajorEn) {
+        html = `${enBlock}${zhBlock}${jpBlock}`;
+      } else {
+        html = `${jpBlock}${zhBlock}${enBlock}`;
+      }
+    }
+
+    el.cardBody.innerHTML = html;
+
+    // 綁定卡片內動態生成的發音、語速、提示按鈕
+    el.cardBody.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.speak === "jp" ? "ja-JP" : "en-US";
+        playCardAudio(lang, btn, true);
+      });
+    });
+    el.cardBody.querySelectorAll("[data-speed]").forEach((btn) => {
+      btn.addEventListener("click", cycleSpeechRate);
+    });
+    const hintBtn = document.getElementById("btnInlineHint");
+    const hintBox = document.getElementById("inlineHintBox");
+    if (hintBtn && hintBox) {
+      hintBtn.addEventListener("click", () => {
+        hintBox.textContent = buildFirstLetterHint(card);
+        hintBox.classList.toggle("hidden");
+      });
+    }
   }
 
   function showNextCard() {
@@ -1090,60 +1331,47 @@
 
     el.doneBox.classList.add("hidden");
     el.flashcard.classList.remove("hidden");
-    el.frontView.classList.remove("hidden");
-    el.backView.classList.add("hidden");
     el.btnFlip.classList.remove("hidden");
     el.rateGrid.classList.add("hidden");
 
-    el.sideBadge.className = "side-badge front";
-    el.sideBadge.textContent = "🇬🇧 正面 · A2 英文";
+    // 徽章
+    const lvCls = currentCard.level === "A1" ? "lv-A1" : (currentCard.level === "B1+" ? "lv-B1" : "lv-A2");
+    el.cardLvBadge.className = `pill ${lvCls}`;
+    el.cardLvBadge.textContent = currentCard.level || "A2";
+    const isVocab = currentCard.type === "vocab";
+    el.cardTypeBadge.className = `pill ${isVocab ? "kind-vocab" : "kind-sentence"}`;
+    el.cardTypeBadge.textContent = isVocab ? "🔤 單字" : "💬 例句";
     el.cardDeckTag.textContent = currentCard.deck;
 
-    // 正面
-    if (currentCard.zh && prefs.showFrontZh) {
-      el.frontZh.textContent = `💬 ${currentCard.zh}`;
-      el.frontZh.classList.remove("hidden");
-    } else {
-      el.frontZh.classList.add("hidden");
-    }
-    el.frontEn.textContent = currentCard.en;
-
-    // 背面
-    el.backJp.innerHTML = currentCard.jp_html || currentCard.jp_speech;
-    el.backEnText.textContent = currentCard.en;
-    if (currentCard.zh) {
-      el.backZh.textContent = `💬 ${currentCard.zh}`;
-      el.backZh.classList.remove("hidden");
-    } else {
-      el.backZh.classList.add("hidden");
-    }
-
-    // 來源與 MP3 標記
     el.mp3Badge.classList.toggle("hidden", !currentCard.mp3);
     el.cardSourceName.textContent = currentCard.source;
     el.cardSourceLink.href = currentCard.source_url;
 
-    // 更新四個按鈕的預估下次複習間隔
     const prev = progressMap[currentCard.id];
     el.intAgain.textContent = formatIntervalLabel(computeSM2(prev, 1).interval, 1);
     el.intHard.textContent = formatIntervalLabel(computeSM2(prev, 3).interval, 3);
     el.intGood.textContent = formatIntervalLabel(computeSM2(prev, 4).interval, 4);
     el.intEasy.textContent = formatIntervalLabel(computeSM2(prev, 5).interval, 5);
+
+    renderCardContent();
   }
 
   function flipToBack() {
     if (!currentCard || isFlipped) return;
     stopAllAudio();
     isFlipped = true;
-    el.frontView.classList.add("hidden");
-    el.backView.classList.remove("hidden");
     el.btnFlip.classList.add("hidden");
     el.rateGrid.classList.remove("hidden");
-    el.sideBadge.className = "side-badge back";
-    el.sideBadge.textContent = "🇯🇵 背面 · N5–N4 日文";
+    renderCardContent();
 
-    if (prefs.autoSpeakJp) {
-      playCardAudio("ja-JP", el.btnSpeakJp, false);
+    if (userPrefs.autoSpeakBack) {
+      const mode = userPrefs.cardMode;
+      const targetLang =
+        mode === "en_to_jp" ? "ja-JP" :
+        mode === "jp_to_en" ? "en-US" :
+        (userPrefs.majorLang === "jp" ? "ja-JP" : "en-US");
+      const btn = el.cardBody.querySelector(`[data-speak="${targetLang === "ja-JP" ? "jp" : "en"}"]`);
+      playCardAudio(targetLang, btn, false);
     }
   }
 
@@ -1151,8 +1379,7 @@
     if (!currentCard) return;
     stopAllAudio();
 
-    const nextState = computeSM2(progressMap[currentCard.id], quality);
-    progressMap[currentCard.id] = nextState;
+    progressMap[currentCard.id] = computeSM2(progressMap[currentCard.id], quality);
     saveJSON(STORAGE_KEY_PROGRESS, progressMap);
 
     const today = getTodayKey();
@@ -1162,64 +1389,103 @@
 
     const reviewed = sessionQueue.shift();
     if (quality < 3 && reviewed) {
-      // 重來：插入 3 張卡片之後再次複習
-      const insertAt = Math.min(3, sessionQueue.length);
-      sessionQueue.splice(insertAt, 0, reviewed);
+      sessionQueue.splice(Math.min(3, sessionQueue.length), 0, reviewed);
     }
-
     updateStats();
     showNextCard();
   }
 
-  // === 5. 匯出／匯入 JSON 備份 ===
+  // === 6. 同步 UI 與使用者偏好（flashcards_user_prefs） ===
+  function syncPrefsUI() {
+    document.body.classList.toggle("major-jp", userPrefs.majorLang === "jp");
+    document.body.classList.toggle("hide-furigana", !userPrefs.showFurigana);
+
+    document.querySelectorAll(".major-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.major === userPrefs.majorLang);
+    });
+
+    // 更新出題方向下拉選單中「中文出題」的動態說明文字
+    const zhOpt = el.cardModeSelect.querySelector('option[value="zh_to_target"]');
+    if (zhOpt) {
+      zhOpt.textContent = userPrefs.majorLang === "en"
+        ? "🧭 出題方向：中文出題 → 測英文（附日文）"
+        : "🧭 出題方向：中文出題 → 測日文（附英文）";
+    }
+
+    el.cardModeSelect.value = userPrefs.cardMode;
+    el.levelSelect.value = userPrefs.level;
+    el.typeSelect.value = userPrefs.type;
+    if (Array.from(el.topicSelect.options).some((o) => o.value === userPrefs.topic)) {
+      el.topicSelect.value = userPrefs.topic;
+    }
+
+    el.btnShuffleToggle.textContent = userPrefs.shuffleEnabled ? "🔀 隨機開" : "📋 順序";
+    el.btnShuffleToggle.classList.toggle("active-shuffle", userPrefs.shuffleEnabled);
+    el.chkShuffle.checked = userPrefs.shuffleEnabled;
+    el.chkFurigana.checked = userPrefs.showFurigana;
+    el.chkAutoSpeakBack.checked = userPrefs.autoSpeakBack;
+    el.chkPreferMp3.checked = userPrefs.preferMp3;
+
+    el.ratePills.querySelectorAll(".rate-pill-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.rate) === userPrefs.speechRate);
+    });
+
+    // 更新卡片內所有語速鈕顯示
+    const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
+    const isSlow = userPrefs.speechRate < 1.0;
+    document.querySelectorAll("[data-speed]").forEach((b) => {
+      b.textContent = rateStr;
+      b.classList.toggle("slow", isSlow);
+    });
+  }
+
+  // === 7. 匯出／匯入 JSON 備份（一併包含 flashcards_user_prefs） ===
   function exportBackup() {
     const payload = {
       app: "bilingual-flashcards",
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       daily,
-      prefs,
+      flashcards_user_prefs: userPrefs,
       progress: progressMap
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const stamp = getTodayKey().replace(/-/g, "");
     a.href = url;
-    a.download = `bilingual-flashcards-backup-${stamp}.json`;
+    a.download = `bilingual-flashcards-backup-${getTodayKey().replace(/-/g, "")}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("✅ 已匯出學習進度備份（JSON）");
+    showToast("✅ 已匯出學習進度與個人設定（JSON）");
   }
 
   function handleImportFile(event) {
     const file = event.target.files && event.target.files[0];
     event.target.value = "";
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result || ""));
-        if (!parsed || typeof parsed.progress !== "object") {
-          throw new Error("格式不符");
-        }
+        if (!parsed || typeof parsed.progress !== "object") throw new Error("格式不符");
         progressMap = parsed.progress;
         saveJSON(STORAGE_KEY_PROGRESS, progressMap);
         if (parsed.daily && parsed.daily.date) {
           daily = parsed.daily;
           saveJSON(STORAGE_KEY_DAILY, daily);
         }
-        if (parsed.prefs && typeof parsed.prefs === "object") {
-          prefs = Object.assign(prefs, parsed.prefs);
-          saveJSON(STORAGE_KEY_PREFS, prefs);
-          applyPrefsToUI();
+        const importedPrefs = parsed.flashcards_user_prefs || parsed.prefs;
+        if (importedPrefs && typeof importedPrefs === "object") {
+          userPrefs = sanitizePrefs(importedPrefs);
+          validateTopicFallback();
+          saveUserPrefs();
+          syncPrefsUI();
         }
         rebuildQueue(20);
-        closeSettings();
-        showToast(`✅ 已還原 ${Object.keys(progressMap).length} 筆學習進度`);
+        el.settingsModal.classList.remove("open");
+        showToast(`✅ 已還原 ${Object.keys(progressMap).length} 筆進度與偏好設定`);
       } catch {
         showToast("❌ 匯入失敗：請確認是本 App 匯出的 JSON 檔");
       }
@@ -1227,93 +1493,115 @@
     reader.readAsText(file, "utf-8");
   }
 
-  // === 6. 設定 UI 與事件綁定 ===
-  function applyPrefsToUI() {
-    document.body.classList.toggle("hide-furigana", !prefs.showFurigana);
-    el.chkFurigana.checked = !!prefs.showFurigana;
-    el.chkFrontZh.checked = !!prefs.showFrontZh;
-    el.chkPreferMp3.checked = !!prefs.preferMp3;
-    el.chkAutoSpeakJp.checked = !!prefs.autoSpeakJp;
-    syncSpeedButtons();
-
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    el.iosInstallHint.classList.toggle("hidden", isStandalone);
-  }
-
-  function openSettings() {
-    el.settingsModal.classList.add("open");
-  }
-
-  function closeSettings() {
-    el.settingsModal.classList.remove("open");
+  function validateTopicFallback() {
+    if (userPrefs.topic !== "ALL" && !deckMeta.some((d) => d.name === userPrefs.topic)) {
+      userPrefs.topic = "ALL";
+      saveUserPrefs();
+    }
   }
 
   function bindEvents() {
     el.btnFlip.addEventListener("click", flipToBack);
-    el.btnSpeakEn.addEventListener("click", () => playCardAudio("en-US", el.btnSpeakEn, true));
-    el.btnSpeakEnMini.addEventListener("click", () => playCardAudio("en-US", el.btnSpeakEnMini, false));
-    el.btnSpeakJp.addEventListener("click", () => playCardAudio("ja-JP", el.btnSpeakJp, true));
-    el.btnSpeedFront.addEventListener("click", toggleSpeed);
-    el.btnSpeedBack.addEventListener("click", toggleSpeed);
 
     el.rateGrid.querySelectorAll(".rate-btn").forEach((btn) => {
       btn.addEventListener("click", () => rateCurrentCard(Number(btn.dataset.q)));
     });
 
-    el.deckSelect.addEventListener("change", () => {
-      prefs.deck = el.deckSelect.value;
-      saveJSON(STORAGE_KEY_PREFS, prefs);
+    // 主修語言切換
+    document.querySelectorAll(".major-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userPrefs.majorLang = btn.dataset.major;
+        saveUserPrefs();
+        syncPrefsUI();
+        renderCardContent();
+        showToast(userPrefs.majorLang === "en" ? "🇬🇧 已切換：英文優先練習模式" : "🇯🇵 已切換：日文優先練習模式");
+      });
+    });
+
+    // 出題方向下拉
+    el.cardModeSelect.addEventListener("change", () => {
+      userPrefs.cardMode = el.cardModeSelect.value;
+      saveUserPrefs();
+      isFlipped = false;
+      el.btnFlip.classList.remove("hidden");
+      el.rateGrid.classList.add("hidden");
+      renderCardContent();
+    });
+
+    // 程度 / 類型 / 主題篩選
+    el.levelSelect.addEventListener("change", () => {
+      userPrefs.level = el.levelSelect.value;
+      saveUserPrefs();
+      rebuildQueue(20);
+    });
+    el.typeSelect.addEventListener("change", () => {
+      userPrefs.type = el.typeSelect.value;
+      saveUserPrefs();
+      rebuildQueue(20);
+    });
+    el.topicSelect.addEventListener("change", () => {
+      userPrefs.topic = el.topicSelect.value;
+      saveUserPrefs();
       rebuildQueue(20);
     });
 
-    el.btnStudyExtra.addEventListener("click", () => rebuildQueue(20));
+    // 隨機洗牌開關（頂部＋設定連動）
+    const toggleShuffle = (nextVal) => {
+      userPrefs.shuffleEnabled = nextVal;
+      saveUserPrefs();
+      syncPrefsUI();
+      rebuildQueue(20);
+      showToast(nextVal ? "🔀 已開啟隨機洗牌" : "📋 已切換為順序出題");
+    };
+    el.btnShuffleToggle.addEventListener("click", () => toggleShuffle(!userPrefs.shuffleEnabled));
+    el.chkShuffle.addEventListener("change", () => toggleShuffle(el.chkShuffle.checked));
 
-    el.openSettingsBtn.addEventListener("click", openSettings);
-    el.closeSettingsBtn.addEventListener("click", closeSettings);
+    // 4 段語速設定鈕
+    el.ratePills.querySelectorAll(".rate-pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userPrefs.speechRate = Number(btn.dataset.rate);
+        saveUserPrefs();
+        syncPrefsUI();
+        showToast(`🎚️ 語速已設為 ${userPrefs.speechRate.toFixed(1)}x`);
+      });
+    });
+
+    el.chkFurigana.addEventListener("change", () => {
+      userPrefs.showFurigana = el.chkFurigana.checked;
+      saveUserPrefs();
+      syncPrefsUI();
+    });
+    el.chkAutoSpeakBack.addEventListener("change", () => {
+      userPrefs.autoSpeakBack = el.chkAutoSpeakBack.checked;
+      saveUserPrefs();
+    });
+    el.chkPreferMp3.addEventListener("change", () => {
+      userPrefs.preferMp3 = el.chkPreferMp3.checked;
+      saveUserPrefs();
+    });
+
+    el.btnStudyExtra.addEventListener("click", () => rebuildQueue(20));
+    el.openSettingsBtn.addEventListener("click", () => el.settingsModal.classList.add("open"));
+    el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("open"));
     el.settingsModal.addEventListener("click", (e) => {
-      if (e.target === el.settingsModal) closeSettings();
+      if (e.target === el.settingsModal) el.settingsModal.classList.remove("open");
     });
 
     el.btnExport.addEventListener("click", exportBackup);
     el.btnImportTrigger.addEventListener("click", () => el.importFileInput.click());
     el.importFileInput.addEventListener("change", handleImportFile);
 
-    el.chkFurigana.addEventListener("change", () => {
-      prefs.showFurigana = el.chkFurigana.checked;
-      saveJSON(STORAGE_KEY_PREFS, prefs);
-      document.body.classList.toggle("hide-furigana", !prefs.showFurigana);
-    });
-
-    el.chkFrontZh.addEventListener("change", () => {
-      prefs.showFrontZh = el.chkFrontZh.checked;
-      saveJSON(STORAGE_KEY_PREFS, prefs);
-      if (currentCard && !isFlipped) {
-        el.frontZh.classList.toggle("hidden", !(currentCard.zh && prefs.showFrontZh));
-      }
-    });
-
-    el.chkPreferMp3.addEventListener("change", () => {
-      prefs.preferMp3 = el.chkPreferMp3.checked;
-      saveJSON(STORAGE_KEY_PREFS, prefs);
-    });
-
-    el.chkAutoSpeakJp.addEventListener("change", () => {
-      prefs.autoSpeakJp = el.chkAutoSpeakJp.checked;
-      saveJSON(STORAGE_KEY_PREFS, prefs);
-    });
-
     el.btnResetProgress.addEventListener("click", () => {
-      if (!confirm("確定要清空全部閃卡學習進度嗎？建議先點「匯出進度備份」。")) return;
+      if (!confirm("確定要清空全部學習進度嗎？建議先點「匯出進度與設定」。")) return;
       progressMap = {};
       daily = { date: getTodayKey(), count: 0 };
       saveJSON(STORAGE_KEY_PROGRESS, progressMap);
       saveJSON(STORAGE_KEY_DAILY, daily);
       rebuildQueue(20);
-      closeSettings();
+      el.settingsModal.classList.remove("open");
       showToast("🗑️ 已重置所有學習進度");
     });
 
-    // 桌機鍵盤快捷鍵（空白鍵翻面，1-4 評分）
     document.addEventListener("keydown", (e) => {
       if (el.settingsModal.classList.contains("open")) return;
       if (e.code === "Space" && !isFlipped) {
@@ -1326,9 +1614,9 @@
     });
   }
 
-  // === 7. 初始化載入 cards.json 與註冊 Service Worker ===
+  // === 8. 啟動初始化 ===
   async function init() {
-    applyPrefsToUI();
+    syncPrefsUI();
     bindEvents();
     requestPersistentStorage();
 
@@ -1345,24 +1633,22 @@
 
       const rawTime = String(data.generated_at || "").replace(/\s*\+\d{4}$/, "");
       const shortTime = rawTime ? rawTime.slice(5, 16) : "未知";
-      const netTag = navigator.onLine ? "🟢" : "📴 離線快取";
-      el.bankSyncMeta.textContent = `${netTag} 題庫 ${allCards.length.toLocaleString()} 張 · 更新 ${shortTime}`;
+      const netTag = navigator.onLine ? "🟢" : "📴";
+      el.bankSyncMeta.textContent = `${netTag} ${allCards.length.toLocaleString()} 張 · ${shortTime}`;
 
-      el.deckSelect.innerHTML = `<option value="ALL">全部題庫（共 ${allCards.length} 張）</option>`;
+      el.topicSelect.innerHTML = `<option value="ALL">全部主題（${allCards.length}）</option>`;
       for (const d of deckMeta) {
         const opt = document.createElement("option");
         opt.value = d.name;
-        opt.textContent = `${d.name}（${d.count} 張）`;
-        el.deckSelect.appendChild(opt);
-      }
-      if (prefs.deck !== "ALL" && deckMeta.some((d) => d.name === prefs.deck)) {
-        el.deckSelect.value = prefs.deck;
-      } else {
-        prefs.deck = "ALL";
+        opt.textContent = `${d.name}（${d.count}）`;
+        el.topicSelect.appendChild(opt);
       }
 
+      // 安全退回檢查：若上次記憶的分類已不存在於最新 cards.json，自動退回 ALL
+      validateTopicFallback();
+      syncPrefsUI();
       rebuildQueue(20);
-    } catch (err) {
+    } catch {
       el.loadingBox.innerHTML = "<h2>⚠️ 題庫載入失敗</h2><p>請確認網路連線後重新整理一次，完成快取後即可離線使用。</p>";
     }
   }

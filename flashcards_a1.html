@@ -830,6 +830,7 @@
       type: "ALL",
       deck: "ALL",
       rate: 1.0,
+      shuffleEnabled: true,
       autoSpeakEn: true,
       showJp: true,
       showFurigana: true,
@@ -837,6 +838,7 @@
     },
     loadJSON(STORAGE_KEY_PREFS, {})
   );
+  if (![0.7, 0.8, 0.9, 1.0].includes(Number(prefs.rate))) prefs.rate = 1.0;
   let daily = loadDailyStats();
 
   let sessionQueue = [];
@@ -1033,18 +1035,21 @@
   }
 
   function syncSpeedButtons() {
-    const isSlow = prefs.rate === 0.8;
-    el.btnSpeedFront.textContent = isSlow ? "0.8x" : "1.0x";
-    el.btnSpeedBack.textContent = isSlow ? "0.8x 慢速" : "1.0x 正常";
+    const r = Number(prefs.rate || 1.0);
+    const isSlow = r < 1.0;
+    el.btnSpeedFront.textContent = `${r.toFixed(1)}x`;
+    el.btnSpeedBack.textContent = `${r.toFixed(1)}x`;
     el.btnSpeedFront.classList.toggle("slow", isSlow);
     el.btnSpeedBack.classList.toggle("slow", isSlow);
   }
 
   function toggleSpeed() {
-    prefs.rate = prefs.rate === 1.0 ? 0.8 : 1.0;
+    const order = [1.0, 0.9, 0.8, 0.7];
+    const idx = order.indexOf(Number(prefs.rate));
+    prefs.rate = order[(idx + 1) % order.length];
     saveJSON(STORAGE_KEY_PREFS, prefs);
     syncSpeedButtons();
-    showToast(prefs.rate === 0.8 ? "🐢 已切換慢速 0.8x" : "▶️ 已切換正常 1.0x");
+    showToast(`🎚️ 語速已切換為 ${prefs.rate.toFixed(1)}x`);
   }
 
   function buildFirstLetterHint(enText) {
@@ -1103,17 +1108,31 @@
     });
   }
 
+  function shuffleArr(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   function rebuildQueue(extraNewCount = 20) {
     const pool = getFilteredCards();
     const now = Date.now();
-    const dueCards = [];
-    const newCards = [];
+    let dueCards = [];
+    let newCards = [];
     for (const c of pool) {
       const st = progressMap[c.id];
       if (!st) newCards.push(c);
       else if ((st.due || 0) <= now) dueCards.push(c);
     }
-    dueCards.sort((a, b) => (progressMap[a.id].due || 0) - (progressMap[b.id].due || 0));
+    if (prefs.shuffleEnabled !== false) {
+      dueCards = shuffleArr(dueCards);
+      newCards = shuffleArr(newCards);
+    } else {
+      dueCards.sort((a, b) => (progressMap[a.id].due || 0) - (progressMap[b.id].due || 0));
+    }
     sessionQueue = dueCards.concat(newCards.slice(0, extraNewCount));
     updateStats();
     showNextCard();
