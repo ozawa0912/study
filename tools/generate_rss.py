@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-自動掃描 study/ 內的雙語學習 HTML 檔案，提取標題、簡介、A2 英文例句、
-N5–N4 日文例句與語音／影音連結，產出標準 RSS 2.0（rss.xml）。
+自動掃描 study/ 內的雙語學習 HTML 檔案，提取標題、中文情境、A2 英文例句、
+N5–N4 日文例句（含平假名振假名）與 MP3／YouTube／互動語音連結，
+產出支援 CDATA 卡片排版與 Podcast <enclosure> 的標準 RSS 2.0（rss.xml）。
 
 僅使用 Python 3 標準函式庫，無需額外安裝套件，可直接於本機或 GitHub Actions 執行。
 """
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import html
 import json
-import os
 import pathlib
 import re
 import subprocess
@@ -19,14 +20,14 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from email.utils import format_datetime
 from html.parser import HTMLParser
-from xml.dom import minidom
+from xml.sax.saxutils import escape as xml_escape
 
 # === 站點設定 ===
 SITE_BASE_URL = "https://ozawa0912.github.io/study"
 FEED_TITLE = "雙語學習手札｜英日雙語有聲教材"
 FEED_DESCRIPTION = (
     "自動更新的英日雙語學習教材 RSS：收錄旅遊、飲食、設計、書籍與 YouTube 影音教材的"
-    "標題、A2 英文精選句、N5–N4 日文精選句與語音／影音連結。"
+    "中文情境、A2 英文精選句、N5–N4 日文精選句（含平假名）與語音／Podcast 連結。"
 )
 FEED_LANGUAGE = "zh-Hant"
 FEED_FILENAME = "rss.xml"
@@ -46,8 +47,30 @@ CATEGORY_MAP = {
     "youtube_KR": "影音區（韓）",
 }
 
+DEFAULT_LEVEL_CATEGORIES = ("A2英文", "N5-N4日文")
+
+CARD_CONTAINER_CLASSES = {
+    "q-block",
+    "a-block",
+    "chat-card",
+    "sentence-card",
+    "sent-card",
+    "phrase-card",
+    "desc-block",
+    "pattern-ex",
+    "unit-card",
+}
+
 TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
-MAX_SAMPLE_SENTENCES = 3
+MAX_SAMPLE_CARDS = 3
+
+
+@dataclasses.dataclass
+class BilingualCard:
+    zh: str = ""
+    en: str = ""
+    jp_html: str = ""
+    is_basic: bool = False
 
 
 def clean_text(text: str) -> str:
@@ -56,69 +79,141 @@ def clean_text(text: str) -> str:
     return text
 
 
+def curly_ruby_to_html(text: str) -> str:
+    """將 JS 資料中的 {漢字|かな} 轉換為支援 RSS 閱讀器的標準 HTML5 <ruby> 振假名。"""
+    parts: list[str] = []
+    last = 0
+    for m in re.finditer(r"\{([^|{}]+)\|([^|{}]+)\}", text):
+        if m.start() > last:
+            parts.append(html.escape(text[last : m.start()]))
+        kanji = html.escape(m.group(1).strip())
+        kana = html.escape(m.group(2).strip())
+        parts.append(f"<ruby>{kanji}<rp>（</rp><rt>{kana}</rt><rp>）</rp></ruby>")
+        last = m.end()
+    if last < len(text):
+        parts.append(html.escape(text[last:]))
+    return re.sub(r"\s+", " ", "".join(parts)).strip()
+
+
+def strip_tags(raw_html: str) -> str:
+    return clean_text(re.sub(r"<[^>]+>", "", raw_html))
+
+
+TRAD_ZH_MARKERS = re.compile(r"[這們說為點買讓講嗎呢喔囉個會時裡從進到給對把被還就都很常與及或並]")
+
+
+def is_japanese_sentence(text: str, raw_text: str = "") -> bool:
+    kana = len(re.findall(r"[\u3040-\u30ff]", text))
+    if kana < 2:
+        return False
+    # 若含大量繁體中文常用字且不含 {漢字|かな} 振假名，代表是中文學習提示（內含引用日文）
+    if "{|" not in raw_text and not re.search(r"\{[^|{}]+\|[^|{}]+\}", raw_text):
+        if len(TRAD_ZH_MARKERS.findall(text)) >= 2:
+            return False
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+    return (kana / max(1, kana + cjk)) >= 0.22
+
+
+def is_english_sentence(text: str) -> bool:
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]", text):
+        return False
+    ascii_letters = sum(1 for c in text if "a" <= c.lower() <= "z")
+    return ascii_letters >= 8
+
+
+def is_chinese_sentence(text: str) -> bool:
+    if is_japanese_sentence(text):
+        return False
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+    return cjk >= 3
+
+
 class BilingualHTMLParser(HTMLParser):
-    """輕量級 HTML 解析器，提取標題、簡介、英文／日文例句與音檔／影片連結。"""
+    """輕量級 HTML 解析器，提取標題、簡介、成組雙語例句卡片（保留平假名）與音訊／影片連結。"""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title = ""
         self.h1 = ""
         self.summaries: list[str] = []
-        self.en_priority: list[str] = []  # A1/A2 或主要英文句
-        self.en_general: list[str] = []
-        self.jp_priority: list[str] = []  # N5/N4 或主要日文句
-        self.jp_general: list[str] = []
-        self.audio_srcs: list[str] = []
+        self.cards: list[BilingualCard] = []
+        self.fallback_en: list[str] = []
+        self.fallback_jp: list[str] = []
+        self.fallback_zh: list[str] = []
+        self.mp3_srcs: list[str] = []
         self.youtube_urls: list[str] = []
         self.has_tts = False
 
-        self._skip_depth = 0  # script / style / button / rt / rp
-        self._capture_stack: list[tuple[str, int, list[str]]] = []
         self._depth = 0
-        self._current_row_hint = ""  # 例如 tag-en / a1-row / n5-row
+        self._skip_depth = 0  # script / style / button / noscript
+        # 擷取堆疊：(kind, depth, chunks, keep_ruby)
+        self._capture_stack: list[tuple[str, int, list[str], bool]] = []
+        # 卡片容器堆疊：(depth, dict)
+        self._card_stack: list[tuple[int, dict[str, str | bool]]] = []
+
+    def _add_mp3(self, src: str) -> None:
+        src = src.strip()
+        if src and src.lower().split("?")[0].endswith(".mp3"):
+            if src not in self.mp3_srcs:
+                self.mp3_srcs.append(src)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._depth += 1
         attr_dict = {k.lower(): (v or "") for k, v in attrs}
         cls = set(attr_dict.get("class", "").split())
 
-        # 偵測內嵌語音／音檔／YouTube
-        if tag == "audio" and attr_dict.get("src"):
-            self.audio_srcs.append(attr_dict["src"].strip())
-        elif tag == "source" and attr_dict.get("src"):
-            src = attr_dict["src"].strip()
-            if src.lower().endswith((".mp3", ".m4a", ".wav", ".ogg")):
-                self.audio_srcs.append(src)
-        elif tag == "a":
-            href = attr_dict.get("href", "").strip()
+        # 偵測 MP3 音檔、YouTube 原片與互動語音
+        if tag in ("audio", "source") and attr_dict.get("src"):
+            self._add_mp3(attr_dict["src"])
+        elif tag == "a" and attr_dict.get("href"):
+            href = attr_dict["href"].strip()
+            self._add_mp3(href)
             if "youtube.com/watch" in href or "youtu.be/" in href:
                 if href not in self.youtube_urls:
                     self.youtube_urls.append(href)
         elif tag == "button":
-            onclick = attr_dict.get("onclick", "")
-            if "speakText(" in onclick:
+            if "speakText(" in attr_dict.get("onclick", ""):
                 self.has_tts = True
 
-        # 忽略不需要納入內文的標籤（rt/rp 避免振假名夾雜在漢字中間）
-        if tag in ("script", "style", "button", "rt", "rp", "noscript"):
+        if tag in ("script", "style", "button", "noscript"):
             self._skip_depth += 1
             return
 
         if self._skip_depth > 0:
             return
 
-        # 記錄目前外層 lang-row 的級別提示
-        if "a1-row" in cls:
-            self._current_row_hint = "a1"
-        elif "n5-row" in cls:
-            self._current_row_hint = "n5"
-        elif "en-row" in cls:
-            self._current_row_hint = "en"
-        elif "jp-row" in cls:
-            self._current_row_hint = "jp"
+        # 保留日文振假名 <ruby> 與 <rt>，並自動補上 <rp>（</rp>...<rp>）</rp> 相容純文字閱讀器
+        if self._capture_stack and self._capture_stack[-1][3]:
+            if tag == "ruby":
+                self._capture_stack[-1][2].append("<ruby>")
+                return
+            if tag == "rt":
+                self._capture_stack[-1][2].append("<rp>（</rp><rt>")
+                return
+            if tag == "rp":
+                # 避免重複插入括號
+                self._skip_depth += 1
+                return
 
-        # 決定是否開始擷取文字
+        # 進入卡片容器
+        if cls & CARD_CONTAINER_CLASSES:
+            self._card_stack.append(
+                (
+                    self._depth,
+                    {
+                        "zh": "",
+                        "en": "",
+                        "a1": "",
+                        "jp": "",
+                        "n5": "",
+                        "is_basic": False,
+                    },
+                )
+            )
+
+        # 決定是否開始擷取目標欄位
         kind = None
+        keep_ruby = False
         if tag == "title":
             kind = "title"
         elif tag == "h1":
@@ -126,66 +221,97 @@ class BilingualHTMLParser(HTMLParser):
         elif cls & {"hero-meta", "video-desc", "section-intro"}:
             kind = "summary"
         elif "a1-text" in cls:
-            kind = "en_priority"
-        elif cls & {"phrase-text", "en-text", "en-desc"}:
-            kind = "en_general"
+            kind = "a1"
+        elif cls & {"phrase-text", "en-text", "en-desc", "reply-en-text"}:
+            kind = "en"
         elif "n5-text" in cls:
-            kind = "jp_priority"
-        elif cls & {"jp-text", "jp-desc"}:
-            kind = "jp_general"
+            kind = "n5"
+            keep_ruby = True
+        elif cls & {"jp-text", "jp-desc", "jp-sub-text"}:
+            kind = "jp"
+            keep_ruby = True
+        elif cls & {"zh-text", "zh-sub-text"}:
+            kind = "zh"
 
         if kind:
-            self._capture_stack.append((kind, self._depth, []))
+            self._capture_stack.append((kind, self._depth, [], keep_ruby))
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in ("script", "style", "button", "rt", "rp", "noscript"):
+        if tag in ("script", "style", "button", "noscript"):
             if self._skip_depth > 0:
                 self._skip_depth -= 1
             self._depth -= 1
             return
 
+        if tag == "rp" and self._skip_depth > 0:
+            self._skip_depth -= 1
+            self._depth -= 1
+            return
+
+        if self._skip_depth == 0 and self._capture_stack and self._capture_stack[-1][3]:
+            if tag == "ruby":
+                self._capture_stack[-1][2].append("</ruby>")
+                self._depth -= 1
+                return
+            if tag == "rt":
+                self._capture_stack[-1][2].append("</rt><rp>）</rp>")
+                self._depth -= 1
+                return
+
+        # 結束欄位擷取
         if self._capture_stack and self._capture_stack[-1][1] == self._depth:
-            kind, _, buf = self._capture_stack.pop()
-            text = clean_text("".join(buf))
-            if text:
+            kind, _, buf, keep_ruby = self._capture_stack.pop()
+            if keep_ruby:
+                val = re.sub(r"\s+", " ", "".join(buf)).strip()
+                plain = strip_tags(val)
+            else:
+                val = clean_text("".join(buf))
+                plain = val
+
+            if plain:
                 if kind == "title" and not self.title:
-                    self.title = text
+                    self.title = plain
                 elif kind == "h1" and not self.h1:
-                    self.h1 = text
-                elif kind == "summary" and len(text) >= 8:
-                    self.summaries.append(text)
-                elif kind == "en_priority":
-                    self.en_priority.append(text)
-                elif kind == "en_general":
-                    self.en_general.append(text)
-                elif kind == "jp_priority":
-                    self.jp_priority.append(text)
-                elif kind == "jp_general":
-                    self.jp_general.append(text)
+                    self.h1 = plain
+                elif kind == "summary" and len(plain) >= 8:
+                    self.summaries.append(plain)
+                elif kind in ("en", "a1", "jp", "n5", "zh"):
+                    if self._card_stack:
+                        card = self._card_stack[-1][1]
+                        if not card[kind]:
+                            card[kind] = val
+                        if kind in ("a1", "n5"):
+                            card["is_basic"] = True
+                    if kind in ("en", "a1") and len(plain) >= 12:
+                        self.fallback_en.append(plain)
+                    elif kind in ("jp", "n5") and len(plain) >= 6:
+                        self.fallback_jp.append(val)
+                    elif kind == "zh" and len(plain) >= 4:
+                        self.fallback_zh.append(plain)
+
+        # 結束卡片容器
+        if self._card_stack and self._card_stack[-1][0] == self._depth:
+            _, card_data = self._card_stack.pop()
+            en = str(card_data["en"] or card_data["a1"])
+            jp = str(card_data["n5"] or card_data["jp"])
+            zh = str(card_data["zh"])
+            if len(en) >= 12 or len(strip_tags(jp)) >= 6:
+                self.cards.append(
+                    BilingualCard(
+                        zh=zh,
+                        en=en,
+                        jp_html=jp,
+                        is_basic=bool(card_data["is_basic"]),
+                    )
+                )
 
         self._depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self._skip_depth > 0 or not self._capture_stack:
             return
-        # 附加到目前最內層的擷取緩衝區
-        self._capture_stack[-1][2].append(data)
-
-
-def strip_curly_ruby(text: str) -> str:
-    """將 JS 資料中的 {漢字|かな} 振假名語法還原為純淨漢字。"""
-    return re.sub(r"\{([^|{}]+)\|[^|{}]+\}", r"\1", text)
-
-
-def is_japanese_sentence(text: str) -> bool:
-    return bool(re.search(r"[\u3040-\u30ff]", text))
-
-
-def is_english_sentence(text: str) -> bool:
-    if is_japanese_sentence(text) or re.search(r"[\u4e00-\u9fff\uac00-\ud7af]", text):
-        return False
-    ascii_letters = sum(1 for c in text if "a" <= c.lower() <= "z")
-    return ascii_letters >= 8
+        _, _, buf, keep_ruby = self._capture_stack[-1]
+        buf.append(html.escape(data) if keep_ruby else data)
 
 
 def extract_js_array_json(raw_html: str, var_name: str) -> list | None:
@@ -219,30 +345,34 @@ def extract_js_array_json(raw_html: str, var_name: str) -> list | None:
                 break
     if end == -1:
         return None
-    snippet = raw_html[start:end]
     try:
-        data = json.loads(snippet)
+        data = json.loads(raw_html[start:end])
         return data if isinstance(data, list) else None
     except Exception:
         return None
 
 
-def extract_from_js_data(raw_html: str) -> tuple[list[str], list[str], list[str], list[str]]:
+def extract_cards_from_js(raw_html: str) -> list[BilingualCard]:
     """支援以 JS 陣列（UNITS / SENTS / PHRASES）動態渲染的雙語教材頁面。"""
-    en_prio: list[str] = []
-    en_gen: list[str] = []
-    jp_prio: list[str] = []
-    jp_gen: list[str] = []
+    cards: list[BilingualCard] = []
 
     units = extract_js_array_json(raw_html, "UNITS")
     if units:
         for item in units:
             if not isinstance(item, dict):
                 continue
-            for key, target in (("a1", en_prio), ("en", en_gen), ("n5", jp_prio), ("jp", jp_gen)):
-                val = item.get(key)
-                if isinstance(val, str) and val.strip():
-                    target.append(clean_text(strip_curly_ruby(val)))
+            en = clean_text(str(item.get("en") or item.get("a1") or ""))
+            jp_raw = str(item.get("n5") or item.get("jp") or "").strip()
+            zh = clean_text(str(item.get("zh") or ""))
+            if en or jp_raw:
+                cards.append(
+                    BilingualCard(
+                        zh=zh,
+                        en=en,
+                        jp_html=curly_ruby_to_html(jp_raw) if jp_raw else "",
+                        is_basic=True,
+                    )
+                )
 
     for var_name in ("SENTS", "PHRASES"):
         arr = extract_js_array_json(raw_html, var_name)
@@ -252,43 +382,157 @@ def extract_from_js_data(raw_html: str) -> tuple[list[str], list[str], list[str]
             if not isinstance(row, list):
                 continue
             lv = ""
-            for cell in row:
-                if isinstance(cell, str) and re.fullmatch(r"(?:A1|A2|B1|B2|N5|N4|N3|N2)[-·/](?:A1|A2|B1|B2|N5|N4|N3|N2)", cell.strip()):
-                    lv = cell.strip()
-                    break
-            is_basic = any(tag in lv for tag in ("A1", "A2", "N5", "N4"))
+            en_candidates: list[str] = []
+            jp_candidates: list[str] = []
+            zh_candidates: list[str] = []
+
             for cell in row:
                 if not isinstance(cell, str):
                     continue
-                txt = clean_text(strip_curly_ruby(cell))
-                if len(txt) < 6:
+                stripped = cell.strip()
+                if re.fullmatch(
+                    r"(?:A1|A2|B1|B2|N5|N4|N3|N2)[-·/](?:A1|A2|B1|B2|N5|N4|N3|N2)",
+                    stripped,
+                ):
+                    lv = stripped
                     continue
-                if is_english_sentence(txt):
-                    (en_prio if is_basic else en_gen).append(txt)
-                elif is_japanese_sentence(txt):
-                    (jp_prio if is_basic else jp_gen).append(txt)
+                plain = clean_text(re.sub(r"\{([^|{}]+)\|[^|{}]+\}", r"\1", stripped))
+                if len(plain) < 4:
+                    continue
+                if is_english_sentence(plain):
+                    en_candidates.append(plain)
+                elif is_japanese_sentence(plain, stripped):
+                    jp_candidates.append(curly_ruby_to_html(stripped))
+                elif is_chinese_sentence(plain):
+                    zh_candidates.append(plain)
 
-    return en_prio, en_gen, jp_prio, jp_gen
+            is_basic = any(tag in lv for tag in ("A1", "A2", "N5", "N4"))
+            if en_candidates or jp_candidates:
+                # 若 SENTS 第一欄為情境標題，第二段中文為翻譯，優先組合或取翻譯
+                zh_text = zh_candidates[1] if len(zh_candidates) >= 2 else (zh_candidates[0] if zh_candidates else "")
+                cards.append(
+                    BilingualCard(
+                        zh=zh_text,
+                        en=en_candidates[0] if en_candidates else "",
+                        jp_html=jp_candidates[-1] if is_basic and len(jp_candidates) > 1 else (jp_candidates[0] if jp_candidates else ""),
+                        is_basic=is_basic,
+                    )
+                )
+
+    return cards
 
 
-def pick_samples(
-    primary: list[str], fallback: list[str], min_len: int, limit: int = MAX_SAMPLE_SENTENCES
-) -> list[str]:
-    """挑選不重複、具代表性的精選例句（優先採用入門 A1/A2、N5/N4 句）。"""
-    seen: set[str] = set()
-    result: list[str] = []
-    for pool in (primary, fallback):
-        for s in pool:
-            if len(s) < min_len:
-                continue
-            key = s.lower()
-            if key in seen:
-                continue
-            seen.add(key)
-            result.append(s)
-            if len(result) >= limit:
-                return result
-    return result
+def select_best_cards(
+    dom_cards: list[BilingualCard],
+    js_cards: list[BilingualCard],
+    fallback_en: list[str],
+    fallback_jp: list[str],
+    fallback_zh: list[str],
+    limit: int = MAX_SAMPLE_CARDS,
+) -> list[BilingualCard]:
+    """挑選最多 3 張最完整（同時有英文與日文、優先 A2/N5-N4）且不重複的雙語例句卡片。"""
+    pool = dom_cards + js_cards
+    # 排序優先權：同時具英＋日 > 含中文情境 > 基礎程度
+    ranked = sorted(
+        pool,
+        key=lambda c: (
+            bool(c.en and c.jp_html),
+            bool(c.zh),
+            c.is_basic,
+        ),
+        reverse=True,
+    )
+
+    selected: list[BilingualCard] = []
+    seen_keys: set[str] = set()
+    for card in ranked:
+        key = (card.en.lower(), strip_tags(card.jp_html))
+        if not key[0] and not key[1]:
+            continue
+        sig = f"{key[0]}||{key[1]}"
+        if sig in seen_keys:
+            continue
+        seen_keys.add(sig)
+        selected.append(card)
+        if len(selected) >= limit:
+            return selected
+
+    # 若容器擷取不足，退回使用獨立清單補齊
+    if not selected and (fallback_en or fallback_jp):
+        count = min(limit, max(len(fallback_en), len(fallback_jp)))
+        for idx in range(count):
+            selected.append(
+                BilingualCard(
+                    zh=fallback_zh[idx] if idx < len(fallback_zh) else "",
+                    en=fallback_en[idx] if idx < len(fallback_en) else "",
+                    jp_html=fallback_jp[idx] if idx < len(fallback_jp) else "",
+                )
+            )
+    return selected
+
+
+def detect_mp3_enclosure(
+    repo_root: pathlib.Path, fpath: pathlib.Path, raw_html: str, parsed_mp3s: list[str]
+) -> tuple[list[str], tuple[str, int, str] | None]:
+    """
+    自動偵測 MP3 語音檔（Podcast 模式）：
+    1. HTML 內 <audio> / <source> / <a> 或字串中出現的 .mp3 連結
+    2. 同資料夾內同名 .mp3（例如 foo.html -> foo.mp3）
+    3. 專案根目錄 audio/<同名>.mp3
+    """
+    candidates: list[str] = list(parsed_mp3s)
+
+    # 補充掃描 HTML / JS 中引用的 .mp3 路徑
+    for m in re.finditer(r"""['"]([^'"\s<>]+\.mp3(?:\?[^'"\s<>]*)?)['"]""", raw_html, re.I):
+        src = m.group(1).strip()
+        if src not in candidates:
+            candidates.append(src)
+
+    # 檢查同資料夾同名 .mp3 與根目錄 audio/ 同名 .mp3
+    same_dir_mp3 = fpath.with_suffix(".mp3")
+    if same_dir_mp3.is_file():
+        if same_dir_mp3.name not in candidates:
+            candidates.append(same_dir_mp3.name)
+
+    audio_dir_mp3 = repo_root / "audio" / f"{fpath.stem}.mp3"
+    if audio_dir_mp3.is_file():
+        rel_audio = audio_dir_mp3.relative_to(repo_root).as_posix()
+        if f"/{rel_audio}" not in candidates and rel_audio not in candidates:
+            candidates.append(f"/{rel_audio}")
+
+    audio_urls: list[str] = []
+    enclosure: tuple[str, int, str] | None = None
+    resolved_root = repo_root.resolve()
+
+    for src in candidates:
+        clean_src = src.split("?")[0]
+        if clean_src.startswith(("http://", "https://")):
+            if clean_src not in audio_urls:
+                audio_urls.append(clean_src)
+            if enclosure is None:
+                enclosure = (clean_src, 0, "audio/mpeg")
+            continue
+
+        if clean_src.startswith("/"):
+            audio_path = (repo_root / clean_src.lstrip("/")).resolve()
+        else:
+            audio_path = (fpath.parent / clean_src).resolve()
+
+        try:
+            audio_rel = audio_path.relative_to(resolved_root).as_posix()
+        except ValueError:
+            continue
+
+        if not audio_path.is_file():
+            continue
+
+        audio_url = build_page_url(audio_rel)
+        if audio_url not in audio_urls:
+            audio_urls.append(audio_url)
+        if enclosure is None:
+            enclosure = (audio_url, audio_path.stat().st_size, "audio/mpeg")
+
+    return audio_urls, enclosure
 
 
 def get_git_commit_datetime(repo_root: pathlib.Path, file_path: pathlib.Path) -> dt.datetime:
@@ -301,54 +545,91 @@ def get_git_commit_datetime(repo_root: pathlib.Path, file_path: pathlib.Path) ->
             text=True,
         ).strip()
         if out:
-            parsed = dt.datetime.fromisoformat(out)
-            return parsed.astimezone(TZ_TAIPEI)
+            return dt.datetime.fromisoformat(out).astimezone(TZ_TAIPEI)
     except Exception:
         pass
-    mtime = file_path.stat().st_mtime
-    return dt.datetime.fromtimestamp(mtime, tz=TZ_TAIPEI)
+    return dt.datetime.fromtimestamp(file_path.stat().st_mtime, tz=TZ_TAIPEI)
 
 
 def build_page_url(rel_posix: str) -> str:
-    encoded = urllib.parse.quote(rel_posix, safe="/")
-    return f"{SITE_BASE_URL}/{encoded}"
+    return f"{SITE_BASE_URL}/{urllib.parse.quote(rel_posix, safe='/')}"
 
 
 def build_description_html(
     summary: str,
-    en_samples: list[str],
-    jp_samples: list[str],
+    cards: list[BilingualCard],
     page_url: str,
     audio_urls: list[str],
     youtube_urls: list[str],
     has_tts: bool,
 ) -> str:
-    parts: list[str] = []
+    """組裝放入 CDATA 的美觀雙語學習卡片 HTML。"""
+    blocks: list[str] = []
+
     if summary:
-        parts.append(f"<p>{html.escape(summary)}</p>")
+        blocks.append(
+            f'<p style="margin:0 0 12px;color:#334155;line-height:1.6;">'
+            f"📌 {html.escape(summary)}</p>"
+        )
 
-    if en_samples:
-        items = "".join(f"<li>{html.escape(s)}</li>" for s in en_samples)
-        parts.append(f"<p><strong>🇬🇧 A2 英文精選：</strong></p><ul>{items}</ul>")
+    if cards:
+        card_htmls: list[str] = []
+        for idx, card in enumerate(cards, start=1):
+            inner: list[str] = []
+            if card.zh:
+                zh_clean = re.sub(r"^(?:中文翻譯|中譯|中文)\s*[：:]\s*", "", card.zh).strip()
+                inner.append(
+                    f'<p style="margin:0 0 6px;font-size:0.92em;color:#475569;">'
+                    f"💬 <strong>中文情境 #{idx}：</strong>{html.escape(zh_clean)}</p>"
+                )
+            if card.en:
+                inner.append(
+                    f'<p style="margin:0 0 8px;font-size:1.02em;color:#0f172a;line-height:1.55;">'
+                    f"🇬🇧 <strong>{html.escape(card.en)}</strong></p>"
+                )
+            if card.jp_html:
+                inner.append(
+                    '<blockquote style="margin:0;padding:8px 12px;'
+                    "border-left:4px solid #2563eb;background:#eff6ff;"
+                    'color:#1e3a8a;border-radius:4px;line-height:1.7;">'
+                    f"🇯🇵 {card.jp_html}</blockquote>"
+                )
+            card_htmls.append(
+                '<div style="margin:10px 0;padding:12px 14px;'
+                'border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;">'
+                + "\n".join(inner)
+                + "</div>"
+            )
+        blocks.append(
+            '\n<hr style="border:none;border-top:1px dashed #cbd5e1;margin:12px 0;" />\n'.join(
+                card_htmls
+            )
+        )
 
-    if jp_samples:
-        items = "".join(f"<li>{html.escape(s)}</li>" for s in jp_samples)
-        parts.append(f"<p><strong>🇯🇵 N5–N4 日文精選：</strong></p><ul>{items}</ul>")
-
+    # 語音與影音連結區
     links: list[str] = []
     if has_tts:
         links.append(
-            f'<li>🔊 <a href="{html.escape(page_url)}">互動雙語語音教材頁（支援英日點擊朗讀）</a></li>'
+            f'<li>🔊 <a href="{html.escape(page_url)}">開啟互動雙語有聲教材（支援點擊朗讀）</a></li>'
         )
     for aurl in audio_urls:
-        links.append(f'<li>🎧 <a href="{html.escape(aurl)}">MP3 語音檔下載／播放</a></li>')
+        links.append(f'<li>🎧 <a href="{html.escape(aurl)}">直接收聽 / 下載 MP3 語音檔</a></li>')
     for yurl in youtube_urls[:2]:
-        links.append(f'<li>▶️ <a href="{html.escape(yurl)}">YouTube 原片連結</a></li>')
+        links.append(f'<li>▶️ <a href="{html.escape(yurl)}">觀看 YouTube 原片</a></li>')
 
     if links:
-        parts.append(f"<p><strong>🎙️ 語音與影音連結：</strong></p><ul>{''.join(links)}</ul>")
+        blocks.append(
+            '<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0 10px;" />'
+            '<p style="margin:0 0 6px;color:#0f172a;"><strong>🎙️ 語音與影音連結</strong></p>'
+            f'<ul style="margin:0;padding-left:20px;line-height:1.7;">{"".join(links)}</ul>'
+        )
 
-    return "\n".join(parts)
+    return "\n".join(blocks)
+
+
+def wrap_cdata(content: str) -> str:
+    safe = content.replace("]]>", "]]]]><![CDATA[>")
+    return f"<![CDATA[\n{safe}\n]]>"
 
 
 def collect_html_files(repo_root: pathlib.Path) -> list[pathlib.Path]:
@@ -363,7 +644,7 @@ def collect_html_files(repo_root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(files)
 
 
-def generate_rss(repo_root: pathlib.Path) -> tuple[pathlib.Path, int]:
+def generate_rss(repo_root: pathlib.Path) -> tuple[pathlib.Path, int, int]:
     html_files = collect_html_files(repo_root)
     records = []
 
@@ -375,47 +656,29 @@ def generate_rss(repo_root: pathlib.Path) -> tuple[pathlib.Path, int]:
         rel_posix = fpath.relative_to(repo_root).as_posix()
         page_url = build_page_url(rel_posix)
         folder = fpath.parent.relative_to(repo_root).as_posix()
-        category = CATEGORY_MAP.get(folder, folder if folder != "." else "精選教材")
+        topic_category = CATEGORY_MAP.get(folder, folder if folder != "." else "精選教材")
 
         title = parser.title or parser.h1 or fpath.stem
         summary = parser.summaries[0] if parser.summaries else ""
 
-        en_samples = pick_samples(parser.en_general, parser.en_priority, min_len=12)
-        jp_samples = pick_samples(parser.jp_priority, parser.jp_general, min_len=6)
+        js_cards = extract_cards_from_js(raw)
+        cards = select_best_cards(
+            dom_cards=parser.cards,
+            js_cards=js_cards,
+            fallback_en=parser.fallback_en,
+            fallback_jp=parser.fallback_jp,
+            fallback_zh=parser.fallback_zh,
+        )
 
-        if len(en_samples) < MAX_SAMPLE_SENTENCES or len(jp_samples) < MAX_SAMPLE_SENTENCES:
-            js_en_prio, js_en_gen, js_jp_prio, js_jp_gen = extract_from_js_data(raw)
-            if len(en_samples) < MAX_SAMPLE_SENTENCES:
-                en_samples = pick_samples(
-                    en_samples + js_en_prio, parser.en_priority + js_en_gen, min_len=12
-                )
-            if len(jp_samples) < MAX_SAMPLE_SENTENCES:
-                jp_samples = pick_samples(
-                    jp_samples + js_jp_prio, parser.jp_general + js_jp_gen, min_len=6
-                )
+        audio_urls, enclosure = detect_mp3_enclosure(
+            repo_root=repo_root,
+            fpath=fpath,
+            raw_html=raw,
+            parsed_mp3s=parser.mp3_srcs,
+        )
 
-        # 解析同資料夾或相對路徑音檔，並計算檔案大小供 RSS <enclosure> 使用
-        audio_urls: list[str] = []
-        enclosure: tuple[str, int, str] | None = None
-        for src in parser.audio_srcs:
-            if src.startswith(("http://", "https://")):
-                audio_urls.append(src)
-            else:
-                audio_path = (fpath.parent / src).resolve()
-                try:
-                    audio_rel = audio_path.relative_to(repo_root.resolve()).as_posix()
-                except ValueError:
-                    continue
-                audio_url = build_page_url(audio_rel)
-                audio_urls.append(audio_url)
-                if enclosure is None and audio_path.is_file():
-                    mime = "audio/mpeg" if audio_path.suffix.lower() == ".mp3" else "audio/mp4"
-                    enclosure = (audio_url, audio_path.stat().st_size, mime)
-
-        # 若內文未偵測到 <button onclick="speakText(...)">，仍檢查全域腳本
         has_tts = parser.has_tts or ("speakText(" in raw) or ("tts-engine.js" in raw)
 
-        # 補抓腳本中的 YouTube videoId（部分頁面用 JS 載入 IFrame API）
         yt_urls = list(parser.youtube_urls)
         if not yt_urls:
             m = re.search(r"videoId\s*[:=]\s*['\"]([A-Za-z0-9_-]{11})['\"]", raw)
@@ -423,86 +686,83 @@ def generate_rss(repo_root: pathlib.Path) -> tuple[pathlib.Path, int]:
                 yt_urls.append(f"https://www.youtube.com/watch?v={m.group(1)}")
 
         pub_dt = get_git_commit_datetime(repo_root, fpath)
-        description = build_description_html(
+        description_html = build_description_html(
             summary=summary,
-            en_samples=en_samples,
-            jp_samples=jp_samples,
+            cards=cards,
             page_url=page_url,
             audio_urls=audio_urls,
             youtube_urls=yt_urls,
             has_tts=has_tts,
         )
 
+        categories = list(DEFAULT_LEVEL_CATEGORIES)
+        if topic_category not in categories:
+            categories.append(topic_category)
+
         records.append(
             {
                 "title": title,
                 "link": page_url,
-                "category": category,
+                "categories": categories,
                 "pub_dt": pub_dt,
-                "description": description,
+                "description": description_html,
                 "enclosure": enclosure,
                 "sort_key": rel_posix,
             }
         )
 
-    # 依最後更新時間由新到舊排序；同時間則依檔名穩定排序
     records.sort(key=lambda r: (r["pub_dt"], r["sort_key"]), reverse=True)
-
-    # 組合 RSS 2.0 XML
-    ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
-    rss = ET.Element("rss", {"version": "2.0"})
-    channel = ET.SubElement(rss, "channel")
-
-    ET.SubElement(channel, "title").text = FEED_TITLE
-    ET.SubElement(channel, "link").text = f"{SITE_BASE_URL}/"
-    ET.SubElement(channel, "description").text = FEED_DESCRIPTION
-    ET.SubElement(channel, "language").text = FEED_LANGUAGE
-
-    atom_link = ET.SubElement(
-        channel,
-        "{http://www.w3.org/2005/Atom}link",
-        {
-            "href": f"{SITE_BASE_URL}/{FEED_FILENAME}",
-            "rel": "self",
-            "type": "application/rss+xml",
-        },
-    )
-    _ = atom_link
-
     latest_dt = records[0]["pub_dt"] if records else dt.datetime.now(TZ_TAIPEI)
-    ET.SubElement(channel, "lastBuildDate").text = format_datetime(latest_dt)
-    ET.SubElement(channel, "generator").text = "study/tools/generate_rss.py"
 
+    # 組合標準 RSS 2.0 XML（含真正的 CDATA 與 Podcast <enclosure>）
+    xml_lines: list[str] = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        f"    <title>{xml_escape(FEED_TITLE)}</title>",
+        f"    <link>{xml_escape(SITE_BASE_URL + '/')}</link>",
+        f"    <description>{xml_escape(FEED_DESCRIPTION)}</description>",
+        f"    <language>{xml_escape(FEED_LANGUAGE)}</language>",
+        f'    <atom:link href="{xml_escape(SITE_BASE_URL + "/" + FEED_FILENAME)}" rel="self" type="application/rss+xml" />',
+        f"    <lastBuildDate>{xml_escape(format_datetime(latest_dt))}</lastBuildDate>",
+        "    <generator>study/tools/generate_rss.py</generator>",
+    ]
+
+    enclosure_count = 0
     for rec in records:
-        item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = rec["title"]
-        ET.SubElement(item, "link").text = rec["link"]
-        guid = ET.SubElement(item, "guid", {"isPermaLink": "true"})
-        guid.text = rec["link"]
-        ET.SubElement(item, "category").text = rec["category"]
-        ET.SubElement(item, "pubDate").text = format_datetime(rec["pub_dt"])
-        ET.SubElement(item, "description").text = rec["description"]
+        xml_lines.append("    <item>")
+        xml_lines.append(f"      <title>{xml_escape(rec['title'])}</title>")
+        xml_lines.append(f"      <link>{xml_escape(rec['link'])}</link>")
+        xml_lines.append(f'      <guid isPermaLink="true">{xml_escape(rec["link"])}</guid>')
+        for cat in rec["categories"]:
+            xml_lines.append(f"      <category>{xml_escape(cat)}</category>")
+        xml_lines.append(f"      <pubDate>{xml_escape(format_datetime(rec['pub_dt']))}</pubDate>")
+        xml_lines.append(f"      <description>{wrap_cdata(rec['description'])}</description>")
         if rec["enclosure"]:
             enc_url, enc_len, enc_type = rec["enclosure"]
-            ET.SubElement(
-                item,
-                "enclosure",
-                {"url": enc_url, "length": str(enc_len), "type": enc_type},
+            xml_lines.append(
+                f'      <enclosure url="{xml_escape(enc_url)}" length="{enc_len}" type="{xml_escape(enc_type)}" />'
             )
+            enclosure_count += 1
+        xml_lines.append("    </item>")
 
-    raw_xml = ET.tostring(rss, encoding="utf-8", xml_declaration=True)
-    pretty_xml = minidom.parseString(raw_xml).toprettyxml(indent="  ", encoding="utf-8")
-    # 移除多餘空白行
-    lines = [line for line in pretty_xml.decode("utf-8").splitlines() if line.strip()]
+    xml_lines.extend(["  </channel>", "</rss>", ""])
     output_path = repo_root / FEED_FILENAME
-    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return output_path, len(records)
+    output_path.write_text("\n".join(xml_lines), encoding="utf-8")
+
+    # 自我驗證：確認輸出的 XML 完全符合規範
+    ET.parse(output_path)
+    return output_path, len(records), enclosure_count
 
 
 def main() -> None:
     repo_root = pathlib.Path(__file__).resolve().parent.parent
-    output_path, count = generate_rss(repo_root)
-    print(f"Generated {output_path} with {count} items.")
+    output_path, count, enc_count = generate_rss(repo_root)
+    print(f"Generated {output_path} with {count} items ({enclosure_count_msg(enc_count)}).")
+
+
+def enclosure_count_msg(enc_count: int) -> str:
+    return f"{enc_count} MP3 podcast enclosure(s)"
 
 
 if __name__ == "__main__":
