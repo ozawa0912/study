@@ -88,12 +88,42 @@ def parse_timestamp_to_sec(ts: str) -> float:
         return 0.0
 
 
+def strip_repeated_phrase(text: str) -> str:
+    """消除單句內部因 VTT 雙行滾動造成的『A A』完全重複片段。"""
+    t = re.sub(r"\s+", " ", text).strip()
+    # 檢查完全重複的後半段（支援英文帶空白與日文無空白）
+    m = re.match(r"^(.{6,}?)\s*\1$", t)
+    if m:
+        return m.group(1).strip()
+    # 檢查句尾長片段重複（例如 "...パーティーがあって、そう、もう沖縄に来パーティーがあって、そう、もう沖縄に来"）
+    m2 = re.search(r"(.{8,}?)\s*\1$", t)
+    if m2:
+        return t[: m2.start(1) + len(m2.group(1))].strip()
+    return t
+
+
+def trim_overlap(prev_text: str, cur_text: str) -> str:
+    """移除 cur_text 開頭與 prev_text 結尾重疊的滾動字幕片段。"""
+    if not prev_text or not cur_text:
+        return cur_text
+    if cur_text == prev_text or cur_text in prev_text:
+        return ""
+    if cur_text.startswith(prev_text):
+        return cur_text[len(prev_text) :].strip()
+    max_ov = min(len(prev_text), len(cur_text))
+    min_ov = 4 if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", cur_text) else 8
+    for k in range(max_ov, min_ov - 1, -1):
+        if prev_text.endswith(cur_text[:k]):
+            return cur_text[k:].strip()
+    return cur_text
+
+
 def parse_vtt_or_srt(path: pathlib.Path) -> list[list]:
-    """解析 VTT/SRT 字幕並去除 YouTube 自動字幕常見的重疊重複行，回傳 [[start, end, text], ...]。"""
+    """解析 VTT/SRT 字幕並徹底去除 YouTube 自動字幕的 10ms 過場塊與雙行滾動重複。"""
     raw = path.read_text(encoding="utf-8", errors="ignore")
     blocks = re.split(r"\r?\n\r?\n+", raw)
     cues: list[list] = []
-    last_text = ""
+    recent_lines: list[str] = []
 
     time_re = re.compile(
         r"(\d{1,2}:\d{2}:\d{2}[.,]\d{3}|\d{1,2}:\d{2}[.,]\d{3})\s*-->\s*"
@@ -116,27 +146,38 @@ def parse_vtt_or_srt(path: pathlib.Path) -> list[list]:
 
         start = round(parse_timestamp_to_sec(m.group(1)), 2)
         end = round(parse_timestamp_to_sec(m.group(2)), 2)
-        text_lines = lines[t_idx + 1 :]
-        text = " ".join(text_lines)
-        # 移除 WebVTT 內嵌時間標籤 <00:01.200><c>...</c> 與 HTML 標籤
-        text = re.sub(r"<[^>]+>", "", text)
-        text = html.unescape(text)
-        text = re.sub(r"\s+", " ", text).strip()
+        # 過濾 YouTube 自動字幕常見的 0.01s 滾動殘影字幕塊
+        if (end - start) < 0.08:
+            continue
+
+        cleaned_lines: list[str] = []
+        for raw_ln in lines[t_idx + 1 :]:
+            ln = re.sub(r"<[^>]+>", "", raw_ln)
+            ln = html.unescape(ln)
+            ln = re.sub(r"\s+", " ", ln).strip()
+            if not ln:
+                continue
+            # 跳過與剛才已輸出行完全重複或被包含的滾動舊行
+            if any(ln == prev or (len(ln) >= 6 and ln in prev) for prev in recent_lines[-3:]):
+                continue
+            cleaned_lines.append(ln)
+
+        if not cleaned_lines:
+            continue
+
+        is_cjk = bool(re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", cleaned_lines[0]))
+        text = ("" if is_cjk else " ").join(cleaned_lines)
+        text = strip_repeated_phrase(text)
+        if cues:
+            text = trim_overlap(cues[-1][2], text)
+        text = strip_repeated_phrase(text)
         if not text:
             continue
 
-        # 去除自動字幕滾動重複（與上一句相同或完全被上一句包含）
-        if text == last_text:
-            continue
-        if last_text and text.startswith(last_text) and len(text) > len(last_text):
-            diff = text[len(last_text) :].strip()
-            if diff:
-                cues.append([start, end, diff])
-                last_text = text
-            continue
-
         cues.append([start, end, text])
-        last_text = text
+        recent_lines.extend(cleaned_lines)
+        if len(recent_lines) > 10:
+            recent_lines = recent_lines[-10:]
 
     return cues
 

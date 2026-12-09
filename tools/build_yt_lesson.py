@@ -32,8 +32,49 @@ TEMPLATE_PATH = TOOLS_DIR / "template.html"
 TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
 
 
+def dedup_auto_cues(raw_cues: list[list]) -> list[list]:
+    """二次淨化 YouTube 自動字幕的 0.01s 殘影與雙行滾動重複（即使讀入舊 .timed.json 也能徹底去重）。"""
+    cleaned: list[list] = []
+    for cue in raw_cues:
+        s, e = float(cue[0]), float(cue[1])
+        txt = re.sub(r"\s+", " ", str(cue[2])).strip()
+        if not txt or (e - s) < 0.08:
+            continue
+
+        # 1. 消除單句內 "A A" 或句尾重複片段
+        m_full = re.match(r"^(.{6,}?)\s*\1$", txt)
+        if m_full:
+            txt = m_full.group(1).strip()
+        m_tail = re.search(r"(.{8,}?)\s*\1$", txt)
+        if m_tail:
+            txt = txt[: m_tail.start(1) + len(m_tail.group(1))].strip()
+
+        # 2. 與上一句比對移除完全包含或頭尾重疊
+        if cleaned:
+            prev = cleaned[-1][2]
+            if txt == prev or (len(txt) >= 6 and txt in prev):
+                continue
+            if txt.startswith(prev):
+                txt = txt[len(prev) :].strip()
+            else:
+                max_ov = min(len(prev), len(txt))
+                min_ov = 4 if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", txt) else 8
+                for k in range(max_ov, min_ov - 1, -1):
+                    if prev.endswith(txt[:k]):
+                        txt = txt[k:].strip()
+                        break
+
+        if not txt:
+            continue
+        cleaned.append([round(s, 2), round(e, 2), txt])
+    return cleaned
+
+
 def merge_short_cues(raw_cues: list[list], max_chars: int = 85, max_dur: float = 8.0) -> list[list]:
-    """將 YouTube 自動字幕常見的 1–2 秒碎裂片段合併為自然完整句子。"""
+    """將 YouTube 自動字幕常見的 1–2 秒碎裂片段去重並合併為自然完整句子。"""
+    if not raw_cues:
+        return []
+    raw_cues = dedup_auto_cues(raw_cues)
     if not raw_cues:
         return []
     avg_len = sum(len(str(c[2])) for c in raw_cues) / max(1, len(raw_cues))
