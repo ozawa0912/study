@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🃏 {{TITLE}}｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.8}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.bar{max-width:760px;margin:14px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:340px;cursor:pointer;margin-top:6px}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.back{transform:rotateY(180deg);gap:6px}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:38px;font-weight:700;color:var(--navy);word-break:break-word}
+.hint{margin-top:14px;color:var(--muted);font-size:13px}
+.zh{font-size:28px;font-weight:700}
+.jp{font-size:22px;color:#334155}
+.jp rt{font-size:11px}
+.note{font-size:14px;color:#92400e;background:#fffbeb;border-radius:8px;padding:6px 10px;margin-top:6px}
+.src{font-size:12px;margin-top:8px}.src a{color:var(--blue)}
+.spk{margin-top:12px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.card{height:320px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 {{TITLE}}｜專輯閃卡</h1><small>正面只有單字／片語 · 🗓️ 製作：{{NOW}}</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag" id="tagF"></span><span class="lv" id="lvF"></span>
+      <div class="en" id="enF"></div><button class="spk" id="spkF" type="button">🔊 發音</button><div class="hint">點卡片或按空白鍵翻面</div></div>
+    <div class="face back"><span class="tag" id="tagB"></span>
+      <div class="zh" id="zhB"></div><div class="jp" id="jpB"></div><div class="note" id="noteB" hidden></div><div style="display:flex;gap:8px;margin-top:8px"><button class="spk" id="spkBEn" type="button" style="margin-top:0">🔊 英語</button><button class="spk" id="spkBJp" type="button" style="margin-top:0">🔊 日語</button></div><div class="src" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.5" charset="utf-8"></script>
+<script>
+const CARDS={{CARDS}};
+const VIDEOS={{VIDEOS}};
+const KEY="album-cards-{{CODE}}";
+let prog=JSON.parse(localStorage.getItem(KEY)||"{}");
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+$("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+CARDS.filter(c=>c.v==i).length+')</option>').join("");
+function build(){
+  list=CARDS.filter(c=>(ty=="all"||c.t==ty)&&(vid=="all"||c.v==vid)&&(!onlyUnk||prog[c.id]!=="ok"));
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("zhB").textContent="";$("jpB").innerHTML="";return}
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  $("tagF").textContent=$("tagB").textContent=c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語";
+  $("tagF").className=$("tagB").className="tag"+(c.t=="p"?" p":"");
+  $("lvF").textContent=c.lv;$("enF").textContent=c.en;
+  $("zhB").textContent=c.zh;$("jpB").innerHTML=ruby(c.jp);
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  const v=VIDEOS[c.v];$("srcB").innerHTML='來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>';
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;localStorage.setItem(KEY,JSON.stringify(prog));next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+$("card").onclick=e=>{if(!e.target.closest("button,a"))flip()};
+$("spkF").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{for(let i=CARDS.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+$("bReset").onclick=()=>{if(confirm("清除本專輯的記憶進度？")){prog={};localStorage.removeItem(KEY);build()}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+build();
+</script>
+</body>
+</html>

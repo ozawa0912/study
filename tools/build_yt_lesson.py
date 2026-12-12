@@ -254,7 +254,7 @@ def main() -> None:
     timed = json.loads(pathlib.Path(args.timed).read_text(encoding="utf-8")) if args.timed else None
 
     lang = (spec.get("lang") or (timed or {}).get("lang") or "en").lower()
-    out_dir = REPO_ROOT / ("youtube_JP" if lang.startswith("ja") else "youtube_EN")
+    out_dir = REPO_ROOT / (spec.get("out_dir") or ("youtube_JP" if lang.startswith("ja") else "youtube_EN"))
     out_dir.mkdir(parents=True, exist_ok=True)
 
     filename = spec.get("filename") or f"{spec.get('video_id', 'lesson')}.html"
@@ -282,8 +282,7 @@ def main() -> None:
 
     if args.auto_sync:
         subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "generate_rss.py")], check=True)
-        subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "build_cards.py")], check=True)
-        print("🔄 已同步更新 rss.xml 與 cards.json！")
+        print("🔄 已同步更新 rss.xml！（不再自動同步舊綜合閃卡 cards.json）")
 
 
 if __name__ == "__main__":

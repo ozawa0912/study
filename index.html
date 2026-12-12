@@ -213,6 +213,8 @@
   .theme-jsi    { --tb:#fff7ed; --tbd:#fed7aa; --tc:#c2410c; }
   .theme-shorts { --tb:#fdf2f8; --tbd:#fbcfe8; --tc:#be185d; }
   .theme-anime  { --tb:#ecfdf5; --tbd:#6ee7b7; --tc:#047857; }
+  .theme-ci     { --tb:#f0f9ff; --tbd:#bae6fd; --tc:#0369a1; }
+  .theme-cards  { --tb:#fefce8; --tbd:#fde047; --tc:#a16207; }
 
   .sec-head {
     display: flex;
@@ -602,11 +604,11 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 61 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-09 15:54</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 73 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-12 10:48</span></span>
     </div>
     <div class="masthead-tools">
-      <a class="rss-link" href="flashcards.html?v=202612091554" title="開啟全功能英日雙語閃卡（支援 A1/A2/B1+ 與 7 大題型）">🃏 閃卡</a>
-      <a class="rss-link" href="rss.xml?v=202612091554" target="_blank" rel="noopener" title="訂閱雙語學習手札 RSS Feed">📡 RSS</a>
+      <a class="rss-link" href="flashcards.html?v=202612091554" title="開啟全站綜合閃卡（舊版）">🃏 綜合閃卡</a>
+      <a class="rss-link" href="rss.xml?v=202612121048" target="_blank" rel="noopener" title="訂閱雙語學習手札 RSS Feed">📡 RSS</a>
       <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
     </div>
   </div>
@@ -615,7 +617,7 @@
 <nav class="filter-bar" aria-label="難易程度與檢視篩選">
   <div class="filter-inner">
     <div class="filter-pills">
-      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (61)</button>
+      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (75)</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv1', this)"><span class="dot dot-1"></span>入門 N5·A1</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv2', this)"><span class="dot dot-2"></span>基礎 N5–N4·A2</button>
       <button class="lv-btn" type="button" onclick="setLevel('lv3', this)"><span class="dot dot-3"></span>進階 N4·A2–B1</button>
@@ -624,6 +626,8 @@
     <div class="filter-right">
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
+        <option value="flashcards">🃏 閃卡專區 (2)</option>
+        <option value="album-ci">🎧 獨立專輯：Comprehensible Input English (12)</option>
         <option value="album-jpbook">📚 獨立專輯：日語越說越地道 (8)</option>
         <option value="album-jsi">🎙️ 獨立專輯：Japanese Super Immersion (7)</option>
         <option value="album-anime">🎬 獨立專輯：動畫專輯 (1)</option>
@@ -898,7 +902,160 @@
     </div>
 
     <!-- 第 3 欄：短影音精選（獨立專欄，最新在前・顯示 5 篇）＋ 餐飲與咖啡 (8 篇) -->
+    <!-- 第 3 欄：閃卡專區 ＋ Comprehensible Input English 獨立專輯 ＋ 短影音精選 ＋ 餐飲與咖啡 -->
     <div class="news-col">
+      <section class="sec-block theme-cards" data-topic="flashcards">
+        <div class="sec-head">
+          <h2>🃏 閃卡專區</h2>
+          <span class="sec-count">2 組閃卡</span>
+        </div>
+        <div class="unit-group">
+          <div class="unit-label">專輯專屬單字／片語閃卡（未來新閃卡統一收錄於此）</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="album_cards/comprehensible_input.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">🃏 Comprehensible Input English 專輯閃卡（482 張・單字/片語）</span></span><span class="h-lv">A2–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="flashcards.html?v=202612091554"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">🃏 全站綜合閃卡（舊版存檔）</span></span><span class="h-lv">A1–B1+</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec-block theme-ci" data-topic="album-ci">
+        <div class="sec-head">
+          <h2>Comprehensible Input English</h2>
+          <span class="sec-count">獨立專輯 · 12 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">20 分鐘內自然英語實境會話（顯示 5 篇）</div>
+          <select class="album-mini-select" aria-label="快速跳轉 Comprehensible Input English 集數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">🎧 下拉快速選集（共 12 篇＋專屬閃卡）...</option>
+            <option value="album_cards/comprehensible_input.html">🃏 本專輯專屬閃卡（482 張單字／片語）</option>
+            <option value="comprehensible_input/CI_HotelCheckin.html">EP 1 · 飯店入住與設施英文（11 分）</option>
+            <option value="comprehensible_input/CI_BeginnersVlog.html">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</option>
+            <option value="comprehensible_input/CI_Alicante.html">EP 3 · 西班牙阿利坎特公園散步（8 分）</option>
+            <option value="comprehensible_input/CI_LisbonCoffeeWalk.html">EP 4 · 里斯本咖啡廳點餐會話（13 分）</option>
+            <option value="comprehensible_input/CI_LearnWhileTraveling.html">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</option>
+            <option value="comprehensible_input/CI_TravelLearn.html">EP 6 · 邊旅行邊學英文：西班牙（16 分）</option>
+            <option value="comprehensible_input/CI_LearnFast.html">EP 7 · 舊金山街頭英文：快速學英文（16 分）</option>
+            <option value="comprehensible_input/CI_FunTravel.html">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</option>
+            <option value="comprehensible_input/CI_FastAndFun.html">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</option>
+            <option value="comprehensible_input/CI_Lisbon.html">EP 10 · 里斯本港邊散步聊天（18 分）</option>
+            <option value="comprehensible_input/CI_Istanbul.html">EP 11 · 伊斯坦堡實戰英語會話（19 分）</option>
+            <option value="comprehensible_input/CI_NativeSpeaker.html">EP 12 · 與母語人士的英語對話（19 分）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="ciList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-ci">
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_HotelCheckin.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/P7ZENH5dJhU/hqdefault.jpg" alt="飯店入住與設施英文" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 1 · 飯店入住與設施英文（11 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_BeginnersVlog.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/8U3UiGTY3pA/hqdefault.jpg" alt="初學者英文 Vlog：西班牙公園" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</span></span>
+                  <span class="h-lv">A1–A2·N5–N4</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_Alicante.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/TALYyC-9k7w/hqdefault.jpg" alt="西班牙阿利坎特公園散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 3 · 西班牙阿利坎特公園散步（8 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_LisbonCoffeeWalk.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M2XqzMQ5TZs/hqdefault.jpg" alt="里斯本咖啡廳點餐會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 4 · 里斯本咖啡廳點餐會話（13 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_LearnWhileTraveling.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/RoMbtApdF40/hqdefault.jpg" alt="里斯本跳蚤市場閒逛會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_TravelLearn.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/879k6KRzm8Q/hqdefault.jpg" alt="邊旅行邊學英文：西班牙" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 6 · 邊旅行邊學英文：西班牙（16 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_LearnFast.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/nV5ScnXI-sg/hqdefault.jpg" alt="舊金山街頭英文：快速學英文" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 7 · 舊金山街頭英文：快速學英文（16 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_FunTravel.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/heDIhSGdKgI/hqdefault.jpg" alt="瑞士城堡之旅與路人訪談" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_FastAndFun.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/b9Q4LBWLI0A/hqdefault.jpg" alt="紐約街頭英文：輕鬆學與旅行" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_Lisbon.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bIg8hRxbecg/hqdefault.jpg" alt="里斯本港邊散步聊天" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 10 · 里斯本港邊散步聊天（18 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="comprehensible_input/CI_Istanbul.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/gHQGQi1aICg/hqdefault.jpg" alt="伊斯坦堡實戰英語會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 11 · 伊斯坦堡實戰英語會話（19 分）</span></span>
+                  <span class="h-lv">B1–B2·N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="comprehensible_input/CI_NativeSpeaker.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/XgA20qEVfqM/hqdefault.jpg" alt="與母語人士的英語對話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 12 · 與母語人士的英語對話（19 分）</span></span>
+                  <span class="h-lv">B1–B2·N3</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="ciList" onclick="toggleFoldList('ciList')" style="display:none;"></button>
+        </div>
+      </section>
+
       <section class="sec-block theme-shorts" data-topic="album-shorts">
         <div class="sec-head">
           <h2>短影音精選</h2>
