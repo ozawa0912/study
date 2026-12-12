@@ -11,7 +11,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 header h1{margin:0;font-size:18px}header small{opacity:.85}
 header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
-.sync-bar{max-width:760px;margin:12px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .sync-bar label{font-weight:600;color:var(--navy)}
 .sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
 .sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
@@ -54,7 +56,7 @@ body.hide-ruby rt{display:none}
 .act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
 .act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
 .nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
-@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar{margin:10px 14px 0}}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
 </style>
 </head>
 <body>
@@ -62,6 +64,7 @@ body.hide-ruby rt{display:none}
   <div><h1>🃏 {{TITLE}}｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：{{NOW}}</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
 <div class="sync-bar">
   <label for="uIdInput">👤 使用者 ID：</label>
   <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
@@ -71,12 +74,6 @@ body.hide-ruby rt{display:none}
 <div class="bar">
   <select id="fVideo"></select>
   <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button>
-  <select id="fRate" aria-label="發音速度" title="調整英語與日語發音速度">
-    <option value="0.7">🐢 語速 0.7×</option>
-    <option value="0.8">🐢 語速 0.8×</option>
-    <option value="0.9">🗣️ 語速 0.9×</option>
-    <option value="1.0">⚡ 語速 1.0×</option>
-  </select>
   <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
 </div>
 <div class="stat"><span id="pos"></span><span id="prog"></span></div>
@@ -116,18 +113,6 @@ const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^
 function shuffleCards(){for(let i=CARDS.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}}
 shuffleCards();
 $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+CARDS.filter(c=>c.v==i).length+')</option>').join("");
-
-(function initRate(){
-  const allowed=[0.7,0.8,0.9,1.0];
-  let cur=(window.BilingualTTS&&window.BilingualTTS.getRate)?window.BilingualTTS.getRate():1.0;
-  let best=allowed.reduce((a,b)=>Math.abs(b-cur)<Math.abs(a-cur)?b:a,1.0);
-  $("fRate").value=best.toFixed(1);
-  if(window.BilingualTTS&&window.BilingualTTS.setRate) window.BilingualTTS.setRate(best);
-  $("fRate").onchange=e=>{
-    const r=parseFloat(e.target.value)||1.0;
-    if(window.BilingualTTS&&window.BilingualTTS.setRate) window.BilingualTTS.setRate(r);
-  };
-})();
 
 const syncCtrl = window.FlashcardCloudSync.create({
   deckId: DECK_ID,
