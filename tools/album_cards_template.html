@@ -32,6 +32,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .no-flip{cursor:text;user-select:text}
 .tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
 .tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
 .lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
 .en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
 .jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
@@ -50,7 +51,8 @@ body.hide-ruby rt{display:none}
 .ex-jp{font-size:15px;color:#334155;line-height:1.6}
 .ex-zh{font-size:13px;color:#475569;line-height:1.4}
 .ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
-.src{font-size:12px;margin-top:6px}.src a{color:var(--blue)}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
 .spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
 .act{display:flex;gap:10px;margin-top:14px}
 .act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
@@ -73,7 +75,7 @@ body.hide-ruby rt{display:none}
 </div>
 <div class="bar">
   <select id="fVideo"></select>
-  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
   <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
 </div>
 <div class="stat"><span id="pos"></span><span id="prog"></span></div>
@@ -98,24 +100,44 @@ body.hide-ruby rt{display:none}
   <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
   <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
 </div>
-<script src="../tts-engine.js?v=1.6" charset="utf-8"></script>
-<script src="../cloud-sync.js?v=1.1" charset="utf-8"></script>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
 <script>
-const CARDS={{CARDS}};
+const BASE_CARDS={{CARDS}};
 const VIDEOS={{VIDEOS}};
 const DECK_ID="{{CODE}}";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
 let prog={};
 let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
-function shuffleCards(){for(let i=CARDS.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}}
-shuffleCards();
-$("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+CARDS.filter(c=>c.v==i).length+')</option>').join("");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
 
 const syncCtrl = window.FlashcardCloudSync.create({
   deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
   onProgressLoaded: function(loadedProg, uid){
     prog = loadedProg || {};
     $("uIdInput").value = uid;
@@ -129,30 +151,51 @@ const syncCtrl = window.FlashcardCloudSync.create({
 });
 
 function build(){
-  list=CARDS.filter(c=>(ty=="all"||c.t==ty)&&(vid=="all"||c.v==vid)&&(!onlyUnk||prog[c.id]!=="ok"));
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
   idx=Math.min(idx,Math.max(0,list.length-1));show();
 }
 function show(){
   const c=list[idx];$("card").classList.remove("flip");
   const known=CARDS.filter(x=>prog[x.id]==="ok").length;
   $("prog").textContent="已記得 "+known+" / "+CARDS.length;
-  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;return}
+  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
   $("pos").textContent=(idx+1)+" / "+list.length;
-  $("tagF").textContent=$("tagB").textContent=c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語";
-  $("tagF").className=$("tagB").className="tag"+(c.t=="p"?" p":"");
-  $("lvF").textContent=$("lvB").textContent=c.lv;
-  $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp);
-  $("enB").textContent=c.en;$("zhB").textContent=c.zh;$("jpB").innerHTML=ruby(c.jp);
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+  $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
   const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
-  if(c.ex && c.ex.length>=3){
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
     $("exBox").hidden=false;
-    $("exEn").textContent=c.ex[0];
-    $("exJp").innerHTML=ruby(c.ex[1]);
-    $("exZh").textContent=c.ex[2];
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
   } else {
     $("exBox").hidden=true;
   }
-  const v=VIDEOS[c.v];$("srcB").innerHTML='來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>';
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
 }
 const flip=()=>$("card").classList.toggle("flip");
 function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
@@ -160,15 +203,15 @@ function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
 function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
 $("card").onclick=e=>{if(!e.target.closest("button,a,.no-flip"))flip()};
 $("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
-$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
 $("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
-$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
-$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex)speakText(c.ex[0],"en-US",e.currentTarget)};
-$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex)speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
 $("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
 $("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
 document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
-$("bShuf").onclick=()=>{shuffleCards();idx=0;build()};
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
 $("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
 const RUBY_KEY="album_cards_hide_ruby_v1";
 let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}

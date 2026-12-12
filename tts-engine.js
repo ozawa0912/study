@@ -873,12 +873,36 @@
   global.addEventListener("offline", function () { updateStatusBadge("ready"); });
   global.addEventListener("beforeunload", stopAllPlayback);
 
+  function injectAddToFlashcardOnLessons() {
+    const p = String(global.location && global.location.pathname || "");
+    if (/\/album_cards\/|flashcards\.html$|\/index\.html$/i.test(p)) return;
+    if (document.getElementById("atfLoaderScript")) return;
+    const baseHref = resolveHomeHref().replace(/index\.html$/i, "");
+    function loadScript(id, src, onload) {
+      const s = document.createElement("script");
+      s.id = id;
+      s.src = src;
+      s.charset = "utf-8";
+      if (onload) s.onload = onload;
+      document.body.appendChild(s);
+    }
+    if (!global.FlashcardCloudSync) {
+      loadScript("atfCloudSyncScript", baseHref + "cloud-sync.js?v=1.2", function () {
+        loadScript("atfLoaderScript", baseHref + "add-to-flashcard.js?v=1.0");
+      });
+    } else {
+      loadScript("atfLoaderScript", baseHref + "add-to-flashcard.js?v=1.0");
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       installOverrides();
       injectToolbarControls();
+      injectAddToFlashcardOnLessons();
     });
   } else {
     injectToolbarControls();
+    injectAddToFlashcardOnLessons();
   }
 })(window);
