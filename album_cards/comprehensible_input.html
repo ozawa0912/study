@@ -22,20 +22,23 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
-.card{perspective:1200px;height:470px;cursor:pointer;margin-top:6px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px}
 .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto}
+.no-flip{cursor:text;user-select:text}
 .tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
 .tag.p{background:#fef3c7;color:#b45309}
 .lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
-.en{font-size:38px;font-weight:700;color:var(--navy);word-break:break-word}
-.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word}
-.hint{margin-top:14px;color:var(--muted);font-size:13px}
-.zh{font-size:24px;font-weight:700}
-.jp{font-size:19px;color:#334155}
-.jp rt,.ex-jp rt{font-size:10px}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
 .note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
 .ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
 .ex-label{font-size:12px;font-weight:700;color:var(--navy)}
@@ -45,17 +48,17 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .ex-zh{font-size:13px;color:#475569;line-height:1.4}
 .ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
 .src{font-size:12px;margin-top:6px}.src a{color:var(--blue)}
-.spk{margin-top:12px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
 .act{display:flex;gap:10px;margin-top:14px}
 .act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
 .act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
 .nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
-@media(max-width:560px){.en{font-size:28px}.card{height:500px}.sync-bar{margin:10px 14px 0}}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar{margin:10px 14px 0}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>🃏 Comprehensible Input English｜專輯閃卡</h1><small>正面只有單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 17:44</small></div>
+  <div><h1>🃏 Comprehensible Input English｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 21:35</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="sync-bar">
@@ -67,23 +70,32 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 <div class="bar">
   <select id="fVideo"></select>
   <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button>
+  <select id="fRate" aria-label="發音速度" title="調整英語與日語發音速度">
+    <option value="0.7">🐢 語速 0.7×</option>
+    <option value="0.8">🐢 語速 0.8×</option>
+    <option value="0.9">🗣️ 語速 0.9×</option>
+    <option value="1.0">⚡ 語速 1.0×</option>
+  </select>
   <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bReset">重置進度</button>
 </div>
 <div class="stat"><span id="pos"></span><span id="prog"></span></div>
 <div class="wrap">
   <div class="card" id="card"><div class="inner">
-    <div class="face front"><span class="tag" id="tagF"></span><span class="lv" id="lvF"></span>
-      <div class="en" id="enF"></div><button class="spk" id="spkF" type="button">🔊 發音</button><div class="hint">點卡片或按空白鍵翻面</div></div>
-    <div class="face back"><span class="tag" id="tagB"></span><span class="lv" id="lvB"></span>
-      <div class="en-back" id="enB"></div><div class="zh" id="zhB"></div><div class="jp" id="jpB"></div><div class="note" id="noteB" hidden></div>
-      <div style="display:flex;gap:8px;margin-top:4px"><button class="spk" id="spkBEn" type="button" style="margin-top:0">🔊 英語</button><button class="spk" id="spkBJp" type="button" style="margin-top:0">🔊 日語</button></div>
-      <div class="ex-box" id="exBox" hidden>
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點卡片空白處或按空白鍵翻面</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
         <div class="ex-label">📝 雙語例句</div>
         <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
         <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
         <div class="ex-zh" id="exZh"></div>
       </div>
-      <div class="src" id="srcB"></div></div>
+      <div class="src no-flip" id="srcB"></div></div>
   </div></div>
   <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
   <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
@@ -101,6 +113,18 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
 $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+CARDS.filter(c=>c.v==i).length+')</option>').join("");
+
+(function initRate(){
+  const allowed=[0.7,0.8,0.9,1.0];
+  let cur=(window.BilingualTTS&&window.BilingualTTS.getRate)?window.BilingualTTS.getRate():1.0;
+  let best=allowed.reduce((a,b)=>Math.abs(b-cur)<Math.abs(a-cur)?b:a,1.0);
+  $("fRate").value=best.toFixed(1);
+  if(window.BilingualTTS&&window.BilingualTTS.setRate) window.BilingualTTS.setRate(best);
+  $("fRate").onchange=e=>{
+    const r=parseFloat(e.target.value)||1.0;
+    if(window.BilingualTTS&&window.BilingualTTS.setRate) window.BilingualTTS.setRate(r);
+  };
+})();
 
 const syncCtrl = window.FlashcardCloudSync.create({
   deckId: DECK_ID,
@@ -124,12 +148,13 @@ function show(){
   const c=list[idx];$("card").classList.remove("flip");
   const known=CARDS.filter(x=>prog[x.id]==="ok").length;
   $("prog").textContent="已記得 "+known+" / "+CARDS.length;
-  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;return}
+  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;return}
   $("pos").textContent=(idx+1)+" / "+list.length;
   $("tagF").textContent=$("tagB").textContent=c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語";
   $("tagF").className=$("tagB").className="tag"+(c.t=="p"?" p":"");
-  $("lvF").textContent=$("lvB").textContent=c.lv;$("enF").textContent=c.en;$("enB").textContent=c.en;
-  $("zhB").textContent=c.zh;$("jpB").innerHTML=ruby(c.jp);
+  $("lvF").textContent=$("lvB").textContent=c.lv;
+  $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp);
+  $("enB").textContent=c.en;$("zhB").textContent=c.zh;$("jpB").innerHTML=ruby(c.jp);
   const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
   if(c.ex && c.ex.length>=3){
     $("exBox").hidden=false;
@@ -145,8 +170,9 @@ const flip=()=>$("card").classList.toggle("flip");
 function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
 function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
 function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
-$("card").onclick=e=>{if(!e.target.closest("button,a"))flip()};
-$("spkF").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("card").onclick=e=>{if(!e.target.closest("button,a,.no-flip"))flip()};
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
 $("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
 $("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
 $("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex)speakText(c.ex[0],"en-US",e.currentTarget)};
