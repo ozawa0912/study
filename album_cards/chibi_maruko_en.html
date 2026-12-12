@@ -58,7 +58,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 </head>
 <body>
 <header>
-  <div><h1>🃏 櫻桃小丸子 英文版｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 21:35</small></div>
+  <div><h1>🃏 櫻桃小丸子 英文版｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 21:40</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="sync-bar">
@@ -112,6 +112,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleCards(){for(let i=CARDS.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}}
+shuffleCards();
 $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+CARDS.filter(c=>c.v==i).length+')</option>').join("");
 
 (function initRate(){
@@ -180,7 +182,7 @@ $("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex)speakT
 $("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
 $("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
 document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
-$("bShuf").onclick=()=>{for(let i=CARDS.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}idx=0;build()};
+$("bShuf").onclick=()=>{shuffleCards();idx=0;build()};
 $("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
 $("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
 $("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
