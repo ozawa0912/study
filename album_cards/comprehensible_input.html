@@ -31,6 +31,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .tag.p{background:#fef3c7;color:#b45309}
 .lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
 .en{font-size:38px;font-weight:700;color:var(--navy);word-break:break-word}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word}
 .hint{margin-top:14px;color:var(--muted);font-size:13px}
 .zh{font-size:24px;font-weight:700}
 .jp{font-size:19px;color:#334155}
@@ -54,7 +55,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 </head>
 <body>
 <header>
-  <div><h1>🃏 Comprehensible Input English｜專輯閃卡</h1><small>正面只有單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 12:48</small></div>
+  <div><h1>🃏 Comprehensible Input English｜專輯閃卡</h1><small>正面只有單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 17:44</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="sync-bar">
@@ -74,7 +75,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
     <div class="face front"><span class="tag" id="tagF"></span><span class="lv" id="lvF"></span>
       <div class="en" id="enF"></div><button class="spk" id="spkF" type="button">🔊 發音</button><div class="hint">點卡片或按空白鍵翻面</div></div>
     <div class="face back"><span class="tag" id="tagB"></span><span class="lv" id="lvB"></span>
-      <div class="zh" id="zhB"></div><div class="jp" id="jpB"></div><div class="note" id="noteB" hidden></div>
+      <div class="en-back" id="enB"></div><div class="zh" id="zhB"></div><div class="jp" id="jpB"></div><div class="note" id="noteB" hidden></div>
       <div style="display:flex;gap:8px;margin-top:4px"><button class="spk" id="spkBEn" type="button" style="margin-top:0">🔊 英語</button><button class="spk" id="spkBJp" type="button" style="margin-top:0">🔊 日語</button></div>
       <div class="ex-box" id="exBox" hidden>
         <div class="ex-label">📝 雙語例句</div>
@@ -123,11 +124,11 @@ function show(){
   const c=list[idx];$("card").classList.remove("flip");
   const known=CARDS.filter(x=>prog[x.id]==="ok").length;
   $("prog").textContent="已記得 "+known+" / "+CARDS.length;
-  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;return}
+  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;return}
   $("pos").textContent=(idx+1)+" / "+list.length;
   $("tagF").textContent=$("tagB").textContent=c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語";
   $("tagF").className=$("tagB").className="tag"+(c.t=="p"?" p":"");
-  $("lvF").textContent=$("lvB").textContent=c.lv;$("enF").textContent=c.en;
+  $("lvF").textContent=$("lvB").textContent=c.lv;$("enF").textContent=c.en;$("enB").textContent=c.en;
   $("zhB").textContent=c.zh;$("jpB").innerHTML=ruby(c.jp);
   const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
   if(c.ex && c.ex.length>=3){
