@@ -7,7 +7,7 @@
   "use strict";
 
   // ★ 請將 Google Apps Script 部署後的「網頁應用程式網址」貼在引號內（留空則僅使用本機記錄）
-  const CLOUD_SYNC_URL = "";
+  const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwlptd1J4oAEbV_p9U1w_t_QaKV1qrGohM-_8xawizyVtJgxqhnDd2f_MrQJMMufExf/exec";
 
   const USER_ID_KEY = "bilingual_flashcard_user_id_v1";
 
