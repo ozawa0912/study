@@ -1349,7 +1349,10 @@
     return noTags.replace(/[\(（][^\)）]*[\)）]/g, "").replace(/\s+/g, " ").trim();
   }
 
+  let ttsSessionId = 0;
+
   function stopAllAudio() {
+    ttsSessionId++;
     if (currentAudio) {
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
       currentAudio = null;
@@ -1368,17 +1371,40 @@
     const clean = langCode === "ja-JP" ? sanitizeJapaneseForSpeech(text) : String(text || "").trim();
     if (!clean) return;
 
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = langCode;
-    utter.rate = userPrefs.speechRate;
-    const voice = pickBestVoice(langCode);
-    if (voice) utter.voice = voice;
+    const parts = clean.split(/\s*[\/／]\s*/).map((s) => s.trim()).filter(Boolean);
+    if (!parts.length) return;
 
+    ttsSessionId++;
+    const mySession = ttsSessionId;
+    window.speechSynthesis.cancel();
+    const voice = pickBestVoice(langCode);
     if (btnEl) btnEl.classList.add("playing");
-    utter.onend = () => { if (btnEl) btnEl.classList.remove("playing"); };
-    utter.onerror = () => { if (btnEl) btnEl.classList.remove("playing"); };
-    window.speechSynthesis.speak(utter);
+
+    function speakPart(idx) {
+      if (mySession !== ttsSessionId) return;
+      if (idx >= parts.length) {
+        if (btnEl) btnEl.classList.remove("playing");
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(parts[idx]);
+      utter.lang = langCode;
+      utter.rate = userPrefs.speechRate;
+      if (voice) utter.voice = voice;
+      utter.onend = () => {
+        if (mySession !== ttsSessionId) return;
+        if (idx + 1 < parts.length) {
+          setTimeout(() => speakPart(idx + 1), 420);
+        } else if (btnEl) {
+          btnEl.classList.remove("playing");
+        }
+      };
+      utter.onerror = () => {
+        if (mySession === ttsSessionId && btnEl) btnEl.classList.remove("playing");
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakPart(0);
   }
 
   function playCardAudio(langCode, btnEl, allowMp3 = true) {

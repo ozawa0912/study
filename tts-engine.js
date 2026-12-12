@@ -124,11 +124,24 @@
     return (lang && String(lang).toLowerCase().startsWith("en-gb")) ? "en-GB" : "en-US";
   }
 
+  function splitSlashSegments(text) {
+    return String(text || "")
+      .split(/\s*[\/／]\s*/)
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+  }
+
+  function waitMs(ms) {
+    return new Promise(function (resolve) {
+      global.setTimeout(resolve, ms);
+    });
+  }
+
   function cleanSpokenText(text, langPrefix) {
     let s = String(text || "").trim();
     if (!s) return "";
-    // 讓「A / B」或「A・B」朗讀時有自然停頓
-    s = s.replace(/\s*\/\s*/g, langPrefix === "ja" ? "、" : ", ");
+    // 備援清理：避免任何殘留半形／全形斜線被念成 slash / スラッシュ
+    s = s.replace(/\s*[\/／]\s*/g, langPrefix === "ja" ? "、" : ", ");
     return s;
   }
 
@@ -487,6 +500,28 @@
     return null;
   }
 
+  function speakTextWithSlashPauses(text, lang, kanaFallback, sessionId, cancelledPrev) {
+    const parts = splitSlashSegments(text);
+    if (parts.length <= 1) {
+      return speakSingleItem(text, lang, kanaFallback, sessionId, cancelledPrev);
+    }
+    const kanaParts = kanaFallback ? splitSlashSegments(kanaFallback) : [];
+    const useMatchedKana = kanaParts.length === parts.length;
+    let chain = Promise.resolve("ok");
+    parts.forEach(function (part, idx) {
+      chain = chain.then(function (status) {
+        if (sessionId !== playSessionId || status === "cancelled") return "cancelled";
+        const waitPromise = idx === 0 ? Promise.resolve() : waitMs(420);
+        return waitPromise.then(function () {
+          if (sessionId !== playSessionId) return "cancelled";
+          const partKana = useMatchedKana ? kanaParts[idx] : null;
+          return speakSingleItem(part, lang, partKana, sessionId, idx === 0 ? cancelledPrev : false);
+        });
+      });
+    });
+    return chain;
+  }
+
   /* ---------------------------------------------------------
    * 7. 公開 API（自動覆寫各教材原本的 speakText / speakBoth / stopSpeech）
    * --------------------------------------------------------- */
@@ -508,7 +543,7 @@
     const mySession = playSessionId;
     setHighlight(targetBtn);
 
-    speakSingleItem(cleanText, lang || "en-US", cleanKana, mySession, cancelledPrev)
+    speakTextWithSlashPauses(cleanText, lang || "en-US", cleanKana, mySession, cancelledPrev)
       .then(function () {
         if (mySession === playSessionId) {
           clearHighlight();
