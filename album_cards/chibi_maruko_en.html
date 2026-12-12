@@ -34,6 +34,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
 .jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
 .jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
 .en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
 .btn-row{display:flex;gap:8px;margin-top:12px}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
@@ -58,7 +59,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 </head>
 <body>
 <header>
-  <div><h1>🃏 櫻桃小丸子 英文版｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 21:40</small></div>
+  <div><h1>🃏 櫻桃小丸子 英文版｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-12 21:57</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="sync-bar">
@@ -76,7 +77,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
     <option value="0.9">🗣️ 語速 0.9×</option>
     <option value="1.0">⚡ 語速 1.0×</option>
   </select>
-  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bReset">重置進度</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
 </div>
 <div class="stat"><span id="pos"></span><span id="prog"></span></div>
 <div class="wrap">
@@ -184,6 +185,11 @@ $("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
 document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
 $("bShuf").onclick=()=>{shuffleCards();idx=0;build()};
 $("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
 $("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
 $("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
 $("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
