@@ -25,7 +25,7 @@ for sp in specs:
     fn = s["filename"]
     short = s.get("heading") or s.get("title")
     vi = len(videos)
-    videos.append({"name": short, "file": f"../{lesson_dir}/{fn}"})
+    videos.append({"name": short, "file": s.get("file_href") or f"../{lesson_dir}/{fn}"})
     for g in s.get("vocab", []):
         for it in g["items"]:
             cards.append({"t": "v", "en": it[0], "pos": it[1], "lv": it[2], "jp": it[3], "zh": it[4], "g": g["group"], "v": vi})

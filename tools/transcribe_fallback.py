@@ -34,6 +34,16 @@ except ImportError:
     sys.exit(1)
 
 try:
+    import av as _av
+    _orig_av_open = _av.open
+    def _compat_av_open(*args, **kwargs):
+        kwargs.pop("metadata_errors", None)
+        return _orig_av_open(*args, **kwargs)
+    _av.open = _compat_av_open
+except Exception:
+    pass
+
+try:
     from faster_whisper import WhisperModel
 except ImportError:
     print("❌ 尚未安裝 faster-whisper，請先執行：pip install faster-whisper")
