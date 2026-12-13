@@ -49,3 +49,27 @@
 ## 5. 字幕與章節跳轉
 - 新增 YouTube 教材前，先執行 `python study\tools\get_transcript.py <網址> <檔名>` 取得字幕（存於 `study/transcripts/`，含帶時間的 `.timed.txt`）。
 - 教材必須保留「影片章節快跳」按鈕與例句 ▶ 時間按鈕（可參考 `youtube_EN/日本旅遊5大昂貴錯誤_KenshoQuest.html`）。
+
+- 獨立專輯（如 `comprehensible_input/`、`chibi_maruko_en/`）規格存於 `<專輯資料夾>/specs/*.json`（設定 `"out_dir": "<專輯資料夾>"`），透過 `build_yt_lesson.py <spec.json> --timed <timed.json> --auto-zh` 組裝；無 CC 字幕時改用本機 `faster-whisper` 離線轉錄；若有進度追蹤檔（如 `chibi_maruko_en/playlist_tracker.json` 與 `done_list.md`），每次接續製作後須同步更新。
+
+---
+
+## 6. 閃卡分流與雲端同步規範
+- **不再同步更新舊綜合閃卡**：以後有新教材，不用再執行 `build_cards.py` 或更新 `cards.json` / `flashcards.html`。
+- **獨立專輯閃卡**：
+  - 使用 `study\tools\.venv\Scripts\python.exe study\tools\build_album_cards.py <專輯代碼> "<專輯標題>" <specs資料夾> <教材資料夾>` 輸出至 `study/album_cards/<專輯代碼>.html`（共用版型：`study/tools/album_cards_template.html`）。
+  - 例句庫存於 `<專輯資料夾>/examples.json`（key 為英文小寫去頭尾空白，value 為 `[英文例句, 100%振假名日文翻譯, 繁體中文翻譯]`）。
+  - **卡片設計標準**：正面僅顯示英日單字／片語（不放句子）與雙語發音；背面顯示英文對照、繁中、日文（100% 振假名）、雙語例句與來源連結；具備開頁自動洗牌、僅點擊卡片空白處翻面、隱藏／顯示假名切換、頂部停靠 `.toolbar-controls` 語音列（0.7×–1.15×）。
+  - **首頁排版**：獨立專輯閃卡連結直接放在 `study/index.html` 該專輯下拉選單框的**正上方**（`.album-card-link`），**不加入下拉選單內**；綜合或不分類閃卡放在「🃏 閃卡專區」；所有閃卡連結一律加 `target="_blank" rel="noopener"` 開新分頁。
+- **語音引擎（`tts-engine.js`）**：
+  - 遇到半形 `/` 或全形 `／` 分隔的詞彙時，分段依序朗讀並停頓，絕不念出斜線。
+  - 自動注入 `cloud-sync.js` 與 `add-to-flashcard.js` 至所有教材頁，支援「反白＋右鍵選單／浮動按鈕」一鍵加入閃卡。
+- **Google 試算表雲端同步**：
+  - 以 `user_id + deck_id` 主鍵跨裝置同步記憶進度與自訂卡片（`study/cloud-sync.js` 串接 `study/tools/google_sheets_sync.gs`，並以 `localStorage` 快取維持 0 延遲開啟）。
+
+---
+
+## 7. 本機 MP4 / SRT 批次工具規範
+- `study/tools/mp4_to_srt.py`（搭配 `MP4轉SRT字幕工具.bat`）：本機離線 `faster-whisper` 辨識 MP4 產出同步 `.srt`，並可選接續翻譯為 `*tw.srt`。
+- `study/tools/translate_srt.py`（搭配 `翻譯SRT字幕工具.bat`）：將 `.srt` 批次翻譯為繁體中文 `*tw.srt`（純中文或雙語對照）。
+- **`.bat` 撰寫鐵則**：所有供 Windows 拖曳或雙擊的 `.bat` 檔必須為**純 ASCII ＋ Windows CRLF（`\r\n`）換行**，使用 `%*` 支援多檔／資料夾拖曳，中文互動介面一律放在 Python 內處理，避免 `cmd.exe` 解析錯誤。
