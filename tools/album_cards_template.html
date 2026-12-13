@@ -63,7 +63,7 @@ body.hide-ruby rt{display:none}
 </head>
 <body>
 <header>
-  <div><h1>🃏 {{TITLE}}｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：{{NOW}}</small></div>
+  <div><h1>🃏 {{TITLE}}｜專輯閃卡</h1><small>{{SUBTITLE}} · 🗓️ 製作：{{NOW}}</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
@@ -106,6 +106,7 @@ body.hide-ruby rt{display:none}
 const BASE_CARDS={{CARDS}};
 const VIDEOS={{VIDEOS}};
 const DECK_ID="{{CODE}}";
+const PRIMARY_LANG="{{PRIMARY}}";
 let customCards=[];
 let CARDS=BASE_CARDS.slice();
 let prog={};
@@ -168,8 +169,13 @@ function show(){
   $("tagF").textContent=$("tagB").textContent=tagText;
   $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
   $("lvF").textContent=$("lvB").textContent=c.lv||"";
-  $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
-  $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
   const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
   if(c.ex && c.ex.length>=1 && c.ex[0]){
     $("exBox").hidden=false;
@@ -208,6 +214,12 @@ $("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.e
 $("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
 $("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
 $("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
 $("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
 $("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
 document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>廣島神勝寺禪與庭美術館：森林散步與冥想體驗｜Wasabi</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>廣島神勝寺禪與庭美術館：森林散步與冥想體驗｜Wasabi</span>
+    <span class="level-pill">JP N5–N4 × EN A1–A2</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-13 23:25</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/5Ej7Tlmts1o?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 10 · 禪修美術館與森林散步（32 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：日+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示日＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=5Ej7Tlmts1o" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 日文實境影音教材 · 製作：2026-12-13 23:25</span>
+      <h1 class="video-heading">EP 10 · 禪修美術館與森林散步（32 分）</h1>
+      <span class="video-channel">頻道：【Wasabi】Listening daily Japanese</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 跟著 Yoshie 走進廣島縣「神勝寺 禪與庭的美術館」，在森林與枯山水庭園間品嚐精進烏龍麵、參觀現代本堂與體驗光影冥想展館，最後到貓頭鷹咖啡廳享受冰咖啡。</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜【Wasabi】Listening daily Japanese</span>
+      <h2>EP 10 · 禪修美術館與森林散步（32 分）</h2>
+      <p class="summary-lead">跟著 Yoshie 走進廣島縣「神勝寺 禪與庭的美術館」，在森林與枯山水庭園間品嚐精進烏龍麵、參觀現代本堂與體驗光影冥想展館，最後到貓頭鷹咖啡廳享受冰咖啡。</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 314 句｜日文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (314)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋日文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">日＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = true;
+const CHAPTERS = [[0, "1 開場與美術館入口購票"], [149, "2 園區庭園散步與水邊景色"], [294, "3 餐廳戶外座與精進烏龍麵"], [527, "4 森林緩坡散步與小驢驚喜"], [883, "5 神勝寺本堂與枯山水石庭"], [1252, "6 國際禪道場與光影冥想展館"], [1547, "7 茶室緣側與貓頭鷹咖啡廳"]];
+const VOCAB = [{"group": "1. 禪修與美術館", "items": [["{美術館|びじゅつかん}", "n.", "A1-N5", "art museum", "美術館"], ["{禅|ぜん}", "n.", "B1-N3", "Zen", "禪"], ["{本堂|ほんどう}", "n.", "B1-N3", "main temple hall", "本堂（正殿）"], ["{枯山水|かれさんすい}", "n.", "B1-N3", "dry landscape garden", "枯山水庭園"], ["お{焼香|しょうこう}", "n.", "B1-N3", "burning incense", "燒香、上香"], ["{座禅|ざぜん}", "n.", "B1-N3", "zazen (seated meditation)", "坐禪"], ["{縁側|えんがわ}", "n.", "B1-N3", "traditional veranda", "緣側（日式走廊外緣）"]]}, {"group": "2. 自然與森林散步", "items": [["{神秘的|しんぴてき}", "na-adj.", "A2-N4", "mysterious", "神秘的"], ["{癒|いや}される", "v.", "A2-N4", "to be healed / soothed", "被療癒、感到放鬆"], ["{虫|むし}よけスプレー", "n.", "B1-N3", "insect repellent spray", "防蟲噴霧"], ["{緩|ゆる}やかな{坂道|さかみち}", "n.", "B1-N3", "gentle slope", "緩坡"], ["ハス", "n.", "B1-N3", "lotus", "蓮花"], ["{竹|たけ}", "n.", "A2-N4", "bamboo", "竹子"], ["フクロウ", "n.", "A2-N4", "owl", "貓頭鷹"]]}, {"group": "3. 飲食與設施體驗", "items": [["{僧侶|そうりょ}", "n.", "B1-N3", "monk / priest", "僧侶"], ["お{出汁|だし}", "n.", "A2-N4", "soup broth / dashi", "高湯"], ["おかわり{自由|じゆう}", "n.", "A2-N4", "free refills", "免費續杯／續加"], ["{感想|かんそう}", "n.", "A2-N4", "impression / thoughts", "感想、心得"], ["{真|ま}っ{暗|くら}", "na-adj.", "A2-N4", "pitch dark", "漆黑、伸手不見五指"], ["{空|から}っぽ", "na-adj.", "A2-N4", "empty (mind/head)", "空蕩蕩、放空"], ["おとなしい", "na-adj.", "B1-N3", "docile / quiet", "溫馴、安靜乖巧"]]}];
+const PHRASES = [["{一言|ひとこと}で{表|あらわ}すと", "B1-N3", "to put it in one word", "用一句話來形容的話", "用來總結複雜的場所或體驗，影片中也出現「一言で説明するのは難しい」。"], ["{現金|げんきん}のみですか", "A1-N5", "cash only?", "只收現金嗎？", "買票或結帳時非常實用的問句，「のみ」比「だけ」稍微正式一點。"], ["{想像以上|そうぞういじょう}に", "B1-N3", "beyond what one imagined", "超出想像地", "用來表達某個建築、景色或體驗比原本預想的還要壯觀或特別。"], ["～というわけではない", "B1-N3", "it does not mean that ~", "並不是說～", "用來緩和語氣或說明「雖然如此，但並不代表會發生某事」。"], ["～という{感覚|かんかく}になる", "A2-N4", "to get a sensation of ~", "產生～的感覺", "描述在暗室或特別環境中，身體或心理產生的感受。"], ["なかなか{目|め}が{合|あ}わない", "A2-N4", "hardly make eye contact", "很難對上眼", "「目が合う」是眼神交會、對上眼；搭配「なかなか～ない」表示怎麼樣都很難對視。"], ["{人|ひと}とすれ{違|ちが}う", "A2-N4", "to pass by someone", "與人擦身而過", "「すれ違う」常用於形容散步或登山時與其他行人迎面錯身而過。"]];
+const SENTS = [["一句話介紹這座美術館", "A2-N4", "この{場所|ばしょ}を{一言|ひとこと}で{表|あらわ}すと{文化|ぶんか}を{体験|たいけん}できる{場所|ばしょ}ですね", "If I put this place in one word, it is a place where you can experience culture.", "用一句話來形容這裡的話，就是一個能夠體驗文化的地方呢。", "「～を表すと」表示「用某種方式來表達的話」，「体験できる場所」修飾「場所」。", "ここは にほんの ぶんかを たいけん できる ばしょですね。", "This is a place where you can experience Japanese culture.", 112], ["流水聲帶來的療癒感", "A2-N4", "{水|みず}の{流|なが}れる{音|おと}ってなんでこんなに{癒|いや}されるんでしょうね", "Why is the sound of flowing water so soothing?", "水流的聲音為什麼會這麼療癒人心呢？", "「～って」是口語主題助詞（相當於「～というのは」）；「癒される」是「癒す」的被動形，表示被療癒。", "みずの おとは どうして こんなに きもちが いいんでしょうね。", "Why does the sound of water feel so good?", 287], ["僧侶的飲食習慣", "B1-N3", "{修行中|しゅぎょうちゅう}の{僧侶|そうりょ}は{肉|にく}や{魚|さかな}を{食|た}べない{食生活|しょくせいかつ}をしています", "Monks in training follow a diet that does not include meat or fish.", "修行中的僧侶過著不吃肉類和魚類的飲食生活。", "「肉や魚を食べない」以普通體否定形修飾名詞「食生活」。", "おてらの ひとは にくや さかなを たべません。", "People at the temple do not eat meat or fish.", 411], ["維護得宜的自然森林", "B1-N3", "{歩|ある}きやすいように{手入|てい}れはされているけど、でも{森|もり}のナチュラルな{雰囲気|ふんいき}がします", "It is maintained so that it is easy to walk, yet it still has the natural atmosphere of a forest.", "雖然為了方便行走而有經過維護，但仍然保有森林自然的氣息。", "「歩きやすい」是「動詞ます形＋やすい（容易……）」；「～ように」表示「為了達到……的目的」。", "あるきやすい みちですが、しぜんな もりの ふんいきが あります。", "It is an easy road to walk, yet it has a natural forest atmosphere.", 701], ["木造古寺容易發生火災", "A2-N4", "{昔|むかし}のお{寺|てら}はすべて{木|き}でできているので{火事|かじ}になりやすいです", "Old temples are all made of wood, so they easily catch fire.", "以前的寺廟全都是木頭建造的，所以很容易發生火災。", "「～でできている」表示材料構成；「～やすい」除了「容易做某事」，也可用於「容易變成某狀態」。", "むかしの おてらは きで つくりましたから、かじに なりやすいです。", "Old temples were made of wood, so they catch fire easily.", 981], ["介紹枯山水的表現手法", "B1-N3", "{水|みず}を{使|つか}わずに{石|いし}や{岩|いわ}や{木|き}で{山|やま}と{水|みず}を{表現|ひょうげん}する{方法|ほうほう}です", "It is a method of expressing mountains and water using stones, rocks, and trees without using water.", "這是一種不使用水，而是用石頭、岩石和樹木來表現山與水的方法。", "「動詞ない形（去掉ない）＋ずに」表示「不……而……」，比「～ないで」稍微書面語。", "みずを つかわないで、いしや きで やまと みずを つくります。", "Without using water, they make mountains and water with stones and trees.", 1127], ["冥想中放空的瞬間", "B1-N3", "そしてたまに{頭|あたま}が{空|から}っぽになっていることに{気|き}づきます", "And sometimes I notice that my head has become completely empty.", "而且有時會察覺到自己的腦袋變得一片空白。", "「～ことに気づく」表示「察覺到……的事情」。", "ときどき あたまの なかが なにも なくなることに きづきます。", "Sometimes I notice that nothing is inside my head.", 1500], ["貓頭鷹咖啡廳的規定", "A1-N5", "{触|さわ}ったり{餌|えさ}をあげたりすることはできません", "You cannot touch them or feed them.", "不能觸摸牠們，也不能餵食。", "「～たり～たりすることはできません」用來禮貌且明確地說明禁止事項。", "さわったり、えさを あげたり しては いけません。", "You must not touch them or feed them.", 1839]];
+const TIPS = [["用「～やすい」形容「好走、容易……」", "A2-N4", "{歩|ある}きやすくて、{疲|つか}れにくいです。", "It is easy to walk and hard to get tired.", "「動詞ます形＋やすい／にくい」是旅遊超實用句型！像是「歩きやすい（好走）」、「登りやすい（好爬）」、「燃えづらい（不易燃燒）」。"], ["用「～ずに」表達「不做某事而……」", "B1-N3", "{水|みず}を{使|つか}わずに{水|みず}を{表現|ひょうげん}します。", "Express water without using water.", "「動詞ない形＋ずに」（注意「する」變成「せずに」）常出現在導覽解說或規則說明中，語氣比「～ないで」更簡潔洗鍊。"], ["購票與詢問付款方式的禮貌問句", "A1-N5", "{大人|おとな}1{名|めい}お{願|ねが}いします。{現金|げんきん}のみですか。", "One adult, please. Is it cash only?", "日本許多寺廟、老宅只收現金，買票時先問一句「現金のみですか？」或「クレジットカードは使えますか？」就能避免手忙腳亂。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">英日雙語自然發音＋100% 漢字振假名</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>'
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">道地口語語塊＋英日雙語朗讀</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>'
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>3️⃣ 實戰雙語例句精解</h2><span class="sec-sub">英日對照＋中文翻譯＋獨立發音鍵</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+        + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
+        + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
+        + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612132333" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.54,6.79,"わあ、きれい神秘的な雰囲気ですね","P1","哇，那是一種美麗而神秘的氣氛。"],[6.79,14.37,"この地面に描かれた模様を見てください波のように見えますね","P1","看看這塊地上畫的圖案。看起來像波浪。"],[15.58,20.48,"不思議なUFOのような建物が現れました","P1","神秘UFO狀建築出現"],[22.74,25.67,"こんな家に…住みたい","P1","我想住在這樣的房子裡..."],[25.67,31.63,"こんな家に住んだら毎日とても平和な気持ちで過ごせそう","P1","如果我住在這樣的房子裡，我每天都會感到很平靜。"],[32.73,38.53,"とてもおとなしいフクロウですかわいいですね","P1","這是一隻非常溫柔的貓頭鷹。很可愛。"],[42.14,45.45,"皆さんこんにちはよしえです","P1","大家好，我是Yoshie"],[45.45,51.42,"今日は広島県にあるおもしろい美術館を散歩します","P1","今天我們將在廣島縣的一個有趣的博物館裡散步。"],[51.42,59.36,"禅と庭のミュージアムといいますどんな景色が見られるでしょうか","P1","它被稱為禪宗與花園博物館。能看到什麼樣的風景呢？"],[59.36,64.29,"それでは始めます","P1","讓我們開始吧"],[64.29,68.3,"入口の門を通ります","P1","穿過大門"],[68.3,72.37,"まずは受付に行きましょう","P1","我們先去接待處。"],[72.37,76.95,"チケットを買う必要があります","P1","你需要買票"],[76.95,82.36,"目の前に素敵な建物がありますありますね","P1","你面前有一棟漂亮的建築。"],[82.36,90.16,"三角の屋根かわいいここに受付があります","P1","接待台位於這裡，有一個可愛的三角形屋頂。"],[90.16,96.43,"この禅と庭のミュージアムずっと来たかったんですよね","P1","我一直想來這個禪宗和花園博物館。"],[96.43,102.2,"こんにちは大人1名お願いします1800円お願いいたします","P1","您好，請1位成人，請1800日圓。"],[102.2,106.8,"現金のみですかPayPay,クレジットでも大丈夫です","P1","只收現金嗎？ PayPay 或信用卡也可以。"],[106.8,112.74,"大人の料金は1800円でした","P1","成人價格為1800日圓。"],[112.74,121.8,"この場所を一言で表すと文化を体験できる場所ですね","P1","如果要我用一個字來形容這個地方，那就是一個可以體驗文化的地方。"],[121.8,127.87,"体験型のアートミュージアムのような感じです","P1","感覺就像是體驗式藝術博物館。"],[127.87,135.06,"右側に素敵な建物が出てきました後で行ってみよう","P1","右側會出現一棟漂亮的建築。我們稍後去那裡吧。"],[135.06,142.41,"左には池があります素敵な庭ですね","P1","這是一個漂亮的花園，左邊有一個池塘。"],[142.41,149.12,"ゆっくり歩いてどんなものがあるか見ていきましょう","P1","讓我們慢慢走，看看能發現什麼。"],[149.12,152.84,"受付で地図をもらいました","P1","我在接待處收到了一張地圖。"],[152.84,157.56,"おすすめのコースを書いていたので","P1","我正在寫推薦課程。"],[157.56,165.5,"そのコースで進んでいきます今日は平日です","P1","我們將繼續這個方針。今天是工作日。"],[165.5,172.19,"昼の12時くらいです人がほとんどいませんね","P1","現在是中午12:00左右，人不多。"],[172.19,178.77,"静かです鳥の声もしますね","P1","很安靜，我聽到鳥叫聲。"],[178.77,185.87,"この場所は虫がたくさんいますという口コミを見ました","P1","我看到一篇評論說這個地方有很多bug。"],[185.87,192.09,"夏場は虫よけスプレーを持っている方がいいかもしれません","P1","夏天攜帶驅蟲噴霧可能是個好主意"],[192.09,196.24,"右側の景色を見てみたいなぁ","P1","我想看右邊的風景。"],[196.24,203.02,"この石の道を通って水辺に行きます","P1","沿著這條石路來到水邊"],[203.02,209.61,"わぁきれい天気がいいですね","P1","哇，天氣真好。"],[209.61,217.23,"私がこの禅と庭のミュージアムを知ったきっかけはGoogleマップです","P1","我是透過谷歌地圖了解到這個禪宗和花園博物館的。"],[217.23,224.58,"Googleマップを暇なときに見るのが好きなんですよ","P1","我喜歡在空閒時間查看 Google 地圖。"],[224.58,231.01,"楽しそうな場所ないかなぁと思ってGoogleマップを眺めていたら","P1","我正在查看 Google 地圖，想知道是否有一個看起來很有趣的地方。"],[231.01,234.33,"この施設を知りました","P1","我了解了這個設施"],[234.33,243.16,"絶対行ってみたいと思ったんですが実はちょっとアクセスが難しいです","P1","我很想去那裡，但其實交通有點困難。"],[243.16,246.7,"今日は車で来ました","P1","我今天開車來的。"],[246.7,255.84,"もしバスを使う場合は結構バス停から歩くみたいです","P1","如果搭乘公車，距離公車站需要步行一段時間。"],[255.84,260.22,"前の方から声がしますね","P1","我聽到前面有聲音。"],[260.22,264.3,"右側に橋があります","P1","右邊有一座橋"],[264.3,269.15,"記念撮影をしている人がいますね","P1","有人在拍照留念。"],[269.15,272.86,"私も後で行ってみよう","P1","我稍後也去那裡。"],[272.86,280.62,"水の流れる音がしますここから音がします","P1","我聽到水流的聲音。聲音來自這裡。"],[280.62,287.63,"わー綺麗神秘的な雰囲気ですね","P1","哇，有一種美麗而神秘的氣氛。"],[287.63,294.62,"水の流れる音ってなんでこんなに癒されるんでしょうね","P1","為什麼流水聲如此舒緩？"],[294.62,300.42,"そしてこれからうどんを食べたいと思います","P1","現在我想吃烏龍麵。"],[300.42,306.06,"このこの施設の中にはレストランがあります","P1","該飯店設有餐廳。"],[306.06,312.98,"左側に行くと見えましたここです","P1","這是我向左走時所看到的。"],[312.98,314.94,"どんなうどんかな?","P1","這是什麼烏龍麵？"],[314.94,321.04,"ここにメニューが書いていますね入ってみましょう","P1","選單寫在這裡。我們進去吧。"],[321.04,326.41,"とてもお腹が空いたので早く食べたいです","P1","我很餓，所以我想快點吃東西。"],[326.41,330.18,"ドアを開けて入ります","P1","開門進去。"],[330.18,339.81,"左側には傘立てと上着をかけるハンガーがあります","P1","左側有一個雨傘架和一個衣架。"],[339.81,344.78,"こんにちはすみません、ひとりなんですけど","P1","你好，抱歉，我一個人。"],[344.78,352.67,"はい、どうぞ、お好きなお席におかけください外でもいいですかもちろんです。こちらから出て頂いたら","P1","是的，請坐在您選擇的座位上。我可以坐在外面嗎？當然。如果你離開這裡"],[352.67,354.88,"ありがとうございます","P1","謝謝"],[356.32,361.77,"外の席、とっても素敵ですねようこそお越しくださいました","P1","外面的座位非常好。歡迎。"],[361.77,365.54,"外はやっぱりせせらぎが聞こえるので、マイナスイオンあびあびで","P1","外面還是聽得到嘰嘰喳喳的聲音，所以我用了負離子阿比阿比。"],[365.54,371.13,"一番今、みなさんお客さま外に出られます今日はいいですね、気温が","P1","現在是大家外出的時候了。今天天氣很好，氣溫也很好。"],[371.13,373.57,"今日はいいですね、日差しも、そんなにムシムシもしないですね","P1","今天天氣很好，沒有陽光，也不覺得太悶。"],[374.76,380.9,"これは食事の前に唱えるお経だそうです","P1","據說這是飯前念誦的經。"],[380.9,388.59,"声に出してみてくださいと言われました水車が見えますね","P1","我被告知要大聲說出來。你可以看到水車。"],[388.59,393.03,"とても雰囲気のある水車です","P1","這是一輛非常大氣的水車。"],[393.03,398.38,"うどんが茹で上がるまで少し時間がかかります","P1","烏龍麵需要一段時間才能煮熟。"],[398.38,403.71,"なのでちょっと外を歩きます","P1","所以我要到外面走一會兒。"],[403.71,411.39,"みなさんうどんと仏教には深い関わりがあるのを知っていますか?","P1","你知道烏龍麵與佛教有著深厚的淵源嗎？"],[411.39,420.47,"修行中の僧侶は肉や魚を食べない食生活をしています","P1","接受訓練的僧侶遵循不吃肉和魚的飲食。"],[420.47,429.03,"そんな中で小麦粉でできているうどんはとても貴重なものだそうです","P1","在這種情況下，用小麥粉製成的烏龍麵據說非常有價值。"],[429.03,438.43,"そんな僧侶の食生活を体験できるようにうどんが提供されているそうです","P1","似乎是為了體驗和尚的飲食習慣而提供烏龍麵。"],[438.43,446.27,"楽しみです美味しかったらいいなあすいません思ったより早かったです","P1","我很期待。我希望它好吃。抱歉，比我預計的還要早。"],[446.27,451.57,"そうなんですよ、細麺なので意外と早いんですよまずお出汁をお楽しみいただいてですね","P1","沒錯，因為麵條很細，所以速度快得驚人。首先，享用湯料。"],[451.57,457.45,"小皿にありますこちらですね、精進ふりかけといいましてお出汁に使っております干し椎茸と昆布","P1","這是在一個小盤子上。它被稱為精進香松，用於湯料。乾香菇和海帶。"],[457.45,462.64,"これを小さく小さく刻んでですね衣をつけて揚げてあります天かすみたいなイメージですね","P1","這個被切成小塊，塗上麵糊，然後油炸。看起來像天婦羅。"],[462.64,470.2,"上に乗せて召し上がりになってくださいこちらの黒七味がですねとっても山椒が効いていて辛いです","P1","放在上面即可享用。這黑七味非常辣，帶有一絲日本胡椒的味道。"],[470.2,477.33,"入れる量にはくれぐれもご注意くださいありがとうございますではいただきます","P1","請注意您的投入金額，感謝您的理解。"],[479.5,484.97,"店を出て先に進んでいきます","P1","離開商店繼續前進。"],[484.97,492.77,"右側に見えるのは茶室だそうですお茶を飲む場所ですね","P1","右邊看到的是茶室。這是一個喝茶的地方。"],[492.77,496.98,"今日は入れないそうです","P1","看來我今天不能進來了。"],[496.98,501.54,"前に見えるものは何でしょうね","P1","你能看見什麼在你面前？"],[501.54,507.1,"木が重なっています調べてみたら","P1","樹木重疊。我調查了一下。"],[507.1,514.23,"これはコンポストベンチというアート作品だそうです","P1","這顯然是一件叫做堆肥凳的藝術品。"],[514.23,522.7,"木から落ちる葉っぱや枝を集めて堆肥にすることができるみたいです","P1","顯然，你可以收集從樹上掉下來的樹葉和樹枝，並將它們用作堆肥。"],[522.7,527.04,"面白いですね","P1","這很有趣。"],[527.04,534.69,"これから向かうのは神勝寺というお寺の本堂です","P1","我們正前往新勝寺的正殿。"],[534.69,547.98,"実は神勝寺の敷地はとても広くて今歩いているこの森も神勝寺の一部だそうです","P1","其實新勝寺的場地很大，我們現在走過的這片森林也是新勝寺的一部分。"],[547.98,553.5,"本堂には有名な石の庭があるそうです","P1","據說正殿內有一座著名的石園。"],[553.5,560.56,"それを見たいですここに分かれ道があります","P1","我想看。這裡有一個岔路口。"],[560.56,565.44,"道を示す看板が出てきました","P1","指示牌已經出現。"],[565.44,570.3,"右に行けば階段が160段","P1","向右走，有160級樓梯。"],[570.3,576.2,"左に行けば体に優しい緩やかな坂道","P1","如果往左邊走，有一個緩坡，對身體很溫和。"],[576.2,581.44,"私は体に優しい左側にします","P1","我選擇左側，身體比較舒服。"],[581.44,586.46,"階段あんまり好きじゃないんですよね","P1","我不太喜歡樓梯。"],[586.46,592.67,"少し赤く色づいている葉っぱがありますね","P1","有些葉子開始變紅了。"],[592.67,598.66,"秋になったらもっと全体が赤くなるんだろうな","P1","我猜秋天整個東西都會變紅。"],[598.66,605.49,"秋に来た方が良かったかもしれませんでもとてもきれい","P1","秋天來可能會更好，但非常美麗"],[605.49,611.39,"緑と赤のコントラストがいいですね","P1","我喜歡綠色和紅色之間的對比。"],[611.39,615.71,"右側にある建物素敵ですね","P1","右邊的建築物很漂亮。"],[615.71,620.41,"これもお茶を飲む場所だそうです","P1","顯然這也是一個喝茶的地方。"],[620.41,625.34,"つい最近面白いコメントをもらいました","P1","我最近收到一則有趣的評論。"],[625.34,630.78,"日本人はコーヒーよりもグリーンティーが好きですか?","P1","日本人比咖啡更喜歡綠茶嗎？"],[630.78,637.97,"というコメントでした確かに昔はコーヒーがなかったので","P1","確實，過去沒有咖啡。"],[637.97,642.3,"お茶を当たり前に飲んでいたと思います","P1","我想我把茶視為理所當然。"],[642.3,647.52,"でも実際私はコーヒーの方が好きです","P1","但我其實更喜歡咖啡。"],[647.52,653.76,"多分今の時代はお茶が好きな人もいるけど","P1","也許現在有些人喜歡喝茶。"],[653.76,660.3,"コーヒーが好きな人も同じくらいたくさんいると思います","P1","我認為喜歡咖啡的人也同樣多。"],[660.3,664.07,"こういうトピックって面白いですよね","P1","這樣的話題很有趣不是嗎？"],[664.07,670.02,"例えばイギリスはすごく紅茶が有名ですよね","P1","例如，英國以茶聞名。"],[670.02,676.52,"イギリスの人はコーヒーよりも紅茶の方が好きなのかな?とか","P1","英國人喜歡茶而不是咖啡嗎？"],[676.52,680.42,"あと中国もお茶が有名じゃないですか","P1","中國不是也以茶聞名嗎？"],[680.42,687.71,"中国の人はお茶の方がコーヒーより好きなのかな?とか気になりますよね","P1","不知道中國人是否比咖啡更喜歡喝茶？"],[687.71,690.37,"どうなんでしょうか","P1","這是什麼？"],[690.37,696.61,"この場所には竹がたくさん生えていますね","P1","這個地方長著很多竹子。"],[696.61,701.13,"この森の雰囲気とても素敵ですよね","P1","這片森林的氣氛很好不是嗎？"],[701.13,710.5,"歩きやすいように手入れはされているけど、でも森のナチュラルな雰囲気がします","P1","一直保持著易於行走的狀態，但仍保留著天然的森林氛圍。"],[710.5,714.41,"すごく癒される空間です","P1","這是一個非常舒緩的空間。"],[714.41,719.9,"ハイキングが好きな人にぴったりだと思います","P1","我認為它非常適合喜歡健行的人。"],[719.9,724.55,"森全体に高い木が多いです","P1","森林裡有許多高大的樹木。"],[724.55,731.68,"だから夏でも日陰ができていて結構涼しいです","P1","所以即使在夏天，也有樹蔭，相當涼爽。"],[731.68,734.6,"階段が出てきました","P1","樓梯出現了"],[734.6,741.13,"少しずつ少しずつ山に登っていますね","P1","我們一點一點地爬山。"],[741.13,746.75,"看板に書いてあった通り緩やかな坂道です","P1","正如招牌上所寫，這是一個緩坡。"],[746.75,752.46,"体力に自信がない人でも登りやすいですね","P1","即使對體力沒有信心的人也能輕鬆攀登。"],[752.46,759.95,"ここは工事をしているみたいです網が張られています","P1","看來這裡正在施工。一張網已經設定好了。"],[759.95,767.32,"地図によるとこの右側の道を上がれば本堂だそうです","P1","根據地圖，沿著右側的路往上走，就到了大殿。"],[767.32,773.16,"でもまっすぐ行くとロバがいるみたいなんですよ","P1","但如果你直行的話，似乎有一頭驢子。"],[773.16,778.91,"ちょっとそのロバを見に行きたいと思います","P1","我想去看看那頭驢子。"],[781.89,786.71,"え?何?何の声?","P1","啊？什麼？什麼聲音？"],[793.22,801.13,"あーびっくりした多分人が近づいてきたから鳴いたんですね","P1","啊，我很驚訝。我猜是因為有人靠近了。"],[801.13,805.47,"めちゃくちゃびっくりしました大きな声","P1","這麼大的聲音讓我著實吃了一驚。"],[805.47,812.35,"では階段を上って本堂に向かいます","P1","現在上樓梯前往主廳。"],[812.35,817.73,"さっきから全然人とすれ違わないです","P1","從前一段時間以來，我根本沒有超越過任何人。"],[817.73,823.26,"多分今日は本当に人が少ないです","P1","也許今天人真的很少。"],[823.26,832.55,"皆さんが日本に旅行をするときに人がたくさんいる場所に行くのが好きですか?","P1","去日本旅遊時，喜歡去人多的地方嗎？"],[832.55,840.27,"それとも人が少ない場所をゆっくり歩きたいですか?","P1","還是想在人少的地方慢慢走？"],[840.27,849.36,"もちろん人が多い場所っていうのはそれだけ綺麗で魅力があるところだと思います","P1","當然，我認為人多的地方是美麗、有吸引力。"],[849.36,859.0,"でもこの場所のように人が少ないけどとても素敵な場所もたくさんあります","P1","但也有很多像這裡這樣的地方，雖然人較少，但仍然非常好。"],[859.0,867.74,"私のチャンネルではそういう場所も紹介したいと思っています","P1","我想在我的頻道上介紹這些地方。"],[867.74,875.12,"なんか本当に森の中に来ちゃいましたクマが出てきそうですね","P1","看來真的有一隻熊來到了森林裡。"],[875.12,883.53,"でもこの地域にはクマはいないはずなので安心して歩けます","P1","不過這區域大概沒有熊，可以安心行走。"],[883.53,888.74,"やっと左側に建物が出てきました","P1","最後，左側出現了一棟建築物。"],[888.74,892.16,"これが本堂かな?","P1","這是正殿嗎？"],[892.16,897.34,"狭い道を通っていきましょう","P1","走窄路吧"],[897.34,901.54,"この建物想像以上に大きい","P1","這棟大樓比我想像的還要大。"],[901.54,906.38,"わー門も立派です","P1","大門也很華麗。"],[906.38,913.67,"中も広いですねこれが石の庭か","P1","裡面也很寬敞。這是石頭花園嗎？"],[913.67,920.45,"左側と右側に石があります","P1","左右兩側有石頭。"],[920.45,925.12,"建物側から全体を見てみよう","P1","我們從建築物一側看整棟建築。"],[925.12,928.89,"あ、やっと人がいますね","P1","啊，終於有人了。"],[928.89,934.45,"私以外の観光客を見たのは久しぶりです","P1","已經很久沒有見到除了自己以外的遊客了。"],[934.45,942.34,"階段で靴を脱ぐみたいです新しそうな建物ですね","P1","看起來你上樓梯要脫鞋。這是一棟新建築。"],[942.34,951.11,"実はこの本堂は1977年に建てられたそうです","P1","其實，這座大雄寶殿建於1977年。"],[951.11,956.95,"だからまだ50年も経っていないんですね","P1","所以還不到50年。"],[956.95,961.37,"壁がコンクリートでできていますね","P1","牆壁由混凝土製成。"],[961.37,968.76,"昔のお寺ではこういうことはないのでとても新鮮です","P1","這種事在古寺裡從來沒有發生過，所以很令人耳目一新。"],[968.76,975.58,"左に部屋がありますねここもとてもモダンです","P2","左邊有一個房間。它也非常現代。"],[975.58,981.82,"最近日本のお寺で火事が増えています","P2","近來日本寺廟火災不斷增加。"],[981.82,989.84,"昔のお寺はすべて木でできているので火事になりやすいです","P2","古老的寺廟都是木造的，容易發生火災。"],[989.84,997.35,"そういう意味でここはコンクリートなので燃えづらいと思います","P2","從這個意義上說，我認為這裡很難燃燒，因為它是混凝土的。"],[997.35,1001.76,"この廊下は本当にモダンですね","P2","這間走廊真的很現代。"],[1001.76,1006.78,"自分がお寺にいるのかわからなくなります","P2","我不知道我是否在寺廟裡。"],[1006.78,1011.49,"こっちの部屋が本堂だそうです","P2","顯然這個房間是正廳。"],[1011.49,1016.96,"扉がいっぱいあってどれに入ればいいかわかりません","P2","門太多了，我不知道該進哪一扇。"],[1016.96,1023.31,"あ矢印がありましたもう少しこっちに進みましょう","P2","哦，有一個箭頭。讓我們這樣再往前走一點。"],[1023.31,1030.33,"角を曲がったらここは景色がきれいですね","P2","一轉過街角，這裡的風景就很美。"],[1030.33,1037.47,"庭が美しいです地面に模様のようなものがありますね","P2","花園很漂亮。地面上有類似圖案的東西。"],[1037.47,1044.38,"あれは全て小さな石で作られた模様です","P2","那是完全由小石頭製成的圖案。"],[1044.38,1050.97,"ではここから入ってみましょう虫が飛んでいますね","P2","我們從這裡進去吧。有蟲子在飛。"],[1050.97,1057.07,"虫が入らないように急いでドアを閉めます","P2","迅速關門，防止昆蟲進入。"],[1057.07,1063.32,"広いですねここなら何人でも入れそうです","P2","很寬敞，我想這裡可以容納多少人。"],[1063.32,1069.37,"そして床にはたくさんの畳が敷かれています","P2","地板上鋪著很多榻榻米。"],[1069.37,1071.9,"お焼香をします","P2","燒香"],[1071.9,1082.59,"お焼香は仏教の儀式の一つで、こうして香りを仏様に捧げることです","P2","燒香是佛教的一種儀式，將香氣供奉給佛陀。"],[1082.59,1087.61,"私は今3回お焼香をしましたが","P2","我已經燒了三次香了。"],[1087.61,1093.29,"実はこれは仏教の宗派によって違うそうです","P2","事實上，這似乎因佛教教派而異。"],[1093.29,1101.31,"このお寺は臨済宗なのでお焼香は1回だけだそうです","P2","這座寺廟屬於臨濟宗，所以只燒一次香。"],[1101.31,1108.64,"知らなかったまあ間違えたから何か起こるわけではありません","P2","我不知道。好吧，不會因為你犯了錯誤而發生任何事情。"],[1108.64,1115.1,"では本堂を出てもう少しゆっくり庭をみましょう","P2","現在，我們離開正殿，仔細看看花園吧。"],[1115.1,1120.31,"この地面に描かれた模様を見てください","P2","看看這片土地上繪製的圖案。"],[1120.31,1127.8,"波のように見えますねこのスタイルを枯山水と言います","P2","這種看起來像波浪的風格被稱為枯山水。"],[1127.8,1138.51,"水を使わずに石や岩や木で山と水を表現する方法です","P2","這是一種不用水而用石、石、木來表現山水的方式。"],[1138.51,1143.01,"近くで見ても模様がきれいですね","P2","即使近距離觀察，圖案也很漂亮。"],[1143.01,1150.98,"ここを間違えて歩いたら大変ですね模様が消えてしまいそう","P2","如果你走錯了方向，你就會遇到麻煩。圖案可能會消失。"],[1150.98,1162.37,"でももし雨や風で模様が消えてしまったら特別な道具を使ってまた描くそうです","P2","但如果圖案因雨或風而消失，他們會使用特殊工具重新繪製。"],[1162.37,1169.43,"では本堂を出て階段を降りて行きましょう","P2","現在，我們離開正廳，走下樓梯。"],[1169.43,1172.82,"わーすごくたくさん階段がある","P2","哇，樓梯真多。"],[1172.82,1178.18,"これが260段の階段ですね","P2","這是一棟260級的樓梯。"],[1178.18,1181.03,"降りるのは簡単ですが","P2","不過下車很容易。"],[1181.03,1186.81,"ここを登ってくるのはかなり大変ですね","P2","爬到這裡是相當困難的。"],[1186.81,1192.86,"ここでは色々な植物を育てているみたいです","P2","這裡似乎生長著各種植物。"],[1192.86,1199.72,"この動画が公開される頃日本では夏休みです","P2","該影片發佈時正值日本暑假。"],[1199.72,1205.4,"皆さんの国も8月は夏休みですか?","P2","你們國家八月是暑假嗎？"],[1205.4,1209.87,"今年の夏は何をする予定ですか?","P2","今年夏天你打算做什麼？"],[1209.87,1213.61,"私は旅行に行くつもりです","P2","我要去旅行"],[1213.61,1219.22,"また旅行に行った先で動画を撮ると思います","P2","我想我會再次旅行時拍攝影片。"],[1219.22,1226.27,"右側に何か出てきましたねこれは手を洗う場所","P2","右側出現了一些東西。這是洗手的地方。"],[1226.27,1230.13,"そしてベビーカーもありますね","P2","還有一輛嬰兒車。"],[1230.13,1239.19,"誰かがここにベビーカーを置いて後で戻ってくるつもりなのかな","P2","不知道是否有人打算把嬰兒車留在這裡，稍後再回來。"],[1239.19,1243.98,"ここは門をくぐった方がいいのか","P2","我該從這裡的門進去嗎？"],[1243.98,1250.18,"横から行った方がいいのかわからなくて横から行きました","P2","我不知道從側面走好不好，就從側面走。"],[1252.06,1258.96,"もともとの道に戻ってきました右を見てください","P2","返回原來的路徑。向右看。"],[1258.96,1264.54,"池の上にたくさん葉っぱが浮いていますね","P2","池塘裡漂浮著很多樹葉。"],[1264.54,1268.59,"これはハスの葉っぱかな?","P2","這是荷葉嗎？"],[1268.59,1274.1,"左側には建物が見えます","P2","你可以看到左邊的建築物"],[1274.1,1277.87,"ここは何をする場所なんだろう?","P2","這地方是做什麼的？"],[1277.87,1285.6,"ちょっと読んでみましょう国際禅道場って書いていますね","P2","我們來讀。上面寫著「國際禪宗道場」。"],[1285.6,1289.57,"座禅を修行する場所のようです","P2","看起來像是個練習坐禪的地方。"],[1289.57,1294.19,"皆さん座禅をしたことはありますか?","P2","你修過坐禪嗎？"],[1294.19,1302.14,"私は座禅の座り方ができないんですよ皆さんはできますか?","P2","我不能坐禪。你能做到嗎？"],[1302.14,1309.31,"橋に登ってみました綺麗な景色!","P2","我爬上了橋。美麗的景色！"],[1309.31,1313.5,"下から水が出ていますねー","P2","水從下面流出來。"],[1313.5,1318.94,"こっち側にもたくさんの葉っぱ","P2","這邊也有很多葉子"],[1318.94,1325.11,"次はアートパビリオンに行ってみたいと思います","P2","下次想去藝術館"],[1325.11,1333.55,"今日ここに来るまでの間にこのアートパビリオンの説明を読みました","P2","今天來之前我看了這個藝術館的介紹。"],[1333.55,1338.91,"でもあんまりよくわからなかったんですよね","P2","但我並沒有真正理解它。"],[1338.91,1350.19,"波間に光が反射する圧倒的なインスタレーションを体験できますって書いてあったんですけど","P2","我讀到，您可以體驗到光在波浪中反射的壓倒性裝置。"],[1350.19,1353.79,"どういう意味?って思いました","P2","我想，這是什麼意思？"],[1353.79,1358.72,"ここに橋がありますね","P2","這裡有一座橋。"],[1358.72,1365.38,"道路を越えるためにこの橋を渡らなければいけません","P2","我必須過這座橋才能過馬路。"],[1365.38,1375.25,"そしてこの木のトンネルの向こう側にそのアートパビリオンが出てきます","P2","而藝術館將出現在這條樹隧道的另一邊。"],[1375.25,1381.54,"不思議なUFOのような建物が現れました","P2","神秘的UFO狀建築出現"],[1381.54,1389.73,"多分この中でその映像を見られるんだと思います","P2","我想你可能可以在這裡看到這段影片。"],[1389.73,1397.31,"こっちが受付かな?人がいますねこんにちは入られますか？入りたいです","P2","這是接待處嗎？這裡有人。你好，我可以進來嗎？我想進入"],[1397.31,1401.88,"お手洗いが一階にしかないですが、ご利用されるようでしたら…大丈夫です","P2","洗手間僅在一樓，但如果你想用的話…沒問題。"],[1401.88,1406.63,"じゃあそのまままっすぐスロープをお進みください","P2","然後請繼續直上斜坡。"],[1406.63,1410.57,"こっちの庭も素敵ですねー","P2","這個花園也不錯。"],[1410.57,1415.55,"石をたくさん使った庭です","P2","這是一個使用了大量石頭的花園。"],[1415.55,1421.55,"このアートパビリオンの中では撮影ができません","P2","藝術館內禁止拍照。"],[1421.55,1428.12,"なので終わった後に皆さんに感想を伝えます","P2","所以我會在結束後與大家分享我的想法。"],[1428.12,1433.95,"どんな内容なのか全く想像ができません","P2","我不知道內容是什麼。"],[1433.95,1436.51,"楽しみです","P2","我很期待。"],[1436.51,1444.45,"この体験はだいたい25分くらい続くそうですそれでは行ってきます","P2","這次體驗好像持續了25分鐘左右，走吧。"],[1448.03,1451.42,"はい終わりました","P2","是的，完結了"],[1451.42,1457.79,"一言で説明するのはすごく難しい内容です","P2","很難用一個字來解釋。"],[1457.79,1464.23,"まず真っ暗で何も見えない部屋に案内されます","P2","首先，您將被引導到一個完全黑暗的房間，您看不到任何東西。"],[1464.23,1471.85,"そして映像が始まってもほとんど何も見えません","P2","當影片開始時，你幾乎看不到任何東西。"],[1471.85,1478.08,"本当に小さな光と音がします","P2","有非常小的燈光和聲音。"],[1478.08,1483.84,"でまるでなんか目をつぶっているような感覚になります","P2","感覺就像你閉上了眼睛。"],[1483.84,1487.18,"でも目はつぶっていないんですよ","P2","但我還沒有閉上眼睛。"],[1487.18,1494.35,"たまに光が強くなったり音が大きくなったりします","P2","有時光線會變強或聲音變大。"],[1494.35,1500.72,"それが25分も続くのでたまに不安になります","P2","持續25分鐘，所以我有時會感到焦慮。"],[1500.72,1508.16,"そしてたまに頭が空っぽになっていることに気づきます","P2","有時我發現我的腦袋是空的。"],[1508.16,1512.11,"本当に不思議な体験でした","P2","這真是一次奇怪的經驗。"],[1512.11,1518.12,"ぜひ皆さんも体験してほしいなと思いました","P2","希望大家也能體會。"],[1518.12,1523.97,"見る人によって感想が全く違うと思います","P2","我認為不同的觀眾印象會完全不同。"],[1523.97,1526.88,"皆さんの感想も聞いてみたいです","P2","我也想聽聽你的想法。"],[1528.33,1532.06,"こっちには何があるのかな?","P2","我們這裡有什麼？"],[1532.06,1536.43,"ここは浴室って書いていますね","P2","它說這是一間浴室。"],[1536.43,1540.42,"お風呂に入れるみたいです","P2","我想我要去洗澡了。"],[1540.42,1547.74,"今日は入ることができないみたいです素敵な建物","P2","看來今天進不去了。這是一座漂亮的建築。"],[1547.74,1553.22,"こっちの建物は何だろう入れるかなぁ","P2","我想知道這是什麼建築，我可以進去嗎？"],[1553.22,1557.73,"ここはお茶屋さんですね","P2","這是一家茶館。"],[1557.73,1563.88,"お茶を飲んでお菓子を食べることができるみたいですすみません","P2","看來可以喝茶吃甜食了，抱歉。"],[1563.88,1566.11,"ここってお茶飲む人だけの場所ですか?","P2","這個地方只適合喝茶的人嗎？"],[1566.11,1569.09,"全然あの、見学どうぞ","P2","當然可以，請看一下。"],[1569.09,1574.37,"旅の人みたいなやつ？旅の人みたいな感じで、旅ログ的な感じで(笑)","P2","類似旅行者的東西？感覺自己像個旅行者，感覺像是旅行日誌（笑）"],[1574.37,1581.92,"こちら閲覧の間で今ミーティングしてるんで撮れないんですけどあ、はい大丈夫ですここが入れるんですよ素敵","P2","我現在在觀摩室開會，所以不能拍照，但哦，沒關係，你可以在這裡拍照。太棒了。"],[1587.1,1594.31,"この軸が三つでこちら茶窯でこの茶窯は実際使われている…？そうですね","P2","這是一座三豎井茶窯。這個茶窯真的是用過的嗎…？沒錯"],[1594.31,1602.04,"こちらの煎茶の粟餅セットというのがあってこの粟餅セットのおかわりをするときに","P2","這裡有煎茶泡餅套餐，所以當您想再吃一份泡餅套餐時，"],[1602.04,1606.79,"1煎目は(スタッフが)入れているんですけど2煎目茶葉のみが入っておりますのでこちらで(客がお湯を足す)","P2","第一泡加了（工作人員），但只加了第二泡的茶葉，所以（顧客加熱水）"],[1606.79,1612.77,"お湯だけ入っているんですね中覗いてみてもいいですかいいと思います","P2","它只含有熱水。我可以看看裡面嗎？我想是的。"],[1612.77,1620.46,"熱いのでこういう感じで布巾で","P2","天熱了，就用這樣的佈吧"],[1620.46,1624.09,"ここに置いていただいて","P2","請留在這裡"],[1629.71,1631.54,"おかわり自由みたいな？","P2","喜歡免費續杯嗎？"],[1631.54,1637.54,"そうですねまあ茶葉が2煎目ぐらいまでいい香りなので","P2","嗯，在第二次沖泡之前，茶葉都會有很好的香氣。"],[1637.54,1642.69,"だいたい2煎目ぐらいまで楽しんでくださいって言ってますけど","P2","我通常說你應該享受它直到第二次沖泡。"],[1642.69,1648.86,"あと上見上げていただきますとかやぶきは中が見えますのでおー","P2","另外，如果你往上看，你可以看到茅草的內部。"],[1648.86,1656.44,"皆さん結構おーって(言いますね)高いですねこっちは見えないんだ","P2","每個人都在說：“哦，太貴了。你在這裡看不到。”"],[1659.35,1664.0,"すごく丁寧に説明してくれました","P2","他解釋得很仔細。"],[1664.0,1668.84,"ここでお茶を飲んだらゆっくりできますね","P2","在這裡喝茶可以放鬆心情。"],[1668.84,1675.5,"窓から見える庭もとても素敵です","P2","窗外可以看到的花園也很美。"],[1675.5,1681.17,"扉が重いので開けてくれました","P2","門很重，所以他為我打開了。"],[1681.17,1684.13,"こんな家に住みたい","P2","我想住在這樣的房子裡"],[1684.13,1691.26,"こんな家に住んだら毎日とても平和な気持ちで過ごせそう","P2","如果我住在這樣的房子裡，我每天都會感到很平靜。"],[1691.26,1698.5,"こっちって回れるんですかねあ、で玄関に行きますじゃあこのまま去りますありがとうございます","P2","我不知道這條路能繞過去嗎，所以我就到入口處去。那我就這樣離開吧。謝謝。"],[1698.5,1703.65,"このテラスのスタイルを縁側と呼びます","P2","這種露台風格稱為陽台。"],[1703.65,1710.11,"最近の日本の家では縁側が少なくなっています","P2","日本現代住宅的陽台較少。"],[1710.11,1714.75,"私の家にも縁側欲しいなぁ","P2","我也想在我的房子裡有一個門廊。"],[1714.75,1718.24,"ここでお茶を飲みたかったんですが","P2","我想在這裡喝茶。"],[1718.24,1723.37,"実は近くに素敵なカフェを見つけたんです","P2","事實上，我在附近發現了一家不錯的咖啡館。"],[1723.37,1730.1,"そのカフェに行きたかったのでここで飲むのは諦めました","P2","我放棄了在這裡喝酒，因為我想去那家咖啡館。"],[1730.1,1735.84,"ではこのミュージアムを出てそのカフェに行きましょう!","P2","現在我們離開這個博物館，去那個咖啡館吧！"],[1735.84,1742.73,"そのカフェはこの場所からすぐ近くにあります着きました","P2","咖啡館就在這個地方的轉角處。"],[1742.73,1750.39,"Owl land cafeといいます名前で気づいた人もいるかもしれません","P2","有些人可能已經注意到它的名字是貓頭鷹樂園咖啡館。"],[1750.39,1754.36,"ここはフクロウカフェです","P2","這是一家貓頭鷹咖啡館"],[1754.36,1761.86,"カフェの中にフクロウがいると聞いて何それ?行ってみたい！と思いました","P2","當我聽說咖啡館裡有一隻貓頭鷹時，那是什麼？我想去那裡！我以為"],[1761.86,1766.69,"右側にはキャンプロッジがありますね","P2","右側有一個營地小屋。"],[1766.69,1770.46,"キャンプもできるのかな?","P2","我想知道我們是否可以去露營？"],[1770.46,1777.44,"お店の前に青いかわいい車があります","P2","店前有一輛可愛的藍色汽車。"],[1777.44,1780.1,"ベンチもありますね","P2","還有長椅。"],[1780.1,1785.5,"外でコーヒーを飲むこともできるみたいです","P2","顯然你也可以在外面喝咖啡。"],[1785.5,1789.52,"でも今日はフクロウを見に来たので","P2","但今天我是來看貓頭鷹的。"],[1789.52,1795.55,"もちろん中でコーヒーを飲みたいと思います","P2","我當然想在裡面喝咖啡。"],[1795.55,1799.27,"家具がとっても可愛いですね","P2","家具很可愛。"],[1799.27,1806.73,"あれ?ここにフクロウがいると思ったら置物でした扉を開けると","P2","啊？我以為這裡有貓頭鷹，結果打開門一看，原來是裝飾品。"],[1806.73,1812.05,"中も木がたくさん使われていて素敵です","P2","很高興看到裡面使用了很多木材。"],[1812.05,1815.94,"犬がいました","P2","有一隻狗"],[1815.94,1822.01,"吠えられたので少しびっくりしました可愛いワンちゃん","P2","當我可愛的狗開始吠叫時，我有點驚訝。"],[1822.01,1827.52,"席に座るとすぐにフクロウが見えます","P2","一坐下就可以看到貓頭鷹。"],[1827.52,1833.87,"とてもおとなしいフクロウですかわいいですね","P2","這是一隻非常溫柔的貓頭鷹。很可愛。"],[1833.87,1839.88,"いろんなところを見てるなかなか目が合いません","P2","我看著很多不同的地方，但似乎無法進行眼神交流。"],[1839.88,1845.44,"触ったり餌をあげたりすることはできません","P2","你不能觸摸或餵牠。"],[1845.44,1850.0,"静かに見るだけです","P2","靜靜地看著吧。"],[1850.0,1855.2,"皆さんの国では野生のフクロウはいますか?","P2","你們國家有野生貓頭鷹嗎？"],[1855.2,1862.83,"日本もいるんですけど近くで見ることはなかなかないですね","P2","日本也有，但近距離觀察的情況很少。"],[1862.83,1869.1,"そして私は冷たいアイスコーヒーを注文しました","P2","我點了一杯冷冰咖啡"],[1869.1,1874.81,"この日はとても暑かったのでアイスコーヒーが美味しかったです","P2","那天天氣很熱，所以冰咖啡很好喝。"],[1874.81,1879.51,"コーヒーを飲みながらゆっくりフクロウを眺めました","P2","我一邊喝著咖啡，一邊慢慢地看著貓頭鷹。"],[1879.51,1885.96,"それでは今日の動画はこれでおしまいです","P2","好了，今天的影片就到此結束了。"],[1885.96,1894.61,"この動画が面白いねいいねと思った方はぜひチャンネル登録と高評価インスタグラムのフォローもお願いします","P2","如果您認為該影片有趣，請訂閱該頻道並關注我們評價很高的 Instagram。"],[1894.61,1900.68,"Patreonではこの動画のトランスクリプトを配信しています","P2","該影片的文字記錄可在 Patreon 上找到"],[1900.68,1907.36,"ぜひメンバーシップに入ってもらえると嬉しいですそれではまた次の動画でお会いしましょうバイバイ","P2","如果您能成為會員，我會很高興。下一個影片見。再見。"]];
+  const LANG_SHORT = "日";
+  const LANG_FULL = "日文";
+  const TTS_CODE = "ja-JP";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
