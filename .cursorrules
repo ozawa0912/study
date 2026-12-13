@@ -56,7 +56,9 @@
 - 新增 YouTube 教材前，先執行 `python study\tools\get_transcript.py <網址> <檔名>` 取得字幕（存於 `study/transcripts/`，含帶時間的 `.timed.txt`）。
 - 教材必須保留「影片章節快跳」按鈕與例句 ▶ 時間按鈕（可參考 `youtube_EN/日本旅遊5大昂貴錯誤_KenshoQuest.html`）。
 
-## 6. 閃卡分流規則
+## 6. 閃卡分流與雲端同步規則
 - **不再同步更新舊綜合閃卡**：以後有新教材，不用再執行 `build_cards.py` 或更新 `cards.json` / `flashcards.html`。
-- **獨立專輯閃卡**：使用 `tools/build_album_cards.py` 輸出至 `study/album_cards/<專輯代碼>.html`（正面英日單字／片語、反面附雙語例句），連結直接放在 `study/index.html` 該獨立專輯教材清單的**正上方**（`.album-card-link`），並一律使用 `target="_blank" rel="noopener"` 開新分頁。
+- **獨立專輯閃卡**：使用 `tools/build_album_cards.py` 與 `tools/album_cards_template.html` 輸出至 `study/album_cards/<專輯代碼>.html`（正面英日單字／片語、反面附英文對照＋中文＋日文振假名＋`examples.json` 雙語例句；開頁自動洗牌、只點空白處翻面、隱藏假名、頂部語音列），連結直接放在 `study/index.html` 該獨立專輯下拉選單框**正上方**（`.album-card-link`，不進下拉選單），並一律使用 `target="_blank" rel="noopener"` 開新分頁。
 - **閃卡專區（`data-topic="flashcards"`）**：放置綜合閃卡與其他不分類閃卡，連結同樣使用 `target="_blank" rel="noopener"` 開新分頁。
+- **雲端同步與反白加卡**：`cloud-sync.js`（`user_id + deck_id` 串接 Google 試算表）＋ `add-to-flashcard.js`（教材頁反白右鍵加卡）；所有 `.bat` 批次檔須保持純 ASCII ＋ Windows CRLF 換行。
+- 完整規範同步記載於 `study/GEMINI.md`（系統自動載入）與 `study/tools/README.md`。

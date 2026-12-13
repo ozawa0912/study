@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+r"""
+本機離線將 MP4（或整個資料夾內的影片／音訊）透過 faster-whisper 自動辨識為同步 SRT 字幕檔。
+支援英文（en）、日文（ja）或自動偵測（auto），免任何付費 API。
+
+使用範例：
+  # 轉單支英文影片（輸出同路徑同名 .srt）
+  study\tools\.venv\Scripts\python.exe study\tools\mp4_to_srt.py "X:\影片\ep01.mp4" --lang en
+
+  # 轉單支日文影片（使用 small 模型）
+  study\tools\.venv\Scripts\python.exe study\tools\mp4_to_srt.py "X:\影片\日劇01.mp4" --lang ja --model small
+
+  # 批次轉整個資料夾（自動略過已經有 .srt 的影片）
+  study\tools\.venv\Scripts\python.exe study\tools\mp4_to_srt.py "X:\影片資料夾" --lang ja
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import pathlib
+import re
+import sys
+import time
+
+for _stream in (sys.stdout, sys.stdin):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+# 修補 PyAV 19+ 移除 metadata_errors 參數的相容性問題
+try:
+    import av as _av
+    _orig_av_open = _av.open
+
+    def _compat_av_open(*args, **kwargs):
+        kwargs.pop("metadata_errors", None)
+        return _orig_av_open(*args, **kwargs)
+
+    _av.open = _compat_av_open
+except Exception:
+    pass
+
+from faster_whisper import WhisperModel
+
+MEDIA_EXTS = {".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v", ".mp3", ".m4a", ".wav"}
+
+
+def fmt_srt_time(seconds: float) -> str:
+    ms_total = max(0, int(round(seconds * 1000)))
+    h = ms_total // 3_600_000
+    m = (ms_total % 3_600_000) // 60_000
+    s = (ms_total % 60_000) // 1000
+    ms = ms_total % 1000
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def load_model(model_size: str) -> WhisperModel:
+    print(f"🧠 載入本機 faster-whisper ({model_size}) 模型中…", flush=True)
+    try:
+        m = WhisperModel(model_size, device="cuda", compute_type="float16")
+        print("⚡ 使用 GPU (CUDA) 加速", flush=True)
+        return m
+    except Exception:
+        threads = os.cpu_count() or 4
+        print(f"💻 使用 CPU (int8, {threads} 執行緒)", flush=True)
+        return WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=threads)
+
+
+def transcribe_to_srt(
+    media_path: pathlib.Path,
+    model: WhisperModel,
+    lang: str | None,
+    beam_size: int,
+    initial_prompt: str | None,
+    out_path: pathlib.Path,
+) -> tuple[int, str]:
+    t0 = time.time()
+    print(f"🎙️ 開始辨識：{media_path.name}", flush=True)
+    kwargs = {
+        "vad_filter": True,
+        "beam_size": beam_size,
+    }
+    if lang and lang != "auto":
+        kwargs["language"] = lang
+    if initial_prompt:
+        kwargs["initial_prompt"] = initial_prompt
+
+    detected = lang if (lang and lang != "auto") else "auto"
+    with open(media_path, "rb") as f_in:
+        segments, info = model.transcribe(f_in, **kwargs)
+        detected = info.language or detected
+        print(f"   偵測語種：{detected}（信心度 {info.language_probability:.2f}）", flush=True)
+
+        blocks: list[str] = []
+        idx = 0
+        for seg in segments:
+            txt = re.sub(r"\s+", " ", (seg.text or "")).strip()
+            if not txt:
+                continue
+            idx += 1
+            blocks.append(f"{idx}\n{fmt_srt_time(seg.start)} --> {fmt_srt_time(seg.end)}\n{txt}\n")
+
+    out_path.write_text("\n".join(blocks), encoding="utf-8")
+    print(f"✅ 完成：{out_path}（共 {idx} 句，耗時 {time.time() - t0:.1f} 秒）", flush=True)
+    return idx, detected
+
+
+def pick_media_via_dialog() -> str:
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        path = filedialog.askopenfilename(
+            title="請選擇要辨識字幕的 MP4 / 影音檔",
+            filetypes=[("影音檔案", "*.mp4;*.mkv;*.mov;*.avi;*.webm;*.m4v;*.mp3;*.m4a;*.wav"), ("所有檔案", "*.*")],
+        )
+        root.destroy()
+        return path or ""
+    except Exception:
+        return ""
+
+
+def interactive_flow(preset_targets: list[str] | None = None) -> tuple[list[str], str, str, int, bool, str, bool]:
+    print("========================================================")
+    print("  雙語學習手札｜MP4 自動語音辨識轉 SRT 工具")
+    print("========================================================")
+    print()
+    raw_list = [t.strip().strip('"') for t in (preset_targets or []) if t.strip().strip('"')]
+    if not raw_list:
+        print("使用方式：")
+        print("  1. 直接把 1 個或多個 .mp4 檔案（或影片資料夾）拖曳到這個 .bat 圖示上")
+        print("  2. 貼上檔案／資料夾路徑後按 Enter")
+        print("  3. 不輸入任何字直接按 Enter → 開啟檔案選擇視窗")
+        print()
+        raw = input("請貼上 MP4 路徑（或直接按 Enter 挑檔）：").strip().strip('"')
+        if not raw:
+            raw = pick_media_via_dialog().strip().strip('"')
+        if raw:
+            raw_list = [raw]
+
+    if not raw_list:
+        return [], "auto", "small", 2, False, "zh", False
+
+    if len(raw_list) == 1:
+        print(f"\n已選擇：{raw_list[0]}\n")
+    else:
+        print(f"\n已選擇 {len(raw_list)} 個項目（批次處理）：")
+        for idx, item in enumerate(raw_list, 1):
+            print(f"  {idx}. {pathlib.Path(item).name}")
+        print()
+    print("請選擇影片語種：")
+    print("  1. 自動偵測（預設）")
+    print("  2. 日文 (ja)")
+    print("  3. 英文 (en)")
+    lang_choice = input("請輸入 1 / 2 / 3（直接按 Enter 選 1）：").strip()
+    lang = {"2": "ja", "3": "en"}.get(lang_choice, "auto")
+
+    print("\n請選擇辨識模型：")
+    print("  1. small（均衡推薦，日／英皆適用，預設）")
+    print("  2. base.en（純英文高速模式）")
+    print("  3. medium（高準確率，速度較慢）")
+    model_choice = input("請輸入 1 / 2 / 3（直接按 Enter 選 1）：").strip()
+    if model_choice == "2":
+        model_size, beam = "base.en", 1
+        if lang == "auto":
+            lang = "en"
+    elif model_choice == "3":
+        model_size, beam = "medium", 2
+    else:
+        model_size, beam = "small", 2
+
+    zh_choice = input("\n辨識完成後，是否順便自動翻譯成繁體中文 *tw.srt？(Y/N，預設 Y)：").strip().lower()
+    do_zh = zh_choice != "n"
+    zh_mode = "zh"
+    if do_zh:
+        print("請選擇中文輸出格式：")
+        print("  1. 純繁體中文 *tw.srt（預設）")
+        print("  2. 雙語對照（中文在上＋原文在下）")
+        m_choice = input("請輸入 1 / 2（直接按 Enter 選 1）：").strip()
+        zh_mode = "bilingual" if m_choice == "2" else "zh"
+
+    ow_choice = input("若已有同名 .srt，是否覆寫重產？(y/N，預設 N 略過已存在)：").strip().lower()
+    overwrite = ow_choice == "y"
+    print()
+    return raw_list, lang, model_size, beam, do_zh, zh_mode, overwrite
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="從 MP4 自動語音辨識產出同步 SRT 字幕（英／日／自動），可選自動翻繁中 *tw.srt")
+    parser.add_argument("targets", nargs="*", help="單一或多個 MP4 檔案路徑，或包含多個影片的資料夾路徑")
+    parser.add_argument("--interactive", action="store_true", help="啟動互動式選單")
+    parser.add_argument("--lang", choices=["en", "ja", "auto"], default="auto", help="影片語種（en / ja / auto，預設 auto）")
+    parser.add_argument("--model", default="small", help="Whisper 模型（base.en / small / medium / large-v3，預設 small）")
+    parser.add_argument("--beam", type=int, default=2, help="beam_size（1 最快，5 最準，預設 2）")
+    parser.add_argument("--prompt", default="", help="可選：人名或專有名詞提示詞，提高辨識準確率")
+    parser.add_argument("--zh", action="store_true", help="產出 .srt 後順便自動翻譯為 *tw.srt")
+    parser.add_argument("--zh-mode", choices=["zh", "bilingual"], default="zh", help="zh=純繁中（預設）；bilingual=中上原下雙語")
+    parser.add_argument("--overwrite", action="store_true", help="若同名 .srt 已存在也強制覆寫")
+    args = parser.parse_args()
+
+    raw_targets = args.targets
+    lang = args.lang
+    model_size = args.model
+    beam = args.beam
+    do_zh = args.zh
+    zh_mode = args.zh_mode
+    overwrite = args.overwrite
+
+    if args.interactive or not raw_targets:
+        raw_targets, lang, model_size, beam, do_zh, zh_mode, overwrite = interactive_flow(raw_targets)
+        if not raw_targets:
+            print("未選擇檔案，已結束。")
+            return
+
+    files: list[pathlib.Path] = []
+    seen: set[pathlib.Path] = set()
+    for rt in raw_targets:
+        target = pathlib.Path(rt.strip().strip('"'))
+        if not target.exists():
+            print(f"❌ 找不到路徑：{target}")
+            continue
+        if target.is_file():
+            if target not in seen:
+                seen.add(target)
+                files.append(target)
+        else:
+            for p in sorted(target.iterdir()):
+                if p.is_file() and p.suffix.lower() in MEDIA_EXTS and p not in seen:
+                    seen.add(p)
+                    files.append(p)
+
+    if not files:
+        print("⚠️ 找不到可辨識的影音檔。")
+        return
+
+    need_whisper = any(overwrite or not f.with_suffix(".srt").exists() for f in files)
+    model = load_model(model_size) if need_whisper else None
+
+    if do_zh:
+        tools_dir = str(pathlib.Path(__file__).resolve().parent)
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        import translate_srt
+
+    for f in files:
+        srt_path = f.with_suffix(".srt")
+        detected_lang = lang
+        if srt_path.exists() and not overwrite:
+            print(f"⏭️ 已有原文字幕，略過辨識：{srt_path.name}")
+        else:
+            assert model is not None
+            _, detected_lang = transcribe_to_srt(f, model, lang, beam, args.prompt or None, srt_path)
+
+        if do_zh and srt_path.exists():
+            tw_path = translate_srt.default_output_path(srt_path, "tw")
+            if tw_path.exists() and not overwrite:
+                print(f"⏭️ 已有中文翻譯檔，略過翻譯：{tw_path.name}")
+            else:
+                src_for_tr = detected_lang if detected_lang in ("ja", "en", "ko") else "auto"
+                translate_srt.translate_file(srt_path, tw_path, src_for_tr, "zh-TW", zh_mode, 4)
+
+
+if __name__ == "__main__":
+    main()
