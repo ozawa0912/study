@@ -109,7 +109,14 @@ def transcribe_to_srt(
     print(f"🎙️ 開始辨識：{media_path.name}", flush=True)
     kwargs = {
         "vad_filter": True,
+        "vad_parameters": {
+            "min_silence_duration_ms": 500,
+            "speech_pad_ms": 200,
+        },
         "beam_size": beam_size,
+        "condition_on_previous_text": False,
+        "no_speech_threshold": 0.6,
+        "repetition_penalty": 1.1,
     }
     if lang and lang != "auto":
         kwargs["language"] = lang
@@ -131,8 +138,15 @@ def transcribe_to_srt(
             txt = re.sub(r"\s+", " ", (seg.text or "")).strip()
             if not txt:
                 continue
+            start = float(seg.start)
+            raw_end = float(seg.end)
+            # 避免 Whisper 在沉默／音樂段拉長結束時間，依字數動態限制單句最長停留秒數（4～8 秒）
+            max_dur = max(4.0, min(8.0, 2.0 + len(txt) * 0.16))
+            end = min(raw_end, start + max_dur)
+            if end <= start:
+                end = start + 0.8
             idx += 1
-            blocks.append(f"{idx}\n{fmt_srt_time(seg.start)} --> {fmt_srt_time(seg.end)}\n{txt}\n")
+            blocks.append(f"{idx}\n{fmt_srt_time(start)} --> {fmt_srt_time(end)}\n{txt}\n")
             now = time.time()
             if now - last_report >= 3.0 or idx == 1:
                 if total_dur > 0:
@@ -207,13 +221,16 @@ def interactive_flow(preset_targets: list[str] | None = None) -> tuple[list[str]
     print("  1. small（均衡推薦，日／英皆適用，預設）")
     print("  2. base.en（純英文高速模式）")
     print("  3. medium（高準確率，速度較慢）")
-    model_choice = input("請輸入 1 / 2 / 3（直接按 Enter 選 1）：").strip()
+    print("  4. large-v3（最高精度，速度最慢，建議有 GPU 時使用）")
+    model_choice = input("請輸入 1 / 2 / 3 / 4（直接按 Enter 選 1）：").strip()
     if model_choice == "2":
         model_size, beam = "base.en", 1
         if lang == "auto":
             lang = "en"
     elif model_choice == "3":
         model_size, beam = "medium", 2
+    elif model_choice == "4":
+        model_size, beam = "large-v3", 3
     else:
         model_size, beam = "small", 2
 
