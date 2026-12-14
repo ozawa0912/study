@@ -69,6 +69,13 @@ def load_model(model_size: str) -> WhisperModel:
         return WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=threads)
 
 
+def fmt_mmss(seconds: float) -> str:
+    sec = max(0, int(round(seconds)))
+    m, s = divmod(sec, 60)
+    h, m = divmod(m, 60)
+    return f"{h:d}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
+
+
 def src_srt_path(media_path: pathlib.Path, lang_code: str) -> pathlib.Path:
     """依語種決定抽出的原文 SRT 檔名：日文 -> 原檔名_JP.srt、英文 -> 原檔名_EN.srt。"""
     code = (lang_code or "").lower()
@@ -113,20 +120,33 @@ def transcribe_to_srt(
     with open(media_path, "rb") as f_in:
         segments, info = model.transcribe(f_in, **kwargs)
         detected = info.language or detected
-        print(f"   偵測語種：{detected}（信心度 {info.language_probability:.2f}）", flush=True)
+        total_dur = float(getattr(info, "duration", 0.0) or 0.0)
+        dur_str = fmt_mmss(total_dur) if total_dur > 0 else "未知"
+        print(f"   偵測語種：{detected}（信心度 {info.language_probability:.2f}｜片長：{dur_str}）", flush=True)
 
         blocks: list[str] = []
         idx = 0
+        last_report = time.time()
         for seg in segments:
             txt = re.sub(r"\s+", " ", (seg.text or "")).strip()
             if not txt:
                 continue
             idx += 1
             blocks.append(f"{idx}\n{fmt_srt_time(seg.start)} --> {fmt_srt_time(seg.end)}\n{txt}\n")
+            now = time.time()
+            if now - last_report >= 3.0 or idx == 1:
+                if total_dur > 0:
+                    pct = min(100.0, (seg.end / total_dur) * 100.0)
+                    print(f"\r   ⏳ 辨識進度：{pct:5.1f}%（{fmt_mmss(seg.end)} / {dur_str}）｜已產出 {idx} 句", end="", flush=True)
+                else:
+                    print(f"\r   ⏳ 辨識中：已產出 {idx} 句（時間軸 {fmt_mmss(seg.end)}）", end="", flush=True)
+                last_report = now
+        if idx > 0:
+            print("", flush=True)
 
     out_path = src_srt_path(media_path, detected)
     out_path.write_text("\n".join(blocks), encoding="utf-8")
-    print(f"✅ 完成：{out_path}（共 {idx} 句，耗時 {time.time() - t0:.1f} 秒）", flush=True)
+    print(f"✅ 抽出原文字幕：{out_path.name}（共 {idx} 句，耗時 {time.time() - t0:.1f} 秒）", flush=True)
     return idx, detected, out_path
 
 
@@ -270,22 +290,47 @@ def main() -> None:
             sys.path.insert(0, tools_dir)
         import translate_srt
 
-    for f in files:
-        existing_srt, detected_lang = find_existing_src_srt(f, lang)
-        if existing_srt is not None and not overwrite:
-            srt_path = existing_srt
-            print(f"⏭️ 已有原文字幕，略過辨識：{srt_path.name}")
-        else:
-            assert model is not None
-            _, detected_lang, srt_path = transcribe_to_srt(f, model, lang, beam, args.prompt or None)
+    t_all = time.time()
+    report_rows: list[str] = []
+    total_files = len(files)
+    print(f"📋 本次共 {total_files} 個影音檔待處理（模式：{'辨識＋翻譯' if do_zh else '僅辨識原文'}）\n", flush=True)
 
-        if do_zh and srt_path.exists():
-            tw_path = f.with_suffix(".srt")
-            if tw_path.exists() and not overwrite:
-                print(f"⏭️ 已有中文翻譯檔，略過翻譯：{tw_path.name}")
+    for i, f in enumerate(files, 1):
+        print(f"── [{i}/{total_files}] {f.name} ──", flush=True)
+        try:
+            existing_srt, detected_lang = find_existing_src_srt(f, lang)
+            if existing_srt is not None and not overwrite:
+                srt_path = existing_srt
+                print(f"⏭️ 已有原文字幕，略過辨識：{srt_path.name}", flush=True)
+                src_status = f"沿用 {srt_path.name}"
             else:
-                src_for_tr = detected_lang if detected_lang in ("ja", "en", "ko") else "auto"
-                translate_srt.translate_file(srt_path, tw_path, src_for_tr, "zh-TW", zh_mode, 4)
+                assert model is not None
+                cnt, detected_lang, srt_path = transcribe_to_srt(f, model, lang, beam, args.prompt or None)
+                src_status = f"抽出 {srt_path.name}（{cnt} 句）"
+
+            zh_status = "未翻譯"
+            if do_zh and srt_path.exists():
+                tw_path = f.with_suffix(".srt")
+                if tw_path.exists() and not overwrite:
+                    print(f"⏭️ 已有中文翻譯檔，略過翻譯：{tw_path.name}", flush=True)
+                    zh_status = f"沿用 {tw_path.name}"
+                else:
+                    src_for_tr = detected_lang if detected_lang in ("ja", "en", "ko") else "auto"
+                    c_cnt, miss = translate_srt.translate_file(srt_path, tw_path, src_for_tr, "zh-TW", zh_mode, 4)
+                    zh_status = f"輸出 {tw_path.name}（{c_cnt} 句，補原字 {miss} 句）"
+
+            report_rows.append(f"  ✅ {f.name} -> {src_status} ｜ {zh_status}")
+        except Exception as exc:
+            print(f"❌ 處理失敗：{f.name}（{exc}）", flush=True)
+            report_rows.append(f"  ❌ {f.name} -> 失敗：{exc}")
+        print("", flush=True)
+
+    print("========================================================")
+    print(f"  執行結果報告（總耗時 {time.time() - t_all:.1f} 秒）")
+    print("========================================================")
+    for row in report_rows:
+        print(row)
+    print()
 
 
 if __name__ == "__main__":

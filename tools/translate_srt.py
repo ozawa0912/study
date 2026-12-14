@@ -305,6 +305,9 @@ def main() -> None:
             print(f"❌ 找不到路徑：{target}")
             continue
         if target.is_file():
+            if target.suffix.lower() not in {".srt", ".vtt", ".txt"}:
+                print(f"⚠️ 略過非字幕檔：{target.name}（若是 MP4／影片檔，請改拖曳至「MP4轉SRT字幕工具.bat」）")
+                continue
             if target not in seen:
                 seen.add(target)
                 files.append(target)
