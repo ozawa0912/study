@@ -69,14 +69,35 @@ def load_model(model_size: str) -> WhisperModel:
         return WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=threads)
 
 
+def src_srt_path(media_path: pathlib.Path, lang_code: str) -> pathlib.Path:
+    """依語種決定抽出的原文 SRT 檔名：日文 -> 原檔名_JP.srt、英文 -> 原檔名_EN.srt。"""
+    code = (lang_code or "").lower()
+    if code.startswith("ja"):
+        return media_path.with_name(f"{media_path.stem}_JP.srt")
+    if code.startswith("en"):
+        return media_path.with_name(f"{media_path.stem}_EN.srt")
+    if code and code != "auto":
+        return media_path.with_name(f"{media_path.stem}_{code.upper()}.srt")
+    return media_path.with_suffix(".srt")
+
+
+def find_existing_src_srt(media_path: pathlib.Path, lang: str) -> tuple[pathlib.Path | None, str]:
+    """檢查是否已存在抽出之原文 SRT 檔，回傳 (路徑或 None, 對應語種)。"""
+    candidates = ["ja", "en"] if lang == "auto" else [lang]
+    for c in candidates:
+        p = src_srt_path(media_path, c)
+        if p.exists():
+            return p, c
+    return None, lang
+
+
 def transcribe_to_srt(
     media_path: pathlib.Path,
     model: WhisperModel,
     lang: str | None,
     beam_size: int,
     initial_prompt: str | None,
-    out_path: pathlib.Path,
-) -> tuple[int, str]:
+) -> tuple[int, str, pathlib.Path]:
     t0 = time.time()
     print(f"🎙️ 開始辨識：{media_path.name}", flush=True)
     kwargs = {
@@ -103,9 +124,10 @@ def transcribe_to_srt(
             idx += 1
             blocks.append(f"{idx}\n{fmt_srt_time(seg.start)} --> {fmt_srt_time(seg.end)}\n{txt}\n")
 
+    out_path = src_srt_path(media_path, detected)
     out_path.write_text("\n".join(blocks), encoding="utf-8")
     print(f"✅ 完成：{out_path}（共 {idx} 句，耗時 {time.time() - t0:.1f} 秒）", flush=True)
-    return idx, detected
+    return idx, detected, out_path
 
 
 def pick_media_via_dialog() -> str:
@@ -175,17 +197,17 @@ def interactive_flow(preset_targets: list[str] | None = None) -> tuple[list[str]
     else:
         model_size, beam = "small", 2
 
-    zh_choice = input("\n辨識完成後，是否順便自動翻譯成繁體中文 *tw.srt？(Y/N，預設 Y)：").strip().lower()
+    zh_choice = input("\n辨識完成後，是否順便自動翻譯成繁體中文（存為 原檔名.srt）？(Y/N，預設 Y)：").strip().lower()
     do_zh = zh_choice != "n"
     zh_mode = "zh"
     if do_zh:
-        print("請選擇中文輸出格式：")
-        print("  1. 純繁體中文 *tw.srt（預設）")
+        print("請選擇中文輸出格式（皆存為 原檔名.srt）：")
+        print("  1. 純繁體中文（預設）")
         print("  2. 雙語對照（中文在上＋原文在下）")
         m_choice = input("請輸入 1 / 2（直接按 Enter 選 1）：").strip()
         zh_mode = "bilingual" if m_choice == "2" else "zh"
 
-    ow_choice = input("若已有同名 .srt，是否覆寫重產？(y/N，預設 N 略過已存在)：").strip().lower()
+    ow_choice = input("若已有同名字幕檔（_JP.srt / _EN.srt / .srt），是否覆寫重產？(y/N，預設 N 略過已存在)：").strip().lower()
     overwrite = ow_choice == "y"
     print()
     return raw_list, lang, model_size, beam, do_zh, zh_mode, overwrite
@@ -239,7 +261,7 @@ def main() -> None:
         print("⚠️ 找不到可辨識的影音檔。")
         return
 
-    need_whisper = any(overwrite or not f.with_suffix(".srt").exists() for f in files)
+    need_whisper = any(overwrite or find_existing_src_srt(f, lang)[0] is None for f in files)
     model = load_model(model_size) if need_whisper else None
 
     if do_zh:
@@ -249,16 +271,16 @@ def main() -> None:
         import translate_srt
 
     for f in files:
-        srt_path = f.with_suffix(".srt")
-        detected_lang = lang
-        if srt_path.exists() and not overwrite:
+        existing_srt, detected_lang = find_existing_src_srt(f, lang)
+        if existing_srt is not None and not overwrite:
+            srt_path = existing_srt
             print(f"⏭️ 已有原文字幕，略過辨識：{srt_path.name}")
         else:
             assert model is not None
-            _, detected_lang = transcribe_to_srt(f, model, lang, beam, args.prompt or None, srt_path)
+            _, detected_lang, srt_path = transcribe_to_srt(f, model, lang, beam, args.prompt or None)
 
         if do_zh and srt_path.exists():
-            tw_path = translate_srt.default_output_path(srt_path, "tw")
+            tw_path = f.with_suffix(".srt")
             if tw_path.exists() and not overwrite:
                 print(f"⏭️ 已有中文翻譯檔，略過翻譯：{tw_path.name}")
             else:
