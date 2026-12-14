@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>泰勒絲深度專訪：創作背後的真實故事｜Popcast</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>泰勒絲深度專訪：創作背後的真實故事｜Popcast</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-14 11:20</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/5B8-TJ8vsKY?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 2 · 泰勒絲深度專訪：創作背後的真實故事（30 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=5B8-TJ8vsKY" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-14 11:20</span>
+      <h1 class="video-heading">EP 2 · 泰勒絲深度專訪：創作背後的真實故事（30 分）</h1>
+      <span class="video-channel">頻道：Popcast (The New York Times)</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 泰勒絲在紐約時報 Popcast 專訪中親述從 12 歲開始寫歌的心路歷程，解析經典專輯 Folklore、Reputation 與 Clara Bow 背後的敘事技巧與創作哲學。</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜Popcast (The New York Times)</span>
+      <h2>EP 2 · 泰勒絲深度專訪：創作背後的真實故事（30 分）</h2>
+      <p class="summary-lead">泰勒絲在紐約時報 Popcast 專訪中親述從 12 歲開始寫歌的心路歷程，解析經典專輯 Folklore、Reputation 與 Clara Bow 背後的敘事技巧與創作哲學。</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 508 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (508)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const CHAPTERS = [[0, "1 寫歌的神秘感與 12 歲起點"], [186, "2 Emo 歌詞與納許維爾 Music Row"], [355, "3 打破第四面牆與反轉結局"], [639, "4 現代口語結合古典隱喻"], [1002, "5 錄音室與製作人的協作默契"], [1440, "6 Folklore 虛構敘事與 Clara Bow"], [1650, "7 回應批評與將評論化為創作燃料"]];
+const VOCAB = [{"group": "✍️ 一、詞曲創作與敘事（Songwriting）", "items": [["lyricism", "n.", "B2-N2", "{作詞|さくし}の{芸術性|げいじゅつせい}", "歌詞抒情性、詞作功力"], ["cornerstone", "n.", "B2-N2", "{礎|いしずえ}・{土台|どだい}", "基石、核心支柱"], ["metaphor", "n.", "B1-N3", "{比喩|ひゆ}・メタファー", "隱喻、暗喻"], ["vernacular", "n.", "B2-N2", "{日常語|にちじょうご}・{口語|こうご}", "白話、日常口語"], ["plot twist", "n.", "B1-N3", "どんでん{返|がえ}し", "劇情反轉"], ["narrator", "n.", "B1-N3", "{語|かた}り{手|て}・ナレーター", "敘事者、旁白"], ["specificity", "n.", "B2-N2", "{具体性|ぐたいせい}", "具體性、細節刻畫"]]}, {"group": "🎙️ 二、音樂產業與協作（Music Industry）", "items": [["publishing deal", "n.", "B1-N3", "{音楽出版契約|おんがくしゅっぱんけいやく}", "詞曲版權合約"], ["collaborator", "n.", "B1-N3", "{共同制作者|きょうどうせいさくしゃ}", "合作夥伴、共同創作者"], ["soundcheck", "n.", "B1-N3", "サウンドチェック", "試音、音響檢查"], ["starlet", "n.", "B2-N2", "{若手|わかて}スター", "新星、年輕女演員／歌手"], ["executive", "n.", "B1-N3", "{重役|じゅうやく}・エグゼクティブ", "高階主管"], ["upheaval", "n.", "B2-N2", "{激変|げきへん}・{大変動|たいへんどう}", "劇變、動盪"], ["phenom", "n.", "B2-N2", "{天才|てんさい}・{逸材|いつざい}", "奇才、現象級新人"]]}, {"group": "💭 三、情感張力與心境（Emotions & Mindset）", "items": [["intensity", "n.", "B1-N3", "{激|はげ}しさ・{強度|きょうど}", "強烈程度、張力"], ["dedication", "n.", "B1-N3", "{献身|けんしん}・{専念|せんねん}", "奉獻、全心投入"], ["fortuitous", "adj.", "B2-N2", "{幸運|こううん}な・{偶然|ぐうぜん}の", "偶然且幸運的"], ["self-preservation", "n.", "B2-N2", "{自己防衛|じこぼうえい}", "自我保護"], ["intrusion", "n.", "B2-N2", "{侵害|しんがい}・{介入|かいにゅう}", "侵擾、干預"], ["inundate", "v.", "B2-N2", "{殺到|さっとう}させる・あふれさせる", "淹沒、使應接不暇"], ["altruism", "n.", "B2-N2", "{利他主義|りたしゅぎ}", "利他主義"]]}];
+const PHRASES = [["attention to detail", "B1-N3", "{細部|さいぶ}へのこだわり", "對細節的專注", "寫作與設計時極常使用的搭配詞"], ["break the fourth wall", "B2-N2", "{第四|だいよん}の{壁|かべ}を{破|やぶ}る", "打破第四面牆", "在作品中直接點出創作者或觀眾的存在"], ["defy social norms", "B2-N2", "{社会規範|しゃかいきはん}に{逆|さか}らう", "打破社會常規", "defy 表示「公然反抗、無視」"], ["sleep on something", "B1-N3", "{価値|かち}を{見過|みす}ごす", "低估、忽略某事（口語）", "People slept on that song. 表示當時大家沒發現它的好"], ["come around", "B1-N3", "{意見|いけん}を{変|か}えて{賛成|さんせい}する", "回心轉意、後來才懂", "You can come around if you want."], ["turn the tables", "B2-N2", "{形勢|けいせい}を{逆転|ぎゃくてん}させる", "扭轉局勢、立場大逆轉", "常用於情勢突然翻轉"], ["hold tight to", "B1-N3", "しっかり{守|まも}り{通|とお}す", "緊緊抓牢、堅守", "hold tight to your perception of your art"], ["jumping-off point", "B2-N2", "{出発点|しゅっぱつてん}・きっかけ", "起跳點、靈感起點", "把批評當作創作的出發點"], ["taper down", "B2-N2", "{徐々|じょじょ}に{抑|おさ}える", "慢慢收斂、壓低", "taper down my own excitement"], ["grapple with", "B2-N2", "～と{取|と}り{組|く}む・{悩|なや}む", "努力應對、苦思", "grapple with fame 的壓力"], ["washed up", "B2-N2", "{落|お}ちぶれた・{時代遅|じだいおく}れの", "過氣的、江郎才盡的", "口語形容事業走下坡"], ["twist the knife", "B2-N2", "{傷口|きずぐち}に{塩|しお}を{塗|ぬ}る・{言葉|ことば}をひねる", "讓字句更扎心、反轉語意", "原意為在傷口上轉刀子，此處指把常見詞彙反轉得更銳利"]];
+const SENTS = [["#01 創作起點｜12 歲愛上寫歌", "A2-N4", "I started writing songs when I was 12, and songwriting spontaneously became the cornerstone of my life.", "12{歳|さい}で{作曲|さっきょく}を{始|はじ}め、{曲作|きょくづく}りは{自然|しぜん}と{人生|じんせい}の{礎|いしずえ}になりました。", "我 12 歲開始寫歌，詞曲創作自然成了我人生的核心支柱。", "spontaneously 是「自然地、自發地」；cornerstone 指「基石」。", "{私|わたし}は12{歳|さい}から{歌|うた}を{書|か}き{始|はじ}めました。", "I started writing songs at 12.", 60], ["#02 準備習慣｜不願毫無準備進錄音室", "B1-N3", "I really didn't want to come in unprepared, so I would walk in with four or five nearly finished songs.", "{準備不足|じゅんびぶそく}のまま{行|い}きたくなかったので、ほぼ{完成|かんせい}した{曲|きょく}を4、5{曲|きょく}{持|も}って{行|い}きました。", "我不想毫無準備就走進去，所以我會帶著四五首快完成的歌去會議。", "unprepared 為形容詞「未準備好的」，walk in with... 表示「帶著……走進」。", "{会議|かいぎ}の{前|まえ}にたくさん{準備|じゅんび}をしました。", "I prepared a lot before the meeting.", 241], ["#03 作品評價｜有時六年才會被聽懂", "B1-N3", "I learned you can't ever really tell if other people are going to like it until maybe six years later.", "{他|ほか}の{人|ひと}が{気|き}に{入|い}るかどうかは、6{年|ねん}ほど{経|た}ってみないと{分|わ}からないと{学|まな}びました。", "我學到你永遠無法預測別人會不會喜歡，有時得過了五六年才看得出來。", "you can't ever really tell 表示「你永遠很難說準」。", "{将来|しょうらい}のことはだれにもわかりません。", "Nobody knows what will happen in the future.", 415], ["#04 創作契機｜試音時隨口唱出的旋律", "B1-N3", "It ended up being a really fortuitous mistake that turned into one of my favorite melodies.", "それはとても{幸運|こううん}なミスになり、お{気|き}に{入|い}りのメロディーの{一|ひと}つになりました。", "結果那成了一個非常幸運的失誤，變成我最喜歡的旋律之一。", "ended up being... 表示「結果最後成為……」。", "そのミスはとてもよい{結果|けっか}になりました。", "That mistake led to a good result.", 1112], ["#05 寫作挑戰｜三分鐘半的床邊故事", "B1-N3", "It's so exciting to challenge myself to fit enough plot points into a three-and-a-half-minute song.", "3{分半|ぷんはん}の{曲|きょく}に{十分|じゅうぶん}な{物語|ものがたり}の{展開|てんかい}を{詰|つ}め{込|こ}む{挑戦|ちょうせん}はとてもワクワクします。", "挑戰自己能不能在三分半的歌裡塞進足夠的劇情轉折，這非常令人興奮。", "plot points 指故事的「情節轉折點」。", "3{分|ぷん}の{曲|きょく}で{短|みじか}い{物語|ものがたり}を{作|つく}ります。", "I make a short story in a three-minute song.", 1440], ["#06 娛樂產業｜過度理想化又被拋棄", "B2-N2", "You learn that you're in this machine and they're trying to make you into someone they idealized and then discarded.", "{自分|じぶん}がこの{仕組|しく}みの中にいて、{理想化|りそうか}されたあと{捨|す}てられる{存在|そんざい}にされようとしていると{気|き}づきます。", "你會發現自己身處這台機器裡，他們把你塑造成理想化的女性，然後又棄如敝屣。", "idealize（理想化）與 discard（丟棄）形成強烈對比。", "{有名|ゆうめい}になるのは{時々|ときどき}とても{大変|たいへん}です。", "Being famous is sometimes very hard.", 1549], ["#07 成名代價｜二十二歲的自我懷疑", "B1-N3", "It sounds ridiculous, but at 22 years old, I felt completely washed up.", "ばかげているように{聞|き}こえますが、22{歳|さい}のとき、{完全|かんぜん}に{時代遅|じだいおく}れになったと{感|かん}じました。", "聽起來很荒謬，但我在 22 歲那年，覺得自己已經徹底過氣了。", "ridiculous 表示「荒唐、可笑的」；washed up 為口語「過氣」。", "22{歳|さい}のとき、とても{不安|ふあん}でした。", "When I was 22, I felt very worried.", 1599], ["#08 面對批評｜別回嗆酸民，把感受寫成藝術", "B1-N3", "Criticism has been a huge fuel for me—make art about it instead of responding to trolls in your comments.", "{批判|ひはん}は{私|わたし}にとって{大|おお}きな{燃料|ねんりょう}でした。コメント{欄|らん}のアンチに{返信|へんしん}するより、それをアートにしてください。", "批評對我來說一直是巨大的燃料——去把它創作成藝術，而不是在留言區回覆酸民。", "troll 在網路用語中指「酸民、引戰者」；fuel 指「燃料、動力」。", "{悪|わる}いコメントに{返事|へんじ}をしないでください。", "Don't reply to bad comments.", 1756]];
+const TIPS = [["敘事節奏", "B1-N3", "You notice candle ash on the cuff of the shirt and the button.", "シャツの{袖口|そでぐち}やボタンについたろうそくの{灰|はい}に{気|き}づくのです。", "注意 candle ash on the cuff 的連讀與重音，展現畫面細節感。"], ["口語轉折", "B1-N3", "Hold tight to your perception of your art and your relationship with it.", "自分のアートに対する{見方|みかた}と、それとの{関係|かんけい}をしっかり{守|まも}ってください。", "hold tight to 在美式口語中常用來表達「堅守信念」。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">英日雙語自然發音＋100% 漢字振假名</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>'
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">道地口語語塊＋英日雙語朗讀</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>'
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>3️⃣ 實戰雙語例句精解</h2><span class="sec-sub">英日對照＋中文翻譯＋獨立發音鍵</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
+        + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
+        + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
+        + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612141117" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.12,1.88,"It's still such a mystery to me.","P1","這對我來說仍然是一個謎。"],[1.88,5.63,"Even though I've been — I've been writing songs for so long,","P1","儘管我已經──我寫歌這麼久了，"],[6.96,9.51,"and I've started songs and finished songs so many different ways.","P1","我用很多不同的方式開始和完成歌曲。"],[9.51,11.09,"They’ve gone through so many journeys.","P1","他們經歷了許多旅程。"],[11.09,13.76,"They've happened quickly. They've happened over time.","P1","它們發生得很快。它們隨著時間的推移而發生。"],[13.76,17.39,"They've been inspired by my life, by mythology, by fables, by books,","P1","他們受到我的生活、神話、寓言、書籍的啟發，"],[17.39,21.48,"by movies, by characters, by warnings, lessons.","P1","透過電影、人物、警告、教訓。"],[22.65,25.77,"And they never quite happen exactly the same way.","P1","而且它們從來不會以完全相同的方式發生。"],[25.77,28.32,"And I still don't quite understand how it works.","P1","而且我仍然不太明白它是如何運作的。"],[28.32,30.49,"I have this very strong opinion that when you're young,","P1","我有一個非常強烈的觀點，當你年輕的時候，"],[30.49,36.7,"you feel things on such a intense and detailed level.","P1","你對事物的感受是如此強烈和細緻。"],[36.7,43.13,"There's an attention to detail when you are 17 to 22 years old, and you're longing,","P1","當你17歲到22歲的時候，你會注重細節，你會渴望，"],[43.38,46.92,"or you're reaching and grasping, but never holding","P1","或你伸手去抓，但從未握住"],[47.59,52.01,"someone's attention, or someone's love, or someone's dedication, and you're just —","P1","某人的關注，或某人的愛，或某人的奉獻，而你只是—"],[52.01,55.3,"you can't understand why you spend all day thinking about it.","P1","你無法理解為什麼你要花一整天的時間去思考它。"],[55.3,56.47,"You notice everything.","P1","你注意到一切。"],[56.47,60.31,"You notice candle ash on the cuff of the shirt and the button,","P1","你注意到襯衫袖口和羈扣上有蠟燭灰，"],[60.64,66.61,"and it's everything that makes the mythology of those intense feelings that you have.","P1","這一切都構成了你所擁有的強烈感受的神話。"],[67.19,72.7,"And I've always tried to, like, without being a completely unhinged adult,","P1","我一直試著，就像，不要成為一個完全精神錯亂的成年人，"],[72.7,79.12,"keep that level of detail and intensity when it comes to trying to describe a feeling.","P1","在嘗試描述一種感覺時，請保持一定程度的細節和強度。"],[86.29,88.55,"I started writing songs when I was 12.","P1","我12歲時開始寫歌。"],[88.55,93.76,"As soon as my love for singing and picking up an instrument","P1","一開始我對唱歌和樂器的熱愛"],[93.76,97.81,"happened, songwriting just spontaneously","P1","發生了，歌曲創作只是自發性的"],[97.81,101.06,"started becoming the entire cornerstone of my life.","P1","開始成為我生活的整個基石。"],[101.98,107.02,"I think the first songs that I like, fell in love with, was the type of songwriting","P1","我認為我最喜歡、愛上的歌曲是歌曲創作的類型"],[107.02,111.19,"that I think folk and country is really kind of known for.","P1","我認為民俗和鄉村確實以此聞名。"],[111.19,115.91,"It's like that story time structure. Songs like “Harper Valley P.T.A.,”","P1","就像那個故事時間結構。諸如“Harper Valley P.T.A.”之類的歌曲"],[115.91,118.24,"or “Goodbye Earl” by the Dixie Chicks, or like,","P1","或 Dixie Chicks 的“Goodbye Earl”，或類似的，"],[118.49,121.5,"you know, any amazing Kenny Chesney song where like,","P1","你知道，任何令人驚嘆的肯尼切斯尼歌曲都喜歡，"],[122.08,125.88,"you know, a hypothetical structure would be, you know, first verse","P1","你知道，假設的結構是，你知道，第一節"],[126.13,131.55,"little girl, you know, learns a lesson that in the chorus her mom teaches her about.","P1","你知道，小女孩在合唱中學到了媽媽教她的一課。"],[131.55,133.68,"Then the little girl grows up, and now she's a teenager","P1","後來小女孩長大了，現在已經是少年了"],[133.68,136.26,"and she realizes, Oh, my God, my mom was right about this.","P1","她意識到，哦，天哪，我媽媽的說法是對的。"],[136.26,137.8,"Now, the second time you hear the hook, that","P1","現在，當你第二次聽到鉤子聲時，"],[137.8,141.31,"same hook means something a little bit different because she's, like,","P1","相同的鉤子意味著有些不同，因為她，就像，"],[141.56,143.39,"grown up in her, in her life.","P1","在她的身邊、在她的生命中長大。"],[143.39,145.69,"Then the bridge, maybe she goes on in her life.","P1","然後是橋，也許她的人生還在繼續。"],[145.69,146.81,"She has a little girl.","P1","她有一個小女兒。"],[146.81,149.11,"She imparts that wisdom on to her.","P1","她將這種智慧傳授給了她。"],[149.11,152.53,"And then if you really want to get me to cry, like, bring back","P1","然後如果你真的想讓我哭，例如，帶回來"],[152.53,155.66,"that same first line of the song and end the song with it.","P1","歌曲的第一行相同，並以此結束歌曲。"],[156.41,160.2,"So that was the first thing that made me think, It's got to be country music.","P1","所以這就是讓我想到的第一件事，這一定是鄉村音樂。"],[160.2,164.45,"[Take a deep breath as you walk through the doors.]","P1","[走進門時深吸一口氣。 ]"],[165.25,167.21,"That was the first type that I really fell in love with.","P1","這是我第一個真正愛上的類型。"],[167.21,174.38,"But then lyricism, I was the most intensely impacted by emo music, right?","P1","但說到抒情，我受情緒音樂的影響最強烈，對吧？"],[174.38,177.18,"Dashboard Confessional, Chris Carrabba,","P1","儀表板懺悔，克里斯·卡拉巴，"],[177.18,180.85,"Fall Out Boy, Pete Wentz’s lyrics — how they take a common phrase","P1","《Fall Out Boy》，Pete Wentz 的歌詞 — 他們如何採用常見短語"],[180.85,184.14,"and then they just twist the knife of it, right?","P1","然後他們就扭動它的刀，對吧？"],[184.14,187.69,"Like, “I'm just a notch in your bedpost, but you're just a line in a song.\"","P1","就像，“我只是你床柱上的一個缺口，但你只是歌曲中的一句歌詞。”"],[187.69,190.4,"\"Drop a heart, break a name,” right?","P1","“放下一顆心，打破一個名字”，對吧？"],[190.4,192.94,"Like, it's “Drop a name, break a heart.”","P1","就像，它是“放棄一個名字，打破一顆心。”"],[192.94,196.49,"But they switched it, and I, like … those are the kind of lyrics where","P1","但他們改變了它，我喜歡…這些歌詞"],[196.7,200.28,"I would read the lyrics to those songs — or the specificity of","P1","我會讀這些歌曲的歌詞——或者它們的特殊性"],[200.28,204.5,"“Hands Down” by Dashboard Confessional, where I'd be reading those lyrics","P1","Dashboard Confessional 的“Hands Down”，我會在那裡讀到這些歌詞"],[204.5,210.21,"and I'd just finish reading a line and just go, “Oh, my God.”","P1","我剛讀完一行，然後就說：“哦，我的上帝。”"],[210.21,212.3,"I got a publishing deal when I was 14.","P1","我 14 歲時獲得了一份出版協議。"],[212.3,216.01,"I was signed by a guy named Arthur Buenahora at Sony, and he was just —","P1","我是由索尼公司的一個名叫阿瑟·布埃納霍拉 (Arthur Buenahora) 的人簽下的，他只是——"],[216.01,219.13,"he just believed that I had a perspective that mattered.","P1","他只是相信我有一個重要的觀點。"],[219.55,223.72,"And I actually asked him if he could please hold my songs","P1","我實際上問他是否可以保留我的歌曲"],[223.72,224.93,"from being pitched to other artists.","P1","被推銷給其他藝術家。"],[224.93,227.89,"I was like, just give me some time to try to get a record deal.","P1","我當時想，給我一些時間來嘗試拿唱片合約。"],[227.89,229.48,"I'm going to try so hard.","P1","我會努力的。"],[229.48,231.73,"I could almost compare it to the Brill Building.","P1","我幾乎可以將它與布里爾大廈進行比較。"],[231.73,237.82,"They have these offices on Music Row, or at least they had a lot of them then,","P1","他們在音樂街有這些辦公室，或至少當時有很多這樣的辦公室，"],[237.82,241.99,"that were like these small houses, these, like, cottages and bungalows.","P1","就像這些小房子，這些像小屋和平房。"],[241.99,243.7,"Now we have really tall buildings.","P1","現在我們有非常高的建築物。"],[243.7,248.29,"Basically, you'd go there and there'd be three songwriters writing in this room,","P1","基本上，你去那裡，就會有三位詞曲作者在這個房間裡寫作，"],[248.29,251.29,"four in this room, two in this room.","P1","這個房間有四個，這個房間有兩個。"],[251.79,257.71,"And I would just go to school, then my mom would drive me downtown","P1","我就去學校，然後我媽媽會開車送我去市中心"],[257.71,260.88,"30 minutes, and I would go and I'd have a songwriting session","P1","30 分鐘，我會去參加歌曲創作課程"],[260.88,262.8,"with someone that I'd never met before.","P1","和一個我從未見過的人在一起。"],[262.8,267.89,"But I really didn't want to come in unprepared. So I'd walk in with","P1","但我真的不想毫無準備地進來。所以我會走進去"],[268.35,274.06,"four to five nearly finished things, two half-finished things, 10 hooks.","P1","四到五個即將完成的東西，兩個半完成的東西，十個鉤子。"],[274.61,278.24,"Because I just never wanted people to be like, “Yeah, there's this, like, little kid","P1","因為我從來不希望人們會說，「是的，有這個，就像，小孩子"],[278.24,282.12,"that thinks she can swan her way into Music Row,","P1","她認為自己可以闖入音樂街，"],[282.12,284.62,"and just, like, write songs with these hit songwriters.”","P1","就像，與這些熱門歌曲作者一起創作歌曲。 」"],[284.99,290.37,"But I think one of my favorite things about the Nashville music scene, country music","P1","但我認為納許維爾音樂界我最喜歡的事情之一是鄉村音樂"],[290.37,293.38,"and the storytelling, where it was when I arrived there —","P1","以及講故事，當我到達那裡時 -"],[294.17,297.92,"there was almost this tradition of sort of breaking the fourth wall,","P1","幾乎有這種打破第四面牆的傳統，"],[297.92,300.22,"making the song then a part of the song,","P1","使歌曲成為歌曲的一部分，"],[300.22,302.97,"or the writing of the song becomes a part of the song.","P1","或歌曲的創作成為歌曲的一部分。"],[302.97,308.22,"And I did that in a song called “Tim McGraw,” where, you know, I'm singing about this,","P1","我在一首名為「Tim McGraw」的歌曲中做到了這一點，你知道，我在歌中唱的是這個，"],[308.22,313.23,"this kind of love lost and hoping that person thinks of me.","P1","這種愛失去了，希望那個人想起我。"],[313.23,316.57,"And then in the bridge, it's revealed that I wrote this song, and I hope he hears it.","P1","然後在橋上，有人透露這首歌是我寫的，我希望他能聽到。"],[316.57,320.32,"The song “Our Song,” which I still love so much,","P1","我仍然非常喜歡《我們的歌》這首歌，"],[320.32,323.91,"it's all about this romance, and this relationship.","P1","這一切都是關於這種浪漫和這種關係。"],[323.91,325.66,"And then in the end it says,","P1","最後它說："],[325.66,328.54,"\"I grabbed a pen and an old napkin / And I wrote down our song.”","P1","「我抓起一支筆和一張舊餐巾/我寫下了我們的歌。 」"],[328.54,330.37,"So I loved doing that.","P1","所以我喜歡這樣做。"],[330.37,332.0,"I still kind of love doing that.","P1","我仍然喜歡這樣做。"],[332.0,337.5,"That kind of just like — “And it was me!” [I grabbed a pen and an old napkin /","P1","有點像—「那就是我！」[我抓起一支筆和一張舊餐巾/"],[337.5,341.67,"and I wrote down our song.]","P1","我寫下了我們的歌。 ]"],[342.3,346.68,"My favorite end plot twist, I think, that I've done in","P1","我認為我最喜歡的結局情節轉折是我在"],[346.68,350.27,"songwriting is the ending of “The Last Great American Dynasty.”","P1","歌曲創作是《最後一個偉大的美國王朝》的結局。"],[350.27,351.81,"That's my favorite one.","P1","這是我最喜歡的一張。"],[351.81,354.98,"It is just so much fun to, like,","P1","這真是太有趣了，例如，"],[355.52,360.28,"to tell this story about this real woman who lived in history,","P1","講述這個生活在歷史中的真實女性的故事，"],[360.28,364.57,"and she defied the social norms, and she drove people crazy,","P1","她違反了社會規範，她讓人發瘋，"],[364.57,367.2,"and she had a marvelous time ruining everything.","P1","她度過了一段美好的時光，毀了一切。"],[367.2,370.29,"And you talk about the house she lived in on the coast.","P1","你談到了她住在海邊的房子。"],[370.29,372.83,"And basically then in the end, you're like,","P1","基本上最後，你會這樣，"],[372.83,376.12,"you know, she moved away from Holiday House.","P1","你知道，她搬離了度假屋。"],[376.12,380.67,"It sat quietly on that beach, free of women with madness, their men and bad habits,","P1","它安靜地坐落在海灘上，沒有瘋狂的女人、男人和壞習慣，"],[380.67,382.09,"and then it was bought by me.","P1","然後它就被我買了。"],[382.09,385.18,"And you're like — every time I get to that part,","P1","你就像是－每次我到達那個部分時，"],[385.18,388.97,"when I would sing it on tour, I just, like, have to kind of like —","P1","當我在巡迴演出中演唱這首歌時，我只是，喜歡，不得不有點喜歡——"],[389.64,394.35,"like I wanted my grin to go from here to here, but that looks crazy.","P1","就像我希望我的笑容從這裡延伸到這裡，但這看起來很瘋狂。"],[394.35,396.9,"So it's like I had to, like, taper down my own excitement","P1","所以這就像我必須，就像，逐漸減少我自己的興奮"],[396.9,398.86,"that that — that that hook happened.","P1","那個──那個鉤子發生了。"],[398.86,401.32,"[And then it was bought by me.]","P1","[然後就被我買了。 ]"],[403.4,406.78,"I learned you can't ever really tell if other people are going to like it.","P1","我了解到你永遠無法真正判斷其他人是否會喜歡它。"],[406.78,410.62,"But oftentimes when I love it to a certain degree,","P1","但很多時候當我愛到某個程度時，"],[411.54,414.16,"that kind of tends to match up with people.","P1","那種往往會與人相符。"],[414.16,415.33,"And it could be that it doesn't","P1","也可能並非如此"],[415.33,419.21,"match up with the way people feel until six, six years later.","P1","與人們的感受相匹配，直到六、六年後。"],[419.21,420.88,"I loved the “Reputation” album.","P1","我喜歡「Reputation」專輯。"],[420.88,423.63,"I was like, “You guys say what you want.","P1","我當時想，「你們想說什麼就說什麼吧。"],[423.63,428.18,"I know what I did, I love it, like, go with God, sorry.","P1","我知道我做了什麼，我喜歡它，就像，與上帝同行，抱歉。"],[428.18,430.43,"Like, you can come around if you want.","P1","就像，如果你願意的話，你可以過來。"],[430.43,431.64,"It's OK if you don't.”","P1","如果你不這樣做也沒關係。 」"],[431.64,435.48,"And then, you know, six or seven years later, people are like, “Oh, my God.”","P1","然後，你知道，六七年後，人們會說，“哦，天哪。”"],[436.1,439.44,"Like, “...Ready For It?” People slept on that song.","P1","就像，「…準備好了嗎？」人們聽著那首歌入睡。"],[439.9,446.61,"[Are you ready for it?] When we were making that song, I just remember, like,","P1","[你準備好了嗎？ ] 當我們製作那首歌時，我只記得，就像，"],[446.61,449.2,"I wanted to headbang myself through a wall.","P1","我想用頭撞牆。"],[449.2,451.12,"I felt that when it when we wrote “...Ready For It?”","P1","當我們寫「…準備好了嗎？」時我就感覺到了。"],[451.12,455.5,"I felt that way during — writing “Getaway Car,” I felt that way.","P1","我在寫《逃亡車》時就有這樣的感覺，我有這樣的感覺。"],[455.5,459.25,"I think the first — I think the first time I felt like,","P1","我想第一個－我想我第一次感覺到，"],[459.88,462.34,"“I don't care if people hate this because I love it","P1","「我不在乎人們是否討厭這個，因為我喜歡它"],[462.34,469.93,"so much,” was when I wrote the song “Love Story” when I was 17, sitting in my bedroom","P1","這麼多”，是我 17 歲時坐在臥室裡寫下歌曲《愛情故事》時的情景。"],[469.93,472.1,"mad at my parents","P1","生我父母的氣"],[472.1,475.73,"because they wouldn't let me go on a date. With a guy who was too old,","P1","因為他們不讓我去約會。和一個年紀太大的男人在一起，"],[475.73,477.31,"so I shouldn't have been on a date with him anyway.","P1","所以我無論如何都不應該跟他約會。"],[477.31,481.11,"And this is why you need to discipline your kids, because they might write songs.","P1","這就是為什麼你需要管教你的孩子，因為他們可能會寫歌。"],[482.02,483.36,"That go No. 1.","P1","那是第一名。"],[487.36,493.24,"When I wrote “Speak Now,” I was 18 and 19, and I was","P1","當我寫《現在說》時，我分別是 18 歲和 19 歲。"],[493.91,497.5,"coming from this big, massive moment that I had with","P1","來自我所經歷的這個重大時刻"],[498.12,500.0,"an album called “Fearless,” and it had won Album","P1","一張名為「Fearless」的專輯，它贏得了專輯獎"],[500.0,502.75,"of the Year at the Grammys, and it was this big —","P1","葛萊美年度頒獎典禮，它是如此盛大 -"],[502.75,503.92,"It was the first time there was like,","P1","這是第一次，"],[503.92,507.8,"this big debate over whether I deserved to be there.","P1","這場關於我是否值得參加的大辯論。"],[507.8,510.22,"There are always going to be little debates.","P1","總是會有一些小爭論。"],[510.22,510.76,"Do you know what I mean?","P1","你明白我的意思嗎？"],[510.76,513.35,"But this was, like, headline news.","P1","但這就像頭條新聞一樣。"],[513.35,517.68,"I was like, these discussions can lead to a really bad place","P1","我當時想，這些討論可能會導致一個非常糟糕的結果"],[517.68,520.85,"if I don't do something to counteract them and to prove that, no,","P1","如果我不採取措施來抵消它們並證明這一點，不，"],[520.85,523.36,"it wasn't my co-writers that did all this work.","P1","所有這些工作並不是由我的合著者完成的。"],[523.36,530.86,"And yes, I am the author of this entire body of work that I was very proud of.","P1","是的，我是這整部作品的作者，我對此感到非常自豪。"],[530.86,532.41,"I had written so many songs alone.","P1","我一個人寫了這麼多歌。"],[532.41,536.74,"I love collaboration, I love co-writers, but it's not something that I needed.","P1","我喜歡合作，我喜歡合著者，但這不是我需要的。"],[537.29,540.46,"It’s when I started to trust myself as an editor, because a lot of","P1","從那時起，我開始相信自己是個編輯，因為很多"],[540.46,543.46,"what I'll do in a session even now,","P1","即使現在我也會在會議中做什麼，"],[544.09,546.38,"and one of the reasons why Liz Rose and Jack Antonoff","P1","也是莉茲·羅斯和傑克·安東諾夫這樣做的原因之一"],[546.38,551.09,"became people that I loved to write with for albums and albums, is because","P1","成為我喜歡一起寫專輯和專輯的人，是因為"],[552.09,554.89,"I'll have this stream of consciousness pouring out,","P1","我會讓意識流傾瀉而出，"],[554.89,557.76,"and Liz would sit there with a notepad.","P1","莉茲會拿著記事本坐在那裡。"],[557.76,563.65,"But when you take that away, I just started, you know, recording everything, right?","P1","但當你把它拿走時，我就開始，你知道，記錄一切，對吧？"],[563.65,568.94,"Recording everything on a voice memo, because there will be times when I'm like,","P1","用語音備忘錄記錄一切，因為有時候我會想，"],[568.94,572.45,"kind of in a zone, and I'm writing so fast that there's no chance I'm going","P1","有點在一個區域，我寫得太快了，我沒有機會去"],[572.45,574.45,"to remember what that melody was that I did,","P1","記住我演奏的旋律是什麼，"],[574.45,578.16,"you know, two minutes ago that I thought was cool for the the verse.","P1","你知道，兩分鐘前我覺得這節經文很酷。"],[578.16,584.33,"That was a really important album for me in terms of — becoming a writer","P1","就成為作家而言，那是一張非常重要的專輯"],[584.33,587.34,"that knew I could trust my own intuition.","P1","我知道我可以相信自己的直覺。"],[588.88,590.46,"I have little phonetic things.","P1","我很少有語音方面的東西。"],[590.46,592.22,"I love alliterations.","P1","我喜歡頭韻。"],[592.22,595.85,"I love, you know, two — two words that start with the same letter.","P1","你知道，我喜歡兩個──兩個以同一個字母開頭的單字。"],[596.3,603.56,"Love that. I don't like to have a word end that the next word starts with.","P1","喜歡這個。我不喜歡一個字的結尾是下一個字的開頭。"],[603.56,606.56,"For example, in the song “Our Song,” it was supposed to be","P1","例如，在歌曲《我們的歌》中，它應該是"],[606.86,610.15,"“When you're on the phone and you talk real low.” But I was like,","P1","「當你打電話時，你說話的聲音很低。」但我當時想，"],[611.11,614.4,"I don't like the ‘real low.’” So it turned into","P1","我不喜歡『真正的低』。 「所以它變成了"],[614.4,618.45,"“When you talk real slow.” Certain words just fly for me.","P1","「當你說得很慢的時候。 「有些話對我來說簡直就是飛來飛去。"],[618.45,621.58,"And I think one of the reasons I like to take","P1","我認為我喜歡接受的原因之一"],[622.33,627.79,"either age-old, cautionary sort of phrases","P1","古老的、警示性的短語"],[627.79,632.01,"or things that you've heard in books, films,","P1","或是你在書籍、電影中聽過的事情，"],[632.17,635.09,"kind of these classic lines, and then repurpose them,","P1","將這些經典台詞分類，然後重新調整它們的用途，"],[635.09,638.55,"inverting them, or redefining them in some way, is because","P1","顛倒它們，或以某種方式重新定義它們，是因為"],[639.05,644.56,"I sort of love the combination of modern vernacular","P1","我有點喜歡現代白話文的結合"],[644.56,648.31,"and sort of old world, or classic, timeless speak.","P1","有點舊世界，或經典，永恆的說法。"],[648.31,650.27,"So in the song “The Fate of Ophelia,”","P1","所以在歌曲《奧菲莉亞的命運》中，"],[650.27,653.74,"there's a lot of sort of modern terminology and speak","P1","有很多現代術語和說法"],[653.74,656.95,"and kind of common phrases from the way that we talk now.","P1","以及我們現在談話方式中的常見片語。"],[657.82,660.91,"But there's also like in the bridge, it's — there's a line","P1","但也像橋上一樣，有一條線"],[660.91,662.79,"from “Hamlet” that I repurposed.","P1","來自我重新調整用途的《哈姆雷特》。"],[662.79,664.54,"[Locked inside my memory.","P1","[鎖在我的記憶裡。"],[664.54,669.54,"And only you possess the key.] I really gravitate towards juxtaposition and polarity","P1","只有你擁有鑰匙。 ] 我真的很喜歡並置和極性"],[669.54,670.38,"in a line, right.","P1","排成一行，右邊。"],[670.38,673.63,"So, \"Hey, what could you possibly get for the girl who has everything","P1","所以，「嘿，你能為這個擁有一切的女孩買什麼？"],[673.63,676.68,"and nothing all at once?\" \"Our coming of age has come and gone.\"","P1","一下子就什麼都沒有了？ 」 「我們的成年期已經過去了。 」"],[676.68,678.43,"You take one word that's at the beginning of","P1","你取以下開頭的一個單字"],[678.43,680.68,"the phrase, and then you take its opposite.","P1","這個片語，然後你採取它的反義詞。"],[680.68,684.68,"Because ultimately, like, we are all filled with","P1","因為最終，我們都充滿了"],[685.27,688.94,"polarity, hypocrisy, these kind of battling","P1","極性，虛偽，這些戰鬥"],[689.36,692.98,"features and factors that make up our jagged personalities.","P1","構成我們鋸齒狀性格的特徵和因素。"],[692.98,696.74,"I have my phone, and I have this file where","P1","我有我的手機，並且我有這個文件"],[697.2,700.49,"I'll just be like, \"I know I like that,” or","P1","我會說，「我知道我喜歡那個，」或者"],[700.49,704.83,"“I know I like that word,” or “I know I like that question,”","P1","“我知道我喜歡那個詞”或“我知道我喜歡那個問題”"],[704.83,708.58,"and then when I'll go into a session — I don't have social media on my phone.","P1","然後當我要參加會議時 - 我的手機上沒有社交媒體。"],[708.58,711.25,"It looks like I'm just endlessly scrolling,","P1","看起來我只是在無休止地滾動，"],[711.25,714.67,"but I'm scrolling through words — like, the words in my file.","P1","但我正在滾動瀏覽單字——例如我文件中的單字。"],[714.67,718.43,"If we're in the middle of writing a song, I'm searching for a perfect line","P1","如果我們正在寫一首歌，我會尋找完美的台詞"],[718.43,721.39,"that I thought of four years ago at 3 in the morning.","P1","這是我四年前凌晨 3 點想到的。"],[722.51,724.39,"I think the importance for me of a bridge,","P1","我認為橋樑對我來說很重要，"],[724.39,729.39,"it just feels like we're painting a picture, we're setting a scene.","P1","感覺就像我們在畫一幅畫，我們在設定一個場景。"],[729.85,734.36,"We have this opportunity as a songwriter to tell an entire story,","P1","作為歌曲作者，我們有機會講述整個故事，"],[734.9,738.49,"an entire movie or or a very detailed description","P1","整部電影或非常詳細的描述"],[738.49,741.91,"of one scene in a movie, or a very nuanced dynamic","P1","電影中的一個場景，或非常微妙的動態"],[741.91,747.58,"between people, or a complicated emotion, and we have only so long to do this.","P1","人與人之間，還是有一種複雜的情感，而我們只有這麼久的時間來做這件事。"],[747.58,751.12,"You know, I've written some really long songs in my life, but for the most part,","P1","你知道，我一生中寫過一些很長的歌曲，但大部分，"],[751.12,752.88,"they're between three and a half and four minutes.","P1","時長在三分半到四分鐘之間。"],[752.88,756.8,"You can start painting the picture in the verse.","P1","你可以開始畫這節經文中的圖畫了。"],[757.51,760.88,"You can get to the heart of it at the chorus.","P1","你可以在副歌部分觸及它的核心。"],[760.88,766.51,"But then the bridge can be where you zoom back, you walk 20 feet back,","P1","但橋樑可以是你向後拉動的地方，你向後走 20 英尺，"],[766.51,770.23,"and you see what this entire painting was supposed to be.","P1","你就知道這整幅畫應該是什麼了。"],[770.23,773.23,"You've seen brushstrokes, you've seen the color tones,","P1","你看過筆觸，你看過色調，"],[773.81,777.44,"but the bridge can be when you step back and you feel everything","P1","但當你退後一步並感受到一切時，橋樑就可以存在"],[777.44,779.32,"that that piece of art was supposed to make you feel.","P1","那件藝術品應該會讓你感受到。"],[779.32,781.2,"That's just how I feel about bridges.","P1","這就是我對橋樑的感受。"],[781.2,784.78,"I came up as a songwriter in Nashville, where structure","P1","我在納許維爾成為一名詞曲作者，那裡的結構"],[785.24,789.25,"is a huge part of how you effectively tell a story, right?","P1","是如何有效地講述故事的重要組成部分，對嗎？"],[789.25,792.62,"You go verse, chorus, second verse, chorus, bridge, chorus.","P1","你開始主歌、副歌、第二主歌、副歌、橋段、副歌。"],[792.62,795.5,"Maybe you repeat that first verse if you want to —","P1","如果你想的話，也許你可以重複第一節——"],[795.5,797.55,"if you want to pull at some heartstrings, if it makes sense.","P1","如果你想觸動一些心弦，如果它有意義的話。"],[797.55,800.26,"Now, that's something that I absolutely subscribe to,","P1","現在，這是我絕對贊同的，"],[800.26,804.35,"that idea that it's — you know, structure is important.","P1","你知道，結構很重要。"],[804.35,807.93,"But I think that when you write enough songs, at least in my case,","P1","但我認為當你寫足夠多的歌曲時，至少就我而言，"],[808.81,815.56,"the intuitive part of your songwriting brain can kind of create a new structure","P1","你的歌曲創作大腦的直覺部分可以創造一個新的結構"],[815.56,817.61,"that's not as classically what you've been taught.","P1","這並不像你所學的那樣經典。"],[817.61,822.2,"Like, Jack Antonoff is a collaborator of mine and one of my best friends.","P1","例如，傑克·安東諾夫是我的合作者，也是我最好的朋友之一。"],[822.2,827.49,"We established this thing that we love to do and we call it the rant bridge.","P1","我們建立了我們喜歡做的這件事，我們稱之為咆哮橋。"],[827.49,833.29,"I could point to examples like, “Out of the Woods,” “Is It Over Now?” “Cruel Summer.”","P1","我可以舉一些例子，例如“走出困境”、“現在結束了嗎？” “殘酷的夏天。”"],[833.29,837.25,"And oftentimes we love these rant bridges, where it's basically like,","P1","我們常常喜歡這些咆哮橋，基本上就像，"],[837.88,841.97,"stream of consciousness, endless pouring-out of emotion,","P1","意識流，無盡的情感傾訴，"],[842.72,846.22,"intrusive thoughts, blended with metaphor,","P1","侵入性的想法，與隱喻結合，"],[846.22,850.6,"with discussion, with shouting — you want this rant bridge","P1","透過討論，透過喊叫－你想要這座咆哮橋"],[850.6,855.9,"to feel the most intense of what that feeling is that you're trying to,","P1","感受到你正在嘗試的最強烈的感覺，"],[855.9,859.15,"establish over the course of the song and you want it to kind of be a crescendo.","P1","在歌曲的過程中建立，你希望它成為一個漸強的。"],[859.15,861.74,"[Ain't that the worst thing you ever heard?","P1","[這不是你聽過的最糟糕的事情嗎？"],[861.74,864.15,"He looks up, grinnin' like a devil. It's new]","P1","他抬起頭，笑得像個魔鬼。這是新的]"],[864.15,867.07,"We usually love those so much that we then bring them back.","P1","我們通常非常喜歡那些東西，然後就把它們帶回來。"],[867.07,872.96,"So we'll go, you know, verse, chorus, verse, chorus, rant bridge —","P1","所以我們會去，你知道，詩歌，合唱，詩歌，合唱，咆哮橋 -"],[874.33,878.17,"sometimes, like, a little post-coda to that rant bridge —","P1","有時，就像那句咆哮的橋段的一點後尾聲一樣——"],[878.17,881.0,"last chorus, bring the rant bridge back,","P1","最後的副歌，把咆哮橋帶回來，"],[881.0,884.01,"maybe with the chorus chords underneath it. [sighs]","P1","也許在它下面有合唱和弦。 [嘆氣]"],[887.26,892.1,"The “Mirrorball” bridge, this was Jack sending me a track during Covid","P1","“Mirrorball”橋，這是傑克在新冠期間給我發的一首曲目"],[892.1,896.19,"and me immediately knowing that it needed to be about how I felt","P1","我立刻知道這需要關乎我的感受"],[896.73,900.61,"as a performer and an entertainer, within this moment","P1","作為表演者和藝人，在這一刻"],[900.61,904.45,"when entertainment and art has effectively shut down.","P1","當娛樂和藝術實際上已經關閉時。"],[904.45,908.78,"I'm still going to stand on this tightrope, I'm still up on the trapeze,","P1","我仍然會站在鋼絲上，我仍然會在空中飛人上，"],[908.78,912.91,"I'm still going to try to do tricks for you. But at the same time, you know,","P1","我還是會想辦法給你做點什麼。但同時，你知道，"],[913.66,920.09,"being a person in the public eye, I've really begun to realize that you are a mirror.","P1","作為一個在公眾眼中的人，我真的開始意識到你是一面鏡子。"],[920.09,923.76,"Like, you are a mirror for your fans,","P1","就像，你是粉絲的一面鏡子，"],[923.76,928.18,"for the media, for people on the internet, for just random —","P1","對於媒體，對於網路上的人們，對於隨機的—"],[928.18,931.8,"just people who don't even really care about your music, but they know who you are.","P1","只是那些根本不關心你的音樂的人，但他們知道你是誰。"],[931.8,934.81,"However they feel about themselves and their life","P1","然而他們對自己和生活的感受"],[935.39,938.06,"will be projected on to how they perceive you.","P1","將投射到他們如何看待你。"],[938.06,943.07,"[Spinning in my highest heels, love, shining just for you.]","P2","【穿著最高的高跟鞋旋轉，親愛的，只為你閃耀。 】"],[943.07,944.78,"A public person who makes art","P2","從事藝術創作的公眾人物"],[946.74,948.28,"is a mirror ball.","P2","是一個鏡面球。"],[948.28,952.53,"And that's part of why I've been able to keep my wits about me through all of this.","P2","這就是為什麼我能夠在這一切中保持理智的部分原因。"],[952.53,956.5,"Because I know that, and I'm really kind of aware of that dynamic,","P2","因為我知道這一點，而且我確實意識到了這種動態，"],[956.5,958.21,"but I'm still endlessly fascinated","P2","但我仍著迷不已"],[958.21,961.96,"by people, by the human experience, by why people are the way they are,","P2","由人、由人類的經驗、由人們為何是這樣的、"],[961.96,964.71,"by the ways that they feel emotion.","P2","透過他們感受情感的方式。"],[964.71,967.97,"I think that's what keeps us connected, even though, you know,","P2","我認為這就是讓我們保持聯繫的原因，儘管，你知道，"],[967.97,972.1,"you can make these kind of, like, shockingly vulnerable confessions","P2","你可以做出這些令人震驚的脆弱的坦白"],[972.1,974.47,"within a song by being like, “I've never been a natural.","P2","在一首歌中，「我從來都不是一個天生的人。"],[974.47,979.89,"All I do is try, try, try,” and you say that at first, and I remember","P2","我所做的就是嘗試、嘗試、嘗試”，你一開始就這麼說，我記得"],[979.89,981.73,"writing that and being like, “Oh, my God, this,","P2","寫下這個，就像，「哦，我的上帝，這個，"],[981.73,984.48,"this feels like — do you want to say this?”","P2","這感覺就像是──你想說這個嗎？ 」"],[984.48,986.86,"And I'm like, “Actually, I feel like a lot of people feel that way.”","P2","我想，“實際上，我覺得很多人都有這種感覺。”"],[986.86,991.78,"That always overrides my discomfort with if a line feels too true,","P2","如果台詞感覺太真實，總是會壓倒我的不適，"],[991.78,994.45,"because I don't really think that there's anything that's too true.","P2","因為我真的不認為有什麼事情是太真實的。"],[996.66,1002.25,"The whole thing with “All Too Well” was that this was a very emotional rant","P2","《All Too Well》的全部內容是，這是一場非常情緒化的咆哮"],[1002.25,1005.63,"that I did in, like, a soundcheck.","P2","我在試音時做過的。"],[1005.63,1008.42,"We were rehearsing for the Speak Now tour.","P2","我們正在為「Speak Now」巡演進行排練。"],[1008.42,1012.26,"I was very sad, in a way that, you know, you're like,","P2","我非常難過，你知道，你就像，"],[1012.72,1015.18,"you're 21 years old and you're just excruciatingly —","P2","你已經 21 歲了，而且你真是令人難以忍受 -"],[1015.18,1017.6,"it's just, like, you are — sadness is you.","P2","就像，你就是──悲傷就是你。"],[1017.6,1019.18,"You are sadness.","P2","你是悲傷。"],[1019.18,1023.31,"I just — in a break, I just started playing the same four chords over and over again.","P2","我只是——在休息時，我開始一遍又一遍地演奏相同的四個和弦。"],[1023.31,1026.9,"It's basically the same four chords for the whole song,","P2","整首歌基本上都是相同的四個和弦，"],[1026.9,1029.9,"and it just became this thing where I just started","P2","這就是我剛開始的事情"],[1030.15,1035.28,"rambling and this thing went on for a really, really long time.","P2","胡言亂語，這件事持續了非常非常長的時間。"],[1035.28,1039.54,"It was like more than 10 minutes that this rambling rant went on,","P2","這種漫無邊際的咆哮持續了大約10多分鐘，"],[1039.54,1041.83,"and it wasn't cohesive, and it wasn't really","P2","而且它沒有凝聚力，也不是真正的"],[1041.83,1046.5,"that structured, but it felt afterward like — I think my mom or somebody went up to","P2","結構是這樣的，但後來感覺就像──我想我媽媽或其他人去了"],[1046.5,1050.09,"the sound guy and was like, “Did you, by any chance, record any of that?”","P2","音響師說，“你有沒有錄過這些東西？”"],[1050.55,1052.84,"And he was like, “Yeah, I did.” And I would have walked away from it","P2","他說：「是的，我做到了。」我會離開它"],[1052.84,1054.18,"if he didn't have a recording of it.","P2","如果他沒有錄音的話。"],[1054.18,1056.06,"So I went back and listened to it,","P2","所以我回去聽了一下，"],[1056.06,1060.1,"and I was like, “Oh, here's this 10-minute, like, basically","P2","我當時想，「哦，這是這個 10 分鐘，基本上，"],[1060.1,1064.02,"catharsis of intense emotion.”","P2","強烈情緒的宣洩。 」"],[1064.02,1066.69,"Like there's some really angry, scathing parts that I was like,","P2","就像有一些讓我非常憤怒、嚴厲的部分，"],[1068.65,1070.78,"“Kind of going to have to make this into a song that's a little","P2","「有點必須把它變成一首有點"],[1070.78,1074.62,"bit more palatable,” because I already felt so like raw","P2","比較可口，」因為我已經覺得很喜歡生的"],[1075.12,1077.91,"putting that song out, as detailed as it was.","P2","把那首歌放出來，盡可能詳細。"],[1077.91,1080.91,"So then it goes out into the world.","P2","然後它就走向了世界。"],[1081.87,1088.46,"It didn't make a lot of noise, for the first six months to a year, but then the fans,","P2","在最初的六個月到一年裡，它並沒有引起太大的噪音，但後來粉絲們，"],[1088.8,1091.8,"the fans just did a thing that they've done a few times","P2","粉絲們只是做了一件他們已經做過幾次的事情"],[1091.96,1093.93,"where this song just keeps bubbling up.","P2","這首歌不斷湧現。"],[1093.93,1097.05,"They did this with “Cruel Summer” too, where they're just like: “No, we like it.","P2","他們在《殘酷的夏天》中也這樣做了，他們只是說：「不，我們喜歡它。"],[1097.05,1098.72,"We don't care if a label wants to put it out.","P2","我們不在乎唱片公司是否願意推出。"],[1098.72,1102.43,"We love this one.” So I ended up playing it on the Grammys.","P2","我們喜歡這個。 「所以我最終在格萊美頒獎典禮上播放了它。"],[1102.43,1106.9,"[And you call me up again / Just to break me like a promise.]","P2","[你又打電話給我/只是為了打破我的承諾。 ]"],[1106.9,1112.9,"I made the mistake of kind of explaining how the song came to be in an interview.","P2","我犯了一個錯誤，在訪談中解釋了這首歌是如何誕生的。"],[1112.9,1116.53,"It ended up being a really fortuitous mistake that turned into being like,","P2","這最終是一個非常偶然的錯誤，變成了這樣，"],[1116.53,1117.78,"“Oh, I'm so glad that happened.”","P2","「哦，我很高興這件事發生了。 」"],[1117.78,1119.79,"But for years the fans were like, “Give us the 10-minute version,","P2","但多年來粉絲們都說，「給我們 10 分鐘的版本，"],[1119.79,1123.54,"give us the 10-minute version.” And I was going back","P2","給我們 10 分鐘的版本。 」我正要回去"],[1123.54,1126.96,"through diaries and finding like little fragments of it.","P2","透過日記並找出其中的小片段。"],[1126.96,1131.0,"And I didn't have the old thing anymore.","P2","而且我不再擁有舊的東西了。"],[1131.46,1134.34,"So I was looking through safes, trying to find the CD,","P2","所以我翻遍了保險箱，試圖找到那張 CD，"],[1134.34,1136.88,"but I had to go back and piece together lyrics and stuff.","P2","但我必須回去拼湊歌詞和其他東西。"],[1136.88,1143.6,"But it was — that was the most extensive restoration process I've ever done on a song.","P2","但這是——這是我對一首歌做過的最廣泛的修復過程。"],[1143.6,1146.35,"I don't think I'll ever experience anything like that again.","P2","我想我不會再經歷類似的事情了。"],[1148.48,1152.15,"There are so many different ways that a song begins in my world.","P2","在我的世界裡，一首歌的開始方式有很多種。"],[1152.15,1156.9,"I'll take an example, like, the song “Elizabeth Taylor.”","P2","我舉一個例子，像是歌曲「Elizabeth Taylor」。"],[1156.9,1158.53,"I'm riding in the car with Travis.","P2","我和崔維斯一起坐車。"],[1158.53,1162.66,"I go on and on and explaining to Travis, like, why I love Elizabeth Taylor so much.","P2","我不斷地向崔維斯解釋，例如，為什麼我如此愛伊莉莎白泰勒。"],[1162.66,1163.83,"“She fought for artists' rights.","P2","「她為藝術家的權利而奮鬥。"],[1163.83,1167.04,"She was exploited in so many ways, and yet she kept her humanity.","P2","她在許多方面受到剝削，但她仍然保持著人性。"],[1167.04,1167.96,"She kept her humor.","P2","她保持著幽默感。"],[1167.96,1171.55,"She kept her passion for life.” And I'm just going on and on.","P2","她保持了對生活的熱情。 「我只是一直這樣說下去。"],[1171.55,1174.42,"And like her eyes were violet. Some people said they were blue.","P2","就像她的眼睛是紫羅蘭色的。有人說是藍色的。"],[1174.42,1177.01,"Some people said they were violet. I think they were violet.","P2","有人說它們是紫羅蘭色。我認為它們是紫羅蘭色的。"],[1177.01,1180.93,"And we arrive, we get home, he gets out of the car and I'm just in my head.","P2","我們到了，回家了，他下了車，我就在腦子裡。"],[1180.93,1186.6,"I'm like this intrusive melody of like, \"I'd cry my eyes violet, Elizabeth Taylor.\"","P2","我喜歡這種侵入性的旋律，“我會把我的眼睛哭成紫羅蘭色，伊麗莎白泰勒。”"],[1186.6,1193.03,"And I'm just, like, scrambling to open my my record app on my phone.","P2","我只是，就像，爭先恐後地打開手機上的我的記錄應用程式。"],[1193.03,1197.78,"[I'd cry my eyes violet Elizabeth Taylor. Tell me for real]","P2","[我會為紫羅蘭色的伊莉莎白泰勒哭泣。告訴我真實情況]"],[1197.78,1200.07,"But that's like one of those spontaneous places","P2","但這就像是那些自發性的地方之一"],[1200.07,1203.58,"where it floats down like a cloud in front of you, and all you have to do is grab it.","P2","它像雲一樣飄浮在你面前，你所要做的就是抓住它。"],[1203.58,1206.62,"And the song transpires from there.","P2","這首歌就是從那裡開始的。"],[1206.62,1208.5,"It comes as if from nowhere.","P2","它彷彿不知從何而來。"],[1208.5,1210.58,"That's a really fun way that songs come about.","P2","這是歌曲產生的一種非常有趣的方式。"],[1210.58,1212.92,"That's the way it happens, most of the time.","P2","大多數時候，事情就是這樣發生的。"],[1212.92,1217.76,"Another way that a song could happen is that someone, a producer that I love to work","P2","歌曲可能發生的另一種方式是我喜歡工作的某個人，一位製作人"],[1217.76,1224.56,"with, like Aaron Dessner or Jack Antonoff, could make an instrumental, send it to me —","P2","與 Aaron Dessner 或 Jack Antonoff 一樣，可以製作一首樂器，請將其發送給我 -"],[1224.56,1228.43,"and immediately I'll write what's called a topline on top of it.","P2","然後我會立刻在上面寫下所謂的頂線。"],[1228.43,1230.27,"That's the vocal melody and the lyrics.","P2","這就是旋律和歌詞。"],[1230.27,1234.07,"Another way of writing songs is that you're in the room with your collaborator,","P2","寫歌的另一種方式是你和你的合作者在一個房間裡，"],[1234.07,1237.78,"and one of you starts playing something like, for example,","P2","然後你們中的一個人開始演奏類似的東西，例如，"],[1238.28,1240.99,"Jack starts playing this piano part,","P2","傑克開始彈奏這首鋼琴部分，"],[1240.99,1244.87,"and it turns into this song called “New Year's Day.” That piano part","P2","於是它變成了這首名為「新年」的歌曲。那個鋼琴部分"],[1244.87,1247.66,"was just enough to springboard the entire song.","P2","足以作為整首歌的跳板。"],[1247.66,1250.87,"[There’s glitter on the floor after the party.]","P2","[派對結束後地板上閃閃發光。 ]"],[1251.5,1255.05,"Writing sessions is a way that I love to write, because you're all in the room,","P2","寫作會議是我喜歡寫作的一種方式，因為你們都在房間裡，"],[1255.05,1257.63,"everyone's bringing ideas, everyone's chiming in.","P2","每個人都在提出想法，每個人都在插話。"],[1257.63,1260.34,"I always apply the rule “May the best idea win.”","P2","我總是遵循「最好的想法獲勝」的規則。"],[1260.34,1262.13,"I don't care if it came from you, you or me —","P2","我不在乎它是來自你、你還是我——"],[1262.13,1264.55,"if it's better, that's what goes in the song.","P2","如果更好，那就是歌曲中的內容。"],[1264.55,1268.52,"And I do kind of like it when people challenge me on something,","P2","我確實有點喜歡人們在某件事上挑戰我，"],[1268.81,1271.85,"because I never want to be in the room with creators","P2","因為我從來不想和創作者待在房間裡"],[1271.85,1274.9,"who are afraid that if if they have a better idea,","P2","他們擔心如果他們有更好的主意，"],[1275.15,1276.86,"they can't, they can't argue with me,","P2","他們不能，他們不能與我爭論，"],[1276.86,1278.69,"because it must be my idea that makes it through.","P2","因為一定是我的想法得以實現。"],[1278.69,1280.03,"I'm never going to grow that way.","P2","我永遠不會那樣成長。"],[1281.24,1285.41,"Well, I think that, you know, the 2010s was a time","P2","嗯，我認為，你知道，2010 年代是一個時代"],[1285.41,1288.49,"for women in the entertainment industry that, like,","P2","對於娛樂產業的女性來說，"],[1288.49,1291.71,"we don't need — we need — like, we'll talk about it later.","P2","我們不需要──我們需要──就像，我們稍後會討論它。"],[1291.71,1295.38,"We're all just still — we're all still limping away from that.","P2","我們都只是靜止不動──我們都還在一拐一拐地遠離那個。"],[1295.79,1299.38,"And I think that conversations are much more healthy now around","P2","我認為現在的對話比較健康"],[1300.17,1305.93,"“There's a difference between art and like, going and ranting on an Instagram Live.”","P2","“藝術和在 Instagram Live 上點讚、咆哮是有區別的。”"],[1305.93,1308.27,"Like, there's a difference. This is a song.","P2","就像，有差別。這是一首歌。"],[1308.27,1310.93,"This takes craft, this takes skill, this takes expertise.","P2","這需要技巧，需要技巧，需要專業知識。"],[1310.93,1317.48,"But I also am really excited that, like, I'm a massive, Sombr fan, of his songwriting,","P2","但我也很興奮，就像，我是他歌曲創作的超級粉絲，"],[1317.73,1321.57,"and his lyrics are so intensely confessional.","P2","他的歌詞是如此強烈的懺悔。"],[1321.57,1325.87,"“I don't want another man's child to have the eyes of the girl I can't forget.”","P2","“我不想讓另一個男人的孩子擁有我無法忘記的女孩的眼睛。”"],[1325.87,1327.33,"Are you kidding me?","P2","你在開玩笑吧？"],[1327.33,1331.33,"Having a male artist say stuff like that is really good","P2","有男藝人說這樣的話真是太好了"],[1331.33,1333.62,"for the cause of women to be able to say stuff.","P2","對於女性的事業，要能夠說些話。"],[1333.62,1335.62,"If there's any way we can make confessional","P2","如果有什麼辦法我們可以懺悔"],[1335.62,1338.84,"songwriting a little bit more of something that isn't like —","P2","歌曲創作有點不像——"],[1338.84,1342.88,"people take that as sort of like you were being messy or whatever.","P2","人們認為這有點像你弄亂了或其他什麼。"],[1343.42,1348.89,"You have to be fair to everyone, then. Are rap beefs messy, or are they confessional?","P2","那麼你必須對每個人都公平。饒舌牛肉是雜亂的，還是懺悔的？"],[1348.89,1350.89,"Like, we've got to just —","P2","就像，我們必須──"],[1350.89,1355.39,"let's make it a music conversation rather than just ganging up on the female artists.","P2","讓我們把它變成一場音樂對話，而不僅僅是聯合起來攻擊女性藝術家。"],[1355.39,1359.11,"And I think the more male artists that are messy,","P2","而且我覺得男藝術家越亂，"],[1359.36,1366.66,"or emotionally complex, or confessional, or upset, the happier I am.","P2","或情緒複雜，或懺悔，或心煩意亂，我越快樂。"],[1367.16,1371.83,"I can only speak to me, but as I've grown up, the intensity of the sort of no-pun-","P2","我只能對自己說話，但隨著我長大，那種無雙關語的強度——"],[1371.83,1376.12,"intended “message in a bottle” nature of my songwriting has shifted","P2","我歌曲創作的「瓶子裡的訊息」性質已經改變"],[1376.12,1377.5,"and changed into something else.","P2","並改變成其他東西。"],[1377.5,1383.13,"It used to be like, “I can't tell a person how I feel, so I'll write it in this song.”","P2","過去就像是，“我無法告訴別人我的感受，所以我會把它寫在這首歌裡。”"],[1383.13,1387.84,"And that was really important for me at the time that it was important for me.","P2","這對我來說真的很重要，因為它對我來說很重要。"],[1387.84,1392.06,"It's also, you know, important when you're in your early 20s, and there's someone","P2","你知道，當你 20 歲出頭時，這也很重要，而且有人"],[1392.06,1394.02,"you shouldn't talk to, and you don't want to call them,","P2","你不應該跟他們說話，你也不想給他們打電話，"],[1394.02,1396.98,"because they're bad for you, and it's toxic. So you just —","P2","因為它們對你有害，而且有毒。所以你只需——"],[1396.98,1399.31,"you write it in the song, and that's where it lives.","P2","你把它寫在歌裡，那就是它存在的地方。"],[1399.31,1404.03,"Like almost as a method of self-control, or self-preservation, or something. But,","P2","幾乎就像是一種自我控制、自我保護或其他方法。但是，"],[1405.07,1408.41,"for the “Folklore” album and everything like that, it was really —","P2","對於“Folklore”專輯和類似的東西，這真的是 -"],[1408.41,1412.37,"it wasn't as a response to having a public life","P2","這並非對公共生活的回應"],[1412.37,1414.25,"and the intrusions that come with that.","P2","以及隨之而來的入侵。"],[1414.25,1417.58,"It was really more of just wanting to challenge myself as a writer.","P2","其實更多的是想挑戰自己當作家。"],[1417.58,1422.3,"I really have always just thought it would be so amazing to write books,","P2","我真的一直認為寫書會是一件很棒的事情，"],[1422.3,1426.59,"and it's so exciting to have the challenge of, could I —","P2","接受挑戰真是太令人興奮了，我可以——"],[1427.51,1430.93,"could I get enough plot points in a 3-and-a-half minute song","P2","我能在三分半鐘的歌曲中獲得足夠的情節點嗎"],[1430.93,1434.85,"to where people felt like they read something after they heard it,","P2","人們聽到某件事後感覺像是在讀某件事，"],[1434.85,1440.06,"or just take you back to that bedtime story kind of — “Tell me a story.\"","P2","或只是帶你回到睡前故事——“給我講一個故事。”"],[1440.06,1443.86,"I want to be able to put my own image on these characters.","P2","我希望能夠把自己的形象放在這些角色身上。"],[1443.86,1447.86,"And it was really amazing when — it opened up my world.","P2","真的很神奇——它打開了我的世界。"],[1447.86,1450.28,"I don't think my songwriting has ever been the same after “Folklore.”","P2","我認為《Folklore》之後我的歌曲創作不再一樣了。"],[1450.28,1457.08,"I have always had a little bit of that sort of character play in my songwriting since.","P2","從那時起，我的歌曲創作中就一直有一些這樣的角色扮演。"],[1457.08,1460.42,"And I hope it never goes anywhere, because it's really fun.","P2","我希望它永遠不會消失，因為它真的很有趣。"],[1462.0,1468.09,"[You heard the rumors from Inez / You can't believe a word she says / Most times,","P2","[你從伊內茲那裡聽到了謠言/你無法相信她說的每一句話/大多數時候，"],[1468.09,1471.6,"but this time, it was true.] I kind of like being a narrator","P2","但這次，這是真的。 ]我有點喜歡當敘述者"],[1471.6,1474.89,"that's not the person I relate to.","P2","那不是我的親戚。"],[1474.89,1479.02,"So the narrator in “Clara Bow” is either a studio —","P2","所以《Clara Bow》中的敘述者要嘛就是一個工作室－"],[1479.02,1481.15,"like a Hollywood studio person, or a label","P2","就像好萊塢工作室的人，或是一個標籤"],[1481.15,1484.36,"executive who's sitting in my mind behind a desk and meeting","P2","我腦海中的主管坐在辦公桌後面開會"],[1484.36,1486.4,"with a brand-new starlet who has just come to town.","P2","與一位剛進城的新星。"],[1486.4,1489.07,"The exec says: “You look like Clara Bow in this light.","P2","高層說：「從這個角度來看，你看起來像克拉拉鮑。"],[1489.07,1490.28,"It's remarkable.","P2","這很了不起。"],[1490.28,1491.82,"You're so special. You're amazing.","P2","你很特別。你太棒了。"],[1491.82,1497.5,"We're going to make you just like her.” In my mind, that girl was Stevie Nicks, right?","P2","我們會讓你喜歡她。 」在我看來，那個女孩就是史蒂維·尼克斯，對吧？"],[1497.5,1499.21,"So Stevie Nicks sits down.","P2","於是史蒂夫·尼克斯坐下來。"],[1499.21,1500.83,"They tell her she looks like Clara Bow.","P2","他們告訴她她看起來像克拉拉鮑。"],[1500.83,1502.88,"She's got those big moon eyes.","P2","她有一雙月亮般的大眼睛。"],[1502.88,1504.92,"And, \"We're going to make you just like her.","P2","而且，「我們會讓你像她一樣。"],[1504.92,1505.63,"Don't worry.","P2","別擔心。"],[1505.63,1507.92,"We're going to put you through this machine and you'll be a god.”","P2","我們會讓你通過這台機器，然後你就會成為神。 」"],[1507.92,1511.97,"The second verse says, “You look like Stevie Nicks in this light, the hair and lips.”","P2","第二節說，“從這個角度看，你的頭髮和嘴唇看起來像史蒂夫·尼克斯。”"],[1511.97,1516.35,"So in my mind, that was me that sat down opposite that desk, right?","P2","所以在我看來，坐在那張桌子對面的就是我，對嗎？"],[1516.35,1518.1,"I sit down at a record label and they're like:","P2","我坐在一家唱片公司前，他們的反應是："],[1518.1,1520.52,"“You look like Stevie Nicks. we’ll make you the next Stevie Nicks.”","P2","“你看起來像史蒂夫·尼克斯。我們會讓你成為下一個史蒂夫·尼克斯。”"],[1520.52,1524.36,"And basically you learn that like, you're in this machine and they're","P2","基本上你會了解到，你在這台機器中，而他們在"],[1524.36,1529.07,"trying to make you into a woman that they just idealized and then discarded.","P2","試圖把你變成一個他們只是理想化然後拋棄的女人。"],[1529.07,1533.28,"Like, the entertainment industry love-bombs women, right?","P2","就像娛樂圈對女性的愛情炸彈一樣，對嗎？"],[1533.28,1536.95,"“We love you.” “We don't know who you are. Why are you even here?”","P2","“我們愛你。” “我們不知道你是誰。你為什麼在這裡？”"],[1536.95,1541.41,"And so in the last verse, in my mind, it's a new artist","P2","所以在最後一節，在我看來，這是一位新藝術家"],[1541.41,1543.71,"that sits down across from a record-label desk","P2","坐在唱片公司桌對面"],[1543.71,1546.59,"and they say: “You look like Taylor Swift in this light.","P2","他們說：「從這個角度來看，你看起來像泰勒絲。"],[1546.59,1549.21,"We're loving it. You've got edge. She never did.","P2","我們很喜歡它。你有優勢。她從來沒有這樣做過。"],[1549.21,1552.72,"The future is bright, dazzling.” And because that's also another thing that you get","P2","未來是光明的、令人眼花撩亂的。 」因為這也是你得到的另一件事"],[1552.72,1556.85,"when you're a female in the music or the entertainment industry, movies, whatever.","P2","當你是音樂或娛樂產業、電影等領域的女性。"],[1556.85,1560.47,"It's like, “Oh, you're like, you're like this person that we” —","P2","就像，「哦，你就像，你就像我們這個人」——"],[1560.47,1563.35,"they name a big name, and they're like, “Oh, but you're going to be so much better.","P2","他們提到了一個大人物，然後他們說，「哦，但你會變得更好。"],[1563.35,1565.56,"It's gonna be so, no, no, no, it's gonna be cooler.","P2","會這樣，不，不，不，會更酷。"],[1565.56,1570.9,"You're going to be so much better.” Like, to offset the comparison.","P2","你會變得更好。 」就像，為了抵銷比較。"],[1570.9,1575.32,"On “Red,” there was a song that I wrote alone in a hotel room","P2","《紅》裡有一首我在飯店房間裡獨自寫的歌"],[1575.32,1580.74,"when I was 22 years old called “Nothing New,” where I'm — it sounds ridiculous,","P2","當我 22 歲的時候，我被稱為“Nothing New”，這聽起來很荒謬，"],[1580.74,1583.83,"but at 22 years old, I felt completely washed up.","P2","但在 22 歲時，我覺得自己已經徹底崩潰了。"],[1583.83,1586.67,"I felt like maybe the only thing that made me special","P2","我覺得這可能是唯一讓我特別的事情"],[1586.67,1592.88,"was that I was this, like, “teen phenom,” whatever I was looked at as.","P2","就是我就是這樣的，就像“青少年天才”，無論我被視為什麼。"],[1592.88,1595.63,"So I wrote this song, and it includes lines like","P2","所以我寫了這首歌，其中包括這樣的台詞"],[1596.26,1601.06,"“How can a person know everything at 18 and nothing at 22?” Because when I was 18,","P2","「一個人怎麼可能18歲時什麼都知道，而22歲時什麼都不懂呢？ 「因為當我18歲的時候，"],[1601.06,1605.14,"I had the “Fearless” album come out, and I had my first international","P2","我發行了《Fearless》專輯，並擁有了我的第一張國際專輯"],[1605.14,1608.69,"No. 1s, and everybody was like: “Oh, this writing it, it's so true.","P2","第 1 名，每個人都說：「哦，這樣寫，太真實了。"],[1608.69,1609.94,"It's so honest.","P2","這真是太誠實了。"],[1609.94,1611.78,"She feels like she deserves to be here.”","P2","她覺得她應該來這裡。 」"],[1611.78,1615.61,"And then there was this big upheaval of: “No, she doesn't.","P2","然後出現了巨大的劇變：「不，她沒有。"],[1617.32,1618.78,"She sucks, actually.” And it was,","P2","事實上，她很糟糕。 」原來是，"],[1618.78,1623.45,"it was like, it really turned the tables on my perception of, of —","P2","就好像，它確實改變了我對——"],[1624.46,1628.79,"like, love can be so quickly handed to you and then taken away, and it's this","P2","就像，愛情可以這麼快地交給你，然後又被奪走，就是這個"],[1629.13,1632.51,"kind of strange thing with fame,","P2","名氣是一種奇怪的東西，"],[1633.05,1635.59,"and that was the first time I ever grappled with that.","P2","那是我第一次解決這個問題。"],[1635.59,1641.97,"Somebody was like, “Oh, you're 22 years old, and you're saying: ’Are you tired of me?","P2","有人說，「哦，你已經 22 歲了，你卻說：『你厭倦我了嗎？"],[1641.97,1645.89,"If you're not yet, are you going to get tired of me?’” Because it's usually something","P2","如果你還沒有，你會厭倦我嗎？ ’”因為這通常是一些事情"],[1645.89,1647.48,"that you would sing about later in life.","P2","你將在以後的生活中唱歌。"],[1647.48,1650.73,"But the entertainment industry, I'll tell you, there's 10 years","P2","但是娛樂圈，我告訴你，還有10年"],[1650.73,1653.73,"for every year you're in it, but it’s fun.","P2","每年你都會參與其中，但這很有趣。"],[1655.57,1662.66,"Songwriting is something that, it’s a very intimate, tiny little thing, for me.","P2","歌曲創作對我來說是一件非常親密、微小的事情。"],[1662.66,1664.5,"I have a lot of things I like to do.","P2","我有很多我喜歡做的事情。"],[1664.5,1665.45,"I like to bake.","P2","我喜歡烘焙。"],[1665.45,1667.21,"I like to make art, I like to paint,","P2","我喜歡創作藝術，我喜歡畫畫，"],[1667.21,1672.25,"I like to sew, I like to write songs, and I try to keep it as","P2","我喜歡縫紉，我喜歡寫歌，我盡量保持原樣"],[1672.25,1675.55,"dear to me as those other things I just named.","P2","對我來說，就像我剛才提到的其他東西一樣珍貴。"],[1676.01,1679.51,"I have to know that there's certain things that we have as","P2","我必須知道我們擁有某些東西"],[1679.51,1680.93,"a tradition between me and my fans.","P2","我和我的粉絲之間的傳統。"],[1680.93,1683.56,"They love for an emotional song to be Track 5.","P2","他們喜歡將一首情感歌曲作為曲目 5。"],[1683.56,1688.85,"There's like special things like that, but at the same time there's sort of","P2","確實有類似的特殊事情，但同時也有一些"],[1690.11,1695.44,"so many of them now, which is great, but there's corners of my fan base","P2","現在有很多人了，這很好，但是我的粉絲群有一些角落"],[1695.44,1698.65,"who are going to take things to a really extreme place.","P2","他們會把事情帶到一個非常極端的地方。"],[1698.65,1700.03,"There's nothing I can do about that.","P2","對此我無能為力。"],[1700.03,1703.03,"There's people who are going to try to like,","P2","有些人會嘗試去喜歡，"],[1703.24,1705.16,"do detective work, figure out the details.","P2","做偵探工作，弄清楚細節。"],[1705.16,1708.37,"“Who is that about? What is this?” When it gets a little bit weird for me is","P2","「那是誰的？這是什麼？」當我覺得有點奇怪的時候"],[1708.37,1710.88,"when people act like it's sort of a paternity test,","P2","當人們表現得像是在進行親子鑑定時，"],[1710.88,1713.88,"like, “This song's about that person.” Because I'm like,","P2","就像，「這首歌是關於那個人的。」因為我就像，"],[1714.8,1719.09,"“That dude didn't write the song, I did.” But that's part of it.","P2","「這首歌不是那傢伙寫的，是我寫的。」但這是其中的一部分。"],[1719.09,1725.27,"You have to hold tight to your perception of your art and your relationship with it,","P2","你必須緊緊抓住你對你的藝術的看法以及你與它的關係，"],[1725.27,1728.27,"and then you just kind of have to, like — [blows] “There it goes.","P2","然後你就必須，就像－－[吹]「就這樣了。"],[1728.27,1729.18,"Hope you like it.","P2","希望你喜歡。"],[1729.18,1731.69,"If you don't now, hope you do in five years,” and it, like —","P2","如果你現在不這樣做，希望五年後你會這樣做，」就像 -"],[1731.69,1734.65,"and if you never do, then I was doing it for me anyway.","P2","如果你從不這樣做，那麼無論如何我都是在為自己做這件事。"],[1734.65,1737.03,"Yeah, criticism has been a huge fuel for me.","P2","是的，批評對我來說是巨大的動力。"],[1737.03,1741.28,"It's been a huge jumping-off point, like a creative-writing prompt or something.","P2","這是一個巨大的起點，就像創意寫作提示之類的。"],[1741.28,1742.24,"There are so many songs","P2","歌曲太多了"],[1742.24,1746.37,"in my career that would not exist, like “Blank Space,” would not exist","P2","在我的職業生涯中，不會存在像「Blank Space」這樣的東西"],[1746.37,1750.41,"if I hadn't had people being like, “Here's a slideshow of all her boyfriends.”","P2","如果我沒有聽到人們這樣說，「這是她所有男朋友的幻燈片。 」"],[1750.41,1754.0,"And then “Anti-Hero” is a song that I'm so proud of, still.","P2","然後，「Anti-Hero」仍然是一首讓我感到自豪的歌曲。"],[1754.0,1756.05,"Like, that song doesn't exist","P2","就像，那首歌不存在"],[1756.05,1760.34,"if I don't get criticized for every aspect of my personality","P2","如果我的性格的各個方面都沒有受到批評"],[1760.34,1763.55,"that people have a problem with or whatever.","P2","人們有問題或其他什麼。"],[1763.55,1768.6,"[Did you hear my covert narcissism I disguise as altruism]","P2","【你有沒有聽到我偽裝成利他主義的隱密自戀】"],[1769.31,1772.06,"My favorite thing when I sit down with new artists","P2","當我和新藝術家坐下來時我最喜歡的事情"],[1772.06,1775.69,"or songwriters is, I'm like: Why are you reading your comments?","P2","或歌曲作者，我想：為什麼讀你的評論？"],[1775.69,1777.94,"Like, that's too much of it.","P2","好像，這太多了。"],[1778.65,1782.4,"that's — you're inundating yourself with too much criticism","P2","那是——你被太多的批評淹沒了"],[1782.4,1784.49,"that doesn't really have a focus.","P2","這並沒有真正的焦點。"],[1784.49,1787.58,"But I think a little bit of it, you got to just be like, This is part of it.","P2","但我認為有一點點，你必須說，這是其中的一部分。"],[1787.58,1793.92,"Like, don't make this make you stop writing or make you edit yourself or whatever.","P2","就像，不要讓這讓你停止寫作或讓你自己編輯或其他什麼。"],[1793.92,1797.05,"If it's an interesting point to you to kind of respond to, then","P2","如果您覺得有興趣對此做出回應，那麼"],[1797.05,1800.3,"that's a gift for you to be able to write something —","P2","這是送給你的禮物，讓你能夠寫些東西——"],[1800.3,1802.34,"maybe you wouldn't have written something that day.","P2","也許那天你不會寫任何東西。"],[1802.34,1804.47,"But don't, like, God.","P2","但不要像上帝一樣。"],[1804.47,1808.06,"Don't go to the, like, Notes app and post it. Like, write about it.","P2","不要進入「筆記」應用程式並發布它。喜歡，寫一下。"],[1808.06,1809.39,"Make art about this.","P2","以此為藝術。"],[1809.39,1812.39,"Don't respond to trolls in your comments.","P2","不要回覆評論中的巨魔。"],[1812.39,1814.39,"That's not what we want from you.","P2","這不是我們想要的。"],[1814.39,1815.61,"We want your art.","P2","我們想要你的藝術作品。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+    } catch (e) {}
+    applySubPrefs(false);
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    const btn = document.getElementById("loopCueBtn");
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    updateSubListHighlights();
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", { events: { onReady: function(){ ytReady = true; } } });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("lang-orig", "lang-zh");
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    if (cur.cls) list.classList.add(cur.cls);
+    if (btn) btn.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  function updateSubListHighlights(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+    list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+    if (loopCueIdx >= 0) {
+      const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+      if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+    }
+    if (activeCueIdx >= 0) {
+      const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+      if (el) {
+        el.classList.add("active");
+        if (autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+          const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape" && videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
