@@ -653,7 +653,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 11:55</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 12:06</span></span>
     </div>
     <div class="masthead-tools">
       <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
@@ -1925,7 +1925,9 @@
   });
 
   const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
   function readWinBag() {
+    if (!IS_FILE) return {};
     try {
       if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
         return JSON.parse(window.name.slice(12)) || {};
@@ -1934,6 +1936,7 @@
     return {};
   }
   function writeWinBag(patch) {
+    if (!IS_FILE) return;
     try {
       const bag = Object.assign(readWinBag(), patch || {});
       window.name = "__BF_SYNC__:" + JSON.stringify(bag);
@@ -1957,6 +1960,7 @@
   renderUidPill();
 
   function favStorageKey(uid) { return "bilingual_favorites_v1::" + (uid || currentUid); }
+  function favTsStorageKey(uid) { return "bilingual_favorites_ts_v1::" + (uid || currentUid); }
 
   // === 專欄摺疊：回復原本單純模式，一律預設展開 3 個 ===
   const foldState = {};
@@ -2009,41 +2013,46 @@
     currentUid = getIndexUid();
     renderUidPill();
     const key = favStorageKey(currentUid);
+    const tKey = favTsStorageKey(currentUid);
     let list = [];
+    let localTs = 0;
     try {
       const arr = JSON.parse(localStorage.getItem(key) || "[]");
       if (Array.isArray(arr)) list = arr;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
     } catch (_) {}
 
-    // 自動收編先前可能寫入 default 的收藏
-    try {
-      const legacy = JSON.parse(localStorage.getItem("bilingual_favorites_v1::default") || "[]");
-      if (Array.isArray(legacy) && legacy.length) {
-        legacy.forEach(function (it) {
-          if (it && it.href && !list.some(function (x) { return x && x.href === it.href; })) {
-            list.unshift(it);
-          }
-        });
-        localStorage.removeItem("bilingual_favorites_v1::default");
-        localStorage.setItem(key, JSON.stringify(list));
-      }
-    } catch (_) {}
-
-    // 同步 window.name 備援（解決部分瀏覽器本機 file:// 跨子目錄 localStorage 隔離）
-    const bag = readWinBag();
-    if (bag.favsByUid && Array.isArray(bag.favsByUid[currentUid])) {
-      const bagList = bag.favsByUid[currentUid];
-      if (bagList.length) {
-        let changed = false;
-        bagList.forEach(function (it) {
-          if (it && it.href && !list.some(function (x) { return x && x.href === it.href; })) {
-            list.unshift(it);
-            changed = true;
-          }
-        });
-        if (changed) {
-          try { localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
+    if (currentUid !== "default") {
+      try {
+        const legacy = JSON.parse(localStorage.getItem("bilingual_favorites_v1::default") || "[]");
+        if (Array.isArray(legacy) && legacy.length) {
+          legacy.forEach(function (it) {
+            if (it && it.href && !list.some(function (x) { return x && x.href === it.href; })) {
+              list.unshift(it);
+            }
+          });
+          localTs = Date.now();
+          localStorage.removeItem("bilingual_favorites_v1::default");
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
         }
+      } catch (_) {}
+    }
+
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[currentUid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch (_) {}
+      } else if (localTs > 0 || bag.favsByUid) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[currentUid] = { items: list, ts: localTs || Date.now() };
+        writeWinBag({ uid: currentUid, favMeta: meta, favsByUid: undefined });
       }
     }
     return list;
@@ -2051,11 +2060,17 @@
 
   function saveFavorites(list) {
     const cleanList = Array.isArray(list) ? list : [];
-    try { localStorage.setItem(favStorageKey(currentUid), JSON.stringify(cleanList)); } catch (_) {}
-    const bag = readWinBag();
-    const map = Object.assign({}, bag.favsByUid || {});
-    map[currentUid] = cleanList;
-    writeWinBag({ uid: currentUid, favsByUid: map });
+    const now = Date.now();
+    try {
+      localStorage.setItem(favStorageKey(currentUid), JSON.stringify(cleanList));
+      localStorage.setItem(favTsStorageKey(currentUid), String(now));
+    } catch (_) {}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[currentUid] = { items: cleanList, ts: now };
+      writeWinBag({ uid: currentUid, favMeta: meta, favsByUid: undefined });
+    }
   }
 
   const hrefTitleMap = {};

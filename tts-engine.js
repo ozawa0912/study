@@ -901,7 +901,9 @@
     if (document.getElementById("favLessonBtn")) return;
 
     const UID_KEY = "bilingual_flashcard_user_id_v1";
+    const IS_FILE = (global.location && global.location.protocol) === "file:";
     function readWinBag() {
+      if (!IS_FILE) return {};
       try {
         if (global.name && global.name.indexOf("__BF_SYNC__:") === 0) {
           return JSON.parse(global.name.slice(12)) || {};
@@ -910,6 +912,7 @@
       return {};
     }
     function writeWinBag(patch) {
+      if (!IS_FILE) return;
       try {
         const bag = Object.assign(readWinBag(), patch || {});
         global.name = "__BF_SYNC__:" + JSON.stringify(bag);
@@ -926,6 +929,7 @@
       return u;
     }
     function favKey(uid) { return "bilingual_favorites_v1::" + (uid || getUid()); }
+    function favTsKey(uid) { return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
     function getHref() {
       let raw = p;
       try { raw = decodeURIComponent(raw); } catch (_) {}
@@ -935,25 +939,45 @@
     function loadFavs() {
       const uid = getUid();
       const key = favKey(uid);
+      const tKey = favTsKey(uid);
       let list = [];
+      let localTs = 0;
       try {
         const parsed = JSON.parse(global.localStorage.getItem(key) || "[]");
         if (Array.isArray(parsed)) list = parsed;
+        localTs = Number(global.localStorage.getItem(tKey) || "0") || 0;
       } catch (_) {}
-      const bag = readWinBag();
-      if (bag.favsByUid && Array.isArray(bag.favsByUid[uid]) && !list.length && bag.favsByUid[uid].length) {
-        list = bag.favsByUid[uid];
-        try { global.localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
+      if (IS_FILE) {
+        const bag = readWinBag();
+        const entry = bag.favMeta && bag.favMeta[uid];
+        if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+          list = entry.items;
+          localTs = Number(entry.ts);
+          try {
+            global.localStorage.setItem(key, JSON.stringify(list));
+            global.localStorage.setItem(tKey, String(localTs));
+          } catch (_) {}
+        } else if (localTs > 0) {
+          const meta = Object.assign({}, bag.favMeta || {});
+          meta[uid] = { items: list, ts: localTs };
+          writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+        }
       }
       return list;
     }
     function saveFavs(list) {
       const uid = getUid();
-      try { global.localStorage.setItem(favKey(uid), JSON.stringify(list)); } catch (_) {}
-      const bag = readWinBag();
-      const map = Object.assign({}, bag.favsByUid || {});
-      map[uid] = list;
-      writeWinBag({ uid: uid, favsByUid: map });
+      const now = Date.now();
+      try {
+        global.localStorage.setItem(favKey(uid), JSON.stringify(list));
+        global.localStorage.setItem(favTsKey(uid), String(now));
+      } catch (_) {}
+      if (IS_FILE) {
+        const bag = readWinBag();
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: now };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
     }
 
     const container = document.querySelector(".toolbar-controls") || document.getElementById("ttsEngineGroup") || document.querySelector(".toolbar");
