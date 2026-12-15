@@ -895,14 +895,115 @@
     }
   }
 
+  function injectFavoriteOnLessons() {
+    const p = String((global.location && global.location.pathname) || "");
+    if (/\/album_cards\/|flashcards\.html$|\/index\.html$/i.test(p)) return;
+    if (document.getElementById("favLessonBtn")) return;
+
+    const UID_KEY = "bilingual_flashcard_user_id_v1";
+    function readWinBag() {
+      try {
+        if (global.name && global.name.indexOf("__BF_SYNC__:") === 0) {
+          return JSON.parse(global.name.slice(12)) || {};
+        }
+      } catch (_) {}
+      return {};
+    }
+    function writeWinBag(patch) {
+      try {
+        const bag = Object.assign(readWinBag(), patch || {});
+        global.name = "__BF_SYNC__:" + JSON.stringify(bag);
+      } catch (_) {}
+    }
+    function getUid() {
+      const bag = readWinBag();
+      let u = "";
+      try { u = (global.localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g, "_").slice(0, 40); } catch (_) {}
+      if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g, "_").slice(0, 40);
+      if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+      try { global.localStorage.setItem(UID_KEY, u); } catch (_) {}
+      writeWinBag({ uid: u });
+      return u;
+    }
+    function favKey(uid) { return "bilingual_favorites_v1::" + (uid || getUid()); }
+    function getHref() {
+      let raw = p;
+      try { raw = decodeURIComponent(raw); } catch (_) {}
+      const parts = raw.replace(/\\/g, "/").split("/").filter(Boolean);
+      return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+    }
+    function loadFavs() {
+      const uid = getUid();
+      const key = favKey(uid);
+      let list = [];
+      try {
+        const parsed = JSON.parse(global.localStorage.getItem(key) || "[]");
+        if (Array.isArray(parsed)) list = parsed;
+      } catch (_) {}
+      const bag = readWinBag();
+      if (bag.favsByUid && Array.isArray(bag.favsByUid[uid]) && !list.length && bag.favsByUid[uid].length) {
+        list = bag.favsByUid[uid];
+        try { global.localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
+      }
+      return list;
+    }
+    function saveFavs(list) {
+      const uid = getUid();
+      try { global.localStorage.setItem(favKey(uid), JSON.stringify(list)); } catch (_) {}
+      const bag = readWinBag();
+      const map = Object.assign({}, bag.favsByUid || {});
+      map[uid] = list;
+      writeWinBag({ uid: uid, favsByUid: map });
+    }
+
+    const container = document.querySelector(".toolbar-controls") || document.getElementById("ttsEngineGroup") || document.querySelector(".toolbar");
+    if (!container) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "favLessonBtn";
+    btn.className = document.querySelector(".ctrl-btn") ? "ctrl-btn" : "tts-stop-btn";
+    function syncBtn() {
+      const exists = loadFavs().some(function (x) { return x && x.href === getHref(); });
+      btn.classList.toggle("active", exists);
+      btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+      if (!document.querySelector(".ctrl-btn")) {
+        btn.style.background = exists ? "#fef3c7" : "#ffffff";
+        btn.style.borderColor = exists ? "#f59e0b" : "#cbd5e1";
+        btn.style.color = exists ? "#b45309" : "#334155";
+      }
+    }
+    btn.addEventListener("click", function () {
+      const href = getHref();
+      if (!href) return;
+      const list = loadFavs();
+      const idx = list.findIndex(function (x) { return x && x.href === href; });
+      if (idx >= 0) list.splice(idx, 1);
+      else {
+        const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+        const title = (h1 ? h1.textContent : document.title || href).trim();
+        list.unshift({ href: href, title: title });
+      }
+      saveFavs(list);
+      syncBtn();
+    });
+    const homeBtn = container.querySelector('a[href*="index.html"]');
+    if (homeBtn && homeBtn.nextSibling) container.insertBefore(btn, homeBtn.nextSibling);
+    else container.insertBefore(btn, container.firstChild);
+    syncBtn();
+    global.addEventListener("pageshow", syncBtn);
+    global.addEventListener("storage", syncBtn);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       installOverrides();
       injectToolbarControls();
+      injectFavoriteOnLessons();
       injectAddToFlashcardOnLessons();
     });
   } else {
     injectToolbarControls();
+    injectFavoriteOnLessons();
     injectAddToFlashcardOnLessons();
   }
 })(window);

@@ -244,7 +244,7 @@
   <div class="toolbar-title">
     <span>雙語影音教材</span>
     <span class="level-pill">EN A1–B1 × JP N5–N3</span>
-    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-15 11:30</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-15 11:54</span>
   </div>
   <div class="toolbar-controls">
     <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
@@ -308,7 +308,7 @@
       <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=158ey4OICQY" target="_blank" rel="noopener">▶ 原片</a>
     </div>
     <div class="video-title-row">
-      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-15 11:30</span>
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-15 11:54</span>
       <h1 class="video-heading">EP 856 · 新茶與家庭訪問</h1>
       <span class="video-channel">頻道：</span>
     </div>
@@ -520,23 +520,71 @@ function applyFilters(){
 render();
 (function initLessonFav(){
   const UID_KEY = "bilingual_flashcard_user_id_v1";
-  function getUid(){
+  function readWinBag(){
     try {
-      const u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40);
-      if (u) return u;
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
     } catch(_){}
-    return "default";
+    return {};
   }
-  function favKey(){ return "bilingual_favorites_v1::" + getUid(); }
+  function writeWinBag(patch){
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
   function getHref(){
-    const parts = (location.pathname || "").replace(/\\/g,"/").split("/").filter(Boolean);
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
     return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
   }
   function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    let list = [];
     try {
-      const arr = JSON.parse(localStorage.getItem(favKey()) || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch(_){ return []; }
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+    } catch(_){}
+    try {
+      const legacy = JSON.parse(localStorage.getItem("bilingual_favorites_v1::default") || "[]");
+      if (Array.isArray(legacy) && legacy.length) {
+        legacy.forEach(it => {
+          if (it && it.href && !list.some(x => x && x.href === it.href)) list.push(it);
+        });
+        localStorage.removeItem("bilingual_favorites_v1::default");
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+    } catch(_){}
+    const bag = readWinBag();
+    if (bag.favsByUid && Array.isArray(bag.favsByUid[uid])) {
+      if (!list.length && bag.favsByUid[uid].length) {
+        list = bag.favsByUid[uid];
+        try { localStorage.setItem(key, JSON.stringify(list)); } catch(_){}
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    try { localStorage.setItem(favKey(uid), JSON.stringify(list)); } catch(_){}
+    const bag = readWinBag();
+    const map = Object.assign({}, bag.favsByUid || {});
+    map[uid] = list;
+    writeWinBag({ uid: uid, favsByUid: map });
   }
   function syncBtn(){
     const btn = document.getElementById("favLessonBtn");
@@ -554,14 +602,16 @@ render();
     if (idx >= 0) {
       list.splice(idx, 1);
     } else {
-      const h1 = document.querySelector(".video-heading");
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
       const title = (h1 ? h1.textContent : document.title || href).trim();
       list.unshift({ href: href, title: title });
     }
-    try { localStorage.setItem(favKey(), JSON.stringify(list)); } catch(_){}
+    saveFavs(list);
     syncBtn();
   };
   syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
 })();
 document.addEventListener("click", function(e){
   const sk = e.target.closest("[data-seek]");
@@ -571,7 +621,7 @@ document.addEventListener("click", function(e){
   speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
 });
 </script>
-<script src="../tts-engine.js?v=202612151130" charset="utf-8"></script>
+<script src="../tts-engine.js?v=202612151154" charset="utf-8"></script>
 
 <script>
 (function initSyncedSubtitlesEngine(){

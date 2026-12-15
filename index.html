@@ -653,7 +653,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 11:35</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 11:55</span></span>
     </div>
     <div class="masthead-tools">
       <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
@@ -1925,13 +1925,28 @@
   });
 
   const UID_KEY = "bilingual_flashcard_user_id_v1";
+  function readWinBag() {
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch (_) {}
+    return {};
+  }
+  function writeWinBag(patch) {
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch (_) {}
+  }
   function getIndexUid() {
+    const bag = readWinBag();
     let uid = "";
     try { uid = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g, "_").slice(0, 40); } catch (_) {}
-    if (!uid) {
-      uid = "user_" + Math.random().toString(36).slice(2, 8);
-      try { localStorage.setItem(UID_KEY, uid); } catch (_) {}
-    }
+    if (!uid && bag.uid) uid = String(bag.uid).trim().replace(/\s+/g, "_").slice(0, 40);
+    if (!uid) uid = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, uid); } catch (_) {}
+    writeWinBag({ uid: uid });
     return uid;
   }
   let currentUid = getIndexUid();
@@ -1941,39 +1956,19 @@
   }
   renderUidPill();
 
-  function foldStorageKey() { return "bilingual_index_fold_v1::" + currentUid; }
-  function countsStorageKey() { return "bilingual_index_counts_v1::" + currentUid; }
-  function favStorageKey() { return "bilingual_favorites_v1::" + currentUid; }
+  function favStorageKey(uid) { return "bilingual_favorites_v1::" + (uid || currentUid); }
 
-  let foldState = {};
-  function loadFoldPrefs() {
-    try { foldState = JSON.parse(localStorage.getItem(foldStorageKey()) || "{}") || {}; } catch (_) { foldState = {}; }
-  }
-  function saveFoldPrefs() {
-    try { localStorage.setItem(foldStorageKey(), JSON.stringify(foldState)); } catch (_) {}
-  }
-
+  // === 專欄摺疊：回復原本單純模式，一律預設展開 3 個 ===
+  const foldState = {};
   function initFoldLists() {
-    loadFoldPrefs();
-    let prevCounts = {};
-    try { prevCounts = JSON.parse(localStorage.getItem(countsStorageKey()) || "{}") || {}; } catch (_) { prevCounts = {}; }
-    const nextCounts = {};
-
     document.querySelectorAll(".fold-list[data-fold-limit]").forEach(function (list) {
       const limit = Number(list.dataset.foldLimit) || 3;
       const items = list.querySelectorAll(":scope > li");
       items.forEach(function (li, idx) {
         li.classList.toggle("fold-extra", idx >= limit);
       });
-      nextCounts[list.id] = items.length;
-      if (typeof prevCounts[list.id] === "number" && items.length > prevCounts[list.id]) {
-        foldState[list.id] = false;
-      } else if (typeof foldState[list.id] !== "boolean") {
-        foldState[list.id] = true;
-      }
+      foldState[list.id] = true;
     });
-    try { localStorage.setItem(countsStorageKey(), JSON.stringify(nextCounts)); } catch (_) {}
-    saveFoldPrefs();
   }
 
   function syncAllFoldLists(q, topic) {
@@ -2001,22 +1996,69 @@
 
   function toggleFoldList(listId) {
     foldState[listId] = !(foldState[listId] !== false);
-    saveFoldPrefs();
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
     syncAllFoldLists(q, topic);
   }
 
-  // === 我的最愛（依使用者 ID 儲存） ===
+  // === 我的最愛（支援跨頁即時同步、default 遷移與 file:// window.name 備援） ===
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
   function loadFavorites() {
+    currentUid = getIndexUid();
+    renderUidPill();
+    const key = favStorageKey(currentUid);
+    let list = [];
     try {
-      const arr = JSON.parse(localStorage.getItem(favStorageKey()) || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) { return []; }
+      const arr = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(arr)) list = arr;
+    } catch (_) {}
+
+    // 自動收編先前可能寫入 default 的收藏
+    try {
+      const legacy = JSON.parse(localStorage.getItem("bilingual_favorites_v1::default") || "[]");
+      if (Array.isArray(legacy) && legacy.length) {
+        legacy.forEach(function (it) {
+          if (it && it.href && !list.some(function (x) { return x && x.href === it.href; })) {
+            list.unshift(it);
+          }
+        });
+        localStorage.removeItem("bilingual_favorites_v1::default");
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+    } catch (_) {}
+
+    // 同步 window.name 備援（解決部分瀏覽器本機 file:// 跨子目錄 localStorage 隔離）
+    const bag = readWinBag();
+    if (bag.favsByUid && Array.isArray(bag.favsByUid[currentUid])) {
+      const bagList = bag.favsByUid[currentUid];
+      if (bagList.length) {
+        let changed = false;
+        bagList.forEach(function (it) {
+          if (it && it.href && !list.some(function (x) { return x && x.href === it.href; })) {
+            list.unshift(it);
+            changed = true;
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
+        }
+      }
+    }
+    return list;
   }
+
   function saveFavorites(list) {
-    try { localStorage.setItem(favStorageKey(), JSON.stringify(list || [])); } catch (_) {}
+    const cleanList = Array.isArray(list) ? list : [];
+    try { localStorage.setItem(favStorageKey(currentUid), JSON.stringify(cleanList)); } catch (_) {}
+    const bag = readWinBag();
+    const map = Object.assign({}, bag.favsByUid || {});
+    map[currentUid] = cleanList;
+    writeWinBag({ uid: currentUid, favsByUid: map });
   }
+
+  const hrefTitleMap = {};
   function populateFavSelect() {
     const sel = document.getElementById("favAddSelect");
     if (!sel) return;
@@ -2028,10 +2070,12 @@
       seen.add(href);
       const tEl = a.querySelector(".h-title");
       const title = (tEl ? tEl.textContent : a.textContent || href).trim();
-      opts.push('<option value="' + href.replace(/"/g, "&quot;") + '">' + title.replace(/</g, "&lt;") + "</option>");
+      hrefTitleMap[href] = title;
+      opts.push('<option value="' + escHtml(href) + '">' + escHtml(title) + "</option>");
     });
     sel.innerHTML = opts.join("");
   }
+
   function injectItemFavButtons() {
     document.querySelectorAll(".dir-item").forEach(function (li) {
       const a = li.querySelector("a[href]");
@@ -2040,12 +2084,12 @@
       btn.type = "button";
       btn.className = "item-fav-btn";
       btn.title = "加入或移除我的最愛";
-      btn.onclick = function (e) {
+      btn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         const tEl = a.querySelector(".h-title");
         toggleFavItem(a.getAttribute("href"), (tEl ? tEl.textContent : a.textContent || "").trim());
-      };
+      });
       if (a.classList.contains("inline-feature")) {
         const textWrap = a.querySelector(".inline-feature-text");
         if (textWrap) {
@@ -2062,9 +2106,10 @@
       }
     });
   }
+
   function renderFavorites() {
     const favs = loadFavorites();
-    const favSet = new Set(favs.map(function (x) { return x.href; }));
+    const favSet = new Set(favs.map(function (x) { return x && x.href; }).filter(Boolean));
     const ul = document.getElementById("favList");
     const empty = document.getElementById("favEmpty");
     const cnt = document.getElementById("favCount");
@@ -2072,9 +2117,14 @@
     if (empty) empty.style.display = favs.length ? "none" : "";
     if (ul) {
       ul.innerHTML = favs.map(function (it) {
-        const safeHref = String(it.href || "").replace(/"/g, "&quot;");
-        const safeTitle = String(it.title || it.href || "").replace(/</g, "&lt;");
-        return '<li class="headline-item fav-item-row"><a class="h-link" href="' + safeHref + '"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + safeTitle + '</span></span></a><button type="button" class="fav-rm-btn" onclick="removeFavItem('' + safeHref + '')" title="從我的最愛移除">✕</button></li>';
+        const href = String((it && it.href) || "");
+        const displayTitle = hrefTitleMap[href] || String((it && it.title) || href);
+        return (
+          '<li class="headline-item fav-item-row">' +
+          '<a class="h-link" href="' + escHtml(href) + '"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + escHtml(displayTitle) + "</span></span></a>" +
+          '<button type="button" class="fav-rm-btn" data-fav-rm="' + escHtml(href) + '" title="從我的最愛移除">✕</button>' +
+          "</li>"
+        );
       }).join("");
     }
     document.querySelectorAll(".dir-item").forEach(function (li) {
@@ -2086,12 +2136,23 @@
       btn.textContent = isFav ? "★" : "☆";
     });
   }
+
+  const favListEl = document.getElementById("favList");
+  if (favListEl) {
+    favListEl.addEventListener("click", function (e) {
+      const rmBtn = e.target.closest("[data-fav-rm]");
+      if (!rmBtn) return;
+      e.preventDefault();
+      removeFavItem(rmBtn.getAttribute("data-fav-rm"));
+    });
+  }
+
   function toggleFavItem(href, title) {
     if (!href) return;
     const list = loadFavorites();
     const idx = list.findIndex(function (x) { return x && x.href === href; });
     if (idx >= 0) list.splice(idx, 1);
-    else list.unshift({ href: href, title: title || href });
+    else list.unshift({ href: href, title: hrefTitleMap[href] || title || href });
     saveFavorites(list);
     renderFavorites();
   }
@@ -2114,14 +2175,14 @@
     sel.value = "";
   }
   function switchIndexUserId() {
-    const next = prompt("請輸入使用者 ID（與閃卡雲端同步共用，各自保留專輯摺疊狀態與我的最愛）：", currentUid);
+    const next = prompt("請輸入使用者 ID（與閃卡雲端同步共用，各自保留我的最愛清單）：", currentUid);
     if (next === null) return;
     const clean = String(next).trim().replace(/\s+/g, "_").slice(0, 40);
     if (!clean) return;
     currentUid = clean;
     try { localStorage.setItem(UID_KEY, currentUid); } catch (_) {}
+    writeWinBag({ uid: currentUid });
     renderUidPill();
-    initFoldLists();
     renderFavorites();
     applyFilter();
   }
@@ -2130,6 +2191,13 @@
   populateFavSelect();
   injectItemFavButtons();
   renderFavorites();
+
+  window.addEventListener("pageshow", function () { renderFavorites(); });
+  window.addEventListener("focus", function () { renderFavorites(); });
+  window.addEventListener("storage", function () { renderFavorites(); });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) renderFavorites();
+  });
 
   function applyFilter() {
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
