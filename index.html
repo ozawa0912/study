@@ -218,6 +218,32 @@
   .theme-interview { --tb:#f5f3ff; --tbd:#ddd6fe; --tc:#6d28d9; }
   .theme-cooking   { --tb:#fff1f2; --tbd:#fecdd3; --tc:#be123c; }
   .theme-cards  { --tb:#fefce8; --tbd:#fde047; --tc:#a16207; }
+  .theme-fav     { --tb:#fffbeb; --tbd:#fcd34d; --tc:#b45309; }
+  .uid-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+  .uid-pill:hover { background: rgba(255, 255, 255, 0.25); }
+  .fav-add-row { display: flex; gap: 6px; align-items: center; margin: 4px 0 6px; }
+  .fav-add-row .album-mini-select { margin: 0; flex: 1; min-width: 0; }
+  .fav-add-btn {
+    padding: 5px 10px; border: 1px solid #f59e0b; border-radius: 5px;
+    background: #fef3c7; color: #92400e; font-size: 0.76rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .fav-add-btn:hover { background: #fde68a; }
+  .fav-item-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .fav-item-row a { flex: 1; min-width: 0; }
+  .fav-rm-btn, .item-fav-btn {
+    border: 1px solid #e2e8f0; background: #fff; color: #64748b;
+    border-radius: 4px; padding: 1px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .fav-rm-btn:hover { border-color: #ef4444; color: #dc2626; background: #fef2f2; }
+  .item-fav-btn { margin-left: 6px; }
+  .item-fav-btn.is-fav { border-color: #f59e0b; background: #fef3c7; color: #b45309; }
+
   .album-card-link {
     display: flex;
     align-items: center;
@@ -627,9 +653,10 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-14 23:25</span></span>
+      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 11:35</span></span>
     </div>
     <div class="masthead-tools">
+      <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
       <a class="rss-link" href="flashcards.html?v=202612091554" target="_blank" rel="noopener" title="開新分頁開啟全站綜合閃卡（舊版）">🃏 綜合閃卡</a>
       <a class="rss-link" href="rss.xml?v=202612121048" target="_blank" rel="noopener" title="訂閱雙語學習手札 RSS Feed">📡 RSS</a>
       <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
@@ -649,6 +676,7 @@
     <div class="filter-right">
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
+        <option value="favorites">⭐ 我的最愛</option>
         <option value="flashcards">🃏 閃卡專區 (1)</option>
         <option value="album-ci">🎧 獨立專輯：Comprehensible Input English (12)</option>
         <option value="album-interview">🎙️ 獨立專輯：名人英語訪談精選 (11)</option>
@@ -680,466 +708,32 @@
 <main class="wrap">
   <!-- 四欄 CNBC 風格高密度文字目錄（無框框、同單元整合） -->
   <div class="news-grid" id="directoryGrid">
-
-    <!-- 第 1 欄：日語越說越地道（獨立專輯全 8 冊，預設顯示 3 冊）＋ 關西與大阪旅遊 -->
     <div class="news-col">
-      <section class="sec-block theme-jpbook" data-topic="album-jpbook">
+      <section class="sec-block theme-fav" data-topic="favorites" id="favSection">
         <div class="sec-head">
-          <h2>日語越說越地道</h2>
-          <span class="sec-count">獨立專輯 · 全 8 冊</span>
+          <h2>⭐ 我的最愛</h2>
+          <span class="sec-count" id="favCount">0 篇</span>
         </div>
-
         <div class="unit-group">
-          <div class="unit-label">全書 389 句雙語有聲全集（完結）</div>
-          <select class="album-mini-select" aria-label="快速跳轉冊數" onchange="if(this.value){window.location.href=this.value;}">
-            <option value="">📖 下拉快速選冊（全 8 冊）...</option>
-            <option value="book/日語越說越地道_第1冊_1-50句.html">第 1 冊（第 1–50 句）</option>
-            <option value="book/日語越說越地道_第2冊_51-100句.html">第 2 冊（第 51–100 句）</option>
-            <option value="book/日語越說越地道_第3冊_101-150句.html">第 3 冊（第 101–150 句）</option>
-            <option value="book/日語越說越地道_第4冊_151-200句.html">第 4 冊（第 151–200 句）</option>
-            <option value="book/日語越說越地道_第5冊_201-250句.html">第 5 冊（第 201–250 句）</option>
-            <option value="book/日語越說越地道_第6冊_251-300句.html">第 6 冊（第 251–300 句）</option>
-            <option value="book/日語越說越地道_第7冊_301-350句.html">第 7 冊（第 301–350 句）</option>
-            <option value="book/日語越說越地道_第8冊_351-389句.html">第 8 冊（第 351–389 句）</option>
-          </select>
-          <ul class="headline-list fold-list is-folded" id="jpbookList" data-fold-limit="3" data-fold-unit="冊" data-fold-topic="album-jpbook">
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第1冊_1-50句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 1 冊（第 1–50 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第2冊_51-100句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 2 冊（第 51–100 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第3冊_101-150句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 3 冊（第 101–150 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第4冊_151-200句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 4 冊（第 151–200 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第5冊_201-250句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 5 冊（第 201–250 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第6冊_251-300句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 6 冊（第 251–300 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第7冊_301-350句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 7 冊（第 301–350 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第8冊_351-389句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 8 冊（第 351–389 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
-          </ul>
-          <button type="button" class="fold-toggle-btn" data-fold-target="jpbookList" onclick="toggleFoldList('jpbookList')">▾ 展開其餘 5 冊（第 4–8 冊）</button>
+          <div class="fav-add-row">
+            <select id="favAddSelect" class="album-mini-select" aria-label="從全站教材加入我的最愛">
+              <option value="">＋ 選擇教材加入我的最愛...</option>
+            </select>
+            <button type="button" class="fav-add-btn" onclick="addSelectedToFav()">加入</button>
+          </div>
+          <ul class="headline-list" id="favList"></ul>
+          <div id="favEmpty" class="album-mini-note">尚未加入任何教材，可從上方選單加入，或在各篇教材／目錄右側點「☆」。</div>
         </div>
       </section>
 
-      <section class="sec-block theme-kansai" data-topic="kansai">
-        <div class="sec-head">
-          <h2>關西與大阪旅遊</h2>
-          <span class="sec-count">9 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">道頓堀・心齋橋周邊</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5_A1).html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">40 地名與地標入門速覽</span></span><span class="h-lv">N5·A1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="osaka/大阪道頓堀與心齋橋_核心交通與地標巡禮(N5_A1-A2).html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">核心交通、戎橋與觀光船</span></span><span class="h-lv">N5·A1–A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5-N4_A1-A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">7 大方位 40 地標圖鑑</span></span><span class="h-lv">N5–N4·A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="osaka/大阪道頓堀美食與黑門市場_吃貨點餐指南(N5-N4_A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">道頓堀美食與黑門市場</span></span><span class="h-lv">N5–N4·A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊旅遊英日雙語學習指南_A2B1_N5N4.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">周邊旅遊雙語綜合指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/大阪心齋橋筋與美國村堀江_購物潮流指南(N4_A2-B1).html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">心齋橋筋、美國村與堀江</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="osaka/大阪法善寺橫丁與周邊藝文懷舊_深度漫遊指南(N4-N3_B1).html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">法善寺橫丁與藝文懷舊</span></span><span class="h-lv">N4–N3·B1</span></a></li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">京都・神戶</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/京都宇治旅遊英日雙語學習指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">京都宇治旅遊指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="osaka/神戶旅遊英日雙語指南.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">神戶旅遊（15 大專題）</span></span><span class="h-lv">N4–N3·B1</span></a></li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- 第 2 欄：櫻桃小丸子 英文版（獨立專輯）＋ 租車與駕駛 ＋ 旅遊基礎與交通 -->
-    <div class="news-col">
-      <section class="sec-block theme-anime" data-topic="album-anime">
-        <div class="sec-head">
-          <h2>櫻桃小丸子 英文版</h2>
-          <span class="sec-count">獨立專輯 · 6 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">Chibi Maruko Chan Eng Dub（依 # 編號由大到小・顯示 5 篇）</div>
-          <a class="album-card-link" href="album_cards/chibi_maruko_en.html" target="_blank" rel="noopener"><span>🃏 櫻桃小丸子 英文版 專輯閃卡（224 張・單字/片語）</span><span>↗</span></a>
-          <select class="album-mini-select" aria-label="快速跳轉櫻桃小丸子英文版集數" onchange="if(this.value){window.location.href=this.value;}">
-            <option value="">🎬 下拉快速選集（共 6 篇）...</option>
-            <option value="chibi_maruko_en/Maruko_EP1086.html">#1086 · 自然教室大騷動（24 分）</option>
-            <option value="chibi_maruko_en/Maruko_EP1085.html">#1085 · 媽媽感冒臥床記（24 分）</option>
-            <option value="chibi_maruko_en/Maruko_EP1084.html">#1084 · 爺爺煩惱賀年卡（24 分）</option>
-            <option value="chibi_maruko_en/Maruko_EP1034.html">#1034 · 城鎮聖誕派對與頒獎（24 分）</option>
-            <option value="chibi_maruko_en/Maruko_EP1033.html">#1033 · 花輪豪宅大公開（24 分）</option>
-            <option value="youtube_EN/櫻桃小丸子_EP856_新茶與家庭訪問.html">#856 · 新茶與家庭訪問（22 分）</option>
-          </select>
-          <ul class="headline-list fold-list is-folded" id="animeList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-anime">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1086.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/VDyLBrr4vxM/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1086 自然教室大騷動" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1086 · 自然教室大騷動</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1085.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/ejoqvNVNsyo/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1085 媽媽感冒臥床記" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1085 · 媽媽感冒臥床記</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1084.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/elT8X0iSA4s/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1084 爺爺煩惱賀年卡" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1084 · 爺爺煩惱賀年卡</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1034.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/Mo4yf8D9OoQ/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1034 城鎮聖誕派對與頒獎" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1034 · 城鎮聖誕派對與頒獎</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1033.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/HARA47x6CCw/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1033 花輪豪宅大公開" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1033 · 花輪豪宅大公開</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/櫻桃小丸子_EP856_新茶與家庭訪問.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/158ey4OICQY/hqdefault.jpg" alt="櫻桃小丸子 英文版 #856 新茶與家庭訪問" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#856 · 新茶與家庭訪問</span></span>
-                  <span class="h-lv">A1–B1·N5–N3</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <button type="button" class="fold-toggle-btn" data-fold-target="animeList" onclick="toggleFoldList('animeList')" style="display:none;"></button>
-        </div>
-      </section>
-
-      <section class="sec-block theme-car" data-topic="car">
-        <div class="sec-head">
-          <h2>租車與駕駛</h2>
-          <span class="sec-count">6 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">日本租車與駕駛</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube_JP/沖繩自駕旅遊Vlog_JapaneseWithShun.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/9p2cwooJKXQ/hqdefault.jpg" alt="沖繩自駕公路旅行 Vlog（Japanese with Shun）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">沖繩自駕公路旅行 Vlog（Japanese with Shun）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv4">
-              <a class="inline-feature" href="youtube_JP/日本租車實用日語_かなまとぺ.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/SsoVXNw-_zc/hqdefault.jpg" alt="日本租車實用日語（かなまとぺ）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">日本租車實用日語（かなまとぺ）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/日本租車完全攻略_LaurensLaura.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/MutnGVsLDKY/hqdefault.jpg" alt="日本租車完全攻略（Laurens &amp; Laura）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本租車完全攻略（Laurens &amp; Laura）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/日本駕駛注意事項_KenshoQuest.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bePZ4KGTTR8/hqdefault.jpg" alt="日本駕駛注意事項（Kensho Quest）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本駕駛注意事項（Kensho Quest）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">美國租車與加油</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/租車實用英語_Adam.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/ux9iLl83zF4/hqdefault.jpg" alt="租車實用英語（Adam）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">租車實用英語（Adam）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="travel/美國租車與加油英日雙語完全指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">美國租車與加油指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="sec-block theme-travel" data-topic="travel">
-        <div class="sec-head">
-          <h2>旅遊基礎與交通</h2>
-          <span class="sec-count">10 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">出國基礎與必備句</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/一週七天英日雙語完全指南.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">一週七天單字與會話</span></span><span class="h-lv">N5·A1</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/旅遊英文_50_Essential_英日對照版.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">旅遊必備 50 句對照</span></span><span class="h-lv">N5·A1–A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/AmazingTalker_旅遊英日雙語懶人包.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">出國 8 大情境懶人包</span></span><span class="h-lv">N5·A1–A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="travel/旅遊英日雙語完全指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">旅遊 9 大情境完全指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">機場與市區交通</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="travel/機場與計程車Uber英日雙語.html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">機場交通與計程車／Uber</span></span><span class="h-lv">N5–N4·A2</span></a></li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">赴日行前須知</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/日本旅遊5大昂貴錯誤_KenshoQuest.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/dteFH5x0I74/hqdefault.jpg" alt="日本旅遊 5 大昂貴錯誤" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅遊 5 大昂貴錯誤（Kensho Quest）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/日本旅遊必備12款App_KenshoQuest.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M1KlbhqiNC0/hqdefault.jpg" alt="日本旅遊必備 12 款 App" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅遊必備 12 款 App（Kensho Quest）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">日本旅館與住宿實戰</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_JP/日本旅館入住實戰日語_SpeakJapaneseNaturally.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bOaYeo8_Ug4/hqdefault.jpg" alt="日本旅館入住實戰日語（Speak Japanese Naturally）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅館入住實戰日語（Speak Japanese Naturally）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">日本實境散步與巴士慢遊</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube_JP/橫濱港慢遊散步_OkkeiJapanese.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/oIRk_vG7xg4/hqdefault.jpg" alt="橫濱港慢遊散步日語（Okkei Beginner Japanese）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">橫濱港慢遊散步日語（Okkei Beginner Japanese）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="youtube_JP/搭巴士去旅行N4聽力_KenSan.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/n5EZh_WiwoY/hqdefault.jpg" alt="出發去旅行！搭巴士漫遊 N4 聽力（KenSan）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">出發去旅行！搭巴士漫遊 N4 聽力（KenSan）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- 第 3 欄：短影音精選（獨立專欄，最新在前・顯示 5 篇）＋ 餐飲與咖啡 (8 篇) -->
-    <!-- 第 3 欄：閃卡專區 ＋ Comprehensible Input English 獨立專輯 ＋ 短影音精選 ＋ 餐飲與咖啡 -->
-    <div class="news-col">
-      <section class="sec-block theme-cards" data-topic="flashcards">
-        <div class="sec-head">
-          <h2>🃏 閃卡專區</h2>
-          <span class="sec-count">1 組閃卡</span>
-        </div>
-        <div class="unit-group">
-          <div class="unit-label">綜合閃卡與不分類閃卡（點擊開新分頁）</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="flashcards.html?v=202612091554" target="_blank" rel="noopener"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">🃏 全站綜合閃卡（舊版存檔）</span></span><span class="h-lv">A1–B1+ ↗</span></a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="sec-block theme-ci" data-topic="album-ci">
-        <div class="sec-head">
-          <h2>Comprehensible Input English</h2>
-          <span class="sec-count">獨立專輯 · 12 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">20 分鐘內自然英語實境會話（顯示 5 篇）</div>
-          <a class="album-card-link" href="album_cards/comprehensible_input.html" target="_blank" rel="noopener"><span>🃏 Comprehensible Input English 專輯閃卡（482 張・單字/片語）</span><span>↗</span></a>
-          <select class="album-mini-select" aria-label="快速跳轉 Comprehensible Input English 集數" onchange="if(this.value){window.location.href=this.value;}">
-            <option value="">🎧 下拉快速選集（共 12 篇）...</option>
-            <option value="comprehensible_input/CI_HotelCheckin.html">EP 1 · 飯店入住與設施英文（11 分）</option>
-            <option value="comprehensible_input/CI_BeginnersVlog.html">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</option>
-            <option value="comprehensible_input/CI_Alicante.html">EP 3 · 西班牙阿利坎特公園散步（8 分）</option>
-            <option value="comprehensible_input/CI_LisbonCoffeeWalk.html">EP 4 · 里斯本咖啡廳點餐會話（13 分）</option>
-            <option value="comprehensible_input/CI_LearnWhileTraveling.html">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</option>
-            <option value="comprehensible_input/CI_TravelLearn.html">EP 6 · 邊旅行邊學英文：西班牙（16 分）</option>
-            <option value="comprehensible_input/CI_LearnFast.html">EP 7 · 舊金山街頭英文：快速學英文（16 分）</option>
-            <option value="comprehensible_input/CI_FunTravel.html">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</option>
-            <option value="comprehensible_input/CI_FastAndFun.html">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</option>
-            <option value="comprehensible_input/CI_Lisbon.html">EP 10 · 里斯本港邊散步聊天（18 分）</option>
-            <option value="comprehensible_input/CI_Istanbul.html">EP 11 · 伊斯坦堡實戰英語會話（19 分）</option>
-            <option value="comprehensible_input/CI_NativeSpeaker.html">EP 12 · 與母語人士的英語對話（19 分）</option>
-          </select>
-          <ul class="headline-list fold-list is-folded" id="ciList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-ci">
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="comprehensible_input/CI_HotelCheckin.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/P7ZENH5dJhU/hqdefault.jpg" alt="飯店入住與設施英文" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 1 · 飯店入住與設施英文（11 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="comprehensible_input/CI_BeginnersVlog.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/8U3UiGTY3pA/hqdefault.jpg" alt="初學者英文 Vlog：西班牙公園" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</span></span>
-                  <span class="h-lv">A1–A2·N5–N4</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="comprehensible_input/CI_Alicante.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/TALYyC-9k7w/hqdefault.jpg" alt="西班牙阿利坎特公園散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 3 · 西班牙阿利坎特公園散步（8 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="comprehensible_input/CI_LisbonCoffeeWalk.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M2XqzMQ5TZs/hqdefault.jpg" alt="里斯本咖啡廳點餐會話" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 4 · 里斯本咖啡廳點餐會話（13 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_LearnWhileTraveling.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/RoMbtApdF40/hqdefault.jpg" alt="里斯本跳蚤市場閒逛會話" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_TravelLearn.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/879k6KRzm8Q/hqdefault.jpg" alt="邊旅行邊學英文：西班牙" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 6 · 邊旅行邊學英文：西班牙（16 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_LearnFast.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/nV5ScnXI-sg/hqdefault.jpg" alt="舊金山街頭英文：快速學英文" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 7 · 舊金山街頭英文：快速學英文（16 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_FunTravel.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/heDIhSGdKgI/hqdefault.jpg" alt="瑞士城堡之旅與路人訪談" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_FastAndFun.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/b9Q4LBWLI0A/hqdefault.jpg" alt="紐約街頭英文：輕鬆學與旅行" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="comprehensible_input/CI_Lisbon.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bIg8hRxbecg/hqdefault.jpg" alt="里斯本港邊散步聊天" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 10 · 里斯本港邊散步聊天（18 分）</span></span>
-                  <span class="h-lv">A2–B1·N4–N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv4">
-              <a class="inline-feature" href="comprehensible_input/CI_Istanbul.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/gHQGQi1aICg/hqdefault.jpg" alt="伊斯坦堡實戰英語會話" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 11 · 伊斯坦堡實戰英語會話（19 分）</span></span>
-                  <span class="h-lv">B1–B2·N3</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv4">
-              <a class="inline-feature" href="comprehensible_input/CI_NativeSpeaker.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/XgA20qEVfqM/hqdefault.jpg" alt="與母語人士的英語對話" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 12 · 與母語人士的英語對話（19 分）</span></span>
-                  <span class="h-lv">B1–B2·N3</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <button type="button" class="fold-toggle-btn" data-fold-target="ciList" onclick="toggleFoldList('ciList')" style="display:none;"></button>
-        </div>
-      </section>
-
-      <section class="sec-block theme-interview" data-topic="album-interview">
+<section class="sec-block theme-interview" data-topic="album-interview">
         <div class="sec-head">
           <h2>名人英語訪談精選</h2>
           <span class="sec-count">獨立專輯 · 11 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">深度對談與 Vogue 快問快答（最新在前・顯示 5 篇）</div>
+          <div class="unit-label">深度對談與 Vogue 快問快答（最新在前・顯示 3 篇）</div>
           <a class="album-card-link" href="album_cards/interview.html" target="_blank" rel="noopener"><span>🃏 名人英語訪談精選 專輯閃卡（315 張・單字/片語）</span><span>↗</span></a>
           <select class="album-mini-select" aria-label="快速跳轉 名人英語訪談精選 集數" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">🎙️ 下拉快速選集（共 11 篇・最新在前）...</option>
@@ -1155,7 +749,7 @@
             <option value="interview/IV_02_TaylorSwift.html">EP 2 · 泰勒絲深度專訪：創作背後的真實故事（30 分）</option>
             <option value="interview/IV_01_ElonMusk.html">EP 1 · 馬斯克深度訪談：奇點與全民高收入（40 分）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="interviewList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-interview">
+          <ul class="headline-list fold-list is-folded" id="interviewList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-interview">
             <li class="headline-item dir-item" data-lv="lv3">
               <a class="inline-feature" href="interview/IV_11_AnnaWintour.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/MhXwO_mkdzQ/hqdefault.jpg" alt="安娜溫圖 73 個快問快答" loading="lazy"><span class="inline-play">▶</span></div>
@@ -1260,14 +854,14 @@
         </div>
       </section>
 
-      <section class="sec-block theme-cooking" data-topic="album-cooking">
+<section class="sec-block theme-cooking" data-topic="album-cooking">
         <div class="sec-head">
           <h2>名人下廚英語實境</h2>
           <span class="sec-count">獨立專輯 · 6 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">Vogue &amp; NYT 廚房對談實境（最新在前・顯示 5 篇）</div>
+          <div class="unit-label">Vogue &amp; NYT 廚房對談實境（最新在前・顯示 3 篇）</div>
           <a class="album-card-link" href="album_cards/cooking.html" target="_blank" rel="noopener"><span>🃏 名人下廚英語實境 專輯閃卡（142 張・單字/片語）</span><span>↗</span></a>
           <select class="album-mini-select" aria-label="快速跳轉 名人下廚英語實境 集數" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">🍳 下拉快速選集（共 6 篇・最新在前）...</option>
@@ -1278,7 +872,7 @@
             <option value="cooking/CK_02_CaraDelevingne.html">EP 2 · Cara Delevingne 英式肉派與無酒精特調（10 分）</option>
             <option value="cooking/CK_01_DuaLipa.html">EP 1 · Dua Lipa 香烤海鱸魚馬鈴薯（11 分）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="cookingList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-cooking">
+          <ul class="headline-list fold-list is-folded" id="cookingList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-cooking">
             <li class="headline-item dir-item" data-lv="lv3">
               <a class="inline-feature" href="cooking/CK_06_BrooklynLunch.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/8PZQ0mm4EJk/hqdefault.jpg" alt="布魯克林親手做起司輪寬麵與胡桃派" loading="lazy"><span class="inline-play">▶</span></div>
@@ -1338,19 +932,236 @@
         </div>
       </section>
 
-      <section class="sec-block theme-shorts" data-topic="album-shorts">
+<section class="sec-block theme-ci" data-topic="album-ci">
+        <div class="sec-head">
+          <h2>Comprehensible Input English</h2>
+          <span class="sec-count">獨立專輯 · 12 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">20 分鐘內自然英語實境會話（最新在前・顯示 3 篇）</div>
+          <a class="album-card-link" href="album_cards/comprehensible_input.html" target="_blank" rel="noopener"><span>🃏 Comprehensible Input English 專輯閃卡（482 張・單字/片語）</span><span>↗</span></a>
+          <select class="album-mini-select" aria-label="快速跳轉 Comprehensible Input English 集數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">🎧 下拉快速選集（共 12 篇）...</option>
+            <option value="comprehensible_input/CI_NativeSpeaker.html">EP 12 · 與母語人士的英語對話（19 分）</option>
+            <option value="comprehensible_input/CI_Istanbul.html">EP 11 · 伊斯坦堡實戰英語會話（19 分）</option>
+            <option value="comprehensible_input/CI_Lisbon.html">EP 10 · 里斯本港邊散步聊天（18 分）</option>
+            <option value="comprehensible_input/CI_FastAndFun.html">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</option>
+            <option value="comprehensible_input/CI_FunTravel.html">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</option>
+            <option value="comprehensible_input/CI_LearnFast.html">EP 7 · 舊金山街頭英文：快速學英文（16 分）</option>
+            <option value="comprehensible_input/CI_TravelLearn.html">EP 6 · 邊旅行邊學英文：西班牙（16 分）</option>
+            <option value="comprehensible_input/CI_LearnWhileTraveling.html">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</option>
+            <option value="comprehensible_input/CI_LisbonCoffeeWalk.html">EP 4 · 里斯本咖啡廳點餐會話（13 分）</option>
+            <option value="comprehensible_input/CI_Alicante.html">EP 3 · 西班牙阿利坎特公園散步（8 分）</option>
+            <option value="comprehensible_input/CI_BeginnersVlog.html">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</option>
+            <option value="comprehensible_input/CI_HotelCheckin.html">EP 1 · 飯店入住與設施英文（11 分）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="ciList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-ci">
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="comprehensible_input/CI_NativeSpeaker.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/XgA20qEVfqM/hqdefault.jpg" alt="與母語人士的英語對話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 12 · 與母語人士的英語對話（19 分）</span></span>
+                  <span class="h-lv">B1–B2·N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="comprehensible_input/CI_Istanbul.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/gHQGQi1aICg/hqdefault.jpg" alt="伊斯坦堡實戰英語會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">EP 11 · 伊斯坦堡實戰英語會話（19 分）</span></span>
+                  <span class="h-lv">B1–B2·N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_Lisbon.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bIg8hRxbecg/hqdefault.jpg" alt="里斯本港邊散步聊天" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 10 · 里斯本港邊散步聊天（18 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_FastAndFun.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/b9Q4LBWLI0A/hqdefault.jpg" alt="紐約街頭英文：輕鬆學與旅行" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 9 · 紐約街頭英文：輕鬆學與旅行（18 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_FunTravel.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/heDIhSGdKgI/hqdefault.jpg" alt="瑞士城堡之旅與路人訪談" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 8 · 瑞士城堡之旅與路人訪談（17 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_LearnFast.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/nV5ScnXI-sg/hqdefault.jpg" alt="舊金山街頭英文：快速學英文" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 7 · 舊金山街頭英文：快速學英文（16 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_TravelLearn.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/879k6KRzm8Q/hqdefault.jpg" alt="邊旅行邊學英文：西班牙" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 6 · 邊旅行邊學英文：西班牙（16 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="comprehensible_input/CI_LearnWhileTraveling.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/RoMbtApdF40/hqdefault.jpg" alt="里斯本跳蚤市場閒逛會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 5 · 里斯本跳蚤市場閒逛會話（13 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_LisbonCoffeeWalk.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M2XqzMQ5TZs/hqdefault.jpg" alt="里斯本咖啡廳點餐會話" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 4 · 里斯本咖啡廳點餐會話（13 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_Alicante.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/TALYyC-9k7w/hqdefault.jpg" alt="西班牙阿利坎特公園散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 3 · 西班牙阿利坎特公園散步（8 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_BeginnersVlog.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/8U3UiGTY3pA/hqdefault.jpg" alt="初學者英文 Vlog：西班牙公園" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 2 · 初學者英文 Vlog：西班牙公園（10 分）</span></span>
+                  <span class="h-lv">A1–A2·N5–N4</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="comprehensible_input/CI_HotelCheckin.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/P7ZENH5dJhU/hqdefault.jpg" alt="飯店入住與設施英文" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 1 · 飯店入住與設施英文（11 分）</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="ciList" onclick="toggleFoldList('ciList')" style="display:none;"></button>
+        </div>
+      </section>
+    </div>
+    <div class="news-col">
+<section class="sec-block theme-anime" data-topic="album-anime">
+        <div class="sec-head">
+          <h2>櫻桃小丸子 英文版</h2>
+          <span class="sec-count">獨立專輯 · 6 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">Chibi Maruko Chan Eng Dub（依 # 編號由大到小・最新在前・顯示 3 篇）</div>
+          <a class="album-card-link" href="album_cards/chibi_maruko_en.html" target="_blank" rel="noopener"><span>🃏 櫻桃小丸子 英文版 專輯閃卡（224 張・單字/片語）</span><span>↗</span></a>
+          <select class="album-mini-select" aria-label="快速跳轉櫻桃小丸子英文版集數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">🎬 下拉快速選集（共 6 篇）...</option>
+            <option value="chibi_maruko_en/Maruko_EP1086.html">#1086 · 自然教室大騷動（24 分）</option>
+            <option value="chibi_maruko_en/Maruko_EP1085.html">#1085 · 媽媽感冒臥床記（24 分）</option>
+            <option value="chibi_maruko_en/Maruko_EP1084.html">#1084 · 爺爺煩惱賀年卡（24 分）</option>
+            <option value="chibi_maruko_en/Maruko_EP1034.html">#1034 · 城鎮聖誕派對與頒獎（24 分）</option>
+            <option value="chibi_maruko_en/Maruko_EP1033.html">#1033 · 花輪豪宅大公開（24 分）</option>
+            <option value="youtube_EN/櫻桃小丸子_EP856_新茶與家庭訪問.html">#856 · 新茶與家庭訪問（22 分）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="animeList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-anime">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1086.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/VDyLBrr4vxM/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1086 自然教室大騷動" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1086 · 自然教室大騷動</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1085.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/ejoqvNVNsyo/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1085 媽媽感冒臥床記" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1085 · 媽媽感冒臥床記</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1084.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/elT8X0iSA4s/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1084 爺爺煩惱賀年卡" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1084 · 爺爺煩惱賀年卡</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1034.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/Mo4yf8D9OoQ/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1034 城鎮聖誕派對與頒獎" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1034 · 城鎮聖誕派對與頒獎</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="chibi_maruko_en/Maruko_EP1033.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/HARA47x6CCw/hqdefault.jpg" alt="櫻桃小丸子 英文版 #1033 花輪豪宅大公開" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#1033 · 花輪豪宅大公開</span></span>
+                  <span class="h-lv">A2–B1·N4–N3</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/櫻桃小丸子_EP856_新茶與家庭訪問.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/158ey4OICQY/hqdefault.jpg" alt="櫻桃小丸子 英文版 #856 新茶與家庭訪問" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">#856 · 新茶與家庭訪問</span></span>
+                  <span class="h-lv">A1–B1·N5–N3</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="animeList" onclick="toggleFoldList('animeList')" style="display:none;"></button>
+        </div>
+      </section>
+
+<section class="sec-block theme-shorts" data-topic="album-shorts">
         <div class="sec-head">
           <h2>短影音精選</h2>
           <span class="sec-count">獨立專欄 · 1 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">YouTube Shorts 雙語速學（最新在前・顯示 5 篇）</div>
+          <div class="unit-label">YouTube Shorts 雙語速學（最新在前・顯示 3 篇）</div>
           <select class="album-mini-select" aria-label="快速跳轉短影音教材" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">⚡ 下拉快速選片（共 1 篇・最新在前）...</option>
             <option value="shorts/最愛的書單推薦_JackEdwards_RashidaJones.html">#1 · Rashida Jones 最愛書單推薦（Jack Edwards · 1:48）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="shortsList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-shorts">
+          <ul class="headline-list fold-list is-folded" id="shortsList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-shorts">
             <li class="headline-item dir-item" data-lv="lv3">
               <a class="inline-feature" href="shorts/最愛的書單推薦_JackEdwards_RashidaJones.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/dOspjG2Icjg/hqdefault.jpg" alt="Rashida Jones 最愛書單推薦（Jack Edwards）" loading="lazy"><span class="inline-play">⚡ 1:48</span></div>
@@ -1365,7 +1176,206 @@
         </div>
       </section>
 
-      <section class="sec-block theme-food" data-topic="food">
+<section class="sec-block theme-cards" data-topic="flashcards">
+        <div class="sec-head">
+          <h2>🃏 閃卡專區</h2>
+          <span class="sec-count">1 組閃卡</span>
+        </div>
+        <div class="unit-group">
+          <div class="unit-label">綜合閃卡與不分類閃卡（點擊開新分頁）</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="flashcards.html?v=202612091554" target="_blank" rel="noopener"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">🃏 全站綜合閃卡（舊版存檔）</span></span><span class="h-lv">A1–B1+ ↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+<section class="sec-block theme-travel" data-topic="travel">
+        <div class="sec-head">
+          <h2>旅遊基礎與交通</h2>
+          <span class="sec-count">10 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">出國基礎與必備句</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/一週七天英日雙語完全指南.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">一週七天單字與會話</span></span><span class="h-lv">N5·A1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/旅遊英文_50_Essential_英日對照版.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">旅遊必備 50 句對照</span></span><span class="h-lv">N5·A1–A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="travel/AmazingTalker_旅遊英日雙語懶人包.html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">出國 8 大情境懶人包</span></span><span class="h-lv">N5·A1–A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="travel/旅遊英日雙語完全指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">旅遊 9 大情境完全指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">機場與市區交通</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="travel/機場與計程車Uber英日雙語.html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">機場交通與計程車／Uber</span></span><span class="h-lv">N5–N4·A2</span></a></li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">赴日行前須知</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/日本旅遊5大昂貴錯誤_KenshoQuest.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/dteFH5x0I74/hqdefault.jpg" alt="日本旅遊 5 大昂貴錯誤" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅遊 5 大昂貴錯誤（Kensho Quest）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/日本旅遊必備12款App_KenshoQuest.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/M1KlbhqiNC0/hqdefault.jpg" alt="日本旅遊必備 12 款 App" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅遊必備 12 款 App（Kensho Quest）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">日本旅館與住宿實戰</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_JP/日本旅館入住實戰日語_SpeakJapaneseNaturally.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bOaYeo8_Ug4/hqdefault.jpg" alt="日本旅館入住實戰日語（Speak Japanese Naturally）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本旅館入住實戰日語（Speak Japanese Naturally）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">日本實境散步與巴士慢遊</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="youtube_JP/橫濱港慢遊散步_OkkeiJapanese.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/oIRk_vG7xg4/hqdefault.jpg" alt="橫濱港慢遊散步日語（Okkei Beginner Japanese）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">橫濱港慢遊散步日語（Okkei Beginner Japanese）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="youtube_JP/搭巴士去旅行N4聽力_KenSan.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/n5EZh_WiwoY/hqdefault.jpg" alt="出發去旅行！搭巴士漫遊 N4 聽力（KenSan）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">出發去旅行！搭巴士漫遊 N4 聽力（KenSan）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+<section class="sec-block theme-car" data-topic="car">
+        <div class="sec-head">
+          <h2>租車與駕駛</h2>
+          <span class="sec-count">6 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">日本租車與駕駛</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="youtube_JP/沖繩自駕旅遊Vlog_JapaneseWithShun.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/9p2cwooJKXQ/hqdefault.jpg" alt="沖繩自駕公路旅行 Vlog（Japanese with Shun）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">沖繩自駕公路旅行 Vlog（Japanese with Shun）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="youtube_JP/日本租車實用日語_かなまとぺ.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/SsoVXNw-_zc/hqdefault.jpg" alt="日本租車實用日語（かなまとぺ）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">日本租車實用日語（かなまとぺ）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/日本租車完全攻略_LaurensLaura.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/MutnGVsLDKY/hqdefault.jpg" alt="日本租車完全攻略（Laurens &amp; Laura）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本租車完全攻略（Laurens &amp; Laura）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/日本駕駛注意事項_KenshoQuest.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bePZ4KGTTR8/hqdefault.jpg" alt="日本駕駛注意事項（Kensho Quest）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">日本駕駛注意事項（Kensho Quest）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">美國租車與加油</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/租車實用英語_Adam.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/ux9iLl83zF4/hqdefault.jpg" alt="租車實用英語（Adam）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">租車實用英語（Adam）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="travel/美國租車與加油英日雙語完全指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">美國租車與加油指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <div class="news-col">
+<section class="sec-block theme-jpbook" data-topic="album-jpbook">
+        <div class="sec-head">
+          <h2>日語越說越地道</h2>
+          <span class="sec-count">獨立專輯 · 全 8 冊</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">全書 389 句雙語有聲全集（完結）</div>
+          <select class="album-mini-select" aria-label="快速跳轉冊數" onchange="if(this.value){window.location.href=this.value;}">
+            <option value="">📖 下拉快速選冊（全 8 冊）...</option>
+            <option value="book/日語越說越地道_第8冊_351-389句.html">第 8 冊（第 351–389 句）</option>
+            <option value="book/日語越說越地道_第7冊_301-350句.html">第 7 冊（第 301–350 句）</option>
+            <option value="book/日語越說越地道_第6冊_251-300句.html">第 6 冊（第 251–300 句）</option>
+            <option value="book/日語越說越地道_第5冊_201-250句.html">第 5 冊（第 201–250 句）</option>
+            <option value="book/日語越說越地道_第4冊_151-200句.html">第 4 冊（第 151–200 句）</option>
+            <option value="book/日語越說越地道_第3冊_101-150句.html">第 3 冊（第 101–150 句）</option>
+            <option value="book/日語越說越地道_第2冊_51-100句.html">第 2 冊（第 51–100 句）</option>
+            <option value="book/日語越說越地道_第1冊_1-50句.html">第 1 冊（第 1–50 句）</option>
+          </select>
+          <ul class="headline-list fold-list is-folded" id="jpbookList" data-fold-limit="3" data-fold-unit="冊" data-fold-topic="album-jpbook">
+            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第8冊_351-389句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 8 冊（第 351–389 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第7冊_301-350句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 7 冊（第 301–350 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第6冊_251-300句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 6 冊（第 251–300 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第5冊_201-250句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 5 冊（第 201–250 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item fold-extra" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第4冊_151-200句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 4 冊（第 151–200 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第3冊_101-150句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 3 冊（第 101–150 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第2冊_51-100句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 2 冊（第 51–100 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="book/日語越說越地道_第1冊_1-50句.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">第 1 冊（第 1–50 句）</span></span><span class="h-lv">N5–N3·A1–B1</span></a></li>
+          </ul>
+          <button type="button" class="fold-toggle-btn" data-fold-target="jpbookList" onclick="toggleFoldList('jpbookList')">▾ 展開其餘 5 冊（第 4–8 冊）</button>
+        </div>
+      </section>
+
+<section class="sec-block theme-food" data-topic="food">
         <div class="sec-head">
           <h2>餐飲與咖啡</h2>
           <span class="sec-count">8 篇</span>
@@ -1437,123 +1447,159 @@
           </ul>
         </div>
       </section>
-    </div>
 
-    <!-- 第 4 欄：Walk and Talk 日語散步（獨立專輯）＋ Japanese Super Immersion（獨立專輯）＋ 韓語入門 ＋ 購物與生活 ＋ 口說與溝通 ＋ 設計美學與文學 -->
+<section class="sec-block theme-shop" data-topic="shop">
+        <div class="sec-head">
+          <h2>購物與生活</h2>
+          <span class="sec-count">5 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">美妝保養與風格趨勢</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/韓國美妝為何風靡全球_BBCNews.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/a8AyodVEVM8/hqdefault.jpg" alt="韓國美妝為何風靡全球（BBC News）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">韓國美妝為何風靡全球（BBC News）</span></span>
+                  <span class="h-lv">N5–N3·A2–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/節日自然妝容保養_Vogue.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/O4fh5_m3G78/hqdefault.jpg" alt="節日自然妝容與日常保養（Vogue）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">節日自然妝容與日常保養（Vogue）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">購物與日常採買</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_JP/下班後日本超市採買日語_SpeakJapaneseNaturally.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/JofrH93Kk1g/hqdefault.jpg" alt="下班後日本超市採買日語（Speak Japanese Naturally）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">下班後日本超市採買日語（Speak Japanese Naturally）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="travel/埃森美語_購物雙語教學指南.html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">購物教學（80 字＋65 句）</span></span><span class="h-lv">N5–N4·A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv4">
+              <a class="inline-feature" href="youtube_EN/洛杉磯咖啡與超市採買_Bo.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bBETmIYTRXg/hqdefault.jpg" alt="洛杉磯咖啡與超市採買（Bo）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">洛杉磯咖啡與超市採買（Bo）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1+</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+<section class="sec-block theme-design" data-topic="design">
+        <div class="sec-head">
+          <h2>設計美學與文學</h2>
+          <span class="sec-count">3 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">三宅一生設計</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="design/三宅一生設計理念與購衣雙語指南(A1-A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">三宅一生設計與購衣（入門）</span></span><span class="h-lv">N5–N4·A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="design/三宅一生設計理念與購衣雙語指南(A2-B1).html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">三宅一生設計與購衣（進階）</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">經典文學</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="design/小王子_池澤夏樹譯_英日雙語.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">小王子（池澤夏樹譯）27 章</span></span><span class="h-lv">N3·B1–B2</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+<section class="sec-block theme-talk" data-topic="talk">
+        <div class="sec-head">
+          <h2>口說與溝通</h2>
+          <span class="sec-count">2 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">口說技巧與電話</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="youtube_EN/Top1頂尖英語口說技巧_linguamarina.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/QgV_ItrhCXY/hqdefault.jpg" alt="Top 1% 英語口說技巧（linguamarina）" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">Top 1% 英語口說技巧（linguamarina）</span></span>
+                  <span class="h-lv">N5–N3·A1–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="travel/電話英日雙語完全教學指南.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">商務與日常電話指南</span></span><span class="h-lv">N4–N3·B1</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
     <div class="news-col">
-      <section class="sec-block theme-walktalk" data-topic="album-walktalk">
+<section class="sec-block theme-walktalk" data-topic="album-walktalk">
         <div class="sec-head">
           <h2>Walk and Talk 日語散步</h2>
           <span class="sec-count">獨立專輯 · 14 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">Wasabi 日語聽力散步實境會話（顯示 5 篇）</div>
+          <div class="unit-label">Wasabi 日語聽力散步實境會話（最新在前・顯示 3 篇）</div>
           <a class="album-card-link" href="album_cards/walk_and_talk_jp.html" target="_blank" rel="noopener"><span>🃏 Walk and Talk 日語散步 專輯閃卡（369 張・日文主卡）</span><span>↗</span></a>
           <select class="album-mini-select" aria-label="快速跳轉 Walk and Talk 日語散步集數" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">🚶 下拉快速選集（共 14 篇）...</option>
-            <option value="walk_and_talk_jp/WT_01_Korakuen.html">EP 1 · 岡山後樂園散步：日本三大名園（33 分）</option>
-            <option value="walk_and_talk_jp/WT_02_Awaji.html">EP 2 · 淡路島海邊小鎮與洋蔥美食（33 分）</option>
-            <option value="walk_and_talk_jp/WT_03_Shimonoseki.html">EP 3 · 下關清晨港灣散步（33 分）</option>
-            <option value="walk_and_talk_jp/WT_04_Mojiko.html">EP 4 · 門司港懷舊建築散步（30 分）</option>
-            <option value="walk_and_talk_jp/WT_05_Onomichi.html">EP 5 · 尾道山城坂道與海景散步（31 分）</option>
-            <option value="walk_and_talk_jp/WT_06_Bali.html">EP 6 · 峇里島街頭散步與旅行日語（23 分）</option>
-            <option value="walk_and_talk_jp/WT_07_Garden.html">EP 7 · 日式庭園靜謐散步（30 分）</option>
-            <option value="walk_and_talk_jp/WT_08_Tomonoura.html">EP 8 · 廣島鞆之浦古港町散步（31 分）</option>
-            <option value="walk_and_talk_jp/WT_09_PostTown.html">EP 9 · 江戶宿場町古道散步（30 分）</option>
-            <option value="walk_and_talk_jp/WT_10_ZenForest.html">EP 10 · 禪修美術館與森林散步（32 分）</option>
-            <option value="walk_and_talk_jp/WT_11_Kojima.html">EP 11 · 兒島牛仔褲聖地散步（27 分）</option>
-            <option value="walk_and_talk_jp/WT_12_Miyajima.html">EP 12 · 清晨宮島嚴島神社與彌山（30 分）</option>
-            <option value="walk_and_talk_jp/WT_13_Himeji.html">EP 13 · 姬路城白鷺城散步（31 分）</option>
             <option value="walk_and_talk_jp/WT_14_Kurashiki.html">EP 14 · 倉敷美觀地區紅葉運河散步（29 分）</option>
+            <option value="walk_and_talk_jp/WT_13_Himeji.html">EP 13 · 姬路城白鷺城散步（31 分）</option>
+            <option value="walk_and_talk_jp/WT_12_Miyajima.html">EP 12 · 清晨宮島嚴島神社與彌山（30 分）</option>
+            <option value="walk_and_talk_jp/WT_11_Kojima.html">EP 11 · 兒島牛仔褲聖地散步（27 分）</option>
+            <option value="walk_and_talk_jp/WT_10_ZenForest.html">EP 10 · 禪修美術館與森林散步（32 分）</option>
+            <option value="walk_and_talk_jp/WT_09_PostTown.html">EP 9 · 江戶宿場町古道散步（30 分）</option>
+            <option value="walk_and_talk_jp/WT_08_Tomonoura.html">EP 8 · 廣島鞆之浦古港町散步（31 分）</option>
+            <option value="walk_and_talk_jp/WT_07_Garden.html">EP 7 · 日式庭園靜謐散步（30 分）</option>
+            <option value="walk_and_talk_jp/WT_06_Bali.html">EP 6 · 峇里島街頭散步與旅行日語（23 分）</option>
+            <option value="walk_and_talk_jp/WT_05_Onomichi.html">EP 5 · 尾道山城坂道與海景散步（31 分）</option>
+            <option value="walk_and_talk_jp/WT_04_Mojiko.html">EP 4 · 門司港懷舊建築散步（30 分）</option>
+            <option value="walk_and_talk_jp/WT_03_Shimonoseki.html">EP 3 · 下關清晨港灣散步（33 分）</option>
+            <option value="walk_and_talk_jp/WT_02_Awaji.html">EP 2 · 淡路島海邊小鎮與洋蔥美食（33 分）</option>
+            <option value="walk_and_talk_jp/WT_01_Korakuen.html">EP 1 · 岡山後樂園散步：日本三大名園（33 分）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="walktalkList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-walktalk">
+          <ul class="headline-list fold-list is-folded" id="walktalkList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-walktalk">
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_01_Korakuen.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/rclVSJKpdqw/hqdefault.jpg" alt="岡山後樂園散步：日本三大名園" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_14_Kurashiki.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/GzAG7XyaxTc/hqdefault.jpg" alt="倉敷美觀地區紅葉運河散步" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 1 · 岡山後樂園散步：日本三大名園（33 分）</span></span>
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 14 · 倉敷美觀地區紅葉運河散步（29 分）</span></span>
                   <span class="h-lv">N5–N4·A1–A2</span>
                 </div>
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_02_Awaji.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/pd_u6ih-KgM/hqdefault.jpg" alt="淡路島海邊小鎮與洋蔥美食" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_13_Himeji.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/-yFXXwzyqnk/hqdefault.jpg" alt="姬路城白鷺城散步" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 2 · 淡路島海邊小鎮與洋蔥美食（33 分）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_03_Shimonoseki.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/pw-3H-QOVNQ/hqdefault.jpg" alt="下關清晨港灣散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 3 · 下關清晨港灣散步（33 分）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_04_Mojiko.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/QUXwVQnn8B8/hqdefault.jpg" alt="門司港懷舊建築散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 4 · 門司港懷舊建築散步（30 分）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_05_Onomichi.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/Vul2lgOdZpQ/hqdefault.jpg" alt="尾道山城坂道與海景散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 5 · 尾道山城坂道與海景散步（31 分）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_06_Bali.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/KuGNIKHg9KY/hqdefault.jpg" alt="峇里島街頭散步與旅行日語" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 6 · 峇里島街頭散步與旅行日語（23 分）</span></span>
-                  <span class="h-lv">N5–N4·A1–A2</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_07_Garden.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/0IrhxJd442M/hqdefault.jpg" alt="日式庭園靜謐散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 7 · 日式庭園靜謐散步（30 分）</span></span>
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 13 · 姬路城白鷺城散步（31 分）</span></span>
                   <span class="h-lv">N5–N4·A1–A2</span>
                 </div>
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_08_Tomonoura.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/371F-z13b8I/hqdefault.jpg" alt="廣島鞆之浦古港町散步" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_12_Miyajima.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/WDFfBcx64cM/hqdefault.jpg" alt="清晨宮島嚴島神社與彌山" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 8 · 廣島鞆之浦古港町散步（31 分）</span></span>
-                  <span class="h-lv">N4–N3·A2–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_09_PostTown.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/_LS-KwG1SWM/hqdefault.jpg" alt="江戶宿場町古道散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 9 · 江戶宿場町古道散步（30 分）</span></span>
-                  <span class="h-lv">N4–N3·A2–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_10_ZenForest.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/5Ej7Tlmts1o/hqdefault.jpg" alt="禪修美術館與森林散步" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 10 · 禪修美術館與森林散步（32 分）</span></span>
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 12 · 清晨宮島嚴島神社與彌山（30 分）</span></span>
                   <span class="h-lv">N4–N3·A2–B1</span>
                 </div>
               </a>
@@ -1568,28 +1614,91 @@
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_12_Miyajima.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/WDFfBcx64cM/hqdefault.jpg" alt="清晨宮島嚴島神社與彌山" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_10_ZenForest.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/5Ej7Tlmts1o/hqdefault.jpg" alt="禪修美術館與森林散步" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 12 · 清晨宮島嚴島神社與彌山（30 分）</span></span>
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 10 · 禪修美術館與森林散步（32 分）</span></span>
+                  <span class="h-lv">N4–N3·A2–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_09_PostTown.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/_LS-KwG1SWM/hqdefault.jpg" alt="江戶宿場町古道散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 9 · 江戶宿場町古道散步（30 分）</span></span>
+                  <span class="h-lv">N4–N3·A2–B1</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv3">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_08_Tomonoura.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/371F-z13b8I/hqdefault.jpg" alt="廣島鞆之浦古港町散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">EP 8 · 廣島鞆之浦古港町散步（31 分）</span></span>
                   <span class="h-lv">N4–N3·A2–B1</span>
                 </div>
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_13_Himeji.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/-yFXXwzyqnk/hqdefault.jpg" alt="姬路城白鷺城散步" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_07_Garden.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/0IrhxJd442M/hqdefault.jpg" alt="日式庭園靜謐散步" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 13 · 姬路城白鷺城散步（31 分）</span></span>
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 7 · 日式庭園靜謐散步（30 分）</span></span>
                   <span class="h-lv">N5–N4·A1–A2</span>
                 </div>
               </a>
             </li>
             <li class="headline-item dir-item" data-lv="lv2">
-              <a class="inline-feature" href="walk_and_talk_jp/WT_14_Kurashiki.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/GzAG7XyaxTc/hqdefault.jpg" alt="倉敷美觀地區紅葉運河散步" loading="lazy"><span class="inline-play">▶</span></div>
+              <a class="inline-feature" href="walk_and_talk_jp/WT_06_Bali.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/KuGNIKHg9KY/hqdefault.jpg" alt="峇里島街頭散步與旅行日語" loading="lazy"><span class="inline-play">▶</span></div>
                 <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 14 · 倉敷美觀地區紅葉運河散步（29 分）</span></span>
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 6 · 峇里島街頭散步與旅行日語（23 分）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_05_Onomichi.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/Vul2lgOdZpQ/hqdefault.jpg" alt="尾道山城坂道與海景散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 5 · 尾道山城坂道與海景散步（31 分）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_04_Mojiko.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/QUXwVQnn8B8/hqdefault.jpg" alt="門司港懷舊建築散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 4 · 門司港懷舊建築散步（30 分）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_03_Shimonoseki.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/pw-3H-QOVNQ/hqdefault.jpg" alt="下關清晨港灣散步" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 3 · 下關清晨港灣散步（33 分）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_02_Awaji.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/pd_u6ih-KgM/hqdefault.jpg" alt="淡路島海邊小鎮與洋蔥美食" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 2 · 淡路島海邊小鎮與洋蔥美食（33 分）</span></span>
+                  <span class="h-lv">N5–N4·A1–A2</span>
+                </div>
+              </a>
+            </li>
+            <li class="headline-item dir-item" data-lv="lv2">
+              <a class="inline-feature" href="walk_and_talk_jp/WT_01_Korakuen.html">
+                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/rclVSJKpdqw/hqdefault.jpg" alt="岡山後樂園散步：日本三大名園" loading="lazy"><span class="inline-play">▶</span></div>
+                <div class="inline-feature-text">
+                  <span class="h-main"><span class="dot dot-2"></span><span class="h-title">EP 1 · 岡山後樂園散步：日本三大名園（33 分）</span></span>
                   <span class="h-lv">N5–N4·A1–A2</span>
                 </div>
               </a>
@@ -1599,14 +1708,14 @@
         </div>
       </section>
 
-      <section class="sec-block theme-jsi" data-topic="album-jsi">
+<section class="sec-block theme-jsi" data-topic="album-jsi">
         <div class="sec-head">
           <h2>Japanese Super Immersion</h2>
           <span class="sec-count">獨立專輯 · 7 篇</span>
         </div>
 
         <div class="unit-group">
-          <div class="unit-label">沉浸式道地日語對談（最新在前・顯示 5 篇）</div>
+          <div class="unit-label">沉浸式道地日語對談（最新在前・顯示 3 篇）</div>
           <select class="album-mini-select" aria-label="快速跳轉 Japanese Super Immersion 集數" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">🎙️ 下拉快速選集（共 7 篇・最新在前）...</option>
             <option value="youtube_JP/日語N4輕鬆聽力30分_JapaneseSuperImmersion.html">EP 7 · 日語 N4 輕鬆聽力 30 分（33 分）</option>
@@ -1617,7 +1726,7 @@
             <option value="youtube_JP/日本文化衝擊9大驚奇_JapaneseSuperImmersion.html">EP 2 · 日本文化衝擊 9 大驚奇（1 小時）</option>
             <option value="youtube_JP/日語N5自我介紹_JapaneseSuperImmersion.html">EP 1 · 日語 N5 自我介紹（35 分）</option>
           </select>
-          <ul class="headline-list fold-list is-folded" id="jsiList" data-fold-limit="5" data-fold-unit="篇" data-fold-topic="album-jsi">
+          <ul class="headline-list fold-list is-folded" id="jsiList" data-fold-limit="3" data-fold-unit="篇" data-fold-topic="album-jsi">
             <li class="headline-item dir-item" data-lv="lv2">
               <a class="inline-feature" href="youtube_JP/日語N4輕鬆聽力30分_JapaneseSuperImmersion.html">
                 <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/phAHfEnMtHI/hqdefault.jpg" alt="日語 N4 輕鬆聽力 30 分 Japanese Super Immersion" loading="lazy"><span class="inline-play">▶</span></div>
@@ -1686,7 +1795,35 @@
         </div>
       </section>
 
-      <section class="sec-block theme-kr" data-topic="kr">
+<section class="sec-block theme-kansai" data-topic="kansai">
+        <div class="sec-head">
+          <h2>關西與大阪旅遊</h2>
+          <span class="sec-count">9 篇</span>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">道頓堀・心齋橋周邊</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5_A1).html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">40 地名與地標入門速覽</span></span><span class="h-lv">N5·A1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv1"><a class="h-link" href="osaka/大阪道頓堀與心齋橋_核心交通與地標巡禮(N5_A1-A2).html"><span class="h-main"><span class="dot dot-1"></span><span class="h-title">核心交通、戎橋與觀光船</span></span><span class="h-lv">N5·A1–A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊_地名與地標特色速覽(N5-N4_A1-A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">7 大方位 40 地標圖鑑</span></span><span class="h-lv">N5–N4·A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="osaka/大阪道頓堀美食與黑門市場_吃貨點餐指南(N5-N4_A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">道頓堀美食與黑門市場</span></span><span class="h-lv">N5–N4·A2</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/大阪道頓堀與心齋橋周邊旅遊英日雙語學習指南_A2B1_N5N4.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">周邊旅遊雙語綜合指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/大阪心齋橋筋與美國村堀江_購物潮流指南(N4_A2-B1).html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">心齋橋筋、美國村與堀江</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="osaka/大阪法善寺橫丁與周邊藝文懷舊_深度漫遊指南(N4-N3_B1).html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">法善寺橫丁與藝文懷舊</span></span><span class="h-lv">N4–N3·B1</span></a></li>
+          </ul>
+        </div>
+
+        <div class="unit-group">
+          <div class="unit-label">京都・神戶</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="osaka/京都宇治旅遊英日雙語學習指南.html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">京都宇治旅遊指南</span></span><span class="h-lv">N4·A2–B1</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="osaka/神戶旅遊英日雙語指南.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">神戶旅遊（15 大專題）</span></span><span class="h-lv">N4–N3·B1</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+<section class="sec-block theme-kr" data-topic="kr">
         <div class="sec-head">
           <h2>韓語入門</h2>
           <span class="sec-count">1 篇</span>
@@ -1707,109 +1844,7 @@
           </ul>
         </div>
       </section>
-
-      <section class="sec-block theme-shop" data-topic="shop">
-        <div class="sec-head">
-          <h2>購物與生活</h2>
-          <span class="sec-count">5 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">美妝保養與風格趨勢</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/韓國美妝為何風靡全球_BBCNews.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/a8AyodVEVM8/hqdefault.jpg" alt="韓國美妝為何風靡全球（BBC News）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">韓國美妝為何風靡全球（BBC News）</span></span>
-                  <span class="h-lv">N5–N3·A2–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/節日自然妝容保養_Vogue.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/O4fh5_m3G78/hqdefault.jpg" alt="節日自然妝容與日常保養（Vogue）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">節日自然妝容與日常保養（Vogue）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">購物與日常採買</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_JP/下班後日本超市採買日語_SpeakJapaneseNaturally.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/JofrH93Kk1g/hqdefault.jpg" alt="下班後日本超市採買日語（Speak Japanese Naturally）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">下班後日本超市採買日語（Speak Japanese Naturally）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="travel/埃森美語_購物雙語教學指南.html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">購物教學（80 字＋65 句）</span></span><span class="h-lv">N5–N4·A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv4">
-              <a class="inline-feature" href="youtube_EN/洛杉磯咖啡與超市採買_Bo.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/bBETmIYTRXg/hqdefault.jpg" alt="洛杉磯咖啡與超市採買（Bo）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-4"></span><span class="h-title">洛杉磯咖啡與超市採買（Bo）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1+</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="sec-block theme-talk" data-topic="talk">
-        <div class="sec-head">
-          <h2>口說與溝通</h2>
-          <span class="sec-count">2 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">口說技巧與電話</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv3">
-              <a class="inline-feature" href="youtube_EN/Top1頂尖英語口說技巧_linguamarina.html">
-                <div class="inline-thumb-wrap"><img src="https://img.youtube.com/vi/QgV_ItrhCXY/hqdefault.jpg" alt="Top 1% 英語口說技巧（linguamarina）" loading="lazy"><span class="inline-play">▶</span></div>
-                <div class="inline-feature-text">
-                  <span class="h-main"><span class="dot dot-3"></span><span class="h-title">Top 1% 英語口說技巧（linguamarina）</span></span>
-                  <span class="h-lv">N5–N3·A1–B1</span>
-                </div>
-              </a>
-            </li>
-            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="travel/電話英日雙語完全教學指南.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">商務與日常電話指南</span></span><span class="h-lv">N4–N3·B1</span></a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="sec-block theme-design" data-topic="design">
-        <div class="sec-head">
-          <h2>設計美學與文學</h2>
-          <span class="sec-count">3 篇</span>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">三宅一生設計</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="design/三宅一生設計理念與購衣雙語指南(A1-A2).html"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">三宅一生設計與購衣（入門）</span></span><span class="h-lv">N5–N4·A2</span></a></li>
-            <li class="headline-item dir-item" data-lv="lv3"><a class="h-link" href="design/三宅一生設計理念與購衣雙語指南(A2-B1).html"><span class="h-main"><span class="dot dot-3"></span><span class="h-title">三宅一生設計與購衣（進階）</span></span><span class="h-lv">N4·A2–B1</span></a></li>
-          </ul>
-        </div>
-
-        <div class="unit-group">
-          <div class="unit-label">經典文學</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv4"><a class="h-link" href="design/小王子_池澤夏樹譯_英日雙語.html"><span class="h-main"><span class="dot dot-4"></span><span class="h-title">小王子（池澤夏樹譯）27 章</span></span><span class="h-lv">N3·B1–B2</span></a></li>
-          </ul>
-        </div>
-      </section>
     </div>
-
   </div>
 
   <div id="emptyState" class="empty-state">找不到符合條件的教材，請清除關鍵字或切換難易程度。</div>
@@ -1889,20 +1924,61 @@
     });
   });
 
-  const foldState = {};
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  function getIndexUid() {
+    let uid = "";
+    try { uid = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g, "_").slice(0, 40); } catch (_) {}
+    if (!uid) {
+      uid = "user_" + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(UID_KEY, uid); } catch (_) {}
+    }
+    return uid;
+  }
+  let currentUid = getIndexUid();
+  function renderUidPill() {
+    const el = document.getElementById("uidLabel");
+    if (el) el.textContent = currentUid;
+  }
+  renderUidPill();
+
+  function foldStorageKey() { return "bilingual_index_fold_v1::" + currentUid; }
+  function countsStorageKey() { return "bilingual_index_counts_v1::" + currentUid; }
+  function favStorageKey() { return "bilingual_favorites_v1::" + currentUid; }
+
+  let foldState = {};
+  function loadFoldPrefs() {
+    try { foldState = JSON.parse(localStorage.getItem(foldStorageKey()) || "{}") || {}; } catch (_) { foldState = {}; }
+  }
+  function saveFoldPrefs() {
+    try { localStorage.setItem(foldStorageKey(), JSON.stringify(foldState)); } catch (_) {}
+  }
+
   function initFoldLists() {
+    loadFoldPrefs();
+    let prevCounts = {};
+    try { prevCounts = JSON.parse(localStorage.getItem(countsStorageKey()) || "{}") || {}; } catch (_) { prevCounts = {}; }
+    const nextCounts = {};
+
     document.querySelectorAll(".fold-list[data-fold-limit]").forEach(function (list) {
-      const limit = Number(list.dataset.foldLimit) || 5;
+      const limit = Number(list.dataset.foldLimit) || 3;
       const items = list.querySelectorAll(":scope > li");
       items.forEach(function (li, idx) {
         li.classList.toggle("fold-extra", idx >= limit);
       });
-      foldState[list.id] = true;
+      nextCounts[list.id] = items.length;
+      if (typeof prevCounts[list.id] === "number" && items.length > prevCounts[list.id]) {
+        foldState[list.id] = false;
+      } else if (typeof foldState[list.id] !== "boolean") {
+        foldState[list.id] = true;
+      }
     });
+    try { localStorage.setItem(countsStorageKey(), JSON.stringify(nextCounts)); } catch (_) {}
+    saveFoldPrefs();
   }
+
   function syncAllFoldLists(q, topic) {
     document.querySelectorAll(".fold-list[data-fold-limit]").forEach(function (list) {
-      const limit = Number(list.dataset.foldLimit) || 5;
+      const limit = Number(list.dataset.foldLimit) || 3;
       const unit = list.dataset.foldUnit || "篇";
       const listTopic = list.dataset.foldTopic || "";
       const extras = list.querySelectorAll(":scope > li.fold-extra");
@@ -1922,13 +1998,138 @@
         : ("▴ 收合其餘 " + extras.length + " " + unit + "（僅顯示前 " + limit + " " + unit + "）");
     });
   }
+
   function toggleFoldList(listId) {
     foldState[listId] = !(foldState[listId] !== false);
+    saveFoldPrefs();
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
     syncAllFoldLists(q, topic);
   }
+
+  // === 我的最愛（依使用者 ID 儲存） ===
+  function loadFavorites() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(favStorageKey()) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveFavorites(list) {
+    try { localStorage.setItem(favStorageKey(), JSON.stringify(list || [])); } catch (_) {}
+  }
+  function populateFavSelect() {
+    const sel = document.getElementById("favAddSelect");
+    if (!sel) return;
+    const seen = new Set();
+    const opts = ['<option value="">＋ 選擇教材加入我的最愛...</option>'];
+    document.querySelectorAll(".dir-item a[href]").forEach(function (a) {
+      const href = a.getAttribute("href");
+      if (!href || seen.has(href)) return;
+      seen.add(href);
+      const tEl = a.querySelector(".h-title");
+      const title = (tEl ? tEl.textContent : a.textContent || href).trim();
+      opts.push('<option value="' + href.replace(/"/g, "&quot;") + '">' + title.replace(/</g, "&lt;") + "</option>");
+    });
+    sel.innerHTML = opts.join("");
+  }
+  function injectItemFavButtons() {
+    document.querySelectorAll(".dir-item").forEach(function (li) {
+      const a = li.querySelector("a[href]");
+      if (!a || li.querySelector(".item-fav-btn")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "item-fav-btn";
+      btn.title = "加入或移除我的最愛";
+      btn.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const tEl = a.querySelector(".h-title");
+        toggleFavItem(a.getAttribute("href"), (tEl ? tEl.textContent : a.textContent || "").trim());
+      };
+      if (a.classList.contains("inline-feature")) {
+        const textWrap = a.querySelector(".inline-feature-text");
+        if (textWrap) {
+          const lvEl = textWrap.querySelector(".h-lv");
+          if (lvEl) lvEl.appendChild(btn);
+          else textWrap.appendChild(btn);
+        }
+      } else {
+        const row = document.createElement("div");
+        row.className = "fav-item-row";
+        a.parentNode.insertBefore(row, a);
+        row.appendChild(a);
+        row.appendChild(btn);
+      }
+    });
+  }
+  function renderFavorites() {
+    const favs = loadFavorites();
+    const favSet = new Set(favs.map(function (x) { return x.href; }));
+    const ul = document.getElementById("favList");
+    const empty = document.getElementById("favEmpty");
+    const cnt = document.getElementById("favCount");
+    if (cnt) cnt.textContent = favs.length + " 篇";
+    if (empty) empty.style.display = favs.length ? "none" : "";
+    if (ul) {
+      ul.innerHTML = favs.map(function (it) {
+        const safeHref = String(it.href || "").replace(/"/g, "&quot;");
+        const safeTitle = String(it.title || it.href || "").replace(/</g, "&lt;");
+        return '<li class="headline-item fav-item-row"><a class="h-link" href="' + safeHref + '"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + safeTitle + '</span></span></a><button type="button" class="fav-rm-btn" onclick="removeFavItem('' + safeHref + '')" title="從我的最愛移除">✕</button></li>';
+      }).join("");
+    }
+    document.querySelectorAll(".dir-item").forEach(function (li) {
+      const a = li.querySelector("a[href]");
+      const btn = li.querySelector(".item-fav-btn");
+      if (!a || !btn) return;
+      const isFav = favSet.has(a.getAttribute("href"));
+      btn.classList.toggle("is-fav", isFav);
+      btn.textContent = isFav ? "★" : "☆";
+    });
+  }
+  function toggleFavItem(href, title) {
+    if (!href) return;
+    const list = loadFavorites();
+    const idx = list.findIndex(function (x) { return x && x.href === href; });
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift({ href: href, title: title || href });
+    saveFavorites(list);
+    renderFavorites();
+  }
+  function removeFavItem(href) {
+    const list = loadFavorites().filter(function (x) { return x && x.href !== href; });
+    saveFavorites(list);
+    renderFavorites();
+  }
+  function addSelectedToFav() {
+    const sel = document.getElementById("favAddSelect");
+    if (!sel || !sel.value) return;
+    const opt = sel.options[sel.selectedIndex];
+    const title = opt ? opt.textContent : sel.value;
+    const list = loadFavorites();
+    if (!list.some(function (x) { return x && x.href === sel.value; })) {
+      list.unshift({ href: sel.value, title: title });
+      saveFavorites(list);
+      renderFavorites();
+    }
+    sel.value = "";
+  }
+  function switchIndexUserId() {
+    const next = prompt("請輸入使用者 ID（與閃卡雲端同步共用，各自保留專輯摺疊狀態與我的最愛）：", currentUid);
+    if (next === null) return;
+    const clean = String(next).trim().replace(/\s+/g, "_").slice(0, 40);
+    if (!clean) return;
+    currentUid = clean;
+    try { localStorage.setItem(UID_KEY, currentUid); } catch (_) {}
+    renderUidPill();
+    initFoldLists();
+    renderFavorites();
+    applyFilter();
+  }
+
   initFoldLists();
+  populateFavSelect();
+  injectItemFavButtons();
+  renderFavorites();
 
   function applyFilter() {
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1949,12 +2150,18 @@
     });
 
     document.querySelectorAll(".unit-group").forEach(function (ug) {
+      if (ug.closest("#favSection")) return;
       const hasVisible = ug.querySelectorAll(".dir-item:not([style*='display: none'])").length > 0;
       ug.style.display = hasVisible ? "" : "none";
       if (q && hasVisible) ug.classList.remove("ug-collapsed");
     });
 
     document.querySelectorAll(".sec-block").forEach(function (sb) {
+      if (sb.id === "favSection") {
+        const showFav = (topic === "all" || topic === "favorites") && !q && activeLevel === "all";
+        sb.style.display = showFav ? "" : "none";
+        return;
+      }
       const hasVisible = sb.querySelectorAll(".dir-item:not([style*='display: none'])").length > 0;
       sb.style.display = hasVisible ? "" : "none";
       if ((q || topic !== "all") && hasVisible) sb.classList.remove("collapsed");
