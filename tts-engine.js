@@ -1018,16 +1018,393 @@
     global.addEventListener("storage", syncBtn);
   }
 
+  function injectMobileSubOnlyOnLessons() {
+    if (document.getElementById("subOnlyModal")) return;
+    const subList = document.getElementById("subList");
+    const ytIframe = document.getElementById("ytPlayer");
+    if (!subList || !ytIframe) return;
+
+    let subsData = null;
+    if (Array.isArray(global.SUBS) && global.SUBS.length) {
+      subsData = global.SUBS;
+    } else {
+      const scripts = document.querySelectorAll("script:not([src])");
+      for (let i = 0; i < scripts.length; i++) {
+        const txt = scripts[i].textContent || "";
+        if (txt.indexOf("const SUBS") === -1) continue;
+        const m = txt.match(/\bconst\s+SUBS\s*=\s*(\[\s*\[[\s\S]*?\]\s*\])\s*;/);
+        if (m) {
+          try { subsData = JSON.parse(m[1]); break; } catch (_) {}
+        }
+      }
+    }
+    if (!Array.isArray(subsData) || !subsData.length) return;
+
+    const subLangBtn = document.getElementById("subLangBtn");
+    const pathStr = String((global.location && global.location.pathname) || "");
+    const isJp = (subLangBtn && subLangBtn.textContent.indexOf("日") !== -1) || /youtube_JP|walk_and_talk_jp/i.test(pathStr);
+    const LANG_SHORT = isJp ? "日" : "英";
+    const LANG_FULL = isJp ? "日文" : "英文";
+    const TTS_CODE = isJp ? "ja-JP" : "en-US";
+    const LANG_MODES = [
+      { cls: "", label: LANG_SHORT + "＋中" },
+      { cls: "lang-orig", label: "僅" + LANG_FULL },
+      { cls: "lang-zh", label: "僅中文" }
+    ];
+
+    function escH(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function fmtSec(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    const styleEl = document.createElement("style");
+    styleEl.id = "msubInjectedStyle";
+    styleEl.textContent =
+      ".msub-modal{display:none;position:fixed;inset:0;z-index:9990;background:#0b1120;color:#f8fafc;flex-direction:column;width:100vw;height:100vh;height:100dvh;--m-sub-fs:21px;}" +
+      ".msub-modal.open{display:flex;}body.msub-open{overflow:hidden!important;}" +
+      "body.msub-open.msub-pip .video-pane{position:static!important;overflow:visible!important;}" +
+      "body.msub-open.msub-pip .video-frame-wrap{position:fixed!important;top:52px!important;right:10px!important;width:176px!important;height:99px!important;z-index:9995!important;border-radius:8px!important;border:1.5px solid rgba(253,224,71,.75)!important;box-shadow:0 8px 24px rgba(0,0,0,.65)!important;background:#000!important;}" +
+      "body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay{display:none!important;}" +
+      ".msub-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;background:#111827;border-bottom:1px solid rgba(148,163,184,.22);flex-shrink:0;}" +
+      ".msub-counter{font-size:.78rem;font-weight:800;color:#fde68a;font-variant-numeric:tabular-nums;}" +
+      ".msub-top-btns{display:flex;flex-wrap:wrap;align-items:center;gap:5px;}" +
+      ".msub-tbtn{border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.9);color:#e2e8f0;border-radius:6px;padding:4px 8px;font-size:.75rem;font-weight:700;cursor:pointer;}" +
+      ".msub-tbtn.active{background:#1d4ed8;border-color:#60a5fa;color:#fff;}" +
+      ".msub-tbtn.close-btn{background:rgba(220,38,38,.22);border-color:rgba(248,113,113,.5);color:#fecaca;}" +
+      ".msub-list{flex:1;overflow-y:auto;padding:14px 12px 38vh;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;}" +
+      ".msub-list.lang-orig .msub-zh{display:none;}.msub-list.lang-zh .msub-orig{display:none;}" +
+      ".msub-item{padding:12px 13px;border-radius:12px;border:1px solid rgba(148,163,184,.16);background:rgba(30,41,59,.45);opacity:.72;cursor:pointer;transition:opacity .15s,background .15s,border-color .15s;}" +
+      ".msub-item.active{opacity:1;background:rgba(30,58,138,.55);border-color:#60a5fa;box-shadow:inset 4px 0 0 #3b82f6;}" +
+      ".msub-item.looping{opacity:1;background:rgba(146,64,14,.48);border-color:#fbbf24;box-shadow:inset 4px 0 0 #f59e0b;}" +
+      ".msub-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;}" +
+      ".msub-time{font-size:.74rem;font-weight:800;color:#93c5fd;font-variant-numeric:tabular-nums;}.msub-item.looping .msub-time{color:#fde047;}" +
+      ".msub-row-acts{display:flex;gap:6px;}" +
+      ".msub-rbtn{border:1px solid rgba(148,163,184,.32);background:rgba(15,23,42,.7);color:#cbd5e1;border-radius:6px;padding:2px 8px;font-size:.74rem;font-weight:700;cursor:pointer;}" +
+      ".msub-rbtn.active{background:#d97706;border-color:#fde047;color:#fff;}" +
+      ".msub-orig{font-size:var(--m-sub-fs,21px);font-weight:800;color:#fff;line-height:1.48;word-break:break-word;}" +
+      ".msub-zh{font-size:calc(var(--m-sub-fs,21px)*.88);font-weight:600;color:#fde68a;line-height:1.44;margin-top:5px;word-break:break-word;}" +
+      ".msub-dock{background:#111827;border-top:1px solid rgba(148,163,184,.25);padding:9px 10px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px;flex-shrink:0;}" +
+      ".msub-dock-main{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.45fr;gap:6px;}" +
+      ".msub-dbtn{border:1px solid rgba(148,163,184,.35);background:#1e293b;color:#f8fafc;border-radius:9px;padding:10px 6px;font-size:.84rem;font-weight:800;cursor:pointer;text-align:center;touch-action:manipulation;}" +
+      ".msub-dbtn.play-btn{background:#1d4ed8;border-color:#60a5fa;color:#fff;}" +
+      ".msub-dbtn.loop-active{background:#d97706;border-color:#fde047;color:#fff;}" +
+      ".msub-dock-sub{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;}" +
+      ".msub-sbtn{border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.8);color:#cbd5e1;border-radius:6px;padding:4px 8px;font-size:.74rem;font-weight:700;cursor:pointer;}" +
+      ".msub-sbtn.active{background:#0f766e;border-color:#5eead4;color:#fff;}";
+    document.head.appendChild(styleEl);
+
+    const fsBtn = document.querySelector('.sub-pos-bar button[onclick*="toggleCustomFullscreen"]');
+    if (fsBtn && fsBtn.parentNode) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dock-btn";
+      b.textContent = "📱 全版字幕";
+      b.title = "手機全版只顯示互動同步字幕（可單句循環與繼續播放）";
+      b.onclick = function () { global.openSubOnlyMode(); };
+      fsBtn.parentNode.insertBefore(b, fsBtn.nextSibling);
+    }
+    if (subLangBtn && subLangBtn.parentNode) {
+      const b2 = document.createElement("button");
+      b2.type = "button";
+      b2.className = "ctrl-btn";
+      b2.textContent = "📱 全版字幕";
+      b2.title = "開啟手機全版純字幕互動模式";
+      b2.onclick = function () { global.openSubOnlyMode(); };
+      subLangBtn.parentNode.insertBefore(b2, subLangBtn.nextSibling);
+    }
+
+    const modal = document.createElement("div");
+    modal.className = "msub-modal";
+    modal.id = "subOnlyModal";
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML =
+      '<div class="msub-top">' +
+      '<span class="msub-counter" id="mSubCounter">📱 全版字幕</span>' +
+      '<div class="msub-top-btns">' +
+      '<button class="msub-tbtn" type="button" id="mFontDecBtn">A-</button>' +
+      '<button class="msub-tbtn" type="button" id="mFontIncBtn">A+</button>' +
+      '<button class="msub-tbtn active" type="button" id="mSubLangBtn">' + LANG_SHORT + '＋中</button>' +
+      '<button class="msub-tbtn active" type="button" id="mFollowBtn">📍 跟隨</button>' +
+      '<button class="msub-tbtn" type="button" id="mPipBtn">📺 小畫面</button>' +
+      '<button class="msub-tbtn close-btn" type="button" id="mCloseBtn">✕ 返回</button>' +
+      "</div></div>" +
+      '<div class="msub-list" id="mSubList"></div>' +
+      '<div class="msub-dock">' +
+      '<div class="msub-dock-main">' +
+      '<button class="msub-dbtn" type="button" id="mPrevBtn">⏮ 上一句</button>' +
+      '<button class="msub-dbtn play-btn" type="button" id="mPlayBtn">⏯ 播放</button>' +
+      '<button class="msub-dbtn" type="button" id="mNextBtn">⏭ 下一句</button>' +
+      '<button class="msub-dbtn" type="button" id="mLoopBtn">🔁 單句循環</button>' +
+      "</div>" +
+      '<div class="msub-dock-sub">' +
+      '<button class="msub-sbtn" type="button" id="mReplayBtn">↺ 重播本句</button>' +
+      '<div style="display:flex;gap:4px;align-items:center;">' +
+      '<span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>' +
+      '<button class="msub-sbtn m-spd" data-rate="0.75" type="button">0.75×</button>' +
+      '<button class="msub-sbtn m-spd" data-rate="0.85" type="button">0.85×</button>' +
+      '<button class="msub-sbtn m-spd active" data-rate="1" type="button">1.0×</button>' +
+      '<button class="msub-sbtn m-spd" data-rate="1.25" type="button">1.25×</button>' +
+      "</div></div></div>";
+    document.body.appendChild(modal);
+
+    let mSubFontPx = 21;
+    try {
+      const mf = Number(global.localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+    } catch (_) {}
+    modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+
+    let mRendered = false;
+    let mFollow = true;
+    let mLangIdx = 0;
+    let isPlaying = false;
+    let hasEverPlayed = false;
+    let autoPipOpened = false;
+
+    function ytCmd(func, args) {
+      const f = document.getElementById("ytPlayer");
+      if (f && f.contentWindow) {
+        f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
+      }
+    }
+
+    function getActiveIdx() {
+      const liveIdxEl = document.getElementById("liveSubIndex");
+      if (liveIdxEl) {
+        const m = (liveIdxEl.textContent || "").match(/#(\d+)\s*\//);
+        if (m) return Number(m[1]) - 1;
+      }
+      const actEl = subList.querySelector(".sub-item.active[data-cue]");
+      return actEl ? Number(actEl.getAttribute("data-cue")) : -1;
+    }
+
+    function getLoopIdx() {
+      const loopBtn = document.getElementById("loopCueBtn");
+      if (loopBtn && loopBtn.classList.contains("loop-on")) {
+        const m = (loopBtn.textContent || "").match(/#(\d+)/);
+        if (m) return Number(m[1]) - 1;
+      }
+      const lpEl = subList.querySelector(".sub-item.looping[data-cue]");
+      return lpEl ? Number(lpEl.getAttribute("data-cue")) : -1;
+    }
+
+    function renderMList() {
+      if (mRendered) return;
+      const mList = document.getElementById("mSubList");
+      const parts = [];
+      subsData.forEach(function (c, idx) {
+        const zh = c[4] || "";
+        const cleanOrig = String(c[2] || "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+        parts.push(
+          '<div class="msub-item" data-mcue="' + idx + '">' +
+          '<div class="msub-item-head">' +
+          '<span class="msub-time">#' + (idx + 1) + " · " + fmtSec(c[0]) + "</span>" +
+          '<div class="msub-row-acts">' +
+          '<button class="msub-rbtn" type="button" data-mloop="' + idx + '">🔁 循環</button>' +
+          (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="' + TTS_CODE + '" data-sub-text="' + escH(cleanOrig) + '">🔊</button>' : "") +
+          "</div></div>" +
+          '<div class="msub-orig">' + escH(c[2]) + "</div>" +
+          (zh ? '<div class="msub-zh">' + escH(zh) + "</div>" : "") +
+          "</div>"
+        );
+      });
+      mList.innerHTML = parts.join("");
+      mRendered = true;
+    }
+
+    function syncMHighlights(forceCenter) {
+      if (!mRendered || !document.body.classList.contains("msub-open")) return;
+      const actIdx = getActiveIdx();
+      const lpIdx = getLoopIdx();
+      const cntEl = document.getElementById("mSubCounter");
+      if (cntEl) {
+        if (lpIdx >= 0) cntEl.textContent = "🔒 循環 #" + (lpIdx + 1) + " / " + subsData.length;
+        else if (actIdx >= 0 && subsData[actIdx]) cntEl.textContent = "#" + (actIdx + 1) + " / " + subsData.length + " · " + fmtSec(subsData[actIdx][0]);
+        else cntEl.textContent = "📱 全版字幕（共 " + subsData.length + " 句）";
+      }
+      const mLoopBtn = document.getElementById("mLoopBtn");
+      if (mLoopBtn) {
+        mLoopBtn.classList.toggle("loop-active", lpIdx >= 0);
+        mLoopBtn.textContent = lpIdx >= 0 ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+      }
+      const mList = document.getElementById("mSubList");
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function (el) { el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function (b) { b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (lpIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="' + lpIdx + '"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = actIdx >= 0 ? actIdx : lpIdx;
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="' + targetIdx + '"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (mFollow || forceCenter) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+
+    global.openSubOnlyMode = function () {
+      const layout = document.getElementById("splitLayout");
+      if (layout) layout.classList.remove("video-hidden");
+      renderMList();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("msub-open");
+      if (!hasEverPlayed) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        document.getElementById("mPipBtn").classList.add("active");
+      }
+      syncMHighlights(true);
+    };
+    global.closeSubOnlyMode = function () {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("msub-open", "msub-pip");
+      document.getElementById("mPipBtn").classList.remove("active");
+    };
+
+    document.getElementById("mCloseBtn").onclick = global.closeSubOnlyMode;
+    document.getElementById("mFontDecBtn").onclick = function () {
+      mSubFontPx = Math.max(15, mSubFontPx - 2);
+      modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+      try { global.localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+    };
+    document.getElementById("mFontIncBtn").onclick = function () {
+      mSubFontPx = Math.min(36, mSubFontPx + 2);
+      modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+      try { global.localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+    };
+    document.getElementById("mSubLangBtn").onclick = function () {
+      mLangIdx = (mLangIdx + 1) % LANG_MODES.length;
+      const cur = LANG_MODES[mLangIdx];
+      const mList = document.getElementById("mSubList");
+      mList.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) mList.classList.add(cur.cls);
+      this.textContent = cur.label;
+    };
+    document.getElementById("mFollowBtn").onclick = function () {
+      mFollow = !mFollow;
+      this.classList.toggle("active", mFollow);
+    };
+    document.getElementById("mPipBtn").onclick = function () {
+      autoPipOpened = false;
+      const on = document.body.classList.toggle("msub-pip");
+      this.classList.toggle("active", on);
+    };
+    document.getElementById("mPlayBtn").onclick = function () {
+      ytCmd(isPlaying ? "pauseVideo" : "playVideo");
+      isPlaying = !isPlaying;
+      this.textContent = isPlaying ? "⏸ 暫停" : "▶ 播放";
+    };
+    document.getElementById("mLoopBtn").onclick = function () {
+      const wasLoop = getLoopIdx() >= 0;
+      if (typeof global.toggleCueLoop === "function") global.toggleCueLoop();
+      if (wasLoop) ytCmd("playVideo");
+      setTimeout(function () { syncMHighlights(false); }, 30);
+    };
+    document.getElementById("mReplayBtn").onclick = function () {
+      if (typeof global.replayCurrentCue === "function") global.replayCurrentCue();
+    };
+    function stepLegacyCue(delta) {
+      let base = getActiveIdx();
+      if (base < 0) base = getLoopIdx();
+      if (base < 0) base = 0;
+      const target = Math.max(0, Math.min(subsData.length - 1, base + delta));
+      if (getLoopIdx() >= 0 && typeof global.toggleCueLoop === "function") global.toggleCueLoop();
+      if (typeof global.seekVideo === "function") global.seekVideo(subsData[target][0], true);
+      setTimeout(function () { syncMHighlights(true); }, 50);
+    }
+    document.getElementById("mPrevBtn").onclick = function () { stepLegacyCue(-1); };
+    document.getElementById("mNextBtn").onclick = function () { stepLegacyCue(1); };
+    modal.querySelectorAll(".m-spd").forEach(function (b) {
+      b.onclick = function () {
+        const r = Number(b.getAttribute("data-rate")) || 1;
+        if (typeof global.setSpeed === "function") global.setSpeed(r, b);
+        modal.querySelectorAll(".m-spd").forEach(function (x) { x.classList.toggle("active", x === b); });
+      };
+    });
+
+    document.getElementById("mSubList").addEventListener("click", function (e) {
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) {
+        e.stopPropagation();
+        const idx = Number(loopBtn.getAttribute("data-mloop"));
+        const wasSameLoop = getLoopIdx() === idx;
+        if (typeof global.toggleCueLoop === "function") global.toggleCueLoop(idx);
+        if (wasSameLoop) ytCmd("playVideo");
+        setTimeout(function () { syncMHighlights(false); }, 30);
+        return;
+      }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof global.speakText === "function") {
+          global.speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        }
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        const curLoop = getLoopIdx();
+        if (curLoop >= 0 && curLoop !== idx && typeof global.toggleCueLoop === "function") global.toggleCueLoop();
+        if (typeof global.seekVideo === "function") global.seekVideo(subsData[idx][0], true);
+        setTimeout(function () { syncMHighlights(false); }, 40);
+      }
+    });
+
+    const obs = new MutationObserver(function () { syncMHighlights(false); });
+    const liveIdxEl = document.getElementById("liveSubIndex");
+    const loopCueBtn = document.getElementById("loopCueBtn");
+    if (liveIdxEl) obs.observe(liveIdxEl, { childList: true, characterData: true, subtree: true });
+    if (loopCueBtn) obs.observe(loopCueBtn, { attributes: true, childList: true });
+    obs.observe(subList, { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+    global.addEventListener("message", function (ev) {
+      if (!ev || typeof ev.data !== "string" || ev.data.indexOf("playerState") === -1) return;
+      try {
+        const d = JSON.parse(ev.data);
+        const st = d && d.info && typeof d.info.playerState === "number" ? d.info.playerState : null;
+        if (st === null) return;
+        isPlaying = st === 1;
+        if (isPlaying) {
+          hasEverPlayed = true;
+          if (autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            document.getElementById("mPipBtn").classList.remove("active");
+          }
+        }
+        const pb = document.getElementById("mPlayBtn");
+        if (pb) pb.textContent = isPlaying ? "⏸ 暫停" : "▶ 播放";
+      } catch (_) {}
+    });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       installOverrides();
       injectToolbarControls();
       injectFavoriteOnLessons();
       injectAddToFlashcardOnLessons();
+      setTimeout(injectMobileSubOnlyOnLessons, 50);
     });
   } else {
     injectToolbarControls();
     injectFavoriteOnLessons();
     injectAddToFlashcardOnLessons();
+    setTimeout(injectMobileSubOnlyOnLessons, 50);
   }
 })(window);
