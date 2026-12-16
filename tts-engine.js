@@ -887,7 +887,7 @@
       document.body.appendChild(s);
     }
     if (!global.FlashcardCloudSync) {
-      loadScript("atfCloudSyncScript", baseHref + "cloud-sync.js?v=1.2", function () {
+      loadScript("atfCloudSyncScript", baseHref + "cloud-sync.js?v=1.3", function () {
         loadScript("atfLoaderScript", baseHref + "add-to-flashcard.js?v=1.0");
       });
     } else {
@@ -898,7 +898,7 @@
   function injectFavoriteOnLessons() {
     const p = String((global.location && global.location.pathname) || "");
     if (/\/album_cards\/|flashcards\.html$|\/index\.html$/i.test(p)) return;
-    if (document.getElementById("favLessonBtn")) return;
+    const existingBtn = document.getElementById("favLessonBtn");
 
     const UID_KEY = "bilingual_flashcard_user_id_v1";
     const IS_FILE = (global.location && global.location.protocol) === "file:";
@@ -978,14 +978,24 @@
         meta[uid] = { items: list, ts: now };
         writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
       }
+      const sync = global.FlashcardCloudSync;
+      if (sync && sync.pushFavorites) {
+        sync.pushFavorites(uid, list, now).catch(function () {});
+      }
     }
 
-    const container = document.querySelector(".toolbar-controls") || document.getElementById("ttsEngineGroup") || document.querySelector(".toolbar");
-    if (!container) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "favLessonBtn";
-    btn.className = document.querySelector(".ctrl-btn") ? "ctrl-btn" : "tts-stop-btn";
+    let btn = existingBtn;
+    if (!btn) {
+      const container = document.querySelector(".toolbar-controls") || document.getElementById("ttsEngineGroup") || document.querySelector(".toolbar");
+      if (!container) return;
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "favLessonBtn";
+      btn.className = document.querySelector(".ctrl-btn") ? "ctrl-btn" : "tts-stop-btn";
+      const homeBtn = container.querySelector('a[href*="index.html"]');
+      if (homeBtn && homeBtn.nextSibling) container.insertBefore(btn, homeBtn.nextSibling);
+      else container.insertBefore(btn, container.firstChild);
+    }
     function syncBtn() {
       const exists = loadFavs().some(function (x) { return x && x.href === getHref(); });
       btn.classList.toggle("active", exists);
@@ -996,7 +1006,7 @@
         btn.style.color = exists ? "#b45309" : "#334155";
       }
     }
-    btn.addEventListener("click", function () {
+    function handleToggleFav() {
       const href = getHref();
       if (!href) return;
       const list = loadFavs();
@@ -1009,13 +1019,38 @@
       }
       saveFavs(list);
       syncBtn();
-    });
-    const homeBtn = container.querySelector('a[href*="index.html"]');
-    if (homeBtn && homeBtn.nextSibling) container.insertBefore(btn, homeBtn.nextSibling);
-    else container.insertBefore(btn, container.firstChild);
+    }
+    if (existingBtn) {
+      global.toggleLessonFav = handleToggleFav;
+    } else {
+      btn.addEventListener("click", handleToggleFav);
+    }
     syncBtn();
     global.addEventListener("pageshow", syncBtn);
     global.addEventListener("storage", syncBtn);
+
+    function syncFavsFromCloud() {
+      const sync = global.FlashcardCloudSync;
+      if (!sync || !sync.pullFavorites) return;
+      const uid = getUid();
+      sync.pullFavorites(uid).then(function (res) {
+        if (res && res.ok && IS_FILE && Array.isArray(res.items)) {
+          const bag = readWinBag();
+          const meta = Object.assign({}, bag.favMeta || {});
+          meta[uid] = { items: res.items, ts: res.ts || Date.now() };
+          writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+        }
+        syncBtn();
+      });
+    }
+    if (global.FlashcardCloudSync && global.FlashcardCloudSync.pullFavorites) {
+      syncFavsFromCloud();
+    } else {
+      const syncScript = document.getElementById("atfCloudSyncScript");
+      if (syncScript) {
+        syncScript.addEventListener("load", syncFavsFromCloud);
+      }
+    }
   }
 
   function injectMobileSubOnlyOnLessons() {
@@ -1397,14 +1432,14 @@
     document.addEventListener("DOMContentLoaded", function () {
       installOverrides();
       injectToolbarControls();
-      injectFavoriteOnLessons();
       injectAddToFlashcardOnLessons();
+      injectFavoriteOnLessons();
       setTimeout(injectMobileSubOnlyOnLessons, 50);
     });
   } else {
     injectToolbarControls();
-    injectFavoriteOnLessons();
     injectAddToFlashcardOnLessons();
+    injectFavoriteOnLessons();
     setTimeout(injectMobileSubOnlyOnLessons, 50);
   }
 })(window);

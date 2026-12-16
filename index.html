@@ -713,6 +713,7 @@
         <div class="sec-head">
           <h2>⭐ 我的最愛</h2>
           <span class="sec-count" id="favCount">0 篇</span>
+          <span class="sec-count" id="favSyncStatus" style="margin-left:6px;font-weight:500;"></span>
         </div>
         <div class="unit-group">
           <div class="fav-add-row">
@@ -1852,6 +1853,7 @@
 
 <button id="backTopBtn" class="back-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="回到頁面頂端">⬆ 頂端</button>
 
+<script src="cloud-sync.js?v=1.3" charset="utf-8"></script>
 <script>
   const VIEW_KEY = "bilingual_index_view_mode_v1";
   let activeLevel = "all";
@@ -2058,6 +2060,38 @@
     return list;
   }
 
+  function setFavSyncStatus(text, color) {
+    const el = document.getElementById("favSyncStatus");
+    if (!el) return;
+    el.textContent = text || "";
+    el.style.color = color || "";
+  }
+
+  let lastFavPullAt = 0;
+  function syncFavoritesFromCloud(force) {
+    if (!window.FlashcardCloudSync || !window.FlashcardCloudSync.pullFavorites) return;
+    const now = Date.now();
+    if (!force && (now - lastFavPullAt) < 10000) return;
+    lastFavPullAt = now;
+    const uidAtStart = currentUid;
+    setFavSyncStatus("☁️ 同步中...", "#64748b");
+    window.FlashcardCloudSync.pullFavorites(uidAtStart).then(function (res) {
+      if (currentUid !== uidAtStart) return;
+      if (res && res.ok) {
+        if (IS_FILE && Array.isArray(res.items)) {
+          const bag = readWinBag();
+          const meta = Object.assign({}, bag.favMeta || {});
+          meta[uidAtStart] = { items: res.items, ts: res.ts || Date.now() };
+          writeWinBag({ uid: uidAtStart, favMeta: meta, favsByUid: undefined });
+        }
+        renderFavorites();
+        setFavSyncStatus("☁️ 已同步", "#16a34a");
+      } else {
+        setFavSyncStatus("⚠️ 離線", "#d97706");
+      }
+    });
+  }
+
   function saveFavorites(list) {
     const cleanList = Array.isArray(list) ? list : [];
     const now = Date.now();
@@ -2070,6 +2104,18 @@
       const meta = Object.assign({}, bag.favMeta || {});
       meta[currentUid] = { items: cleanList, ts: now };
       writeWinBag({ uid: currentUid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      setFavSyncStatus("☁️ 上傳中...", "#64748b");
+      window.FlashcardCloudSync.pushFavorites(currentUid, cleanList, now).then(function (res) {
+        if (res && res.ok) {
+          setFavSyncStatus("☁️ 已同步", "#16a34a");
+        } else {
+          setFavSyncStatus("⚠️ 本機已存", "#d97706");
+        }
+      }).catch(function () {
+        setFavSyncStatus("⚠️ 本機已存", "#d97706");
+      });
     }
   }
 
@@ -2200,18 +2246,20 @@
     renderUidPill();
     renderFavorites();
     applyFilter();
+    syncFavoritesFromCloud(true);
   }
 
   initFoldLists();
   populateFavSelect();
   injectItemFavButtons();
   renderFavorites();
+  syncFavoritesFromCloud(true);
 
-  window.addEventListener("pageshow", function () { renderFavorites(); });
-  window.addEventListener("focus", function () { renderFavorites(); });
+  window.addEventListener("pageshow", function () { renderFavorites(); syncFavoritesFromCloud(false); });
+  window.addEventListener("focus", function () { renderFavorites(); syncFavoritesFromCloud(false); });
   window.addEventListener("storage", function () { renderFavorites(); });
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) renderFavorites();
+    if (!document.hidden) { renderFavorites(); syncFavoritesFromCloud(false); }
   });
 
   function applyFilter() {

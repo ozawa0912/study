@@ -8,6 +8,9 @@
 
   const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwlptd1J4oAEbV_p9U1w_t_QaKV1qrGohM-_8xawizyVtJgxqhnDd2f_MrQJMMufExf/exec";
   const USER_ID_KEY = "bilingual_flashcard_user_id_v1";
+  const FAV_DECK_ID = "__favorites__";
+  const FAV_KEY_PREFIX = "bilingual_favorites_v1::";
+  const FAV_TS_PREFIX = "bilingual_favorites_ts_v1::";
 
   // 專輯閃卡清單（供教材頁反白加入時選擇目標專輯）
   const KNOWN_DECKS = [
@@ -149,6 +152,101 @@
     });
   }
 
+  function loadLocalFavorites(userId) {
+    const uid = sanitizeUserId(userId || getUserId());
+    const key = FAV_KEY_PREFIX + uid;
+    const tKey = FAV_TS_PREFIX + uid;
+    let items = [];
+    let ts = 0;
+    try {
+      const parsed = JSON.parse(global.localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) items = parsed;
+      ts = Number(global.localStorage.getItem(tKey) || "0") || 0;
+    } catch (_) {}
+
+    if (uid !== "default") {
+      try {
+        const legacy = JSON.parse(global.localStorage.getItem(FAV_KEY_PREFIX + "default") || "[]");
+        if (Array.isArray(legacy) && legacy.length) {
+          legacy.forEach(function (it) {
+            if (it && it.href && !items.some(function (x) { return x && x.href === it.href; })) {
+              items.unshift(it);
+            }
+          });
+          ts = Date.now();
+          global.localStorage.removeItem(FAV_KEY_PREFIX + "default");
+          global.localStorage.setItem(key, JSON.stringify(items));
+          global.localStorage.setItem(tKey, String(ts));
+        }
+      } catch (_) {}
+    }
+
+    return { items: items, ts: ts };
+  }
+
+  function saveLocalFavorites(userId, items, ts) {
+    const uid = sanitizeUserId(userId || getUserId());
+    const cleanItems = Array.isArray(items) ? items : [];
+    const stamp = Number(ts || 0) || Date.now();
+    try {
+      global.localStorage.setItem(FAV_KEY_PREFIX + uid, JSON.stringify(cleanItems));
+      global.localStorage.setItem(FAV_TS_PREFIX + uid, String(stamp));
+    } catch (_) {}
+    return { items: cleanItems, ts: stamp };
+  }
+
+  function pushFavorites(userId, items, ts) {
+    const uid = setUserId(userId || getUserId());
+    const saved = saveLocalFavorites(uid, items, ts);
+    if (!isEnabled()) {
+      return Promise.resolve({ ok: true, localOnly: true, items: saved.items, ts: saved.ts });
+    }
+    return postJson({
+      action: "save",
+      user_id: uid,
+      deck_id: FAV_DECK_ID,
+      device_info: getDeviceInfo(),
+      progress: { items: saved.items, ts: saved.ts }
+    });
+  }
+
+  function pullFavorites(userId) {
+    const uid = sanitizeUserId(userId || getUserId());
+    const local = loadLocalFavorites(uid);
+    if (!isEnabled()) {
+      return Promise.resolve({ ok: true, items: local.items, ts: local.ts, source: "local" });
+    }
+    const url =
+      CLOUD_SYNC_URL.trim() +
+      "?action=load&user_id=" + encodeURIComponent(uid) +
+      "&deck_id=" + encodeURIComponent(FAV_DECK_ID) +
+      "&t=" + Date.now();
+    return fetch(url, { method: "GET", cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.ok) {
+          const prog = (data.progress && typeof data.progress === "object") ? data.progress : {};
+          const cloudItems = Array.isArray(prog.items) ? prog.items : null;
+          const cloudTs = Number(prog.ts || 0) || 0;
+          if (cloudItems !== null && (cloudTs > local.ts || (local.ts === 0 && local.items.length === 0))) {
+            const finalTs = cloudTs || Date.now();
+            saveLocalFavorites(uid, cloudItems, finalTs);
+            return { ok: true, items: cloudItems, ts: finalTs, source: "cloud", updated: true };
+          }
+          if (local.items.length > 0 && (cloudItems === null || local.ts > cloudTs)) {
+            const pushTs = local.ts || Date.now();
+            pushFavorites(uid, local.items, pushTs).catch(function () {});
+            return { ok: true, items: local.items, ts: pushTs, source: "local_pushed" };
+          }
+          return { ok: true, items: local.items, ts: local.ts, source: "synced" };
+        }
+        return { ok: false, items: local.items, ts: local.ts, source: "cloud_error" };
+      })
+      .catch(function () {
+        return { ok: false, items: local.items, ts: local.ts, source: "offline" };
+      });
+  }
+
   function createSyncController(options) {
     const deckId = options.deckId;
     const onProgressLoaded = options.onProgressLoaded;
@@ -269,6 +367,10 @@
     getKnownDecks: function () { return KNOWN_DECKS.slice(); },
     previewCard: previewCard,
     addCustomCard: addCustomCard,
-    deleteCustomCard: deleteCustomCard
+    deleteCustomCard: deleteCustomCard,
+    loadLocalFavorites: loadLocalFavorites,
+    saveLocalFavorites: saveLocalFavorites,
+    pushFavorites: pushFavorites,
+    pullFavorites: pullFavorites
   };
 })(window);

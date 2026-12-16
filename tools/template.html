@@ -738,6 +738,9 @@ render();
       meta[uid] = { items: list, ts: now };
       writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
     }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
   }
   function syncBtn(){
     const btn = document.getElementById("favLessonBtn");
