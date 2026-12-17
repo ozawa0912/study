@@ -505,7 +505,37 @@
   let runToken = 0;
   const sharedPlayer = new Audio();
   sharedPlayer.preload = "auto";
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  let activeSource = null;
+  const bufferCache = new Map();
+  const useWebAudio = Boolean(AudioCtx && location.protocol !== "file:");
   let waitTimer = null;
+
+  function unlockAudioEngine() {
+    if (useWebAudio) {
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
+    }
+  }
+
+  function loadAudioBuffer(src) {
+    if (bufferCache.has(src)) return bufferCache.get(src);
+    const p = fetch(src)
+      .then(function (r) {
+        if (!r.ok) throw new Error("http-" + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        return audioCtx.decodeAudioData(buf);
+      });
+    bufferCache.set(src, p);
+    return p;
+  }
   let answerRevealed = true;
   let favSet = new Set();
   let wakeLockSentinel = null;
@@ -641,17 +671,23 @@
     return copy;
   }
 
-  function clearPlaybackTimers() {
+  function clearPlaybackTimers(stopAudio) {
     runToken += 1;
     if (waitTimer) {
       clearTimeout(waitTimer);
       waitTimer = null;
     }
+    if (activeSource) {
+      activeSource.onended = null;
+      try { activeSource.stop(); } catch (_) {}
+      try { activeSource.disconnect(); } catch (_) {}
+      activeSource = null;
+    }
     sharedPlayer.onended = null;
     sharedPlayer.onerror = null;
-    try {
-      sharedPlayer.pause();
-    } catch (_) {}
+    if (stopAudio !== false) {
+      try { sharedPlayer.pause(); } catch (_) {}
+    }
     setActiveStep(null);
   }
 
@@ -776,10 +812,16 @@
 
   function playCurrentCardSequence(autoAdvance) {
     if (!deck.length) return;
-    clearPlaybackTimers();
+    clearPlaybackTimers(false);
     const myToken = runToken;
     const item = deck[currentIdx];
     const steps = getStepsForMode(item);
+
+    if (useWebAudio) {
+      unlockAudioEngine();
+      // 預先解碼本張卡片的音檔
+      steps.forEach(function (st) { loadAudioBuffer(st.src).catch(function () {}); });
+    }
 
     function runStep(stepIdx) {
       if (myToken !== runToken) return;
@@ -815,6 +857,10 @@
 
       function afterAudio() {
         if (myToken !== runToken) return;
+        if (activeSource) {
+          activeSource.onended = null;
+          activeSource = null;
+        }
         sharedPlayer.onended = null;
         sharedPlayer.onerror = null;
         setActiveStep(null);
@@ -824,20 +870,41 @@
         }, step.pauseMs);
       }
 
-      sharedPlayer.onended = afterAudio;
-      sharedPlayer.onerror = afterAudio;
-      sharedPlayer.src = step.src;
-      try { sharedPlayer.currentTime = 0; } catch (_) {}
-      const playPromise = sharedPlayer.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(function (err) {
+      function playViaHtmlAudio() {
+        if (myToken !== runToken) return;
+        sharedPlayer.onended = afterAudio;
+        sharedPlayer.onerror = afterAudio;
+        sharedPlayer.src = step.src;
+        const playPromise = sharedPlayer.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function (err) {
+            if (myToken !== runToken) return;
+            if (err && err.name === "AbortError") return;
+            clearPlaybackTimers(true);
+            releaseWakeLock();
+            playState = "paused";
+            updatePlayButtonUI();
+          });
+        }
+      }
+
+      if (useWebAudio && audioCtx) {
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        loadAudioBuffer(step.src).then(function (decoded) {
           if (myToken !== runToken) return;
-          if (err && err.name === "AbortError") return;
-          clearPlaybackTimers();
-          releaseWakeLock();
-          playState = "paused";
-          updatePlayButtonUI();
+          const srcNode = audioCtx.createBufferSource();
+          srcNode.buffer = decoded;
+          srcNode.connect(audioCtx.destination);
+          activeSource = srcNode;
+          srcNode.onended = afterAudio;
+          srcNode.start(0);
+        }).catch(function () {
+          playViaHtmlAudio();
         });
+      } else {
+        playViaHtmlAudio();
       }
     }
 
@@ -845,7 +912,7 @@
   }
 
   function pauseAutoPlay() {
-    clearPlaybackTimers();
+    clearPlaybackTimers(true);
     releaseWakeLock();
     if (playState === "playing") {
       playState = "paused";
@@ -855,6 +922,7 @@
 
   function startOrResumeAutoPlay() {
     if (!deck.length) return;
+    unlockAudioEngine();
     isSingleReplay = false;
     playState = "playing";
     updatePlayButtonUI();
@@ -873,7 +941,7 @@
   function goToCard(delta) {
     if (!deck.length) return;
     const wasPlaying = playState === "playing";
-    clearPlaybackTimers();
+    clearPlaybackTimers(!wasPlaying);
     currentIdx = (currentIdx + delta + deck.length) % deck.length;
     renderCard();
     if (wasPlaying) {
@@ -886,6 +954,7 @@
 
   function replayCurrentCard() {
     if (!deck.length) return;
+    unlockAudioEngine();
     const autoAdv = playState === "playing";
     isSingleReplay = !autoAdv;
     playCurrentCardSequence(autoAdv);
