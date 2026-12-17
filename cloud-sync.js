@@ -152,10 +152,14 @@
     });
   }
 
-  function loadLocalFavorites(userId) {
+  function loadLocalFavorites(userId, opts) {
+    const o = opts || {};
+    const keyPrefix = o.keyPrefix || FAV_KEY_PREFIX;
+    const tsPrefix = o.tsPrefix || FAV_TS_PREFIX;
+    const migrateDefault = o.migrateDefault !== false;
     const uid = sanitizeUserId(userId || getUserId());
-    const key = FAV_KEY_PREFIX + uid;
-    const tKey = FAV_TS_PREFIX + uid;
+    const key = keyPrefix + uid;
+    const tKey = tsPrefix + uid;
     let items = [];
     let ts = 0;
     try {
@@ -164,17 +168,17 @@
       ts = Number(global.localStorage.getItem(tKey) || "0") || 0;
     } catch (_) {}
 
-    if (uid !== "default") {
+    if (migrateDefault && uid !== "default") {
       try {
-        const legacy = JSON.parse(global.localStorage.getItem(FAV_KEY_PREFIX + "default") || "[]");
+        const legacy = JSON.parse(global.localStorage.getItem(keyPrefix + "default") || "[]");
         if (Array.isArray(legacy) && legacy.length) {
           legacy.forEach(function (it) {
-            if (it && it.href && !items.some(function (x) { return x && x.href === it.href; })) {
+            if (it && !items.some(function (x) { return JSON.stringify(x) === JSON.stringify(it); })) {
               items.unshift(it);
             }
           });
           ts = Date.now();
-          global.localStorage.removeItem(FAV_KEY_PREFIX + "default");
+          global.localStorage.removeItem(keyPrefix + "default");
           global.localStorage.setItem(key, JSON.stringify(items));
           global.localStorage.setItem(tKey, String(ts));
         }
@@ -184,42 +188,49 @@
     return { items: items, ts: ts };
   }
 
-  function saveLocalFavorites(userId, items, ts) {
+  function saveLocalFavorites(userId, items, ts, opts) {
+    const o = opts || {};
+    const keyPrefix = o.keyPrefix || FAV_KEY_PREFIX;
+    const tsPrefix = o.tsPrefix || FAV_TS_PREFIX;
     const uid = sanitizeUserId(userId || getUserId());
     const cleanItems = Array.isArray(items) ? items : [];
     const stamp = Number(ts || 0) || Date.now();
     try {
-      global.localStorage.setItem(FAV_KEY_PREFIX + uid, JSON.stringify(cleanItems));
-      global.localStorage.setItem(FAV_TS_PREFIX + uid, String(stamp));
+      global.localStorage.setItem(keyPrefix + uid, JSON.stringify(cleanItems));
+      global.localStorage.setItem(tsPrefix + uid, String(stamp));
     } catch (_) {}
     return { items: cleanItems, ts: stamp };
   }
 
-  function pushFavorites(userId, items, ts) {
+  function pushFavorites(userId, items, ts, opts) {
+    const o = opts || {};
+    const deckId = o.deckId || FAV_DECK_ID;
     const uid = setUserId(userId || getUserId());
-    const saved = saveLocalFavorites(uid, items, ts);
+    const saved = saveLocalFavorites(uid, items, ts, o);
     if (!isEnabled()) {
       return Promise.resolve({ ok: true, localOnly: true, items: saved.items, ts: saved.ts });
     }
     return postJson({
       action: "save",
       user_id: uid,
-      deck_id: FAV_DECK_ID,
+      deck_id: deckId,
       device_info: getDeviceInfo(),
       progress: { items: saved.items, ts: saved.ts }
     });
   }
 
-  function pullFavorites(userId) {
+  function pullFavorites(userId, opts) {
+    const o = opts || {};
+    const deckId = o.deckId || FAV_DECK_ID;
     const uid = sanitizeUserId(userId || getUserId());
-    const local = loadLocalFavorites(uid);
+    const local = loadLocalFavorites(uid, o);
     if (!isEnabled()) {
       return Promise.resolve({ ok: true, items: local.items, ts: local.ts, source: "local" });
     }
     const url =
       CLOUD_SYNC_URL.trim() +
       "?action=load&user_id=" + encodeURIComponent(uid) +
-      "&deck_id=" + encodeURIComponent(FAV_DECK_ID) +
+      "&deck_id=" + encodeURIComponent(deckId) +
       "&t=" + Date.now();
     return fetch(url, { method: "GET", cache: "no-store" })
       .then(function (r) { return r.json(); })
@@ -230,12 +241,12 @@
           const cloudTs = Number(prog.ts || 0) || 0;
           if (cloudItems !== null && (cloudTs > local.ts || (local.ts === 0 && local.items.length === 0))) {
             const finalTs = cloudTs || Date.now();
-            saveLocalFavorites(uid, cloudItems, finalTs);
+            saveLocalFavorites(uid, cloudItems, finalTs, o);
             return { ok: true, items: cloudItems, ts: finalTs, source: "cloud", updated: true };
           }
           if (local.items.length > 0 && (cloudItems === null || local.ts > cloudTs)) {
             const pushTs = local.ts || Date.now();
-            pushFavorites(uid, local.items, pushTs).catch(function () {});
+            pushFavorites(uid, local.items, pushTs, o).catch(function () {});
             return { ok: true, items: local.items, ts: pushTs, source: "local_pushed" };
           }
           return { ok: true, items: local.items, ts: local.ts, source: "synced" };

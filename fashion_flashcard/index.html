@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>時尚品牌雙語發音閃卡｜Top Fashion Brands 2026</title>
+<style>
+  :root {
+    --bg: #111315;
+    --card: #1A1D21;
+    --card-border: #2B3038;
+    --text: #FFFFFF;
+    --gold: #D4AF37;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+    --gray: #E0E0E0;
+    --muted: #8E97A4;
+    --pill-bg: #22262C;
+    --pill-bd: #343A44;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Yu Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 18px 28px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 頂部列與進度條 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .home-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .home-link:hover { color: var(--text); border-color: var(--gold); }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .uid-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+    background: var(--pill-bg);
+    border: 1px solid var(--card-border);
+  }
+  .sync-badge {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-meta {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: #20242A;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #B88F24, var(--gold));
+    transition: width 0.25s ease;
+  }
+
+  /* 控制列（篩選、模式、洗牌、盲聽、循環） */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select, button {
+    font: inherit;
+    color: var(--gray);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-bd);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  select:hover, button:hover { border-color: var(--gold); color: var(--text); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-bd);
+    font-size: 13px;
+    color: var(--gray);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+
+  /* 主閃卡 */
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 26px 28px 30px;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cat-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .card-head-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fav-star-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+  }
+  .fav-star-btn.is-fav {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .origin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+    letter-spacing: 0.04em;
+  }
+  .origin-badge img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+
+  .card-body {
+    text-align: center;
+    padding: 28px 8px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-en {
+    font-size: clamp(34px, 5.5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .answer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .card.blind-hidden .answer-block {
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .blind-hint {
+    display: none;
+    font-size: 13px;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px dashed rgba(212, 175, 55, 0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+  .card.blind-hidden .blind-hint { display: inline-block; }
+
+  .brand-ja {
+    font-size: clamp(22px, 3.2vw, 34px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .brand-zh {
+    font-size: clamp(19px, 2.5vw, 26px);
+    font-weight: 700;
+    color: var(--gray);
+  }
+  .brand-desc {
+    max-width: 640px;
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 1.6;
+    color: #B9C1CC;
+    margin: 2px 0 4px;
+  }
+  .site-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--pill-bd);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .site-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .site-pill.is-hidden { display: none; }
+
+  /* 發音高亮指示條 */
+  .status-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .step-pill {
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: 12px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-bd);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.15s ease;
+  }
+  .step-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111315;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.32);
+  }
+  .step-pill.dimmed { opacity: 0.35; }
+
+  /* 播放控制按鈕 */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111315;
+    font-weight: 800;
+    padding: 11px 22px;
+    font-size: 15px;
+  }
+  .btn-primary:hover {
+    background: #E2BE48;
+    border-color: #E2BE48;
+    color: #111315;
+  }
+  .btn-ctrl {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .shortcut-hint {
+    margin-top: auto;
+    text-align: center;
+    font-size: 12px;
+    color: #6B7280;
+    padding-top: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .app { padding: 14px 12px 22px; gap: 12px; }
+    .card { padding: 18px 16px 22px; min-height: 390px; border-radius: 18px; }
+    .status-bar { gap: 6px; }
+    .step-pill { font-size: 12px; padding: 8px 4px; }
+    .shortcut-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-link" id="homeLink" href="../study/index.html">← 返回學習首頁</a>
+    <div class="topbar-right">
+      <button type="button" class="uid-btn" id="uidBtn" title="切換使用者 ID（與全站雲端同步共用）">👤 ID: <span id="uidLabel">...</span></button>
+      <span class="sync-badge" id="syncStatus"></span>
+      <div class="progress-meta" id="progressText">1 / 80</div>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <section class="toolbar" aria-label="篩選與設定">
+    <div class="toolbar-group">
+      <select id="categorySelect" aria-label="品牌類別篩選">
+        <option value="all">全部品牌 (80)</option>
+      </select>
+      <select id="countrySelect" aria-label="國家篩選">
+        <option value="all">全部國家</option>
+      </select>
+      <select id="langModeSelect" aria-label="發音模式">
+        <option value="both">英＋日</option>
+        <option value="en">僅英文</option>
+        <option value="ja">僅日文</option>
+      </select>
+      <button type="button" id="shuffleBtn">🔀 亂數重新排列</button>
+    </div>
+    <div class="toolbar-group">
+      <label class="toggle-chip">
+        <input type="checkbox" id="favOnlyToggle">
+        <span>★ 僅播收藏 (<span id="favCountLabel">0</span>)</span>
+      </label>
+      <label class="toggle-chip">
+        <input type="checkbox" id="blindToggle">
+        <span>盲聽模式</span>
+      </label>
+      <label class="toggle-chip">
+        <input type="checkbox" id="loopToggle" checked>
+        <span>播完重新洗牌循環</span>
+      </label>
+    </div>
+  </section>
+
+  <main class="card" id="flashcard" tabindex="0">
+    <div class="card-head">
+      <div class="cat-label" id="catLabel">The Global Top 10（全球 Top 10）</div>
+      <div class="card-head-right">
+        <div class="origin-badge" id="originBadge">
+          <img id="flagImg" src="flags/FR.png" alt="">
+          <span id="originText">法國 · EST. 1854</span>
+        </div>
+        <button type="button" class="fav-star-btn" id="favStarBtn" title="收藏此品牌（雲端同步）" aria-label="收藏此品牌">☆</button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="brand-en" id="brandEn">Louis Vuitton</div>
+      <div class="blind-hint" id="blindHint">盲聽模式中：播畢自動揭曉，或點擊卡片查看解答</div>
+      <div class="answer-block" id="answerBlock">
+        <div class="brand-ja" id="brandJa">ルイ・ヴィトン</div>
+        <div class="brand-zh" id="brandZh">路易威登</div>
+        <p class="brand-desc" id="brandDesc"></p>
+        <a class="site-pill" id="siteLink" href="#" target="_blank" rel="noopener noreferrer">官方網站 ↗</a>
+      </div>
+    </div>
+
+    <div class="status-bar" aria-label="發音進度">
+      <div class="step-pill" data-step="en_slow">EN 慢速</div>
+      <div class="step-pill" data-step="en_normal">EN 常速</div>
+      <div class="step-pill" data-step="ja_slow">JA 慢速</div>
+      <div class="step-pill" data-step="ja_normal">JA 常速</div>
+    </div>
+  </main>
+
+  <section class="controls" aria-label="播放控制">
+    <button type="button" class="btn-ctrl" id="prevBtn">⏮ 上一張</button>
+    <button type="button" class="btn-primary" id="playPauseBtn">▶ 開始自動播放</button>
+    <button type="button" class="btn-ctrl" id="replayBtn">↻ 重播</button>
+    <button type="button" class="btn-ctrl" id="nextBtn">下一張 ⏭</button>
+  </section>
+
+  <footer class="shortcut-hint">
+    快捷鍵：空白鍵 暫停/繼續 ｜ ← → 切換品牌 ｜ R 重播
+  </footer>
+</div>
+
+<script src="brands_data.js" charset="utf-8"></script>
+<script>
+(function () {
+  "use strict";
+
+  const homeLink = document.getElementById("homeLink");
+  homeLink.href = "../index.html";
+
+  const RAW_DATA = window.FASHION_BRANDS_DATA || { categories: [], brands: [] };
+  const ALL_BRANDS = Array.isArray(RAW_DATA.brands) ? RAW_DATA.brands : [];
+  const CATEGORIES = Array.isArray(RAW_DATA.categories) ? RAW_DATA.categories : [];
+
+  const catSelect = document.getElementById("categorySelect");
+  const countrySelect = document.getElementById("countrySelect");
+  const langSelect = document.getElementById("langModeSelect");
+  const shuffleBtn = document.getElementById("shuffleBtn");
+  const favOnlyToggle = document.getElementById("favOnlyToggle");
+  const favCountLabel = document.getElementById("favCountLabel");
+  const blindToggle = document.getElementById("blindToggle");
+  const loopToggle = document.getElementById("loopToggle");
+
+  const uidBtn = document.getElementById("uidBtn");
+  const uidLabel = document.getElementById("uidLabel");
+  const syncStatus = document.getElementById("syncStatus");
+
+  const cardEl = document.getElementById("flashcard");
+  const progressText = document.getElementById("progressText");
+  const progressFill = document.getElementById("progressFill");
+  const catLabel = document.getElementById("catLabel");
+  const flagImg = document.getElementById("flagImg");
+  const originText = document.getElementById("originText");
+  const favStarBtn = document.getElementById("favStarBtn");
+  const brandEn = document.getElementById("brandEn");
+  const brandJa = document.getElementById("brandJa");
+  const brandZh = document.getElementById("brandZh");
+  const brandDesc = document.getElementById("brandDesc");
+  const siteLink = document.getElementById("siteLink");
+
+  const prevBtn = document.getElementById("prevBtn");
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const replayBtn = document.getElementById("replayBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const stepPills = Array.from(document.querySelectorAll(".step-pill"));
+
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const FAV_SYNC_OPTS = {
+    deckId: "__fashion_favorites__",
+    keyPrefix: "fashion_favs_v1::",
+    tsPrefix: "fashion_favs_ts_v1::",
+    migrateDefault: false
+  };
+
+  let deck = [];
+  let currentIdx = 0;
+  let playState = "idle"; // "idle" | "playing" | "paused"
+  let isSingleReplay = false;
+  let runToken = 0;
+  let activeAudio = null;
+  let waitTimer = null;
+  let answerRevealed = true;
+  let favSet = new Set();
+  let wakeLockSentinel = null;
+
+  function getUid() {
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.getUserId) {
+      return window.FlashcardCloudSync.getUserId();
+    }
+    let uid = "";
+    try { uid = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g, "_").slice(0, 40); } catch (_) {}
+    if (!uid) {
+      uid = "user_" + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(UID_KEY, uid); } catch (_) {}
+    }
+    return uid;
+  }
+
+  function renderUidUI() {
+    uidLabel.textContent = getUid();
+  }
+
+  function setSyncText(text, color) {
+    syncStatus.textContent = text || "";
+    syncStatus.style.color = color || "";
+  }
+
+  function loadLocalFavs() {
+    const uid = getUid();
+    let arr = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(FAV_SYNC_OPTS.keyPrefix + uid) || "[]");
+      if (Array.isArray(parsed)) arr = parsed;
+    } catch (_) {}
+    favSet = new Set(arr.filter(Boolean));
+    favCountLabel.textContent = String(favSet.size);
+  }
+
+  function saveFavsAndSync() {
+    const uid = getUid();
+    const list = Array.from(favSet);
+    const now = Date.now();
+    try {
+      localStorage.setItem(FAV_SYNC_OPTS.keyPrefix + uid, JSON.stringify(list));
+      localStorage.setItem(FAV_SYNC_OPTS.tsPrefix + uid, String(now));
+    } catch (_) {}
+    favCountLabel.textContent = String(favSet.size);
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      setSyncText("☁️ 上傳中...", "#8E97A4");
+      window.FlashcardCloudSync.pushFavorites(uid, list, now, FAV_SYNC_OPTS).then(function (res) {
+        if (res && res.ok) setSyncText("☁️ 已同步", "#4ADE80");
+        else setSyncText("⚠️ 本機已存", "#FBBF24");
+      }).catch(function () {
+        setSyncText("⚠️ 本機已存", "#FBBF24");
+      });
+    }
+  }
+
+  function pullFavsFromCloud() {
+    if (!window.FlashcardCloudSync || !window.FlashcardCloudSync.pullFavorites) return;
+    const uid = getUid();
+    setSyncText("☁️ 同步中...", "#8E97A4");
+    window.FlashcardCloudSync.pullFavorites(uid, FAV_SYNC_OPTS).then(function (res) {
+      if (getUid() !== uid) return;
+      if (res && res.ok && Array.isArray(res.items)) {
+        favSet = new Set(res.items.filter(Boolean));
+        favCountLabel.textContent = String(favSet.size);
+        if (favOnlyToggle.checked) buildDeck(false);
+        else renderCard();
+        setSyncText("☁️ 已同步", "#4ADE80");
+      } else {
+        setSyncText("⚠️ 離線", "#FBBF24");
+      }
+    });
+  }
+
+  async function requestWakeLock() {
+    if (!("wakeLock" in navigator) || document.hidden) return;
+    try {
+      if (!wakeLockSentinel) {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", function () {
+          wakeLockSentinel = null;
+        });
+      }
+    } catch (_) {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLockSentinel) {
+      try { wakeLockSentinel.release(); } catch (_) {}
+      wakeLockSentinel = null;
+    }
+  }
+
+  function initCategories() {
+    catSelect.innerHTML = '<option value="all">全部品牌 (' + ALL_BRANDS.length + ")</option>";
+    CATEGORIES.forEach(function (c) {
+      const count = ALL_BRANDS.filter(function (b) { return b.category_en === c.en; }).length;
+      const opt = document.createElement("option");
+      opt.value = c.en;
+      opt.textContent = c.zh + " (" + count + ")";
+      catSelect.appendChild(opt);
+    });
+  }
+
+  function initCountries() {
+    const counts = {};
+    const names = {};
+    ALL_BRANDS.forEach(function (b) {
+      counts[b.country_code] = (counts[b.country_code] || 0) + 1;
+      names[b.country_code] = b.country_zh;
+    });
+    const sorted = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a];
+    });
+    countrySelect.innerHTML = '<option value="all">全部國家 (' + ALL_BRANDS.length + ")</option>";
+    sorted.forEach(function (cc) {
+      const opt = document.createElement("option");
+      opt.value = cc;
+      opt.textContent = names[cc] + " (" + counts[cc] + ")";
+      countrySelect.appendChild(opt);
+    });
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function clearPlaybackTimers() {
+    runToken += 1;
+    if (waitTimer) {
+      clearTimeout(waitTimer);
+      waitTimer = null;
+    }
+    if (activeAudio) {
+      try {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch (_) {}
+      activeAudio = null;
+    }
+    setActiveStep(null);
+  }
+
+  function setActiveStep(stepKey) {
+    const mode = langSelect.value;
+    stepPills.forEach(function (pill) {
+      const key = pill.getAttribute("data-step");
+      const enabled =
+        mode === "both" ||
+        (mode === "en" && key.indexOf("en_") === 0) ||
+        (mode === "ja" && key.indexOf("ja_") === 0);
+      pill.classList.toggle("dimmed", !enabled);
+      pill.classList.toggle("active", Boolean(stepKey && key === stepKey));
+    });
+  }
+
+  function updatePlayButtonUI() {
+    if (playState === "playing") {
+      playPauseBtn.textContent = "⏸ 暫停";
+    } else if (playState === "paused") {
+      playPauseBtn.textContent = "▶ 繼續播放";
+    } else {
+      playPauseBtn.textContent = "▶ 開始自動播放";
+    }
+  }
+
+  function updateBlindUI() {
+    const hide = blindToggle.checked && !answerRevealed;
+    cardEl.classList.toggle("blind-hidden", hide);
+  }
+
+  function renderCard() {
+    if (!deck.length) {
+      progressText.textContent = "0 / 0";
+      progressFill.style.width = "0%";
+      catLabel.textContent = favOnlyToggle.checked ? "★ 我的收藏" : "篩選結果";
+      flagImg.style.display = "none";
+      originText.textContent = "無符合項目";
+      favStarBtn.style.display = "none";
+      brandEn.textContent = favOnlyToggle.checked ? "尚未收藏任何品牌" : "沒有符合條件的品牌";
+      brandJa.textContent = "";
+      brandZh.textContent = favOnlyToggle.checked ? "請先取消「僅播收藏」，點擊卡片右上角 ☆ 加入收藏" : "請調整類別或國家篩選條件";
+      brandDesc.textContent = "";
+      siteLink.classList.add("is-hidden");
+      answerRevealed = true;
+      updateBlindUI();
+      setActiveStep(null);
+      return;
+    }
+    flagImg.style.display = "block";
+    favStarBtn.style.display = "inline-flex";
+    const item = deck[currentIdx];
+    const total = deck.length;
+    progressText.textContent = (currentIdx + 1) + " / " + total;
+    progressFill.style.width = (((currentIdx + 1) / total) * 100).toFixed(2) + "%";
+
+    catLabel.textContent = item.category_en + "（" + item.category_zh + "）";
+    flagImg.src = "flags/" + item.country_code + ".png";
+    flagImg.alt = item.country_zh;
+    originText.textContent = item.founded
+      ? (item.country_zh + " · EST. " + item.founded)
+      : item.country_zh;
+
+    const isFav = favSet.has(item.id);
+    favStarBtn.classList.toggle("is-fav", isFav);
+    favStarBtn.textContent = isFav ? "★" : "☆";
+
+    brandEn.textContent = item.en;
+    brandJa.textContent = item.ja;
+    brandZh.textContent = item.zh;
+    brandDesc.textContent = item.desc_zh;
+
+    if (item.website) {
+      siteLink.href = item.website;
+      siteLink.classList.remove("is-hidden");
+    } else {
+      siteLink.removeAttribute("href");
+      siteLink.classList.add("is-hidden");
+    }
+
+    answerRevealed = !blindToggle.checked;
+    updateBlindUI();
+    setActiveStep(null);
+  }
+
+  function buildDeck(shouldShuffle) {
+    const cat = catSelect.value;
+    const cc = countrySelect.value;
+    const favOnly = favOnlyToggle.checked;
+    const filtered = ALL_BRANDS.filter(function (b) {
+      if (cat !== "all" && b.category_en !== cat) return false;
+      if (cc !== "all" && b.country_code !== cc) return false;
+      if (favOnly && !favSet.has(b.id)) return false;
+      return true;
+    });
+    deck = shouldShuffle ? shuffleArray(filtered) : filtered;
+    currentIdx = 0;
+    renderCard();
+  }
+
+  function getStepsForMode(item) {
+    const mode = langSelect.value;
+    if (mode === "en") {
+      return [
+        { key: "en_slow", src: item.audio.en_slow, pauseMs: 400 },
+        { key: "en_normal", src: item.audio.en_normal, pauseMs: 800 }
+      ];
+    }
+    if (mode === "ja") {
+      return [
+        { key: "ja_slow", src: item.audio.ja_slow, pauseMs: 400 },
+        { key: "ja_normal", src: item.audio.ja_normal, pauseMs: 800 }
+      ];
+    }
+    return [
+      { key: "en_slow", src: item.audio.en_slow, pauseMs: 400 },
+      { key: "en_normal", src: item.audio.en_normal, pauseMs: 600 },
+      { key: "ja_slow", src: item.audio.ja_slow, pauseMs: 400 },
+      { key: "ja_normal", src: item.audio.ja_normal, pauseMs: 800 }
+    ];
+  }
+
+  function playCurrentCardSequence(autoAdvance) {
+    if (!deck.length) return;
+    clearPlaybackTimers();
+    const myToken = runToken;
+    const item = deck[currentIdx];
+    const steps = getStepsForMode(item);
+
+    function runStep(stepIdx) {
+      if (myToken !== runToken) return;
+      if (stepIdx >= steps.length) {
+        setActiveStep(null);
+        if (blindToggle.checked && !answerRevealed) {
+          answerRevealed = true;
+          updateBlindUI();
+        }
+        if (autoAdvance && playState === "playing") {
+          if (currentIdx + 1 < deck.length) {
+            currentIdx += 1;
+            renderCard();
+            playCurrentCardSequence(true);
+          } else if (loopToggle.checked) {
+            deck = shuffleArray(deck);
+            currentIdx = 0;
+            renderCard();
+            playCurrentCardSequence(true);
+          } else {
+            playState = "idle";
+            releaseWakeLock();
+            updatePlayButtonUI();
+          }
+        } else if (isSingleReplay) {
+          isSingleReplay = false;
+        }
+        return;
+      }
+
+      const step = steps[stepIdx];
+      setActiveStep(step.key);
+      const audio = new Audio(step.src);
+      activeAudio = audio;
+
+      function afterAudio() {
+        if (myToken !== runToken) return;
+        activeAudio = null;
+        setActiveStep(null);
+        waitTimer = setTimeout(function () {
+          waitTimer = null;
+          runStep(stepIdx + 1);
+        }, step.pauseMs);
+      }
+
+      audio.addEventListener("ended", afterAudio, { once: true });
+      audio.addEventListener("error", afterAudio, { once: true });
+      audio.play().catch(function () {
+        // 若瀏覽器阻擋自動播放，切換為暫停狀態等待使用者點擊
+        if (myToken === runToken) {
+          clearPlaybackTimers();
+          playState = "paused";
+          updatePlayButtonUI();
+        }
+      });
+    }
+
+    runStep(0);
+  }
+
+  function pauseAutoPlay() {
+    clearPlaybackTimers();
+    releaseWakeLock();
+    if (playState === "playing") {
+      playState = "paused";
+      updatePlayButtonUI();
+    }
+  }
+
+  function startOrResumeAutoPlay() {
+    if (!deck.length) return;
+    isSingleReplay = false;
+    playState = "playing";
+    updatePlayButtonUI();
+    requestWakeLock();
+    playCurrentCardSequence(true);
+  }
+
+  function togglePlayPause() {
+    if (playState === "playing") {
+      pauseAutoPlay();
+    } else {
+      startOrResumeAutoPlay();
+    }
+  }
+
+  function goToCard(delta) {
+    if (!deck.length) return;
+    const wasPlaying = playState === "playing";
+    clearPlaybackTimers();
+    currentIdx = (currentIdx + delta + deck.length) % deck.length;
+    renderCard();
+    if (wasPlaying) {
+      playCurrentCardSequence(true);
+    } else if (playState === "paused") {
+      // 保留暫停狀態與按鈕文字「繼續播放」
+      updatePlayButtonUI();
+    }
+  }
+
+  function replayCurrentCard() {
+    if (!deck.length) return;
+    const autoAdv = playState === "playing";
+    isSingleReplay = !autoAdv;
+    playCurrentCardSequence(autoAdv);
+  }
+
+  // 事件綁定
+  playPauseBtn.addEventListener("click", togglePlayPause);
+  prevBtn.addEventListener("click", function () { goToCard(-1); });
+  nextBtn.addEventListener("click", function () { goToCard(1); });
+  replayBtn.addEventListener("click", replayCurrentCard);
+
+  shuffleBtn.addEventListener("click", function () {
+    const wasPlaying = playState === "playing";
+    clearPlaybackTimers();
+    deck = shuffleArray(deck);
+    currentIdx = 0;
+    renderCard();
+    if (wasPlaying) {
+      playCurrentCardSequence(true);
+    }
+  });
+
+  catSelect.addEventListener("change", function () {
+    const wasPlaying = playState === "playing";
+    clearPlaybackTimers();
+    buildDeck(false);
+    if (wasPlaying && deck.length) {
+      playCurrentCardSequence(true);
+    } else if (!deck.length && playState === "playing") {
+      pauseAutoPlay();
+    }
+  });
+
+  countrySelect.addEventListener("change", function () {
+    const wasPlaying = playState === "playing";
+    clearPlaybackTimers();
+    buildDeck(false);
+    if (wasPlaying && deck.length) {
+      playCurrentCardSequence(true);
+    } else if (!deck.length && playState === "playing") {
+      pauseAutoPlay();
+    }
+  });
+
+  favOnlyToggle.addEventListener("change", function () {
+    const wasPlaying = playState === "playing";
+    clearPlaybackTimers();
+    buildDeck(false);
+    if (wasPlaying && deck.length) {
+      playCurrentCardSequence(true);
+    } else if (!deck.length && playState === "playing") {
+      pauseAutoPlay();
+    }
+  });
+
+  favStarBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!deck.length) return;
+    const item = deck[currentIdx];
+    if (favSet.has(item.id)) favSet.delete(item.id);
+    else favSet.add(item.id);
+    saveFavsAndSync();
+    if (favOnlyToggle.checked && !favSet.has(item.id)) {
+      const wasPlaying = playState === "playing";
+      clearPlaybackTimers();
+      buildDeck(false);
+      if (wasPlaying && deck.length) playCurrentCardSequence(true);
+      else if (!deck.length && playState === "playing") pauseAutoPlay();
+    } else {
+      renderCard();
+    }
+  });
+
+  uidBtn.addEventListener("click", function () {
+    const next = prompt("請輸入使用者 ID（與全站閃卡／最愛同步共用）：", getUid());
+    if (next === null) return;
+    const clean = String(next).trim().replace(/\s+/g, "_").slice(0, 40);
+    if (!clean) return;
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.setUserId) {
+      window.FlashcardCloudSync.setUserId(clean);
+    } else {
+      try { localStorage.setItem(UID_KEY, clean); } catch (_) {}
+    }
+    renderUidUI();
+    loadLocalFavs();
+    if (favOnlyToggle.checked) buildDeck(false);
+    else renderCard();
+    pullFavsFromCloud();
+  });
+
+  langSelect.addEventListener("change", function () {
+    setActiveStep(null);
+    if (playState === "playing") {
+      playCurrentCardSequence(true);
+    }
+  });
+
+  blindToggle.addEventListener("change", function () {
+    answerRevealed = !blindToggle.checked;
+    updateBlindUI();
+  });
+
+  // 盲聽模式下點擊卡片即揭曉解答（不誤觸官網連結或星號）
+  cardEl.addEventListener("click", function (e) {
+    if (e.target.closest("a") || e.target.closest("button")) return;
+    if (blindToggle.checked && !answerRevealed) {
+      answerRevealed = true;
+      updateBlindUI();
+    }
+  });
+
+  // 手機左右滑動換牌
+  let touchStartX = 0;
+  let touchStartY = 0;
+  cardEl.addEventListener("touchstart", function (e) {
+    if (!e.touches || !e.touches.length) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  cardEl.addEventListener("touchend", function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    if (e.target.closest("a") || e.target.closest("button")) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      goToCard(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && playState === "playing") {
+      requestWakeLock();
+    }
+  });
+
+  // 點擊官網連結時自動暫停音檔與切換倒數，並將按鈕切換為「繼續播放」
+  siteLink.addEventListener("click", function () {
+    if (playState === "playing") {
+      pauseAutoPlay();
+    }
+  });
+
+  // 鍵盤快捷鍵（焦點在 input/select/textarea 時不觸發）
+  document.addEventListener("keydown", function (e) {
+    const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+    if (e.code === "Space") {
+      e.preventDefault();
+      togglePlayPause();
+    } else if (e.code === "ArrowLeft") {
+      e.preventDefault();
+      goToCard(-1);
+    } else if (e.code === "ArrowRight") {
+      e.preventDefault();
+      goToCard(1);
+    } else if (e.key === "r" || e.key === "R") {
+      e.preventDefault();
+      replayCurrentCard();
+    }
+  });
+
+  // 初始化
+  renderUidUI();
+  loadLocalFavs();
+  initCategories();
+  initCountries();
+  buildDeck(false);
+  updatePlayButtonUI();
+
+  // 動態載入 cloud-sync.js（先試同層 ../cloud-sync.js，若於根目錄開啟則退回 ../study/cloud-sync.js）
+  function loadSyncScript(src, onErr) {
+    const s = document.createElement("script");
+    s.src = src;
+    s.charset = "utf-8";
+    s.onload = function () {
+      renderUidUI();
+      loadLocalFavs();
+      if (favOnlyToggle.checked) buildDeck(false);
+      else renderCard();
+      pullFavsFromCloud();
+    };
+    if (onErr) s.onerror = onErr;
+    document.body.appendChild(s);
+  }
+  loadSyncScript("../cloud-sync.js?v=1.4", function () {
+    homeLink.href = "../study/index.html";
+    loadSyncScript("../study/cloud-sync.js?v=1.4");
+  });
+})();
+</script>
+</body>
+</html>
