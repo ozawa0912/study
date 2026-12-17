@@ -304,7 +304,12 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--muted);
+    cursor: pointer;
     transition: all 0.15s ease;
+  }
+  .step-pill:hover {
+    border-color: var(--gold);
+    color: var(--text);
   }
   .step-pill.active {
     background: var(--gold);
@@ -381,9 +386,9 @@
         <option value="all">全部國家</option>
       </select>
       <select id="langModeSelect" aria-label="發音模式">
-        <option value="both">英＋日</option>
-        <option value="en">僅英文</option>
-        <option value="ja">僅日文</option>
+        <option value="both">雙語發音</option>
+        <option value="en">英語發音</option>
+        <option value="ja">日語發音</option>
       </select>
       <button type="button" id="shuffleBtn">🔀 亂數重新排列</button>
     </div>
@@ -427,10 +432,10 @@
     </div>
 
     <div class="status-bar" aria-label="發音進度">
-      <div class="step-pill" data-step="en_slow">EN 慢速</div>
-      <div class="step-pill" data-step="en_normal">EN 常速</div>
-      <div class="step-pill" data-step="ja_slow">JA 慢速</div>
-      <div class="step-pill" data-step="ja_normal">JA 常速</div>
+      <button type="button" class="step-pill" data-step="en_slow" title="點擊念出 EN 慢速">EN 慢速</button>
+      <button type="button" class="step-pill" data-step="en_normal" title="點擊念出 EN 常速">EN 常速</button>
+      <button type="button" class="step-pill" data-step="ja_slow" title="點擊念出 JA 慢速">JA 慢速</button>
+      <button type="button" class="step-pill" data-step="ja_normal" title="點擊念出 JA 常速">JA 常速</button>
     </div>
   </main>
 
@@ -959,6 +964,69 @@
     isSingleReplay = !autoAdv;
     playCurrentCardSequence(autoAdv);
   }
+
+  function playSingleStep(stepKey) {
+    if (!deck.length) return;
+    const item = deck[currentIdx];
+    const src = item && item.audio && item.audio[stepKey];
+    if (!src) return;
+    unlockAudioEngine();
+    if (playState === "playing") {
+      pauseAutoPlay();
+    } else {
+      clearPlaybackTimers(false);
+    }
+    const myToken = runToken;
+    setActiveStep(stepKey);
+
+    function done() {
+      if (myToken !== runToken) return;
+      if (activeSource) {
+        activeSource.onended = null;
+        activeSource = null;
+      }
+      sharedPlayer.onended = null;
+      sharedPlayer.onerror = null;
+      setActiveStep(null);
+    }
+
+    function playHtml() {
+      if (myToken !== runToken) return;
+      sharedPlayer.onended = done;
+      sharedPlayer.onerror = done;
+      sharedPlayer.src = src;
+      const p = sharedPlayer.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function (err) {
+          if (myToken === runToken && (!err || err.name !== "AbortError")) done();
+        });
+      }
+    }
+
+    if (useWebAudio && audioCtx) {
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
+      loadAudioBuffer(src).then(function (decoded) {
+        if (myToken !== runToken) return;
+        const srcNode = audioCtx.createBufferSource();
+        srcNode.buffer = decoded;
+        srcNode.connect(audioCtx.destination);
+        activeSource = srcNode;
+        srcNode.onended = done;
+        srcNode.start(0);
+      }).catch(playHtml);
+    } else {
+      playHtml();
+    }
+  }
+
+  stepPills.forEach(function (pill) {
+    pill.addEventListener("click", function (e) {
+      e.stopPropagation();
+      playSingleStep(pill.getAttribute("data-step"));
+    });
+  });
 
   // 事件綁定
   playPauseBtn.addEventListener("click", togglePlayPause);
