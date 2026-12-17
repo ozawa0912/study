@@ -149,6 +149,7 @@
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    touch-action: pan-y;
   }
   .card-head {
     display: flex;
@@ -502,7 +503,8 @@
   let playState = "idle"; // "idle" | "playing" | "paused"
   let isSingleReplay = false;
   let runToken = 0;
-  let activeAudio = null;
+  const sharedPlayer = new Audio();
+  sharedPlayer.preload = "auto";
   let waitTimer = null;
   let answerRevealed = true;
   let favSet = new Set();
@@ -645,13 +647,11 @@
       clearTimeout(waitTimer);
       waitTimer = null;
     }
-    if (activeAudio) {
-      try {
-        activeAudio.pause();
-        activeAudio.currentTime = 0;
-      } catch (_) {}
-      activeAudio = null;
-    }
+    sharedPlayer.onended = null;
+    sharedPlayer.onerror = null;
+    try {
+      sharedPlayer.pause();
+    } catch (_) {}
     setActiveStep(null);
   }
 
@@ -812,12 +812,11 @@
 
       const step = steps[stepIdx];
       setActiveStep(step.key);
-      const audio = new Audio(step.src);
-      activeAudio = audio;
 
       function afterAudio() {
         if (myToken !== runToken) return;
-        activeAudio = null;
+        sharedPlayer.onended = null;
+        sharedPlayer.onerror = null;
         setActiveStep(null);
         waitTimer = setTimeout(function () {
           waitTimer = null;
@@ -825,16 +824,21 @@
         }, step.pauseMs);
       }
 
-      audio.addEventListener("ended", afterAudio, { once: true });
-      audio.addEventListener("error", afterAudio, { once: true });
-      audio.play().catch(function () {
-        // 若瀏覽器阻擋自動播放，切換為暫停狀態等待使用者點擊
-        if (myToken === runToken) {
+      sharedPlayer.onended = afterAudio;
+      sharedPlayer.onerror = afterAudio;
+      sharedPlayer.src = step.src;
+      try { sharedPlayer.currentTime = 0; } catch (_) {}
+      const playPromise = sharedPlayer.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function (err) {
+          if (myToken !== runToken) return;
+          if (err && err.name === "AbortError") return;
           clearPlaybackTimers();
+          releaseWakeLock();
           playState = "paused";
           updatePlayButtonUI();
-        }
-      });
+        });
+      }
     }
 
     runStep(0);
