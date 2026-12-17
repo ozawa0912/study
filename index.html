@@ -355,12 +355,7 @@
     line-height: 1.36;
   }
   .h-lv {
-    font-size: 0.69rem;
-    font-weight: 700;
-    color: var(--muted);
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
+    display: none;
   }
 
   /* 參考小圖條目（無外框、僅圖文緊湊並排） */
@@ -639,20 +634,19 @@
   @media (max-width: 680px) {
     .news-grid { grid-template-columns: 1fr; }
     .news-col { padding: 0; border-right: none; }
-    .search-box { width: 100%; font-size: 1rem; padding: 7px 12px; }
-    .brand h1 { font-size: 1.42rem; }
-    .brand-meta { font-size: 0.85rem; }
-    .uid-pill, .rss-link { font-size: 0.86rem; padding: 5px 10px; }
-    .lv-btn, .topic-select, .view-btn, .acc-all-btn, .count-status { font-size: 0.86rem; }
-    .sec-head h2 { font-size: 1.12rem; }
-    .sec-count, .unit-label { font-size: 0.84rem; }
-    .h-title { font-size: 1.02rem; line-height: 1.5; }
-    .h-lv { font-size: 0.80rem; }
-    .fav-btn { font-size: 1.05rem; }
-    .album-card-link { font-size: 0.90rem; padding: 8px 10px; }
-    .album-mini-select { font-size: 0.92rem; padding: 7px 10px; }
-    .album-mini-note { font-size: 0.84rem; }
-    .fold-toggle-btn { font-size: 0.88rem; padding: 8px 12px; }
+    .search-box { width: 100%; font-size: 1.05rem; padding: 8px 12px; }
+    .brand h1 { font-size: 1.56rem; }
+    .brand-meta { font-size: 0.94rem; }
+    .uid-pill, .rss-link { font-size: 0.94rem; padding: 6px 11px; }
+    .topic-select, .view-btn, .acc-all-btn, .count-status { font-size: 0.94rem; }
+    .sec-head h2 { font-size: 1.24rem; }
+    .sec-count, .unit-label { font-size: 0.92rem; }
+    .h-title { font-size: 1.12rem; line-height: 1.55; }
+    .fav-btn { font-size: 1.15rem; }
+    .album-card-link { font-size: 0.98rem; padding: 9px 12px; }
+    .album-mini-select { font-size: 1rem; padding: 8px 10px; }
+    .album-mini-note { font-size: 0.92rem; }
+    .fold-toggle-btn { font-size: 0.95rem; padding: 9px 12px; }
   }
 </style>
 </head>
@@ -662,26 +656,17 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">EN A1–B2 · JP N5–N2 · KR 入門 · 109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 13:32</span></span>
+      <span class="brand-meta">109 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-15 13:32</span></span>
     </div>
     <div class="masthead-tools">
       <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
-      <a class="rss-link" href="flashcards.html?v=202612180040" target="_blank" rel="noopener" title="開新分頁開啟全站綜合閃卡（舊版）">🃏 綜合閃卡</a>
-      <a class="rss-link" href="rss.xml?v=202612121048" target="_blank" rel="noopener" title="訂閱雙語學習手札 RSS Feed">📡 RSS</a>
       <input id="searchInput" class="search-box" type="search" placeholder="搜尋主題、地名或關鍵字..." oninput="applyFilter()">
     </div>
   </div>
 </header>
 
-<nav class="filter-bar" aria-label="難易程度與檢視篩選">
+<nav class="filter-bar" aria-label="檢視篩選">
   <div class="filter-inner">
-    <div class="filter-pills">
-      <button class="lv-btn active" type="button" onclick="setLevel('all', this)">全部 (110)</button>
-      <button class="lv-btn" type="button" onclick="setLevel('lv1', this)"><span class="dot dot-1"></span>入門 N5·A1</button>
-      <button class="lv-btn" type="button" onclick="setLevel('lv2', this)"><span class="dot dot-2"></span>基礎 N5–N4·A2</button>
-      <button class="lv-btn" type="button" onclick="setLevel('lv3', this)"><span class="dot dot-3"></span>進階 N4·A2–B1</button>
-      <button class="lv-btn" type="button" onclick="setLevel('lv4', this)"><span class="dot dot-4"></span>深度 N4–N2·B1+</button>
-    </div>
     <div class="filter-right">
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
