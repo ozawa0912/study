@@ -1956,29 +1956,61 @@
 
     // 手機左右滑動切換上一張／下一張 + 點擊卡片空白處翻面（正反雙向切換）
     const stageEl = document.querySelector(".stage") || el.flashcard;
+    const getSel = () => (window.getSelection ? String(window.getSelection()) : "");
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchLastX = 0;
+    let touchLastY = 0;
     let touchStartT = 0;
+    let touchLock = "";
+    let touchStartSel = "";
     let swipedAt = 0;
     stageEl.addEventListener("touchstart", (e) => {
       if (!e.touches || e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+      touchStartX = touchLastX = e.touches[0].clientX;
+      touchStartY = touchLastY = e.touches[0].clientY;
       touchStartT = Date.now();
+      touchLock = "";
+      touchStartSel = getSel();
     }, { passive: true });
-    stageEl.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches.length || !touchStartT) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+    stageEl.addEventListener("touchmove", (e) => {
+      if (!touchStartT || !e.touches || !e.touches.length) return;
+      touchLastX = e.touches[0].clientX;
+      touchLastY = e.touches[0].clientY;
+      const dx = touchLastX - touchStartX;
+      const dy = touchLastY - touchStartY;
+      if (!touchLock) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) touchLock = "x";
+        else if (Math.abs(dy) > 10) touchLock = "y";
+      }
+      if (touchLock === "x" && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function finishStageSwipe(endX, endY) {
+      if (!touchStartT) return;
+      const dx = endX - touchStartX;
+      const dy = endY - touchStartY;
       const dt = Date.now() - touchStartT;
+      const lock = touchLock;
       touchStartT = 0;
-      if (currentCard && dt < 700 && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        const sel = window.getSelection ? String(window.getSelection()) : "";
-        if (sel.length > 0) return;
+      touchLock = "";
+      if (!currentCard || lock === "y") return;
+      if (dt >= 650) {
+        const curSel = getSel();
+        if (curSel && curSel !== touchStartSel) return;
+      }
+      if (dt < 900 && Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
         swipedAt = Date.now();
         if (dx < 0) skipCurrentCard();
         else goPrevCard();
       }
+    }
+    stageEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      finishStageSwipe(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    }, { passive: true });
+    stageEl.addEventListener("touchcancel", () => {
+      if (touchLock === "x") finishStageSwipe(touchLastX, touchLastY);
+      else { touchStartT = 0; touchLock = ""; }
     }, { passive: true });
     stageEl.addEventListener("click", (e) => {
       if (Date.now() - swipedAt < 400) {
@@ -1988,8 +2020,6 @@
     }, true);
     el.flashcard.addEventListener("click", (e) => {
       if (Date.now() - swipedAt < 400) return;
-      const sel = window.getSelection ? String(window.getSelection()) : "";
-      if (sel.length > 0) return;
       if (e.target.closest("a, button, select, input")) return;
       if (!isFlipped) flipToBack();
       else flipToFront();
@@ -2167,7 +2197,7 @@
     requestPersistentStorage();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=202612180005").then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=202612180030").then((reg) => reg.update()).catch(() => {});
     }
 
     try {

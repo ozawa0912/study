@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>🃏 名人下廚英語實境｜專輯閃卡</title>
 <style>
 :root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
@@ -27,9 +30,9 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
 .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
 .card:not(.flip) .back,.card.flip .front{pointer-events:none}
-.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
 .no-flip{cursor:text;user-select:text}
 .tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
 .tag.p{background:#fef3c7;color:#b45309}
@@ -65,7 +68,7 @@ body.hide-ruby rt{display:none}
 </head>
 <body>
 <header>
-  <div><h1>🃏 名人下廚英語實境｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-18 00:03</small></div>
+  <div><h1>🃏 名人下廚英語實境｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-18 00:27</small></div>
   <a href="../index.html">← 回手札首頁</a>
 </header>
 <div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
@@ -210,26 +213,52 @@ const flip=()=>$("card").classList.toggle("flip");
 function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
 function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
 function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
-let tStartX=0,tStartY=0,tStartT=0,swipedAt=0;
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
 $("card").addEventListener("touchstart",e=>{
   if(!e.touches||e.touches.length!==1)return;
-  tStartX=e.touches[0].clientX;tStartY=e.touches[0].clientY;tStartT=Date.now();
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
 },{passive:true});
-$("card").addEventListener("touchend",e=>{
-  if(!e.changedTouches||!e.changedTouches.length||!tStartT)return;
-  const dx=e.changedTouches[0].clientX-tStartX,dy=e.changedTouches[0].clientY-tStartY,dt=Date.now()-tStartT;
-  tStartT=0;
-  if(dt<700&&Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.2){
-    const sel=window.getSelection?String(window.getSelection()):"";
-    if(sel.length>0)return;
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
     swipedAt=Date.now();
     if(dx<0)next();else prev();
   }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
 },{passive:true});
 $("card").addEventListener("click",e=>{
   if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
-  const sel=window.getSelection?String(window.getSelection()):"";
-  if(sel.length>0)return;
   if(!e.target.closest("button,a,.no-flip"))flip();
 },true);
 $("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};

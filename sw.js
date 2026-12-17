@@ -1,4 +1,4 @@
-const CACHE_NAME = "bilingual-flashcards-v9";
+const CACHE_NAME = "bilingual-flashcards-v10";
 const PRECACHE_ASSETS = [
   "./flashcards.html",
   "./manifest.json",
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
   if (isFreshAsset) {
     const cleanKey = new Request(url.origin + url.pathname);
     event.respondWith(
-      fetch(new Request(req, { cache: "no-store" }))
+      fetch(req.url, { cache: "no-store", credentials: "same-origin" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
