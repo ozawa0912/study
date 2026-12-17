@@ -1943,9 +1943,10 @@
     el.btnSkipCard.addEventListener("click", skipCurrentCard);
     el.btnDiscardCard.addEventListener("click", discardCurrentCard);
 
-    // 手機左右滑動切換上一張／下一張
+    // 手機左右滑動切換上一張／下一張 + 點擊卡片空白處翻面
     let touchStartX = 0;
     let touchStartY = 0;
+    let swipedAt = 0;
     el.flashcard.addEventListener("touchstart", (e) => {
       if (!e.touches || !e.touches.length) return;
       touchStartX = e.touches[0].clientX;
@@ -1957,10 +1958,16 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        swipedAt = Date.now();
         if (dx < 0) skipCurrentCard();
         else goPrevCard();
       }
     }, { passive: true });
+    el.flashcard.addEventListener("click", (e) => {
+      if (Date.now() - swipedAt < 350) return;
+      if (e.target.closest("a, button, select, input")) return;
+      if (!isFlipped) flipToBack();
+    });
 
     el.btnRestoreDiscarded.addEventListener("click", () => {
       if (discardedSet.size === 0) {
