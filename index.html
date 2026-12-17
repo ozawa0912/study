@@ -209,16 +209,22 @@
   .theme-talk   { --tb:#f0fdf4; --tbd:#bbf7d0; --tc:#15803d; }
   .theme-design { --tb:#f1f5f9; --tbd:#cbd5e1; --tc:#334155; }
   .theme-kr     { --tb:#eef2ff; --tbd:#c7d2fe; --tc:#4338ca; }
-  .theme-jpbook { --tb:#ecfeff; --tbd:#a5f3fc; --tc:#0e7490; }
-  .theme-jsi    { --tb:#fff7ed; --tbd:#fed7aa; --tc:#c2410c; }
-  .theme-walktalk { --tb:#eef2ff; --tbd:#a5b4fc; --tc:#3730a3; }
+  .theme-jpbook { --tb:#f1f5f9; --tbd:#cbd5e1; --tc:#334155; }
+  .theme-jsi    { --tb:#f1f5f9; --tbd:#cbd5e1; --tc:#334155; }
+  .theme-walktalk { --tb:#f1f5f9; --tbd:#cbd5e1; --tc:#334155; }
   .theme-shorts { --tb:#fdf2f8; --tbd:#fbcfe8; --tc:#be185d; }
   .theme-anime  { --tb:#ecfdf5; --tbd:#6ee7b7; --tc:#047857; }
   .theme-ci     { --tb:#f0f9ff; --tbd:#bae6fd; --tc:#0369a1; }
   .theme-interview { --tb:#f5f3ff; --tbd:#ddd6fe; --tc:#6d28d9; }
   .theme-cooking   { --tb:#fff1f2; --tbd:#fecdd3; --tc:#be123c; }
-  .theme-cards  { --tb:#fefce8; --tbd:#fde047; --tc:#a16207; }
-  .theme-fav     { --tb:#fffbeb; --tbd:#fcd34d; --tc:#b45309; }
+  .theme-cards  { --tb:#27272a; --tbd:#3f3f46; --tc:#fde047; }
+  .theme-fav    { --tb:#27272a; --tbd:#3f3f46; --tc:#fde047; }
+  .theme-fav .h-link, .theme-cards .h-link { color: #f4f4f5; }
+  .theme-fav .h-link:hover, .theme-cards .h-link:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
+  .theme-fav .h-lv, .theme-cards .h-lv,
+  .theme-fav .sec-count, .theme-cards .sec-count,
+  .theme-fav .album-mini-note, .theme-cards .album-mini-note { color: #d4d4d8; }
+  .theme-fav .fav-rm-btn, .theme-cards .item-fav-btn { background: #3f3f46; border-color: #52525b; color: #e4e4e7; }
   .uid-pill {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 9px; border-radius: 3px;
@@ -677,7 +683,7 @@
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
         <option value="favorites">⭐ 我的最愛</option>
-        <option value="flashcards">🃏 閃卡專區 (1)</option>
+        <option value="flashcards">🃏 閃卡專區 (2)</option>
         <option value="album-ci">🎧 獨立專輯：Comprehensible Input English (12)</option>
         <option value="album-interview">🎙️ 獨立專輯：名人英語訪談精選 (11)</option>
         <option value="album-cooking">🍳 獨立專輯：名人下廚英語實境 (6)</option>
@@ -724,6 +730,20 @@
           </div>
           <ul class="headline-list" id="favList"></ul>
           <div id="favEmpty" class="album-mini-note">尚未加入任何教材，可從上方選單加入，或在各篇教材／目錄右側點「☆」。</div>
+        </div>
+      </section>
+
+      <section class="sec-block theme-cards" data-topic="flashcards">
+        <div class="sec-head">
+          <h2>🃏 閃卡專區</h2>
+          <span class="sec-count">2 組閃卡</span>
+        </div>
+        <div class="unit-group">
+          <div class="unit-label">綜合閃卡與主題閃卡（點擊開新分頁）</div>
+          <ul class="headline-list">
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="fashion_flashcard/index.html" target="_blank" rel="noopener"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">👜 時尚品牌雙語發音閃卡（80 品牌・英日對照）</span></span><span class="h-lv">EN × JA ↗</span></a></li>
+            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="flashcards.html?v=202612091554" target="_blank" rel="noopener"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">🃏 全站綜合閃卡（舊版存檔）</span></span><span class="h-lv">A1–B1+ ↗</span></a></li>
+          </ul>
         </div>
       </section>
 
@@ -1174,19 +1194,6 @@
             </li>
           </ul>
           <button type="button" class="fold-toggle-btn" data-fold-target="shortsList" onclick="toggleFoldList('shortsList')" style="display:none;"></button>
-        </div>
-      </section>
-
-<section class="sec-block theme-cards" data-topic="flashcards">
-        <div class="sec-head">
-          <h2>🃏 閃卡專區</h2>
-          <span class="sec-count">1 組閃卡</span>
-        </div>
-        <div class="unit-group">
-          <div class="unit-label">綜合閃卡與不分類閃卡（點擊開新分頁）</div>
-          <ul class="headline-list">
-            <li class="headline-item dir-item" data-lv="lv2"><a class="h-link" href="flashcards.html?v=202612091554" target="_blank" rel="noopener"><span class="h-main"><span class="dot dot-2"></span><span class="h-title">🃏 全站綜合閃卡（舊版存檔）</span></span><span class="h-lv">A1–B1+ ↗</span></a></li>
-          </ul>
         </div>
       </section>
 
