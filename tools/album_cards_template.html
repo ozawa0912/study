@@ -39,6 +39,7 @@ header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);p
 .jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
 body.hide-ruby rt{display:none}
 .en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
 .btn-row{display:flex;gap:8px;margin-top:12px}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
 .zh{font-size:24px;font-weight:700;padding:1px 6px}
@@ -163,7 +164,8 @@ function show(){
   const c=list[idx];$("card").classList.remove("flip");
   const known=CARDS.filter(x=>prog[x.id]==="ok").length;
   $("prog").textContent="已記得 "+known+" / "+CARDS.length;
-  if(!c){$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
   $("pos").textContent=(idx+1)+" / "+list.length;
   const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
   $("tagF").textContent=$("tagB").textContent=tagText;

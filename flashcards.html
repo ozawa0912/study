@@ -248,6 +248,7 @@
     flex-direction: column;
     gap: 12px;
     min-height: 350px;
+    touch-action: pan-y;
   }
 
   .card-header {
@@ -394,6 +395,10 @@
     font-weight: 900;
     color: #064e3b;
     line-height: 1.45;
+  }
+  .box-en .lang-main.is-phrase,
+  .box-jp .lang-main.is-phrase {
+    color: #FF6B6B;
   }
 
   .box-jp {
@@ -1070,6 +1075,7 @@
   let daily = loadDailyStats();
 
   let sessionQueue = [];
+  let cardHistory = [];
   let currentCard = null;
   let isFlipped = false;
   let currentAudio = null;
@@ -1523,6 +1529,7 @@
     }
 
     sessionQueue = dueCards.concat(newCards.slice(0, extraNewCount));
+    cardHistory = [];
     updateStats();
     showNextCard();
   }
@@ -1546,10 +1553,11 @@
     const posHtml = card.pos ? `<span>${escapeHTML(card.pos)}</span>` : "";
     const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
     const slowCls = userPrefs.speechRate < 1.0 ? " slow" : "";
+    const phraseCls = card.type === "phrase" ? " is-phrase" : "";
     return `
       <div class="box-en">
         <div class="lang-kicker"><span>${labelText}</span>${posHtml}</div>
-        <div class="lang-main">${escapeHTML(card.en)}</div>
+        <div class="lang-main${phraseCls}">${escapeHTML(card.en)}</div>
         <div class="audio-bar">
           <button type="button" class="speak-btn en" data-speak="en">🔊 朗讀英文</button>
           <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
@@ -1560,10 +1568,11 @@
   function renderJpBlock(card, labelText) {
     const rateStr = `${userPrefs.speechRate.toFixed(1)}x`;
     const slowCls = userPrefs.speechRate < 1.0 ? " slow" : "";
+    const phraseCls = card.type === "phrase" ? " is-phrase" : "";
     return `
       <div class="box-jp">
         <div class="lang-kicker">${labelText}</div>
-        <div class="lang-main">${card.jp_html || escapeHTML(card.jp_speech)}</div>
+        <div class="lang-main${phraseCls}">${card.jp_html || escapeHTML(card.jp_speech)}</div>
         <div class="audio-bar">
           <button type="button" class="speak-btn jp" data-speak="jp">🔊 朗讀日文</button>
           <button type="button" class="speed-btn${slowCls}" data-speed="1">${rateStr}</button>
@@ -1766,8 +1775,21 @@
   function skipCurrentCard() {
     if (!currentCard) return;
     stopAllAudio();
-    sessionQueue.shift();
-    showToast("⏭️ 已跳過此卡");
+    const skipped = sessionQueue.shift();
+    if (skipped) cardHistory.push(skipped);
+    showToast("⏭️ 下一張");
+    showNextCard();
+  }
+
+  function goPrevCard() {
+    if (!cardHistory.length) {
+      showToast("⏮️ 已經是第一張");
+      return;
+    }
+    stopAllAudio();
+    const prev = cardHistory.pop();
+    sessionQueue.unshift(prev);
+    showToast("⏮️ 上一張");
     showNextCard();
   }
 
@@ -1920,6 +1942,25 @@
     el.btnFlip.addEventListener("click", flipToBack);
     el.btnSkipCard.addEventListener("click", skipCurrentCard);
     el.btnDiscardCard.addEventListener("click", discardCurrentCard);
+
+    // 手機左右滑動切換上一張／下一張
+    let touchStartX = 0;
+    let touchStartY = 0;
+    el.flashcard.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    el.flashcard.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      if (e.target.closest("a, button, select, input")) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) skipCurrentCard();
+        else goPrevCard();
+      }
+    }, { passive: true });
 
     el.btnRestoreDiscarded.addEventListener("click", () => {
       if (discardedSet.size === 0) {
