@@ -236,6 +236,7 @@
     flex-direction: column;
     padding: 8px 12px 10px;
     justify-content: center;
+    touch-action: pan-y;
   }
 
   .card {
@@ -249,6 +250,7 @@
     gap: 12px;
     min-height: 350px;
     touch-action: pan-y;
+    cursor: pointer;
   }
 
   .card-header {
@@ -1768,8 +1770,17 @@
         mode === "jp_to_en" ? "en-US" :
         (userPrefs.majorLang === "jp" ? "ja-JP" : "en-US");
       const btn = el.cardBody.querySelector(`[data-speak="${targetLang === "ja-JP" ? "jp" : "en"}"]`);
-      playCardAudio(targetLang, btn, false);
+      if (btn) playCardAudio(targetLang, btn, false);
     }
+  }
+
+  function flipToFront() {
+    if (!currentCard || !isFlipped) return;
+    stopAllAudio();
+    isFlipped = false;
+    el.btnFlip.classList.remove("hidden");
+    el.rateGrid.classList.add("hidden");
+    renderCardContent();
   }
 
   function skipCurrentCard() {
@@ -1943,30 +1954,45 @@
     el.btnSkipCard.addEventListener("click", skipCurrentCard);
     el.btnDiscardCard.addEventListener("click", discardCurrentCard);
 
-    // 手機左右滑動切換上一張／下一張 + 點擊卡片空白處翻面
+    // 手機左右滑動切換上一張／下一張 + 點擊卡片空白處翻面（正反雙向切換）
+    const stageEl = document.querySelector(".stage") || el.flashcard;
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartT = 0;
     let swipedAt = 0;
-    el.flashcard.addEventListener("touchstart", (e) => {
-      if (!e.touches || !e.touches.length) return;
+    stageEl.addEventListener("touchstart", (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
     }, { passive: true });
-    el.flashcard.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches.length) return;
-      if (e.target.closest("a, button, select, input")) return;
+    stageEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length || !touchStartT) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      const dt = Date.now() - touchStartT;
+      touchStartT = 0;
+      if (currentCard && dt < 700 && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        const sel = window.getSelection ? String(window.getSelection()) : "";
+        if (sel.length > 0) return;
         swipedAt = Date.now();
         if (dx < 0) skipCurrentCard();
         else goPrevCard();
       }
     }, { passive: true });
+    stageEl.addEventListener("click", (e) => {
+      if (Date.now() - swipedAt < 400) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
     el.flashcard.addEventListener("click", (e) => {
-      if (Date.now() - swipedAt < 350) return;
+      if (Date.now() - swipedAt < 400) return;
+      const sel = window.getSelection ? String(window.getSelection()) : "";
+      if (sel.length > 0) return;
       if (e.target.closest("a, button, select, input")) return;
       if (!isFlipped) flipToBack();
+      else flipToFront();
     });
 
     el.btnRestoreDiscarded.addEventListener("click", () => {
@@ -2117,9 +2143,16 @@
 
     document.addEventListener("keydown", (e) => {
       if (el.settingsModal.classList.contains("open")) return;
-      if (e.code === "Space" && !isFlipped) {
+      const tag = (e.target && e.target.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.code === "Space") {
         e.preventDefault();
-        flipToBack();
+        if (!isFlipped) flipToBack();
+        else flipToFront();
+      } else if (e.key === "ArrowRight") {
+        skipCurrentCard();
+      } else if (e.key === "ArrowLeft") {
+        goPrevCard();
       } else if (isFlipped && ["Digit1", "Digit2", "Digit3", "Digit4"].includes(e.code)) {
         const map = { Digit1: 1, Digit2: 3, Digit3: 4, Digit4: 5 };
         rateCurrentCard(map[e.code]);
@@ -2134,7 +2167,7 @@
     requestPersistentStorage();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=202612092316").then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=202612180005").then((reg) => reg.update()).catch(() => {});
     }
 
     try {

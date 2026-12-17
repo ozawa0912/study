@@ -1,4 +1,4 @@
-const CACHE_NAME = "bilingual-flashcards-v8";
+const CACHE_NAME = "bilingual-flashcards-v9";
 const PRECACHE_ASSETS = [
   "./flashcards.html",
   "./manifest.json",
