@@ -17,6 +17,10 @@
 
   function detectDefaultDeck() {
     const p = decodeURIComponent(pathStr).toLowerCase();
+    if (p.includes("japanesesuperimmersion") || p.includes("jsi_")) return "japanese_super_immersion";
+    if (p.includes("walk_and_talk_jp")) return "walk_and_talk_jp";
+    if (p.includes("interview")) return "interview";
+    if (p.includes("cooking")) return "cooking";
     if (p.includes("chibi_maruko_en") || p.includes("櫻桃小丸子")) return "chibi_maruko_en";
     if (p.includes("comprehensible_input")) return "comprehensible_input";
     return "chibi_maruko_en";

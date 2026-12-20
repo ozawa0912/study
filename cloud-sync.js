@@ -14,8 +14,12 @@
 
   // 專輯閃卡清單（供教材頁反白加入時選擇目標專輯）
   const KNOWN_DECKS = [
-    { id: "chibi_maruko_en", name: "櫻桃小丸子 英文版" },
-    { id: "comprehensible_input", name: "Comprehensible Input English" }
+    { id: "japanese_super_immersion", name: "Japanese Super Immersion" },
+    { id: "walk_and_talk_jp", name: "Walk and Talk 日語散步" },
+    { id: "comprehensible_input", name: "Comprehensible Input English" },
+    { id: "interview", name: "名人英語訪談精選" },
+    { id: "cooking", name: "名人下廚英語實境" },
+    { id: "chibi_maruko_en", name: "櫻桃小丸子 英文版" }
   ];
 
   function generateGuestId() {
