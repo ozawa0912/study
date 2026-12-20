@@ -172,6 +172,7 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
     video_id = spec.get("video_id") or (timed_data or {}).get("video_id") or ""
     lang = (spec.get("lang") or (timed_data or {}).get("lang") or "en").lower()
     is_jp = lang.startswith("ja")
+    en_only = bool(spec.get("en_only"))
 
     title = spec.get("title") or (timed_data or {}).get("title") or "雙語影音教材"
     toolbar_title = re.sub(r"（[^）]*）$", "", title).strip()
@@ -212,7 +213,7 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
     lang_short = "日" if is_jp else "英"
     lang_full = "日文" if is_jp else "英文"
     tts_code = "ja-JP" if is_jp else "en-US"
-    level_badge = "JP N5–N4 × EN A1–A2" if is_jp else "EN A1–B1 × JP N5–N3"
+    level_badge = "EN A1–C1" if en_only else ("JP N5–N4 × EN A1–A2" if is_jp else "EN A1–B1 × JP N5–N3")
 
     replacements = {
         "{{TITLE}}": html.escape(title),
@@ -229,6 +230,7 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
         "{{TTS_CODE}}": tts_code,
         "{{SUB_COUNT}}": str(len(subs)),
         "{{IS_JP_VIDEO}}": "true" if is_jp else "false",
+        "{{EN_ONLY}}": "true" if en_only else "false",
         "{{CHAPTERS_JSON}}": json.dumps(chapters, ensure_ascii=False),
         "{{VOCAB_JSON}}": json.dumps(vocab, ensure_ascii=False),
         "{{PHRASES_JSON}}": json.dumps(phrases, ensure_ascii=False),
