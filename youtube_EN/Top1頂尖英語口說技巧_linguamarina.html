@@ -794,6 +794,7 @@
             <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
             <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
             <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 5 秒，自動跳到下一段字幕並繼續播放">⏭ 跳&gt;5秒空白</button>
             <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
             <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
           </div>
@@ -1442,6 +1443,9 @@
   let subBottomPct = 18;
   let subFontPx = 20;
   let lastKnownTime = 0;
+  const SKIP_GAP_SEC = 5;
+  let skipGaps = true;
+  let lastSkipAt = 0;
 
   const OVERLAY_MODES = [
     { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
@@ -1463,8 +1467,11 @@
       if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
       const m = Number(localStorage.getItem("yt_sub_omode"));
       if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const sg = localStorage.getItem("yt_skip_gaps");
+      if (sg === "0") skipGaps = false;
     } catch (e) {}
     applySubPrefs(false);
+    syncSkipGapsButtons();
   }
 
   function applySubPrefs(save){
@@ -1637,7 +1644,7 @@
     }
     return ans;
   }
-  function syncCueForTime(t){
+  function syncCueForTime(t, livePlaying){
     if (loopCueIdx >= 0) {
       const c = SUBS[loopCueIdx];
       if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
@@ -1647,6 +1654,25 @@
       }
     }
     const idx = findCueAt(t);
+    const playingNow = (typeof livePlaying === "boolean") ? livePlaying : false;
+    if (skipGaps && playingNow && idx < 0 && loopCueIdx < 0 && SUBS.length) {
+      const prevIdx = findLastCueBefore(t);
+      const nextIdx = prevIdx + 1;
+      if (nextIdx < SUBS.length) {
+        const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
+        const gapEnd = SUBS[nextIdx][0];
+        const gapDur = gapEnd - gapStart;
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 0.12 && t < gapEnd - 0.4) {
+          const now = Date.now();
+          if (now - lastSkipAt > 1200) {
+            lastSkipAt = now;
+            if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">⏭ 自動跳過 ' + Math.round(gapDur) + ' 秒停頓…</span>';
+            window.seekVideo(Math.max(0, gapEnd), true);
+            return;
+          }
+        }
+      }
+    }
     if (idx !== activeCueIdx) {
       activeCueIdx = idx;
       if (idx >= 0) {
@@ -1678,7 +1704,7 @@
     const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
     if (st === 1 || st === 2 || st === 3) {
       const t = ytPlayer.getCurrentTime();
-      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t, st === 1); }
     }
   }, 200);
 
@@ -1698,6 +1724,19 @@
     if (btn) btn.textContent = cur.label;
   };
   window.toggleAutoFollow = function(btn){ autoFollow = !autoFollow; if (btn) btn.classList.toggle("active", autoFollow); };
+  function syncSkipGapsButtons(){
+    const b1 = document.getElementById("skipGapsBtn");
+    if (b1) {
+      b1.classList.toggle("active", skipGaps);
+      b1.textContent = skipGaps ? "⏭ 跳>5秒空白" : "⏭ 不跳空白";
+    }
+  }
+  window.toggleSkipGaps = function(){
+    skipGaps = !skipGaps;
+    lastSkipAt = 0;
+    try { localStorage.setItem("yt_skip_gaps", skipGaps ? "1" : "0"); } catch (_) {}
+    syncSkipGapsButtons();
+  };
   window.toggleExpandSubs = function(btn){
     const list = document.getElementById("subList");
     if (!list) return;
