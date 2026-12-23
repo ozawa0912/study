@@ -138,17 +138,52 @@ def merge_short_cues(raw_cues: list[list], max_chars: int = 85, max_dur: float =
 
 
 def translate_cues_to_zh_tw(cues: list[list], src_lang: str) -> list[str]:
-    """使用免費公開端點併發批次翻譯為繁體中文（0 AI 額度，約 3–6 秒完成整支影片）。"""
+    """使用免費公開端點併發批次翻譯為繁體中文（優先 dict-chrome-ex，fallback gtx，含重試退避）。"""
+    import time
     src = "ja" if src_lang.startswith("ja") else "en"
     results: list[str] = [""] * len(cues)
 
-    def translate_text(text: str) -> str:
+    def _dict_chrome(text: str) -> str:
+        qs = urllib.parse.urlencode({"client": "dict-chrome-ex", "sl": src, "tl": "zh-TW", "q": text})
+        url = f"https://clients5.google.com/translate_a/t?{qs}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if isinstance(data, list) and data:
+            first = data[0]
+            if isinstance(first, str):
+                return first.strip()
+            if isinstance(first, list) and first:
+                return str(first[0]).strip()
+        return ""
+
+    def _gtx(text: str) -> str:
         qs = urllib.parse.urlencode({"client": "gtx", "sl": src, "tl": "zh-TW", "dt": "t", "q": text})
         url = f"https://translate.googleapis.com/translate_a/single?{qs}"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         return "".join(seg[0] for seg in (data[0] or []) if seg and seg[0]).strip()
+
+    def translate_text(text: str) -> str:
+        last_err: Exception | None = None
+        for attempt in range(4):
+            try:
+                res = _dict_chrome(text)
+                if res:
+                    return res
+            except Exception as e:
+                last_err = e
+                time.sleep((2.0 if "429" in str(e) else 0.5) * (attempt + 1))
+            try:
+                res = _gtx(text)
+                if res:
+                    return res
+            except Exception as e:
+                last_err = e
+        if last_err:
+            raise last_err
+        return ""
 
     batches: list[list[tuple[int, str]]] = []
     cur_batch: list[tuple[int, str]] = []
@@ -172,7 +207,7 @@ def translate_cues_to_zh_tw(cues: list[list], src_lang: str) -> list[str]:
             zh_all = translate_text(joined)
             parsed: dict[int, str] = {}
             for line in zh_all.splitlines():
-                m = re.match(r"^\s*[\[【](\d+)[\]】]\s*(.+)$", line.strip())
+                m = re.match(r"^\s*[\[【（(](\d+)[\]】）)]\s*(.+)$", line.strip())
                 if m:
                     parsed[int(m.group(1))] = m.group(2).strip()
             if len(parsed) == len(batch):
@@ -187,7 +222,7 @@ def translate_cues_to_zh_tw(cues: list[list], src_lang: str) -> list[str]:
                 out.append((orig_idx, ""))
         return out
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
         for batch_res in ex.map(process_batch, batches):
             for orig_idx, zh in batch_res:
                 results[orig_idx] = zh
