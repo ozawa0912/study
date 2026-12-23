@@ -475,7 +475,7 @@
             <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">{{LANG_SHORT}}＋中</button>
             <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
             <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
-            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 5 秒，自動跳到下一段字幕並繼續播放">⏭ 跳&gt;5秒空白</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
             <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
             <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
           </div>
@@ -500,7 +500,7 @@
       <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
       <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">{{LANG_SHORT}}＋中</button>
       <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
-      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="跳過超過 5 秒的字幕空白停頓">⏭ 跳空白</button>
+      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="停頓超過 8 秒時，間隔 2 秒後自動跳過空白">⏭ 跳空白</button>
       <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
       <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
     </div>
@@ -815,7 +815,7 @@ document.addEventListener("click", function(e){
   let isPlayingState = false;
   let autoPipOpened = false;
   let lastKnownTime = 0;
-  const SKIP_GAP_SEC = 5;
+  const SKIP_GAP_SEC = 8;
   let skipGaps = true;
   let lastSkipAt = 0;
 
@@ -1122,7 +1122,7 @@ document.addEventListener("click", function(e){
         const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
         const gapEnd = SUBS[nextIdx][0];
         const gapDur = gapEnd - gapStart;
-        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 0.12 && t < gapEnd - 0.4) {
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 2.0 && t < gapEnd - 0.4) {
           const now = Date.now();
           if (now - lastSkipAt > 1200) {
             lastSkipAt = now;
@@ -1216,7 +1216,7 @@ document.addEventListener("click", function(e){
     const b2 = document.getElementById("mSkipGapsBtn");
     if (b1) {
       b1.classList.toggle("active", skipGaps);
-      b1.textContent = skipGaps ? "⏭ 跳>5秒空白" : "⏭ 不跳空白";
+      b1.textContent = skipGaps ? "⏭ 跳>8秒空白" : "⏭ 不跳空白";
     }
     if (b2) {
       b2.classList.toggle("active", skipGaps);
