@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Volka #11｜做早餐與點披薩：手沖咖啡跟讀練習</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+  body.en-only .jp-toggle-btn { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 手機／全螢幕純字幕互動模式（不斷音設計） === */
+  .msub-modal {
+    display: none; position: fixed; inset: 0; z-index: 9990;
+    background: #0b1120; color: #f8fafc;
+    flex-direction: column; width: 100vw; height: 100vh; height: 100dvh;
+    --m-sub-fs: 21px;
+  }
+  .msub-modal.open { display: flex; }
+  body.msub-open { overflow: hidden !important; }
+  /* 小視窗預覽模式：不移動 DOM、不中斷音訊，僅把原播放器浮於右上角方便首次點擊播放 */
+  body.msub-open.msub-pip .video-pane { position: static !important; overflow: visible !important; }
+  body.msub-open.msub-pip .video-frame-wrap {
+    position: fixed !important; top: 52px !important; right: 10px !important;
+    width: 176px !important; height: 99px !important; z-index: 9995 !important;
+    border-radius: 8px !important; border: 1.5px solid rgba(253, 224, 71, 0.75) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important; background: #000 !important;
+  }
+  body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay { display: none !important; }
+
+  .msub-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 12px; background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-shrink: 0;
+  }
+  .msub-counter { font-size: 0.78rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .msub-top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .msub-tbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-tbtn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-tbtn.close-btn { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .msub-list {
+    flex: 1; overflow-y: auto; padding: 14px 12px 38vh;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .msub-list.lang-orig .msub-zh { display: none; }
+  .msub-list.lang-zh .msub-orig { display: none; }
+  .msub-item {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 41, 59, 0.45);
+    opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .msub-item.active {
+    opacity: 1; background: rgba(30, 58, 138, 0.55);
+    border-color: #60a5fa; box-shadow: inset 4px 0 0 #3b82f6;
+  }
+  .msub-item.looping {
+    opacity: 1; background: rgba(146, 64, 14, 0.48);
+    border-color: #fbbf24; box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  .msub-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px;
+  }
+  .msub-time {
+    font-size: 0.74rem; font-weight: 800; color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .msub-item.looping .msub-time { color: #fde047; }
+  .msub-row-acts { display: flex; gap: 6px; }
+  .msub-rbtn {
+    border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.7);
+    color: #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-rbtn.active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-orig {
+    font-size: var(--m-sub-fs, 21px); font-weight: 800; color: #ffffff;
+    line-height: 1.48; word-break: break-word;
+  }
+  .msub-zh {
+    font-size: calc(var(--m-sub-fs, 21px) * 0.88); font-weight: 600; color: #fde68a;
+    line-height: 1.44; margin-top: 5px; word-break: break-word;
+  }
+
+  .msub-dock {
+    background: #111827; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .msub-dock-main {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr 1.45fr; gap: 6px;
+  }
+  .msub-dbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: #1e293b;
+    color: #f8fafc; border-radius: 9px; padding: 10px 6px;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: center;
+    touch-action: manipulation;
+  }
+  .msub-dbtn:active { transform: scale(0.97); }
+  .msub-dbtn.play-btn { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-dbtn.loop-active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-dock-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  }
+  .msub-sbtn {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-sbtn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>Volka #11｜做早餐與點披薩：手沖咖啡跟讀練習</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-23 11:00</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/6I4VAwCwp9Y?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 11 · Speak With Me &amp; Shadow Real English（23 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+      <button class="dock-btn" type="button" onclick="openSubOnlyMode()" title="手機全版只顯示互動同步字幕（可單句循環與繼續播放）">📱 全版字幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=6I4VAwCwp9Y" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-23 11:00</span>
+      <h1 class="video-heading">EP 11 · Speak With Me &amp; Shadow Real English（23 分）</h1>
+      <span class="video-channel">頻道：Volka English</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 一邊做早餐、手沖咖啡、煮燕麥粥，一邊示範日常英語跟讀；最後再帶入夏威夷薄皮披薩點餐情境題與早午餐（brunch）的由來。</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜Volka English</span>
+      <h2>EP 11 · Speak With Me &amp; Shadow Real English（23 分）</h2>
+      <p class="summary-lead">一邊做早餐、手沖咖啡、煮燕麥粥，一邊示範日常英語跟讀；最後再帶入夏威夷薄皮披薩點餐情境題與早午餐（brunch）的由來。</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 430 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (430)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<!-- 手機／全版純字幕互動模式 -->
+<div class="msub-modal" id="subOnlyModal" aria-hidden="true">
+  <div class="msub-top">
+    <span class="msub-counter" id="mSubCounter">📱 全版字幕</span>
+    <div class="msub-top-btns">
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(-2)" title="縮小字幕字體">A-</button>
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
+      <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">英＋中</button>
+      <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
+      <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
+      <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
+    </div>
+  </div>
+  <div class="msub-list" id="mSubList"></div>
+  <div class="msub-dock">
+    <div class="msub-dock-main">
+      <button class="msub-dbtn" type="button" onclick="stepCue(-1)">⏮ 上一句</button>
+      <button class="msub-dbtn play-btn" type="button" id="mPlayBtn" onclick="togglePlayPause()">⏯ 播放</button>
+      <button class="msub-dbtn" type="button" onclick="stepCue(1)">⏭ 下一句</button>
+      <button class="msub-dbtn" type="button" id="mLoopBtn" onclick="toggleCueLoop()">🔁 單句循環</button>
+    </div>
+    <div class="msub-dock-sub">
+      <button class="msub-sbtn" type="button" onclick="replayCurrentCue()">↺ 重播本句</button>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+        <button class="msub-sbtn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const EN_ONLY = false;
+const CHAPTERS = [[0, "1 做早餐與手沖咖啡"], [352, "2 吃燕麥粥與日常聊天"], [616, "3 小西瓜與早午餐詞源"], [945, "4 夏威夷披薩與點餐角色扮演"], [1268, "5 薄皮披薩與牛至香料"]];
+const VOCAB = [{"group": "☕ 一、早餐與咖啡（#01–#06）", "items": [["a pinch of", "phr.", "B1-N3", "ひとつまみの", "一小撮（鹽／香料）"], ["coffee filter", "n.", "A2-N4", "コーヒーフィルター", "咖啡濾紙"], ["drip brew", "n.", "B1-N3", "ドリップコーヒー", "手沖滴濾咖啡"], ["porridge", "n.", "B1-N3", "おかゆ・ポリッジ", "燕麥粥／粥"], ["oats", "n.", "A2-N4", "オートミール", "燕麥"], ["brunch", "n.", "A2-N4", "ブランチ", "早午餐"]]}, {"group": "🍕 二、食材與披薩（#07–#12）", "items": [["harvest", "v.", "B1-N3", "{収穫|しゅうかく}する", "採收、收成"], ["drastic", "adj.", "B2-N2", "{劇的|げきてき}な", "劇烈的、大幅的"], ["thin crust", "n.", "B1-N3", "{薄|うす}い{生地|きじ}（クリスピー）", "薄皮餅皮"], ["oregano", "n.", "B1-N3", "オレガノ", "奧勒岡／牛至葉"], ["combine", "v.", "B1-N3", "{組|く}み{合|あ}わせる", "結合"], ["slaps", "slang", "B2-N2", "めちゃくちゃうまい", "超讚、超好吃（俚語）"]]}];
+const PHRASES = [["add just a pinch of", "B1-N3", "ひとつまみだけ{加|くわ}える", "只加一小撮", "形容料理加鹽、香料的超實用表達。"], ["mix it up a little", "B1-N3", "{少|すこ}しアレンジする", "稍微拌一下／換個花樣", "既可指攪拌食物，也可指變化日常習慣。"], ["I think we'll go with that", "B1-N3", "それにしましょう", "我想我們就選那個吧", "餐廳點餐或做決定的道地口語。"], ["I think we made a mistake", "A2-N4", "{間違|まちが}えたみたい", "我覺得我們搞錯了", "輕鬆發現小失誤時的常用句。"], ["thin crust pizza", "B1-N3", "{薄|うす}い{生地|きじ}のピザ", "薄皮披薩", "相對厚皮是 thick crust 或 pan crust。"]];
+const SENTS = [["#01 咖啡步驟｜放上濾紙開始手沖", "A2-N4", "Next, I'm going to put my coffee filter on top.", "{次|つぎ}にコーヒーフィルターを{上|うえ}に{乗|の}せます。", "接著我要把咖啡濾紙放在上面。", "動詞片語「put ... on top」超好用。", "Then I put the filter on the cup.", 240], ["#02 料理調味｜加一小撮牛至葉", "B1-N3", "I add a pinch of oregano and put it on my pizza.", "オレガノをひとつまみピザにかけます。", "我拿一小撮牛至葉撒在披薩上。", "「a pinch of salt」就是一小撮鹽。", "I put a little oregano on the pizza.", 1325], ["#03 組合字｜兩餐合併成早午餐", "A2-N4", "Which two meals give us the word brunch?", "どの2つの{食事|しょくじ}からブランチという言葉が生まれましたか？", "哪兩餐合起來變成 brunch 這個字？", "breakfast + lunch = brunch！", "What two meals make brunch?", 1357], ["#04 披薩點餐｜幫你點了薄皮的", "B1-N3", "I got you thin crust.", "{薄|うす}い{生地|きじ}のを{頼|たの}んだよ。", "我幫你點了薄皮的喔。", "「I got you...」在點餐與送東西時超道地。", "I ordered thin crust for you.", 1268]];
+const TIPS = [["1. 料理量詞 a pinch of", "B1-N3", "a pinch of salt / sugar / oregano", "用手指捏一小撮就是 a pinch of。"], ["2. 口語神詞 slaps", "B2-N2", "This rice dish really slaps!", "年輕族群誇食物或音樂超讚的流行語。"], ["3. 複合詞 brunch / staycation", "A2-N4", "breakfast + lunch = brunch", "英文裡很多有趣的混成詞（portmanteau）。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  if (EN_ONLY) document.body.classList.add("en-only");
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">'+(EN_ONLY?'英語自然發音＋中文釋義':'英日雙語自然發音＋100% 漢字振假名')+'</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + (EN_ONLY ? '' : '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">'+(EN_ONLY?'道地口語語塊＋英語朗讀':'道地口語語塊＋英日雙語朗讀')+'</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + (EN_ONLY ? '' : '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>'+(EN_ONLY?'3️⃣ 實戰英語例句精解':'3️⃣ 實戰雙語例句精解')+'</h2><span class="sec-sub">'+(EN_ONLY?'英語原句＋A1 入門對照＋中文翻譯＋獨立發音鍵':'英日對照＋中文翻譯＋獨立發音鍵')+'</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      if (!EN_ONLY && jpRaw) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (!EN_ONLY && s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
+      const enTip = IS_JP_VIDEO ? t[3] : t[2];
+      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (IS_JP_VIDEO) {
+        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
+          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+      } else {
+        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+      }
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+(function initLessonFav(){
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
+  function readWinBag(){
+    if (!IS_FILE) return {};
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch(_){}
+    return {};
+  }
+  function writeWinBag(patch){
+    if (!IS_FILE) return;
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
+  function favTsKey(uid){ return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
+  function getHref(){
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
+    return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+  }
+  function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    const tKey = favTsKey(uid);
+    let list = [];
+    let localTs = 0;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[uid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch(_){}
+      } else if (localTs > 0) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: localTs };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    const now = Date.now();
+    try {
+      localStorage.setItem(favKey(uid), JSON.stringify(list));
+      localStorage.setItem(favTsKey(uid), String(now));
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[uid] = { items: list, ts: now };
+      writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
+  }
+  function syncBtn(){
+    const btn = document.getElementById("favLessonBtn");
+    if (!btn) return;
+    const href = getHref();
+    const exists = loadFavs().some(x => x && x.href === href);
+    btn.classList.toggle("active", exists);
+    btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+  }
+  window.toggleLessonFav = function(){
+    const href = getHref();
+    if (!href) return;
+    const list = loadFavs();
+    const idx = list.findIndex(x => x && x.href === href);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+      const title = (h1 ? h1.textContent : document.title || href).trim();
+      list.unshift({ href: href, title: title });
+    }
+    saveFavs(list);
+    syncBtn();
+  };
+  syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
+})();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612231059" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.37,3.4,"I am making breakfast.","P1","我正在做早餐。"],[4.9,9.98,"Today, I'll be preparing three meals and showing you what I","P1","今天，我會準備三餐，並向你展示我的做法。"],[9.98,14.65,"normally eat in a day, from breakfast to dinner.","P1","通常一天吃完，從早餐到晚餐。"],[14.95,19.25,"So, if you like food and you're curious about what I eat,","P1","所以，如果你喜歡食物並且對我吃什麼感到好奇，"],[19.55,23.06,"then watch until the end of the video.","P1","然後觀看直到影片結束。"],[23.26,28.39,"Now, let's get started and we'll start with three questions.","P1","現在，讓我們開始吧，我們將從三個問題開始。"],[28.53,32.87,"Get 20% off my app for Black Friday, link in the description.","P1","在黑色星期五我的應用程式可享 20% 的折扣，連結位於說明中。"],[33.17,39.74,"The first question is, what do I add just a pinch of when I cook?","P1","第一個問題是，煮飯的時候加點什麼？"],[40.17,47.45,"Question two, which two meals give us the word brunch and what does that mean?","P1","問題二，哪兩餐給了我們「早午餐」這個詞，這是什麼意思？"],[48.01,53.19,"Finally, what does it mean to say I ordered in something?","P1","最後，說「我訂了某物」是什麼意思？"],[53.52,54.55,"What does that mean?","P1","這是什麼意思？"],[55.35,61.09,"Remember, you will get the answers to these questions throughout the video and I will","P1","請記住，您將在整個影片中得到這些問題的答案，我將"],[61.09,64.6,"ask you again at the end and give you the answers.","P1","最後再問你一次，給你答案。"],[64.66,69.27,"Okay, so I recently woke up and my hair is","P1","好吧，我最近醒來，我的頭髮"],[69.27,74.04,"very messy, so I'll leave my hood on and I","P1","非常凌亂，所以我會戴上兜帽，然後我"],[74.04,79.41,"didn't shave or anything yet because I first want to make","P1","還沒刮鬍子什麼的，因為我首先想做"],[79.65,83.52,"my breakfast and eat it and then","P1","我的早餐，吃完然後"],[83.95,89.09,"I will go to the gym, have a shower and then make lunch.","P1","我會去健身房，洗個澡，然後做午餐。"],[89.56,94.69,"Now I'm going to start cooking my breakfast.","P1","現在我要開始做早餐了。"],[96.26,99.77,"Now I'm putting my pot on the stove.","P1","現在我把鍋子放在爐子上。"],[100.03,103.47,"Today we'll be making oats.","P1","今天我們要做燕麥。"],[103.87,107.87,"Here I have a new bag of oats.","P1","這裡我有一袋新燕麥。"],[108.24,110.64,"I haven't opened the bag yet.","P1","我還沒打開袋子。"],[111.04,113.95,"You can see the bag is still sealed.","P1","你可以看到袋子仍然密封著。"],[114.28,117.92,"So now I'll tear the bag open.","P1","所以現在我要撕開袋子。"],[118.52,124.12,"Now I'll open my bag of oats and put some in the pot.","P1","現在我要打開我的燕麥袋，將一些放入鍋中。"],[124.16,131.3,"I added a little bit so far, but I don't think that is enough oats for me.","P1","到目前為止我添加了一點，但我認為這對我來說還不夠。"],[132.03,134.13,"So let me add a little bit more.","P1","那麼讓我補充一點。"],[134.63,136.54,"I think we'll go with that.","P1","我想我們就這樣吧。"],[136.64,140.44,"I think we'll go with that and we'll see how much it makes.","P1","我想我們會這麼做，然後看看它能賺多少錢。"],[140.47,142.51,"If it's not enough, I'll make more.","P1","如果還不夠，我會做更多。"],[142.54,146.71,"Actually, before I do that, would you like some oats?","P1","事實上，在我這樣做之前，你想吃點燕麥嗎？"],[147.31,148.75,"I'm good on the oats.","P1","我很擅長吃燕麥。"],[148.78,151.18,"I will just have coffee for breakfast.","P1","我早餐只喝咖啡。"],[151.58,152.35,"You're good.","P1","你很好。"],[152.69,156.52,"Okay, then I'll just make oats for myself.","P1","好吧，那我就自己做燕麥吧。"],[157.26,160.39,"Let me get the milk out of the fridge.","P1","讓我把牛奶從冰箱拿出來。"],[162.09,164.3,"I have my milk here.","P1","我這裡有牛奶。"],[164.83,168.2,"This is a carton of milk.","P1","這是一盒牛奶。"],[169.03,174.07,"You can see milk is this white substance that mammals make.","P1","你可以看到牛奶是哺乳類動物產生的這種白色物質。"],[174.17,178.71,"Is it just mammals that make milk or other animals too?","P1","只有哺乳類動物才能產奶，其他動物也能產奶嗎？"],[178.94,179.78,"Just mammals.","P1","只是哺乳類動物。"],[179.81,180.55,"Just mammals?","P1","只是哺乳類動物？"],[180.91,182.22,"I could be wrong.","P1","我可能是錯的。"],[182.75,185.59,"But yeah, milk is like a white liquid.","P1","但是，牛奶就像是一種白色液體。"],[186.22,192.32,"I personally love milk and dairy products, but I'm lactose intolerant.","P1","我個人喜歡牛奶和乳製品，但我有乳糖不耐症。"],[192.53,195.63,"That means I can't really have dairy products.","P1","這意味著我真的不能吃乳製品。"],[195.66,200.4,"Well, I can have it, but it upsets my stomach a lot.","P1","嗯，我可以吃，但它讓我的胃很不舒服。"],[200.47,203.74,"So let's put this milk in here.","P1","那我們就把牛奶放在這裡吧。"],[203.84,208.34,"You usually want to do a two to one ratio, I believe.","P1","我相信，您通常希望採用二比一的比例。"],[209.04,211.04,"I think that's enough, honestly.","P1","老實說，我認為這就足夠了。"],[211.38,212.48,"I think we made a mistake.","P1","我認為我們犯了一個錯誤。"],[212.55,213.85,"We're heating up the wrong one.","P1","我們加熱錯了。"],[214.25,214.91,"Oops.","P1","哎呀。"],[214.95,219.25,"We'll come back when it's almost done.","P1","快完成後我們就回來。"],[219.69,224.29,"Okay, so now Leon is going to show us how he makes coffee.","P1","好的，現在萊昂將向我們展示他如何煮咖啡。"],[224.42,229.03,"Okay, so I'm making a Vietnamese style condensed milk coffee.","P1","好的，我正在做越南式煉乳咖啡。"],[229.09,233.53,"First things first, I'm going to take the sweetened condensed milk and pour a little","P1","首先，我要拿甜煉乳，倒一點"],[233.53,236.2,"bit in at the bottom of this cup.","P1","咬住這個杯子的底部。"],[236.47,240.44,"So that's going to add sweetness and creaminess to the coffee.","P1","所以這會增加咖啡的甜味和奶油味。"],[240.51,247.71,"Next I'm going to put my coffee filter on top, then my coffee grinder on top of that.","P1","接下來我要把我的咖啡濾網放在上面，然後把我的咖啡研磨機放在上面。"],[247.85,251.22,"And then from here, I'm going to get my Robusta coffee and","P1","然後從這裡，我要買羅布斯塔咖啡，然後"],[251.22,254.65,"I'm going to put the whole beans into the grinder.","P1","我要把整顆豆子放進研磨機裡。"],[254.95,257.29,"Normally you want to measure this, but I","P1","通常你會想要測量這個，但我"],[257.29,260.13,"don't have a scale here, so I'm eyeballing it.","P1","這裡沒有秤，所以我正在目視它。"],[260.79,263.36,"So from here, I'm going to grind the coffee.","P1","所以從這裡開始，我要磨咖啡。"],[265.37,267.1,"Okay, so I've just finished grinding.","P1","好的，我剛剛完成研磨。"],[267.23,270.4,"Now I'm going to unscrew the grinder and then you can see","P1","現在我要擰開研磨機，然後你就可以看到"],[270.4,272.57,"the ground beans in the bottom there.","P1","底部有磨碎的豆子。"],[273.04,277.24,"So from here, I'm going to start brewing my cup of coffee.","P1","所以從這裡開始，我要開始沖泡我的咖啡了。"],[277.28,281.88,"So I've got my water cup here and it's got a tiny little","P1","所以我把我的水杯放在這裡，它有一個小小的"],[281.88,284.52,"spout for pouring out the water.","P1","用於倒水的噴嘴。"],[285.08,289.12,"I've got my hot water here that I just boiled in this electric kettle.","P1","我這裡有我剛用電熱水壺燒開的熱水。"],[289.66,293.86,"Now he's pouring the water out into that red cup.","P1","現在他正在把水倒進那個紅色杯子裡。"],[294.56,298.1,"You can see the steam rising from the cup.","P1","你可以看到蒸氣從杯子裡升起。"],[298.46,300.9,"That indicates the water is very hot.","P1","這表示水很熱。"],[301.13,305.34,"Now he is going to start pouring the water onto the coffee.","P1","現在他要開始將水倒到咖啡上。"],[306.37,309.21,"How long do you have to let it steep for?","P1","你需要讓它陡峭多久？"],[310.08,312.61,"So it's not actually steeping.","P1","所以它其實不是浸泡。"],[313.48,315.21,"It is brewing now.","P1","現在正在醞釀中。"],[315.21,317.35,"So this is a drip brew.","P1","所以這是滴灌啤酒。"],[317.85,321.79,"So you can see the coffee is dripping out of the bottom and","P1","所以你可以看到咖啡從底部滴下來"],[321.79,323.39,"it's going to go into the cup.","P1","它將進入杯。"],[323.56,328.29,"So I'm going to let it drip brew a little bit and then add the rest of the water and","P1","所以我要讓它滴水一點，然後加入剩下的水，"],[328.29,329.86,"then my coffee will be done.","P1","然後我的咖啡就煮好了。"],[330.0,333.2,"So that's how Leon makes coffee in the morning.","P1","這是萊昂早上煮咖啡的方式。"],[333.53,338.7,"Let me know in the comments, do you also drink coffee in the morning?","P1","評論裡告訴我，你早上也喝咖啡嗎？"],[338.81,342.94,"So we are now standing by this lake right here.","P1","所以我們現在就站在這個湖邊。"],[343.51,345.75,"That is a manmade lake.","P1","那是一個人工湖。"],[346.14,351.95,"And I am now walking to sit on this ledge right here.","P1","我現在正走到這裡，坐在這個壁架上。"],[352.69,354.89,"I am sitting down.","P1","我坐下了。"],[355.29,356.15,"I'm sitting down.","P1","我坐下了。"],[356.99,358.39,"I just sat down.","P1","我剛坐下。"],[358.73,360.79,"I'm going future.","P1","我要去未來。"],[360.93,363.2,"I'm going to sit down.","P1","我要坐下了。"],[363.5,368.77,"Do you understand my videos but struggle to find the words when you speak?","P1","您是否聽懂了我的視頻，但說話時卻很難找到詞語？"],[369.17,373.11,"I created my Volca English app to help you use the English","P1","我創建了 Volca English 應用程式來幫助您使用英語"],[373.11,379.25,"you already know with unlimited live AI speaking practice.","P1","透過無限量的即時人工智慧口語練習，您已經知道了。"],[379.38,380.35,"Let me show you.","P1","讓我告訴你。"],[380.58,383.78,"Hi, I'm your AI English coach from Volca English.","P1","大家好，我是來自Volca English的AI英語教練。"],[384.22,387.12,"How about we talk about making a clear request at a restaurant?","P1","我們來談談在餐廳提出明確的要求呢？"],[387.55,390.52,"Would you like to go with that or do you have another topic in mind?","P1","您願意接受這個主題還是有其他主題？"],[390.62,393.43,"Could you help me practice introducing myself?","P1","你能幫我練習自我介紹嗎？"],[393.56,394.29,"Of course.","P1","當然。"],[394.59,396.3,"Let's practice introducing yourself.","P1","讓我們練習一下自我介紹。"],[396.36,399.3,"You can start by saying your name, where you're from and","P1","您可以先說出您的名字、您來自哪裡以及"],[399.3,401.0,"one interesting fact about yourself.","P1","關於你自己的一個有趣的事實。"],[401.03,401.6,"Go ahead.","P1","繼續吧。"],[401.9,402.5,"I'm listening.","P1","我在聽。"],[402.63,404.24,"My name is Volca.","P1","我的名字是沃爾卡。"],[404.44,407.94,"I'm from Canada and I love hockey.","P1","我來自加拿大，我喜歡曲棍球。"],[408.04,408.88,"Great start.","P1","偉大的開始。"],[409.24,410.28,"Let's refine it a bit.","P1","讓我們稍微完善一下。"],[410.68,412.51,"You said my name is Volca.","P1","你說我叫沃爾卡。"],[412.85,414.85,"I'm from Canada and I love hockey.","P1","我來自加拿大，我喜歡曲棍球。"],[415.31,415.95,"That's clear.","P1","這很清楚。"],[416.28,420.29,"To make it even smoother, you could say, \"Hi, my name is Volca.","P1","為了讓它更順暢，你可以說：「嗨，我的名字是 Volca。"],[420.62,423.49,"I'm from Canada and I'm really passionate about hockey.\"","P1","我來自加拿大，我非常熱愛曲棍球。 」"],[423.82,425.93,"Do you want to add anything else to your introduction?","P1","您還想在介紹中加入其他內容嗎？"],[426.43,427.69,"What do you suggest?","P1","你有什麼建議？"],[427.86,430.76,"I suggest adding something about your hobbies or your job.","P1","我建議添加一些有關您的愛好或工作的內容。"],[431.2,434.4,"For example, you could say, \"I work as a software developer.\"","P1","例如，您可以說「我是軟體開發人員」。"],[434.63,441.01,"Your own AI coach gives you personalized feedback and helps you with pronunciation,","P1","您自己的人工智慧教練為您提供個人化回饋並幫助您發音，"],[441.17,448.48,"vocabulary, grammar, writing, thinking in English, confidence, and expressing yourself","P1","詞彙、文法、寫作、英語思維、自信和表達自己"],[448.58,449.98,"more naturally.","P1","更自然。"],[450.12,455.79,"Your daily plan fits your level, goals, interests, and time","P1","您的每日計畫適合您的程度、目標、興趣和時間"],[456.02,459.46,"so you know what to practice each day.","P1","這樣你就知道每天要練習什麼。"],[459.62,464.23,"You also get over 200 ad-free video lessons, including more","P1","您還可以獲得 200 多個無廣告的影片課程，包括更多內容"],[464.23,471.0,"than 100 exclusive videos you find on YouTube, plus over 100 workbooks","P1","您在 YouTube 上找到的 100 多個獨家視頻，以及 100 多本練習冊"],[471.14,475.81,"for all my YouTube videos, with new lessons added every week.","P1","我所有的 YouTube 視頻，每週都會添加新課程。"],[475.98,480.35,"You can also learn the 3,000 most common English words and","P1","您還可以學習3000個最常見的英語單字和"],[480.35,484.52,"build towards the 10,000 most common English words in my app.","P1","建立我的應用程式中 10,000 個最常見的英語單字。"],[484.85,485.42,"Texture.","P1","紋理。"],[486.32,488.32,"I like the soft texture of this bread.","P1","我喜歡這種麵包鬆軟的口感。"],[488.49,494.26,"And you can practice using them in real conversations with your personal AI coach.","P1","您可以在與您的私人人工智慧教練的真實對話中練習使用它們。"],[494.43,496.96,"Let's plan a cooking workshop with your classmates.","P1","讓我們和你的同學一起規劃一個烹飪工作坊。"],[497.33,498.87,"Which dish would you like to make?","P1","你想做哪道菜？"],[499.0,502.74,"And this Black Friday, you can get 20% off my app.","P1","這個黑色星期五，您可以在我的應用程式中享受 20% 的折扣。"],[502.77,506.24,"Build your personalized English plan for free today with","P1","立即免費制定您的個人化英語計劃"],[506.24,508.94,"the link in the description or pinned comment.","P1","描述或固定評論中的連結。"],[509.24,511.71,"Now, let's get back into the video.","P1","現在，讓我們回到影片。"],[511.74,514.91,"I didn't get whole oats, so it looks like, kind of like","P1","我沒有吃全燕麥，所以看起來有點像"],[514.91,516.38,"baby food, I'm gonna be honest.","P1","說實話，嬰兒食品。"],[516.41,517.22,"It's a little hot.","P1","天氣有點熱。"],[517.28,520.59,"It's kind of hard to take it out with chopsticks.","P1","用筷子夾起來有點困難。"],[520.62,524.09,"So let me use this plastic fork inside this","P1","所以讓我在裡面使用這個塑膠叉子"],[524.12,527.99,"hot metal pot, because that is a good idea.","P1","熱金屬鍋，因為那是個好主意。"],[528.23,531.56,"I'm scraping the porridge into my bowl.","P1","我正在把粥刮進碗裡。"],[531.83,536.0,"My porridge, honestly, it doesn't look very friendly, but let's try it.","P1","我的粥，說實話，看起來不太友好，不過我們還是嚐嚐吧。"],[536.03,537.5,"So I have some porridge here.","P1","所以我這裡有一些粥。"],[537.74,538.54,"Let me try it.","P1","讓我試試。"],[539.54,541.24,"Mmm.","P1","嗯。"],[541.94,542.98,"That could not be that good.","P1","那不可能那麼好。"],[543.28,543.48,"Shh.","P1","噓。"],[544.04,544.54,"Bussing.","P1","布辛。"],[544.64,546.21,"But it needs honey.","P1","但它需要蜂蜜。"],[546.85,552.32,"Let me get my honey and pour it over top of my oats.","P1","讓我把蜂蜜倒在燕麥上。"],[552.45,553.49,"Dang.","P1","當．"],[553.79,556.22,"So that is quite a bit of honey.","P1","所以這是相當多的蜂蜜。"],[556.62,560.43,"I'll kind of mix it up a little and now eat my oats.","P1","我會把它稍微混合一下，然後吃我的燕麥。"],[561.29,561.49,"Mmm.","P1","嗯。"],[561.83,562.19,"Okay.","P1","好的。"],[562.53,563.8,"That is really good.","P1","這真是太好了。"],[564.26,567.13,"I know oats don't look like a million bucks.","P1","我知道燕麥看起來不像一百萬美元。"],[567.13,571.34,"They don't look like the best thing, but they always hit and they are nostalgic.","P1","它們看起來並不像最好的東西，但它們總是很擊中並且令人懷舊。"],[571.57,575.67,"I remember eating oats when I was younger, so it's like a nostalgic food.","P1","我記得小時候吃過燕麥，所以它就像是一種懷舊的食物。"],[575.84,577.68,"Anyway, that's all for breakfast.","P1","總而言之，早餐就這些了。"],[577.84,579.58,"The next meal will be lunch.","P1","下一餐是午餐。"],[579.95,582.55,"But first I'm going to go to the gym and then on the way","P1","但首先我要去健身房，然後就在路上"],[582.55,586.15,"back I will buy ingredients for our lunch.","P1","回來我去買午餐的食材。"],[586.59,587.95,"So I'll see you guys then.","P1","那我們到時候見。"],[588.12,590.82,"Now let's prepare lunch.","P1","現在我們來準備午餐。"],[590.86,595.86,"So we had breakfast about four hours ago, give or take.","P1","所以我們大約四個小時前吃過早餐，或多或少。"],[596.03,600.17,"But now we're going to have like a small lunch.","P1","但現在我們要吃小午餐了。"],[600.47,602.1,"It's kind of like a snack.","P1","這有點像零食。"],[602.23,607.74,"Like what's a way we can combine snack and lunch into one word?","P1","例如我們可以用什麼方式將零食和午餐結合成一個字？"],[608.41,609.08,"Uh, sunch.","P1","呃，陽光。"],[609.77,610.01,"Snutch.","P1","斯納奇。"],[611.98,615.82,"What's another very common word that you can combine?","P1","您可以組合的另一個非常常見的單字是什麼？"],[616.22,618.99,"Like two meals that you combine into one.","P1","就像將兩餐合併為一餐。"],[619.22,622.19,"Breakfast and lunch, which makes brunch.","P1","早餐和午餐，即早午餐。"],[622.52,625.86,"Brunch combines breakfast and lunch.","P1","早午餐結合了早餐和午餐。"],[626.33,628.36,"You combine it and you get brunch.","P1","你把它結合起來，你就得到了早午餐。"],[628.59,633.57,"And it's normally like more like breakfast food, I would say, right?","P1","我想說，它通常更像早餐食品，對吧？"],[633.57,635.1,"It's not like more lunch food.","P1","這不像是更多的午餐食物。"],[635.27,640.41,"A lot of times it's like eggs Benedict or like hash brown and sausage, fried eggs and","P1","很多時候它就像班尼迪克蛋或薯餅和香腸，煎蛋和"],[640.41,644.24,"stuff like that's kind of what brunch is, at least for me.","P1","這樣的東西就是早午餐，至少對我來說是這樣。"],[644.54,649.18,"And now we're going to just have a little snack.","P1","現在我們要吃點零食了。"],[649.72,650.82,"It's kind of small.","P1","有點小。"],[650.82,655.69,"I think this is the smallest watermelon I have ever seen.","P1","我認為這是我見過的最小的西瓜。"],[656.15,656.66,"Yeah, me too.","P1","是的，我也是。"],[658.76,660.76,"I mean, that looks not too bad.","P1","我的意思是，這看起來還不錯。"],[661.69,663.93,"But now I'm going to cut.","P1","但現在我要剪了。"],[664.5,664.96,"Future.","P1","未來。"],[665.53,667.77,"I'm cutting present.","P1","我正在剪禮物。"],[668.37,670.07,"Past tense, I cut.","P1","過去式，我剪了。"],[670.64,673.71,"I just cut this watermelon in half.","P1","我剛剛把這個西瓜切成兩半。"],[674.47,677.44,"Now I'm going to cut it again.","P1","現在我要再剪一次。"],[678.21,683.62,"I wonder if this is the normal size of watermelons that are not genetically modified.","P1","我想知道這是否是非基因改造西瓜的正常大小。"],[684.05,684.72,"What do you think?","P1","你覺得呢？"],[686.22,690.46,"I think they just harvested it early because I don't think","P1","我認為他們只是提前收穫了它，因為我不認為"],[690.46,692.02,"it's watermelon season right now.","P1","現在正是西瓜季節。"],[692.56,696.76,"So these are like maybe privately grown or because normally","P1","所以這些可能是私人種植的或因為通常"],[696.76,698.73,"they are bigger, even natural ones.","P1","它們更大，甚至是天然的。"],[699.47,700.1,"Yeah.","P1","是的。"],[700.9,708.11,"But right now I'm cutting the watermelon and this knife I'm using is extremely sharp.","P1","但現在我正在切西瓜，我用的這把刀非常鋒利。"],[708.47,709.38,"But the watermelon.","P1","但是西瓜。"],[711.28,712.28,"It tastes like watermelon.","P1","味道像西瓜。"],[712.88,715.78,"Let me cut the other half of it.","P1","讓我把它的另一半剪掉。"],[716.15,719.35,"While I'm cutting this, what do you want to eat for dinner?","P1","當我剪這個的時候，你晚餐想吃什麼？"],[719.38,723.42,"Because we are going to order in food.","P1","因為我們要點餐。"],[723.99,730.23,"Later in this video, we'll have a role play to practice ordering food on the phone.","P1","在本影片的後面部分，我們將進行角色扮演來練習透過電話點餐。"],[730.96,732.4,"So what do you want to have for dinner?","P1","那晚餐想吃什麼？"],[733.43,736.0,"Are you craving anything?","P1","你想吃什麼嗎？"],[736.07,737.1,"Not that hungry.","P1","沒那麼餓。"],[737.5,740.11,"I'm still full from breakfast, but.","P2","早餐我還很飽，但是。"],[741.07,742.84,"You're not craving anything?","P2","你不渴望任何事物嗎？"],[743.01,744.31,"I'm not craving anything.","P2","我並不渴望任何事物。"],[744.71,745.51,"What about you?","P2","你呢？"],[745.91,751.25,"I always say this in a lot of my videos, but I am addicted to pizza.","P2","我在很多影片中總是這麼說，但我對披薩上癮了。"],[755.35,757.46,"It's not like the worst thing to be addicted to.","P2","上癮並不是最糟糕的事。"],[757.52,759.19,"I mean, it's not like drugs.","P2","我的意思是，它不像毒品。"],[759.52,762.79,"It's still not very healthy for you because it's first of","P2","這對你來說仍然不太健康，因為它是第一個"],[762.79,767.0,"all very oily and greasy from the cheese and the meat.","P2","起司和肉都非常油膩。"],[767.53,773.27,"And also there are a lot of calories in the pizza.","P2","披薩中也含有大量卡路里。"],[773.71,777.44,"So it's not the best thing to eat, but I want you guys to","P2","所以這不是最好吃的東西，但我希望你們能夠"],[777.44,782.01,"also tell me in the comments what food you love and why.","P2","也在評論中告訴我你喜歡什麼食物以及為什麼。"],[782.38,783.05,"I'll go first.","P2","我先走了。"],[783.55,787.29,"I love pizza because it's very crispy on the bottom.","P2","我喜歡披薩，因為它的底部很脆。"],[787.45,789.69,"The top is nice and soft.","P2","頂部又好又軟。"],[789.72,794.59,"Also the marinara sauce, that tomato sauce is so good.","P2","還有marinara醬，那個番茄醬太好吃了。"],[794.59,797.0,"This is why I also love pasta.","P2","這就是為什麼我也喜歡麵食。"],[797.26,800.57,"My top five favorite dishes in the world.","P2","世界上我最喜歡的五道菜。"],[800.9,802.27,"This is not in order, by the way.","P2","順便說一句，這不符合順序。"],[802.37,807.97,"Hawaiian pizza, spaghetti bolognese, oxtail stew, Jim Duck.","P2","夏威夷披薩、肉醬義大利麵、燉牛尾、吉姆鴨。"],[808.11,811.11,"And we'll go with taco in a pan.","P2","我們會在平底鍋裡放玉米餅。"],[811.18,815.41,"Or there's this dish my dad always makes.","P2","或者這道菜是我爸爸常做的。"],[815.45,816.38,"It's super good.","P2","太棒了。"],[816.78,822.12,"He pretty much takes a piece of meat that is mostly mussel.","P2","他幾乎拿了一塊主要是貽貝的肉。"],[822.12,823.32,"There's not much fat in the meat.","P2","肉裡沒有太多脂肪。"],[823.32,826.19,"He eats like thigh or something of a cow.","P2","他吃的東西就像牛大腿或其他東西。"],[826.69,828.96,"And he cuts it very thin, very thin.","P2","他把它切得非常薄，非常薄。"],[829.76,831.83,"Marinates it in like some sauce.","P2","像醬汁一樣醃製它。"],[831.86,833.6,"Cooks it over the barbecue.","P2","在燒烤爐上烹飪。"],[833.9,839.87,"And then on the side you have usually some sort of bean, rice, plantain, slaps.","P2","然後旁邊通常有一些豆子、米、車前草、巴掌。"],[840.11,841.01,"I'll eat it every day.","P2","我每天都會吃它。"],[841.21,843.41,"But this is what we're going to be having for lunch.","P2","但這就是我們午餐要吃的。"],[843.98,848.31,"Honestly, you can just call it a snack because this is not a meal.","P2","老實說，你可以稱它為零食，因為這不是一頓飯。"],[848.41,852.48,"And then for dinner, that's going to be my favorite part of the day.","P2","然後吃晚飯，這將是我一天中最喜歡的部分。"],[852.48,853.62,"I'm excited for dinner.","P2","晚餐我很興奮。"],[853.85,858.52,"And remember, at the end of the video is where you get the three answers to the","P2","請記住，在影片的最後，您將獲得以下問題的三個答案："],[858.52,860.53,"questions I asked at the beginning.","P2","我一開始問的問題。"],[860.59,861.73,"But I'll see you then.","P2","但到時候見。"],[862.26,862.89,"Okay, you guys.","P2","好吧，你們。"],[862.89,867.5,"So now you can see the sun is starting to set.","P2","現在你可以看到太陽開始下山了。"],[868.13,870.44,"It's quite overcast right now.","P2","現在天氣很陰。"],[870.44,875.01,"You can't really see because Leon is drying his bedsheets.","P2","你實際上看不到，因為萊昂正在烘乾他的床單。"],[875.44,877.41,"But it's very overcast.","P2","但是天很陰。"],[877.51,879.21,"Honestly, I think it's smog.","P2","老實說，我認為這是霧霾。"],[879.71,882.65,"But we're about to order our dinner.","P2","但我們要訂晚餐了。"],[882.68,884.92,"We're going to order in food.","P2","我們要點餐。"],[885.18,888.89,"Can you guess in the comments what we are ordering?","P2","你能在評論中猜出我們點的是什麼嗎？"],[889.49,890.72,"Actually, it's not smog.","P2","其實，這不是霧霾。"],[890.72,891.59,"You know what it is?","P2","你知道這是什麼嗎？"],[891.72,892.09,"What?","P2","什麼？"],[892.59,893.33,"It's smoke.","P2","是煙霧。"],[893.63,894.49,"Fire smoke.","P2","火災煙霧。"],[894.73,895.16,"Really?","P2","真的嗎？"],[895.33,896.33,"From Indonesia.","P2","來自印尼。"],[896.83,899.26,"Are there fires in Indonesia right now?","P2","印尼現在有火災嗎？"],[899.66,903.27,"Pretty much all of Borneo is on fire right now.","P2","幾乎整個婆羅洲現在都著火了。"],[903.57,907.14,"It's like worse than what we get in Canada during the forest fires.","P2","這比加拿大森林火災期間的情況還要糟糕。"],[907.21,911.18,"Yeah, because in Canada we get huge forest fires.","P2","是的，因為在加拿大我們發生了巨大的森林火災。"],[911.24,912.85,"Canada has a lot of forests.","P2","加拿大有大量森林。"],[913.04,914.75,"They're mainly like pine forests.","P2","它們主要像松樹林。"],[914.78,916.68,"And that creates so much smoke.","P2","這會產生很多煙霧。"],[917.02,918.45,"And it lights like this.","P2","它亮起來是這樣的。"],[918.48,922.89,"If you've ever seen pine, dry pine light, it's like gasoline.","P2","如果你看過松樹，乾燥的松樹燈，它就像汽油。"],[922.92,923.49,"It's crazy.","P2","這太瘋狂了。"],[923.49,925.52,"So let me show you outside.","P2","那麼讓我帶你去看看外面。"],[926.36,929.86,"So you can see it is quite smoky today.","P2","所以你可以看到今天煙霧很大。"],[930.96,932.16,"You can't even see the sun.","P2","你甚至看不到太陽。"],[932.87,933.47,"Okay, you guys.","P2","好吧，你們。"],[933.5,935.07,"We ordered our food.","P2","我們點了食物。"],[935.53,938.67,"We ordered pizza online.","P2","我們在網路上訂購了披薩。"],[939.1,941.14,"I'm sure you guys could have guessed that.","P2","相信你們已經猜到了。"],[941.37,945.24,"So we ordered delivery to our apartment.","P2","所以我們訂購了送貨到我們的公寓。"],[945.74,947.31,"And we got two pizzas.","P2","我們拿到了兩個披薩。"],[948.21,954.09,"The subtotal was this amount plus shipping brought our total to this.","P2","小計是這個金額加上運費使我們的總數達到這個。"],[954.99,957.86,"So this is our pizza order.","P2","這是我們的披薩訂單。"],[958.59,960.76,"We ordered in food.","P2","我們點了食物。"],[961.06,965.66,"Now when it comes, we'll describe the food and give as much","P2","現在，當它到來時，我們將描述食物並給予盡可能多的食物"],[965.66,972.4,"detail as we can to help you understand how to describe food in English.","P2","盡可能詳細地幫助您理解如何用英語描述食物。"],[973.64,978.41,"So next time you have a meal, I want you guys to practice describing it.","P2","所以下次你們吃飯的時候，我希望你們練習描述它。"],[978.94,985.88,"Now let's have a shadowing role play where you'll practice speaking in English.","P2","現在讓我們進行影子角色扮演，練習英語口語。"],[986.32,990.02,"There'll be questions asked on screen and I want you to","P2","螢幕上會出現問題，希望您能回答"],[990.05,993.56,"answer before I give my answer.","P2","在我給答案之前先回答。"],[993.89,994.39,"Okay?","P2","可以嗎？"],[995.43,995.96,"Hi.","P2","嗨。"],[996.06,998.06,"Thanks for calling Green Garden Restaurant.","P2","感謝您致電綠園餐廳。"],[998.4,999.53,"How can I help you today?","P2","我今天能為您提供什麼幫助？"],[1004.37,1007.67,"I would like to order two pizzas, please.","P2","我想訂兩個披薩。"],[1008.37,1008.97,"Sure.","P2","當然。"],[1009.27,1010.21,"I can help with that.","P2","我可以幫忙。"],[1010.64,1012.34,"What kind of pizzas would you like?","P2","您想要什麼類型的披薩？"],[1016.35,1023.36,"I would like to order one large Hawaiian pizza and one large pepperoni pizza.","P2","我想點一份大份夏威夷披薩和一份大份義大利辣香腸披薩。"],[1023.92,1024.42,"Got it.","P2","明白了。"],[1024.76,1026.92,"We have the large pepperoni pizza ready.","P2","我們已經準備好大義大利辣香腸披薩了。"],[1027.26,1029.46,"But we're out of ham for the Hawaiian pizza.","P2","但我們的夏威夷披薩沒有火腿了。"],[1029.99,1032.06,"Would you like to choose a different topping for that one?","P2","您想為此選擇不同的食材嗎？"],[1036.04,1036.67,"Yes.","P2","是的。"],[1036.73,1040.44,"Can you give me a few alternatives, please?","P2","請問您能給我幾個選擇嗎？"],[1040.71,1041.41,"Of course.","P2","當然。"],[1041.64,1045.24,"We have chicken, mushrooms, or extra cheese as alternatives.","P2","我們有雞肉、蘑菇或額外的起司作為替代品。"],[1045.51,1046.64,"Which one would you prefer?","P2","你比較喜歡哪一個？"],[1050.52,1052.12,"I'll take the chicken.","P2","我要吃雞。"],[1052.75,1053.55,"Great choice.","P2","不錯的選擇。"],[1053.72,1058.02,"So that's one large Hawaiian pizza with chicken and one large pepperoni pizza.","P2","這是一份大的夏威夷雞肉披薩和一份大的義大利辣香腸披薩。"],[1058.39,1059.26,"Anything else for you?","P2","你還有什麼要說的嗎？"],[1062.89,1063.46,"Nope.","P2","不。"],[1063.56,1064.53,"That'll be all.","P2","就這些了。"],[1065.1,1069.07,"Then, once you're done talking, you can submit and analyze.","P2","然後，講完了就可以提交分析了。"],[1069.63,1073.24,"And your AI coach will analyze the conversation and tell","P2","你的人工智慧教練會分析對話並告訴你"],[1073.24,1077.44,"you your strengths, corrections, and what you should focus on next.","P2","你的優勢、糾正措施以及接下來應該關注的重點。"],[1077.81,1081.25,"And if you want to go deeper, click \"discuss further\" and","P2","如果你想更深入，請點擊「進一步討論」並"],[1081.25,1084.78,"you could have a chat with your coach about your recording.","P2","您可以與您的教練討論您的錄音。"],[1085.32,1090.52,"If you guys want to practice speaking yourself, then get my app in the description.","P2","如果你們想練習自己說話，請在說明中取得我的應用程式。"],[1090.69,1092.39,"Now, let's go get our pizza.","P2","現在，我們去吃披薩吧。"],[1092.83,1097.03,"Okay, guys, we have just received our pizza.","P2","好吧，夥計們，我們剛剛收到了披薩。"],[1097.3,1102.47,"So I don't think there are going to be any leftovers today.","P2","所以我認為今天不會有任何剩菜。"],[1102.73,1106.17,"This is French croissant pizza.","P2","這是法國羊角麵包披薩。"],[1106.84,1107.17,"Aye.","P2","是的。"],[1108.21,1115.21,"What do you think French people are going to think of that?","P2","你認為法國人會怎麼想？"],[1115.68,1119.75,"I think they're going to be happy that the French croissant is in Vietnam.","P2","我認為他們會很高興法國羊角麵包出現在越南。"],[1119.79,1124.82,"Although the French did, I don't know if they colonized Vietnam, but they definitely","P2","雖然法國人做到了，我不知道他們是否殖民了越南，但他們肯定"],[1124.82,1126.12,"had a presence here.","P2","曾出現在這裡。"],[1126.22,1128.46,"But I have been to France.","P2","但我去過法國。"],[1128.83,1132.6,"Let me know if you're from France or have been to France before.","P2","如果您來自法國或以前去過法國，請告訴我。"],[1133.07,1135.17,"I went to Paris.","P2","我去了巴黎。"],[1135.4,1138.17,"I just went to Paris only for like three days.","P2","我只去了巴黎大約三天。"],[1138.17,1142.97,"But honestly, I always saw people making videos on Paris,","P2","但老實說，我總是看到人們在巴黎製作視頻，"],[1143.14,1147.71,"like kind of talking bad about Paris, cheating on Paris, saying it's","P2","就像說巴黎的壞話，欺騙巴黎，說這是"],[1147.71,1151.15,"dirty, it's smelly and it's overhyped.","P2","又髒又臭而且誇張。"],[1151.25,1156.86,"Like they had this image of it and it didn't live up to their expectations.","P2","就像他們有這樣的形象，但它沒有達到他們的期望。"],[1156.99,1160.19,"But in my opinion, do you know what that's called?","P2","但在我看來，你知道那叫什麼嗎？"],[1160.46,1161.39,"What is it called?","P2","它叫什麼？"],[1162.16,1163.36,"Paris syndrome.","P2","巴黎綜合症。"],[1164.56,1170.37,"And it's really prevalent with Chinese girls and Japanese girls.","P2","這在中國女孩和日本女孩中非常普遍。"],[1170.74,1174.47,"They romanticized Paris so much that by the time they go","P2","他們把巴黎浪漫化到了他們去的時候"],[1174.47,1178.81,"there and they feel the difference, they get physically sick.","P2","在那裡，他們感受到了差異，他們感到身體不適。"],[1178.84,1179.48,"Oh really?","P2","哦，真的嗎？"],[1179.55,1179.98,"Yeah.","P2","是的。"],[1180.21,1181.25,"And get shocked.","P2","並感到震驚。"],[1181.58,1182.18,"Wow.","P2","哇。"],[1182.45,1184.85,"From the drastic difference.","P2","來自巨大的差異。"],[1185.78,1188.05,"Don't romanticize anything too much.","P2","不要把任何事情過於浪漫化。"],[1188.32,1190.56,"But anyway, in my opinion, I loved Paris.","P2","但無論如何，在我看來，我喜歡巴黎。"],[1190.62,1194.43,"Paris was one of my favorite cities I went to in Europe.","P2","巴黎是我在歐洲最喜歡去的城市之一。"],[1194.49,1197.13,"And I went on a big Euro trip.","P2","我進行了一次大型歐洲旅行。"],[1197.43,1200.1,"But Paris was one of my favorite cities, like genuinely.","P2","但巴黎確實是我最喜歡的城市之一。"],[1200.46,1201.83,"And I was kind of shocked.","P2","我有點震驚。"],[1201.87,1205.14,"I did not think I would like Paris that much, but I loved it.","P2","我沒想到我會那麼喜歡巴黎，但我喜歡它。"],[1205.14,1206.24,"The food was amazing.","P2","食物棒極了。"],[1206.51,1208.41,"The architecture, beautiful.","P2","建築，美麗。"],[1208.67,1210.08,"The Eiffel Tower, beautiful.","P2","艾菲爾鐵塔，美麗。"],[1210.08,1211.74,"Everything was just really nice.","P2","一切都非常好。"],[1212.08,1214.08,"But honestly, I like Paris.","P2","但說實話，我喜歡巴黎。"],[1214.15,1215.55,"I would go back to Paris again.","P2","我會再回到巴黎。"],[1215.68,1217.15,"Anyway, we have our food here.","P2","無論如何，我們這裡有食物。"],[1217.22,1219.59,"And while we start eating, we'll answer the","P2","當我們開始吃飯時，我們會回答"],[1219.62,1224.79,"three questions I asked you at the beginning of this video.","P2","我在影片開頭問了你三個問題。"],[1225.59,1232.3,"Now if I had to choose a favorite meal for today, it would have to be this one because","P2","現在，如果我今天必須選擇一頓最喜歡的飯菜，那一定是這頓飯，因為"],[1232.4,1235.3,"it's in my top five in general.","P2","總的來說，它在我的前五名中。"],[1235.47,1236.57,"Yeah, porridge is good.","P2","是的，粥很好吃。"],[1236.6,1237.57,"It's nostalgic.","P2","很懷舊。"],[1237.8,1239.5,"But it's not pizza.","P2","但這不是披薩。"],[1239.87,1247.81,"And you can see the box is very moist and it's wet from all the steam that was inside","P2","你可以看到盒子非常潮濕，裡面的蒸氣都弄濕了"],[1247.85,1250.21,"this bag because they sealed the bag.","P2","這個袋子因為他們密封了袋子。"],[1250.21,1252.15,"So the moisture couldn't escape.","P2","所以水分無法逸出。"],[1252.38,1256.49,"And now the box is very moist and easy to tear.","P2","而且現在盒子很潮濕，很容易撕破。"],[1257.42,1259.69,"But this is the grand reveal.","P2","但這是一個重大的揭示。"],[1260.26,1260.93,"Dang.","P2","當."],[1260.93,1263.6,"That looks actually really good.","P2","看起來確實不錯。"],[1263.66,1265.2,"So which was that one?","P2","那那是哪一個呢？"],[1265.2,1266.3,"The meat lovers?","P2","肉食愛好者？"],[1266.3,1267.47,"That is Leon's.","P2","那是萊昂的。"],[1268.73,1269.87,"I got you thin crust.","P2","我買了薄皮給你。"],[1269.87,1270.6,"So don't worry.","P2","所以不用擔心。"],[1271.2,1272.14,"I know you're on a diet.","P2","我知道你在節食。"],[1272.14,1277.61,"Last time Leon got thin, thin crust on accident.","P2","上次萊昂因意外而變得很薄很薄。"],[1277.68,1279.34,"Actually we recorded the last time.","P2","其實我們上次錄製過。"],[1279.34,1280.55,"Yeah, it was a mistake.","P2","是的，這是一個錯誤。"],[1280.85,1281.85,"They made a mistake.","P2","他們犯了一個錯誤。"],[1282.08,1286.48,"Well I wanted thin crust but I ordered both of us thin crust.","P2","嗯，我想要薄皮，但我兩個都點了薄皮。"],[1286.68,1288.25,"Yeah, and this is my one.","P2","是的，這是我的。"],[1288.65,1289.55,"Look at that.","P2","看看那個。"],[1290.19,1290.89,"Beautiful.","P2","美麗。"],[1291.39,1292.76,"Beautiful, beautiful, beautiful.","P2","美麗，美麗，美麗。"],[1292.99,1299.93,"The pizza is circular but the pizza slices are in a triangle shape.","P2","披薩是圓形的，但披薩片是三角形的。"],[1300.4,1305.04,"And this thing in the middle is to help take your slice of pizza.","P2","中間的這個東西是用來幫你拿披薩的。"],[1305.07,1308.61,"So you hold one down and you pull one up.","P2","所以你按住一個，然後向上拉一個。"],[1309.01,1314.55,"That's just so your fingers don't touch other people's slices of pizza.","P2","這樣你的手指就不會碰到別人的披薩片。"],[1314.85,1317.12,"And what shape is the box?","P2","盒子是什麼形狀的？"],[1317.21,1319.42,"The box is square.","P2","盒子是方形的。"],[1319.52,1322.39,"They didn't give salt or oregano.","P2","他們不給鹽或牛至。"],[1322.75,1327.83,"I wanted to take a pinch of salt and a pinch of oregano and put it on my pizza.","P2","我想取一小撮鹽和一小撮牛至並將其放在我的披薩上。"],[1328.43,1332.53,"That is one answer to the questions we asked earlier.","P2","這是我們之前提出的問題的一個答案。"],[1332.96,1336.87,"So might as well answer all the questions.","P2","所以不妨回答所有问题。"],[1337.0,1337.77,"Question one.","P2","问题一."],[1338.04,1341.97,"What do I add just a pinch of when I cook?","P2","做饭时我该加点什么？"],[1342.37,1347.45,"Unfortunately I didn't really cook today but I did mention the word just now.","P2","不幸的是我今天並沒有真正做飯，但我剛才確實提到了這個詞。"],[1347.78,1349.25,"What do I add a pinch of?","P2","我该加一点什么？"],[1349.55,1350.12,"Salt.","P2","鹽。"],[1350.32,1353.62,"So a pinch is just a little bit of something.","P2","所以捏只是一点点的东西。"],[1353.88,1355.49,"Usually with your fingers.","P2","通常用手指。"],[1355.99,1356.86,"Second question.","P2","第二個問題。"],[1357.26,1362.83,"Which two meals give us the word brunch?","P2","哪兩餐給了我們「早午餐」這個字？"],[1364.3,1366.46,"Breakfast and lunch.","P2","早餐和午餐。"],[1367.27,1368.23,"Question three.","P2","問題三。"],[1368.73,1371.04,"What does it mean to order in?","P2","订购是什么意思？"],[1371.74,1372.44,"To order in.","P2","訂購。"],[1373.34,1380.38,"It means to get food from a restaurant and eat it at home or somewhere else outside of","P2","意思是从餐馆拿到食物并在家里或在外面的其他地方吃。"],[1380.38,1380.91,"the restaurant.","P2","餐廳."],[1380.91,1384.42,"Normally in your home since you're ordering in food.","P2","通常在您家里，因为您点了食物。"],[1384.68,1387.12,"Keep practicing with my app.","P2","继续使用我的应用程序进行练习。"],[1387.15,1392.12,"Get unlimited AI speaking practice and your own personal coach.","P2","获得无限的人工智能口语练习和你自己的私人教练。"],[1392.26,1394.46,"Build and view your personalized English","P2","建立並查看您的個人化英語"],[1394.46,1397.1,"plan here or with the link in the description.","P2","计划在此处或使用描述中的链接。"],[1397.16,1399.83,"And get 20% off for Black Friday.","P2","黑色星期五可享 20% 折扣。"],[1399.96,1403.47,"And remember you will become fluent in English.","P2","請記住，您的英語將會變得流利。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let mSubFontPx = 21;
+  let isPlayingState = false;
+  let autoPipOpened = false;
+  let lastKnownTime = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const mf = Number(localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+    } catch (e) {}
+    applySubPrefs(false);
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){
+      b.classList.toggle("active", b.textContent.replace("×","") === String(rate) || (rate === 1 && b.textContent === "1.0×"));
+    });
+  };
+  window.togglePlayPause = function(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      if (isPlayingState) ytPost("pauseVideo");
+      else ytPost("playVideo");
+      isPlayingState = !isPlayingState;
+      syncPlayBtnLabel();
+    }
+  };
+  function syncPlayBtnLabel(){
+    const pb = document.getElementById("mPlayBtn");
+    if (pb) pb.textContent = isPlayingState ? "⏸ 暫停" : "▶ 播放";
+  }
+  window.stepCue = function(delta){
+    if (!SUBS.length) return;
+    let base = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (base < 0) base = 0;
+    const target = Math.max(0, Math.min(SUBS.length - 1, base + delta));
+    if (loopCueIdx >= 0) {
+      loopCueIdx = -1;
+      syncLoopButtons();
+    }
+    window.seekVideo(SUBS[target][0], true);
+  };
+  function syncLoopButtons(){
+    const on = loopCueIdx >= 0;
+    const btn = document.getElementById("loopCueBtn");
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    const mBtn = document.getElementById("mLoopBtn");
+    if (mBtn) {
+      mBtn.classList.toggle("loop-active", on);
+      mBtn.textContent = on ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+    }
+  }
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    syncLoopButtons();
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    else {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else ytPost("playVideo");
+    }
+    updateSubListHighlights();
+  };
+
+  window.openSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    renderMSubList();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("msub-open");
+    // 若影片尚未啟動過播放（手機首次需點擊原生播放器一次），自動先開啟右上小畫面方便一鍵啟動
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === -1 || st === 5) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        const pipBtn = document.getElementById("mPipBtn");
+        if (pipBtn) pipBtn.classList.add("active");
+      }
+    }
+    updateSubListHighlights(true);
+  };
+  window.closeSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("msub-open", "msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.remove("active");
+  };
+  window.toggleMSubPip = function(){
+    autoPipOpened = false;
+    const on = document.body.classList.toggle("msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.toggle("active", on);
+  };
+  window.adjustMSubFont = function(delta){
+    mSubFontPx = Math.max(15, Math.min(36, mSubFontPx + delta));
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+    try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", {
+      events: {
+        onReady: function(){ ytReady = true; },
+        onStateChange: function(ev){
+          isPlayingState = (ev && ev.data === 1);
+          syncPlayBtnLabel();
+          if (isPlayingState && autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            const pipBtn = document.getElementById("mPipBtn");
+            if (pipBtn) pipBtn.classList.remove("active");
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    ["subList", "mSubList"].forEach(function(id){
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) list.classList.add(cur.cls);
+    });
+    const b1 = document.getElementById("subLangBtn");
+    const b2 = document.getElementById("mSubLangBtn");
+    if (b1) b1.textContent = cur.label;
+    if (b2) b2.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(){
+    autoFollow = !autoFollow;
+    const b1 = document.getElementById("autoFollowBtn");
+    const b2 = document.getElementById("mFollowBtn");
+    if (b1) b1.classList.toggle("active", autoFollow);
+    if (b2) b2.classList.toggle("active", autoFollow);
+  };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  let mSubRendered = false;
+  function renderMSubList(){
+    const mList = document.getElementById("mSubList");
+    if (!mList || mSubRendered) return;
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      const zh = c[4] || "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="msub-item" data-mcue="'+idx+'">'
+        + '<div class="msub-item-head">'
+        + '<span class="msub-time">#'+(idx+1)+' · '+_fmtT(c[0])+'</span>'
+        + '<div class="msub-row-acts">'
+        + '<button class="msub-rbtn" type="button" data-mloop="'+idx+'">🔁 循環</button>'
+        + (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'">🔊</button>' : '')
+        + '</div></div>'
+        + '<div class="msub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="msub-zh">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+      );
+    });
+    mList.innerHTML = parts.join("");
+    mSubRendered = true;
+  }
+
+  function updateSubListHighlights(forceCenter){
+    const modalOpen = document.body.classList.contains("msub-open");
+    const cntEl = document.getElementById("mSubCounter");
+    if (cntEl) {
+      if (loopCueIdx >= 0) cntEl.textContent = "🔒 循環 #" + (loopCueIdx + 1) + " / " + SUBS.length;
+      else if (activeCueIdx >= 0) cntEl.textContent = "#" + (activeCueIdx + 1) + " / " + SUBS.length + " · " + _fmtT(SUBS[activeCueIdx][0]);
+      else cntEl.textContent = "📱 全版字幕（共 " + SUBS.length + " 句）";
+    }
+
+    const list = document.getElementById("subList");
+    if (list) {
+      list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+      if (loopCueIdx >= 0) {
+        const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+        if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+      }
+      if (activeCueIdx >= 0) {
+        const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+        if (el) {
+          el.classList.add("active");
+          if (!modalOpen && autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+            const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+            list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    const mList = document.getElementById("mSubList");
+    if (mList && mSubRendered) {
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function(b){ b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (loopCueIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="'+loopCueIdx+'"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = activeCueIdx >= 0 ? activeCueIdx : (loopCueIdx >= 0 ? loopCueIdx : -1);
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="'+targetIdx+'"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (modalOpen && (autoFollow || forceCenter)) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  const mSubListEl = document.getElementById("mSubList");
+  if (mSubListEl) {
+    mSubListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-mloop"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) { loopCueIdx = -1; syncLoopButtons(); }
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape") {
+      if (document.body.classList.contains("msub-open")) window.closeSubOnlyMode();
+      else if (videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) videoFrameWrap.classList.remove("web-fs");
+    }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
