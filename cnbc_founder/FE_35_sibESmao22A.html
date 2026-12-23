@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Founder Effect #35｜How I Built KIND Into A Multibillion-Dollar Business</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+  body.en-only .jp-toggle-btn { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 手機／全螢幕純字幕互動模式（不斷音設計） === */
+  .msub-modal {
+    display: none; position: fixed; inset: 0; z-index: 9990;
+    background: #0b1120; color: #f8fafc;
+    flex-direction: column; width: 100vw; height: 100vh; height: 100dvh;
+    --m-sub-fs: 21px;
+  }
+  .msub-modal.open { display: flex; }
+  body.msub-open { overflow: hidden !important; }
+  /* 小視窗預覽模式：不移動 DOM、不中斷音訊，僅把原播放器浮於右上角方便首次點擊播放 */
+  body.msub-open.msub-pip .video-pane { position: static !important; overflow: visible !important; }
+  body.msub-open.msub-pip .video-frame-wrap {
+    position: fixed !important; top: 52px !important; right: 10px !important;
+    width: 176px !important; height: 99px !important; z-index: 9995 !important;
+    border-radius: 8px !important; border: 1.5px solid rgba(253, 224, 71, 0.75) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important; background: #000 !important;
+  }
+  body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay { display: none !important; }
+
+  .msub-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 12px; background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-shrink: 0;
+  }
+  .msub-counter { font-size: 0.78rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .msub-top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .msub-tbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-tbtn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-tbtn.close-btn { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .msub-list {
+    flex: 1; overflow-y: auto; padding: 14px 12px 38vh;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .msub-list.lang-orig .msub-zh { display: none; }
+  .msub-list.lang-zh .msub-orig { display: none; }
+  .msub-item {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 41, 59, 0.45);
+    opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .msub-item.active {
+    opacity: 1; background: rgba(30, 58, 138, 0.55);
+    border-color: #60a5fa; box-shadow: inset 4px 0 0 #3b82f6;
+  }
+  .msub-item.looping {
+    opacity: 1; background: rgba(146, 64, 14, 0.48);
+    border-color: #fbbf24; box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  .msub-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px;
+  }
+  .msub-time {
+    font-size: 0.74rem; font-weight: 800; color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .msub-item.looping .msub-time { color: #fde047; }
+  .msub-row-acts { display: flex; gap: 6px; }
+  .msub-rbtn {
+    border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.7);
+    color: #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-rbtn.active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-orig {
+    font-size: var(--m-sub-fs, 21px); font-weight: 800; color: #ffffff;
+    line-height: 1.48; word-break: break-word;
+  }
+  .msub-zh {
+    font-size: calc(var(--m-sub-fs, 21px) * 0.88); font-weight: 600; color: #fde68a;
+    line-height: 1.44; margin-top: 5px; word-break: break-word;
+  }
+
+  .msub-dock {
+    background: #111827; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .msub-dock-main {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr 1.45fr; gap: 6px;
+  }
+  .msub-dbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: #1e293b;
+    color: #f8fafc; border-radius: 9px; padding: 10px 6px;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: center;
+    touch-action: manipulation;
+  }
+  .msub-dbtn:active { transform: scale(0.97); }
+  .msub-dbtn.play-btn { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-dbtn.loop-active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-dock-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  }
+  .msub-sbtn {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-sbtn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>Founder Effect #35｜How I Built KIND Into A Multibillion-Dollar Business</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-23 22:26</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/sibESmao22A?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 35 · How I Built KIND Into A Multibillion-Dollar Business（7 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+      <button class="dock-btn" type="button" onclick="openSubOnlyMode()" title="手機全版只顯示互動同步字幕（可單句循環與繼續播放）">📱 全版字幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=sibESmao22A" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-23 22:26</span>
+      <h1 class="video-heading">EP 35 · How I Built KIND Into A Multibillion-Dollar Business（7 分）</h1>
+      <span class="video-channel">頻道：CNBC Make It</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 CNBC Make It《Founder Effect》創業與商業故事英語（B2–C1，人工英文字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：How I Built KIND Into A Multibillion-Dollar Business</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜CNBC Make It</span>
+      <h2>EP 35 · How I Built KIND Into A Multibillion-Dollar Business（7 分）</h2>
+      <p class="summary-lead">CNBC Make It《Founder Effect》創業與商業故事英語（B2–C1，人工英文字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：How I Built KIND Into A Multibillion-Dollar Business</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 133 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (133)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<!-- 手機／全版純字幕互動模式 -->
+<div class="msub-modal" id="subOnlyModal" aria-hidden="true">
+  <div class="msub-top">
+    <span class="msub-counter" id="mSubCounter">📱 全版字幕</span>
+    <div class="msub-top-btns">
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(-2)" title="縮小字幕字體">A-</button>
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
+      <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">英＋中</button>
+      <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
+      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="停頓超過 8 秒時，間隔 2 秒後自動跳過空白">⏭ 跳空白</button>
+      <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
+      <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
+    </div>
+  </div>
+  <div class="msub-list" id="mSubList"></div>
+  <div class="msub-dock">
+    <div class="msub-dock-main">
+      <button class="msub-dbtn" type="button" onclick="stepCue(-1)">⏮ 上一句</button>
+      <button class="msub-dbtn play-btn" type="button" id="mPlayBtn" onclick="togglePlayPause()">⏯ 播放</button>
+      <button class="msub-dbtn" type="button" onclick="stepCue(1)">⏭ 下一句</button>
+      <button class="msub-dbtn" type="button" id="mLoopBtn" onclick="toggleCueLoop()">🔁 單句循環</button>
+    </div>
+    <div class="msub-dock-sub">
+      <button class="msub-sbtn" type="button" onclick="replayCurrentCue()">↺ 重播本句</button>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+        <button class="msub-sbtn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const EN_ONLY = false;
+const CHAPTERS = [[0, "1 開場與創業起點"], [79, "2 早期挑戰與轉折"], [158, "3 商業模式與產品"], [237, "4 規模化與成長"], [316, "5 給創業者的建議"]];
+const VOCAB = [{"group": "🚀 本集商業精選詞彙", "items": [["founder", "n.", "B2-N2", "{創業者|そうぎょうしゃ}", "創辦人"], ["investor", "n.", "B2-N2", "{投資家|とうしか}", "投資人"], ["launch", "v./n.", "B1-N3", "{立|た}ち{上|あ}げる・{発売|はつばい}", "推出；創立"], ["mission", "n.", "B2-N2", "{使命|しめい}・ミッション", "使命"], ["savings", "n.", "B1-N3", "{貯金|ちょきん}", "積蓄"], ["billion", "n.", "B1-N3", "10{億|おく}", "十億"], ["million", "n.", "A2-N4", "100{万|まん}", "百萬"]]}];
+const PHRASES = [["keep going", "A2-N4", "{続|つづ}ける", "堅持下去", ""], ["cash flow", "C1-N1", "キャッシュフロー", "現金流", ""]];
+const SENTS = [["#01 創業實境句", "B2–C1", "I started my first company with ten thousand", "", "", "點擊時間戳即可跳轉至影片原聲跟讀。", "I started my first company with ten thousand", "", 0], ["#02 創業實境句", "B2–C1", "I was around eight years old when I started doing", "", "", "點擊時間戳即可跳轉至影片原聲跟讀。", "I was around eight years old when I started doing", "", 86], ["#03 創業實境句", "B2–C1", "memory of my father, who was a Holocaust survivor", "", "", "點擊時間戳即可跳轉至影片原聲跟讀。", "memory of my father, who was a Holocaust survivor", "", 169], ["#04 創業實境句", "B2–C1", "learned how to value money, we got to over a", "", "", "點擊時間戳即可跳轉至影片原聲跟讀。", "learned how to value money, we got to over a", "", 243], ["#05 創業實境句", "B2–C1", "buyer looks like, an astronaut food looking", "", "", "點擊時間戳即可跳轉至影片原聲跟讀。", "buyer looks like, an astronaut food looking", "", 312]];
+const TIPS = [["1. 掌握商業與募資術語", "B2–C1", "Founder Effect 常出現 valuation、revenue、margin、acquisition 等高階商業詞彙，建議先盲聽再核對繁中。", "搭配 >8 秒空白自動跳轉可專注聽創辦人訪談！"], ["2. 聽敘事轉折與數字", "B2–C1", "留意創辦人如何描述低谷、拒絕與關鍵轉折（turn down / pivot / double down / pay off）。", "點擊時間戳即可單句循環跟讀。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  if (EN_ONLY) document.body.classList.add("en-only");
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">'+(EN_ONLY?'英語自然發音＋中文釋義':'英日雙語自然發音＋100% 漢字振假名')+'</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + (EN_ONLY ? '' : '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">'+(EN_ONLY?'道地口語語塊＋英語朗讀':'道地口語語塊＋英日雙語朗讀')+'</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + (EN_ONLY ? '' : '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>'+(EN_ONLY?'3️⃣ 實戰英語例句精解':'3️⃣ 實戰雙語例句精解')+'</h2><span class="sec-sub">'+(EN_ONLY?'英語原句＋A1 入門對照＋中文翻譯＋獨立發音鍵':'英日對照＋中文翻譯＋獨立發音鍵')+'</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      if (!EN_ONLY && jpRaw) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (!EN_ONLY && s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
+      const enTip = IS_JP_VIDEO ? t[3] : t[2];
+      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (IS_JP_VIDEO) {
+        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
+          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+      } else {
+        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+      }
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+(function initLessonFav(){
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
+  function readWinBag(){
+    if (!IS_FILE) return {};
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch(_){}
+    return {};
+  }
+  function writeWinBag(patch){
+    if (!IS_FILE) return;
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
+  function favTsKey(uid){ return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
+  function getHref(){
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
+    return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+  }
+  function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    const tKey = favTsKey(uid);
+    let list = [];
+    let localTs = 0;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[uid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch(_){}
+      } else if (localTs > 0) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: localTs };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    const now = Date.now();
+    try {
+      localStorage.setItem(favKey(uid), JSON.stringify(list));
+      localStorage.setItem(favTsKey(uid), String(now));
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[uid] = { items: list, ts: now };
+      writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
+  }
+  function syncBtn(){
+    const btn = document.getElementById("favLessonBtn");
+    if (!btn) return;
+    const href = getHref();
+    const exists = loadFavs().some(x => x && x.href === href);
+    btn.classList.toggle("active", exists);
+    btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+  }
+  window.toggleLessonFav = function(){
+    const href = getHref();
+    if (!href) return;
+    const list = loadFavs();
+    const idx = list.findIndex(x => x && x.href === href);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+      const title = (h1 ? h1.textContent : document.title || href).trim();
+      list.unshift({ href: href, title: title });
+    }
+    saveFavs(list);
+    syncBtn();
+  };
+  syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
+})();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612232231" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.42,2.79,"I started my first company with ten thousand","P1","我用一萬創辦了我的第一家公司"],[2.79,5.2,"dollars, it was not easy at the beginning.","P1","美元，一開始並不容易。"],[5.22,7.23,"I never thought I would become a multibillion","P1","我從沒想過我會成為數十億人"],[7.23,9.84,"dollar company. That entrepreneurial spirit is","P1","美元公司.這種創業精神就是"],[9.84,12.15,"really, really important to preserve here in our","P1","在我們這裡保存真的非常重要"],[12.15,16.02,"country. I'm Daniel Lubetzky and the founder and","P1","國家.我是丹尼爾‧盧貝茨基 (Daniel Lubetzky)，我是創辦人"],[16.02,18.28,"executive chairman of Kind.","P1","Kind執行主席。"],[21.93,26.63,"And I was born in Mexico City in a Jewish","P1","我出生在墨西哥城的一個猶太家庭"],[26.63,29.54,"community that was pretty tightly knit, but maybe","P1","社區關係非常緊密，但也許"],[29.54,30.68,"a little bit isolated.","P1","有點孤立。"],[30.95,35.42,"I did always have very unusual choices in my","P1","我的人生中總是有非常不尋常的選擇"],[35.42,38.83,"food. My mom and dad used to tease me that I, as","P1","食物.我的媽媽和爸爸常常取笑我，說我"],[38.84,41.21,"a three or four year old, would make tacos with","P1","一個三、四歲的孩子，會做玉米餅"],[41.21,43.24,"papaya, ketchup and ice.","P1","木瓜、番茄醬和冰。"],[43.73,46.37,"Fortunately, Kind bars are choosing very","P1","幸運的是，Kind酒吧都選擇非常"],[46.37,47.66,"different types of ingredients.","P1","不同類型的成分。"],[48.32,50.27,"So I've always loved food.","P1","所以我一直很喜歡食物。"],[50.72,53.48,"But if you had asked me if I was going to end up","P1","但如果你問我最後會不會"],[53.48,56.39,"in the food or snacking business at any point","P1","在食品或零食產業的任何時間點"],[56.39,58.33,"prior to ending up there, I would have told you,","P1","在到達那裡之前，我會告訴你，"],[58.33,60.95,"you're crazy. I wanted to solve the Arab-Israeli","P1","你瘋了。我想解決阿拉伯-以色列問題"],[60.95,63.25,"conflict. I wanted to become an attorney.","P1","衝突。我想成為一名律師。"],[63.26,65.27,"I tried so many other thoughts about what I would","P1","我嘗試了很多其他關於我會做什麼的想法"],[65.27,67.34,"have done. I would have never crossed my mind.","P1","已經做到了。我從來沒有想過。"],[67.82,72.02,"When I came to America, I saw my role as trying to","P1","當我來到美國時，我認為我的角色是努力"],[72.02,75.05,"export those values that make us such an","P1","輸出那些使我們成為這樣的價值觀"],[75.05,77.93,"extraordinary country, the ability to build","P1","非凡的國家，有能力建設"],[77.93,79.94,"bridges in spite of our differences.","P1","儘管我們存在分歧，但仍架起橋樑。"],[86.38,89.05,"I was around eight years old when I started doing","P1","我開始做的時候大約八歲"],[89.05,92.02,"magic shows. I used to do bar mitzvahs and","P1","魔術表演。我曾經參加過成年禮"],[92.02,94.96,"weddings and birthday parties around 60 years of","P1","60年左右的婚禮和生日聚會"],[94.96,97.24,"age. I started the network of student","P1","年齡。我啟動了學生網絡"],[97.24,100.23,"representatives selling watches and I was twenty","P1","賣手錶的代表，我二十歲"],[100.24,101.84,"five when I started Peaceeworks.","P1","當我開始 Peaceeworks 時有五個。"],[102.28,104.59,"And around thirty five when I started Kind.","P1","大約三十五歲時，我開始了 Kind。"],[111.51,114.1,"I wanted to use business as a force for bringing","P1","我想利用商業作為推動"],[114.1,118.3,"people together, and food became the ecosystem","P1","人在一起，食物成為生態系統"],[118.3,121.63,"through which we fostered joint ventures among","P1","通过这种方式，我们培育了合资企业"],[121.63,123.88,"Israelis and their Arab neighbors.","P1","以色列人和他們的阿拉伯鄰居。"],[124.21,127.9,"So 10 years into running peace talks, I had kind","P1","因此，进行和平谈判 10 年以来，我有幸"],[127.9,130.15,"of finally figured out the natural food space.","P1","終於弄清楚了天然食品的空間。"],[130.63,132.94,"But I felt very frustrated with my own snacking","P1","但我對自己吃零食感到非常沮喪"],[132.94,136.81,"options. I was on the go all the time selling","P1","選項。我一直忙於銷售"],[136.81,140.26,"products all over the country, and every time I","P1","產品遍佈全國各地，每次我"],[140.26,142.63,"needed a snack for myself, I felt very frustrated","P1","自己需要吃点零食，我感到很沮丧"],[142.63,145.18,"that everything was very indulgent or looked like","P1","一切都非常放縱或看起來像"],[145.18,148.18,"cardboard or tasted very off and wasn't","P1","紙板或味道很差，不是"],[148.18,150.91,"wholesome. And that's how I had the idea for","P1","有益健康。這就是我的想法"],[150.91,154.39,"creating Kind. 100 percent of every single thing","P1","創建種類。每件事都100%"],[154.39,158.23,"we made leads with nutrient dense ingredients as","P1","我們用營養豐富的成分製成的線索"],[158.23,161.92,"opposed to like refined carbohydrates or sugar or","P1","反對精緻碳水化合物或糖或"],[162.13,163.79,"some sort of artificial ingredients.","P1","某種人工成分。"],[165.43,169.15,"The name Kind is significantly due to honor the","P1","Kind 這個名字很大程度上是為了紀念"],[169.15,172.09,"memory of my father, who was a Holocaust survivor","P1","大屠殺倖存者父親的記憶"],[172.48,175.99,"and who didn't forget the horrors that he went","P1","誰沒有忘記他所經歷的恐怖"],[175.99,178.3,"through, but also made sure to remember and","P1","通過，但也一定要記住和"],[178.3,181.36,"remind us of all the kindness that he experienced","P1","讓我們想起他所經歷的所有善意"],[181.36,184.69,"along the way that enabled him to survive and how","P1","一路走來，他是如何生存下來的？"],[184.69,187.87,"in those darkest of times he was able to survive","P1","在那些最黑暗的時期他能夠生存下來"],[187.87,190.21,"because people took risks with their lives to","P1","因為人們冒著生命危險"],[190.21,191.39,"help him keep going.","P1","幫助他繼續前進。"],[191.98,194.98,"And then throughout his life, he treated people","P1","然後他一生都在待人接物"],[194.98,197.5,"with kindness and his heart like his mission to","P1","懷著善良和他的心就像他的使命"],[197.5,199.47,"try to put smiles on people's faces.","P1","試著讓人臉上露出微笑。"],[200.47,202.51,"Something I'm very proud of is that I started kind","P1","我非常自豪的是我開始友善"],[202.51,204.85,"with ten thousand dollars in savings from my","P1","我有一萬美元的積蓄"],[205.21,208.3,"prior jobs at different law firms kind was","P2","之前在不同律師事務所的工作類型是"],[208.3,210.19,"launched and it just grew a lot and a lot of","P2","推出後，它的規模成長了很多很多"],[210.19,212.89,"very, very fast. And I was able to do it without","P2","非常非常快。我不需要"],[212.89,216.94,"financing. And it was around 2008 when we had","P2","融資。大約在 2008 年，我們"],[216.94,219.1,"reached close to 15 million dollars in sales that","P2","銷售額接近 1,500 萬美元"],[219.1,221.59,"I brought my first institutional investor.","P2","我帶來了我的第一個機構投資者。"],[222.99,224.91,"And that helped propel us because we're able to","P2","這幫助推動了我們，因為我們能夠"],[224.91,227.52,"sample more and promote more and we just","P2","樣品更多，推廣更多，我們只是"],[227.52,228.86,"turbocharge the company.","P2","渦輪增壓公司。"],[229.02,231.87,"Total we ever raised in primary dollars coming","P2","我們籌集的主要資金總額即將到來"],[231.87,234.39,"into the company was 5.2 million dollars.","P2","注入公司520萬美元。"],[240.36,243.12,"And because we were very, very diligent and","P2","因為我們非常非常勤奮"],[243.12,245.91,"learned how to value money, we got to over a","P2","學會如何估價金錢，我們已經超過了"],[245.91,248.19,"billion dollars in revenues without having ever","P2","十億美元的收入從未"],[248.43,249.95,"had to raise more money.","P2","不得不籌集更多資金。"],[255.08,258.02,"Our number one bestselling bar is also the number","P2","我們的第一暢銷欄也是數"],[258.02,260.84,"one bar in the category, according to many","P2","該類別中的一個欄，根據許多"],[260.84,263.16,"measurements. It's the kind of dark chocolate","P2","測量。就是那種黑巧克力"],[263.16,265.91,"monotonously sold and it's one that I'm very","P2","銷售單調，這是我非常喜歡的一個"],[265.91,268.37,"proud of because it was two years to develop it,","P2","感到自豪，因為開發它花了兩年時間，"],[268.37,270.17,"to get everything right so that it would have","P2","把一切都做好，這樣它就會"],[270.17,272.69,"only five grams of sugar while still delivering","P2","仍在配送時僅含 5 克糖"],[272.87,274.46,"an incredible taste.","P2","令人難以置信的味道。"],[274.46,276.86,"And it's got the right interaction between the","P2","並且它在"],[276.86,279.59,"sweet and just a tiny bit of the sea salt.","P2","甜甜的，只有一點點海鹽。"],[279.59,282.98,"It's just delicious. We now have over 80 products","P2","真是太好吃了。我們現在有80多種產品"],[282.98,285.65,"and every one of them takes a different location","P2","並且他們每個人都佔據不同的位置"],[285.65,290.54,"and they need when we launch them, people","P2","當我們推出它們時，人們需要"],[290.99,292.46,"didn't know where to put them because they were","P2","不知道要把它們放在哪裡，因為它們"],[292.46,295.16,"so different from what's out in the marketplace","P2","與市場上的產品截然不同"],[295.58,297.41,"and we didn't know where to merchandise them.","P2","而且我們不知道在哪裡銷售它們。"],[297.44,299.54,"So we go to the buyer of this and say, no, that","P2","所以我們去找這個的買家說，不，那個"],[299.54,301.34,"doesn't belong or have anything that looks like","P2","不屬於或不具有任何類似的東西"],[301.34,302.92,"it to the other buyer.","P2","交給其他買家。"],[303.17,305.39,"And eventually we try to get into the nutritional","P2","最終我們嘗試進入營養學領域"],[305.39,307.97,"bars of the natural stores and the buyers would","P2","天然商店和買家的酒吧"],[307.97,310.37,"say, I can't carry this with people who look like","P2","說，我不能和那些看起來像的人一起帶著這個"],[310.37,312.29,"an additional buyer. Look what an additional","P2","額外的買家。看看還有什麼額外的"],[312.29,315.62,"buyer looks like, an astronaut food looking","P2","買家的樣子，太空人食物的樣子"],[315.95,318.08,"thing. And I'm like, but the point is an actual","P2","事。我想，但重點是一個實際的"],[318.08,320.81,"story to carry softwoods, ingredients you can see","P2","攜帶軟木的故事，成分你可以看到"],[320.81,323.06,"and pronounce. And because I have deep","P2","並發音。又因為我有很深的"],[323.06,326.3,"relationships and people appreciate my mission,","P2","人際關係和人欣賞我的使命，"],[326.61,328.13,"they gave us a chance.","P2","他們給了我們機會。"],[328.35,330.83,"And then once it was in stores, people with a","P2","然後一旦它進入商店，人們就會"],[330.83,333.44,"transparent wrapper understood it immediately and","P2","透明包裝立即理解且"],[333.44,334.84,"they started buying it like crazy.","P2","他們開始瘋狂購買。"],[336.65,339.92,"When we launched kind of keystrokes, we had been","P2","當我們推出某種擊鍵功能時，我們已經"],[339.92,342.17,"hovering between one and two million dollars in","P2","徘徊在 100 至 200 萬美元之間"],[342.17,345.08,"sales. And then once we launched, we basically","P2","銷售。一旦我們推出，我們基本上"],[345.08,347.54,"for the next 10 years doubled every year, one","P2","未來10年每年翻倍"],[347.54,349.88,"year, 160 percent, another 60 percent.","P2","年，160%，另外 60%。"],[350.12,352.43,"But on average, we were doubling our sales every","P2","但平均而言，我們的銷售額每增加一倍"],[352.43,357.08,"year for 10 years. We did so in a cash flow,","P2","年為10年。我們在現金流方面做到了這一點，"],[357.08,359.13,"positive manner.","P2","積極的態度。"],[359.15,360.56,"So we're very, very proud of that.","P2","所以我們對此感到非常非常自豪。"],[362.75,365.99,"I want to try to not just make money, but find my","P2","我想嘗試的不僅是賺錢，而是找到我的"],[365.99,368.51,"own small way to make this a better world.","P2","用自己的小方法讓世界變得更美好。"],[368.96,371.78,"Kind... of our mission is to make the world a","P2","我們的使命是讓世界成為一個"],[371.78,374.33,"little bit kinder, one snack than one act at a","P2","一點點友善，一份零食比一場表演更友善"],[374.33,378.32,"time. I think that I should come back to launch a","P2","時間.我想我應該回來發起一個"],[378.32,380.72,"Peaceworks venture in the future because I think","P2","Peaceworks 未來會冒險，因為我認為"],[380.72,382.91,"the model of using business to bring neighbors","P2","以生意帶動鄰居的模式"],[382.91,385.91,"together has a lot of potential that's going","P2","在一起有很大的潛力"],[385.94,387.77,"unfulfilled and that I've learned so much.","P2","不滿足，但我學到了很多。"],[388.13,389.69,"Perhaps I'll give it another shot.","P2","也許我會再試一次。"],[390.14,392.38,"But right now I need to finish my work with Kind.","P2","但現在我需要完成我與 Kind 的工作。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let mSubFontPx = 21;
+  let isPlayingState = false;
+  let autoPipOpened = false;
+  let lastKnownTime = 0;
+  const SKIP_GAP_SEC = 8;
+  let skipGaps = true;
+  let lastSkipAt = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const mf = Number(localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+      const sg = localStorage.getItem("yt_skip_gaps");
+      if (sg === "0") skipGaps = false;
+    } catch (e) {}
+    applySubPrefs(false);
+    syncSkipGapsButtons();
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){
+      b.classList.toggle("active", b.textContent.replace("×","") === String(rate) || (rate === 1 && b.textContent === "1.0×"));
+    });
+  };
+  window.togglePlayPause = function(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      if (isPlayingState) ytPost("pauseVideo");
+      else ytPost("playVideo");
+      isPlayingState = !isPlayingState;
+      syncPlayBtnLabel();
+    }
+  };
+  function syncPlayBtnLabel(){
+    const pb = document.getElementById("mPlayBtn");
+    if (pb) pb.textContent = isPlayingState ? "⏸ 暫停" : "▶ 播放";
+  }
+  window.stepCue = function(delta){
+    if (!SUBS.length) return;
+    let base = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (base < 0) base = 0;
+    const target = Math.max(0, Math.min(SUBS.length - 1, base + delta));
+    if (loopCueIdx >= 0) {
+      loopCueIdx = -1;
+      syncLoopButtons();
+    }
+    window.seekVideo(SUBS[target][0], true);
+  };
+  function syncLoopButtons(){
+    const on = loopCueIdx >= 0;
+    const btn = document.getElementById("loopCueBtn");
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    const mBtn = document.getElementById("mLoopBtn");
+    if (mBtn) {
+      mBtn.classList.toggle("loop-active", on);
+      mBtn.textContent = on ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+    }
+  }
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    syncLoopButtons();
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    else {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else ytPost("playVideo");
+    }
+    updateSubListHighlights();
+  };
+
+  window.openSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    renderMSubList();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("msub-open");
+    // 若影片尚未啟動過播放（手機首次需點擊原生播放器一次），自動先開啟右上小畫面方便一鍵啟動
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === -1 || st === 5) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        const pipBtn = document.getElementById("mPipBtn");
+        if (pipBtn) pipBtn.classList.add("active");
+      }
+    }
+    updateSubListHighlights(true);
+  };
+  window.closeSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("msub-open", "msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.remove("active");
+  };
+  window.toggleMSubPip = function(){
+    autoPipOpened = false;
+    const on = document.body.classList.toggle("msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.toggle("active", on);
+  };
+  window.adjustMSubFont = function(delta){
+    mSubFontPx = Math.max(15, Math.min(36, mSubFontPx + delta));
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+    try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t, livePlaying){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    const playingNow = (typeof livePlaying === "boolean") ? livePlaying : isPlayingState;
+    if (skipGaps && playingNow && idx < 0 && loopCueIdx < 0 && SUBS.length) {
+      const prevIdx = findLastCueBefore(t);
+      const nextIdx = prevIdx + 1;
+      if (nextIdx < SUBS.length) {
+        const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
+        const gapEnd = SUBS[nextIdx][0];
+        const gapDur = gapEnd - gapStart;
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 2.0 && t < gapEnd - 0.4) {
+          const now = Date.now();
+          if (now - lastSkipAt > 1200) {
+            lastSkipAt = now;
+            if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">⏭ 自動跳過 ' + Math.round(gapDur) + ' 秒停頓…</span>';
+            window.seekVideo(Math.max(0, gapEnd), true);
+            return;
+          }
+        }
+      }
+    }
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", {
+      events: {
+        onReady: function(){ ytReady = true; },
+        onStateChange: function(ev){
+          isPlayingState = (ev && ev.data === 1);
+          syncPlayBtnLabel();
+          if (isPlayingState && autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            const pipBtn = document.getElementById("mPipBtn");
+            if (pipBtn) pipBtn.classList.remove("active");
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      if (st === 1 && !isPlayingState) { isPlayingState = true; syncPlayBtnLabel(); }
+      else if (st === 2 && isPlayingState) { isPlayingState = false; syncPlayBtnLabel(); }
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t, st === 1); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    ["subList", "mSubList"].forEach(function(id){
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) list.classList.add(cur.cls);
+    });
+    const b1 = document.getElementById("subLangBtn");
+    const b2 = document.getElementById("mSubLangBtn");
+    if (b1) b1.textContent = cur.label;
+    if (b2) b2.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(){
+    autoFollow = !autoFollow;
+    const b1 = document.getElementById("autoFollowBtn");
+    const b2 = document.getElementById("mFollowBtn");
+    if (b1) b1.classList.toggle("active", autoFollow);
+    if (b2) b2.classList.toggle("active", autoFollow);
+  };
+  function syncSkipGapsButtons(){
+    const b1 = document.getElementById("skipGapsBtn");
+    const b2 = document.getElementById("mSkipGapsBtn");
+    if (b1) {
+      b1.classList.toggle("active", skipGaps);
+      b1.textContent = skipGaps ? "⏭ 跳>8秒空白" : "⏭ 不跳空白";
+    }
+    if (b2) {
+      b2.classList.toggle("active", skipGaps);
+      b2.textContent = skipGaps ? "⏭ 跳空白" : "⏭ 不跳";
+    }
+  }
+  window.toggleSkipGaps = function(){
+    skipGaps = !skipGaps;
+    lastSkipAt = 0;
+    try { localStorage.setItem("yt_skip_gaps", skipGaps ? "1" : "0"); } catch (_) {}
+    syncSkipGapsButtons();
+  };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  let mSubRendered = false;
+  function renderMSubList(){
+    const mList = document.getElementById("mSubList");
+    if (!mList || mSubRendered) return;
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      const zh = c[4] || "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="msub-item" data-mcue="'+idx+'">'
+        + '<div class="msub-item-head">'
+        + '<span class="msub-time">#'+(idx+1)+' · '+_fmtT(c[0])+'</span>'
+        + '<div class="msub-row-acts">'
+        + '<button class="msub-rbtn" type="button" data-mloop="'+idx+'">🔁 循環</button>'
+        + (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'">🔊</button>' : '')
+        + '</div></div>'
+        + '<div class="msub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="msub-zh">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+      );
+    });
+    mList.innerHTML = parts.join("");
+    mSubRendered = true;
+  }
+
+  function updateSubListHighlights(forceCenter){
+    const modalOpen = document.body.classList.contains("msub-open");
+    const cntEl = document.getElementById("mSubCounter");
+    if (cntEl) {
+      if (loopCueIdx >= 0) cntEl.textContent = "🔒 循環 #" + (loopCueIdx + 1) + " / " + SUBS.length;
+      else if (activeCueIdx >= 0) cntEl.textContent = "#" + (activeCueIdx + 1) + " / " + SUBS.length + " · " + _fmtT(SUBS[activeCueIdx][0]);
+      else cntEl.textContent = "📱 全版字幕（共 " + SUBS.length + " 句）";
+    }
+
+    const list = document.getElementById("subList");
+    if (list) {
+      list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+      if (loopCueIdx >= 0) {
+        const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+        if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+      }
+      if (activeCueIdx >= 0) {
+        const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+        if (el) {
+          el.classList.add("active");
+          if (!modalOpen && autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+            const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+            list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    const mList = document.getElementById("mSubList");
+    if (mList && mSubRendered) {
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function(b){ b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (loopCueIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="'+loopCueIdx+'"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = activeCueIdx >= 0 ? activeCueIdx : (loopCueIdx >= 0 ? loopCueIdx : -1);
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="'+targetIdx+'"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (modalOpen && (autoFollow || forceCenter)) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  const mSubListEl = document.getElementById("mSubList");
+  if (mSubListEl) {
+    mSubListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-mloop"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) { loopCueIdx = -1; syncLoopButtons(); }
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape") {
+      if (document.body.classList.contains("msub-open")) window.closeSubOnlyMode();
+      else if (videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) videoFrameWrap.classList.remove("web-fs");
+    }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
