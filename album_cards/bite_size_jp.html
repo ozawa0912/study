@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Bite Size Japanese｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Bite Size Japanese｜專輯閃卡</h1><small>正面日文單字／片語（附振假名） · 反面附中英對照與雙語例句 · 🗓️ 製作：2026-12-24 00:26</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"feeling","pos":"n.","lv":"N4","jp":"{気持|きも}ち","zh":"心情；感受","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-0"},{"t":"v","en":"relax","pos":"n./v.","lv":"N3","jp":"リラックス","zh":"放鬆","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-1"},{"t":"v","en":"recommendation","pos":"n.","lv":"N4","jp":"おすすめ","zh":"推薦","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-2"},{"t":"v","en":"as expected","pos":"adv.","lv":"N3","jp":"やっぱり","zh":"果然；還是","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-3"},{"t":"v","en":"super; crazy","pos":"adv.","lv":"N3","jp":"めちゃくちゃ","zh":"非常；超","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-4"},{"t":"v","en":"especially","pos":"adv.","lv":"N4","jp":"{特|とく}に","zh":"尤其；特別","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-5"},{"t":"v","en":"for example","pos":"adv.","lv":"N4","jp":"{例|たと}えば","zh":"例如","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-6"},{"t":"v","en":"of course","pos":"adv.","lv":"N4","jp":"もちろん","zh":"當然","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-7"},{"t":"v","en":"honestly","pos":"adv.","lv":"N3","jp":"{正直|しょうじき}","zh":"老實說","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-8"},{"t":"v","en":"natural","pos":"adj.","lv":"N3","jp":"{自然|しぜん}","zh":"自然","g":"🎙️ 本集精選詞彙","v":0,"id":"bite_size_jp-9"},{"t":"p","en":"I feel like...","lv":"N3","jp":"{気|き}がします","zh":"我覺得……；有種……的感覺","note":"","v":0,"id":"bite_size_jp-10"},{"t":"p","en":"I think that...","lv":"N4","jp":"と{思|おも}います","zh":"我覺得……","note":"","v":0,"id":"bite_size_jp-11"},{"t":"p","en":"sometimes; have done","lv":"N4","jp":"ことがある","zh":"有時會……／曾經……","note":"","v":0,"id":"bite_size_jp-12"},{"t":"p","en":"about; regarding","lv":"N3","jp":"について","zh":"關於……","note":"","v":0,"id":"bite_size_jp-13"},{"t":"v","en":"goal; target","pos":"n.","lv":"N3","jp":"{目標|もくひょう}","zh":"目標","g":"🎙️ 本集精選詞彙","v":1,"id":"bite_size_jp-14"},{"t":"v","en":"reality","pos":"n.","lv":"N3","jp":"{現実|げんじつ}","zh":"現實","g":"🎙️ 本集精選詞彙","v":1,"id":"bite_size_jp-15"},{"t":"v","en":"experience","pos":"n.","lv":"N3","jp":"{経験|けいけん}","zh":"經驗","g":"🎙️ 本集精選詞彙","v":1,"id":"bite_size_jp-16"},{"t":"p","en":"for; to someone","lv":"N3","jp":"にとって","zh":"對……而言","note":"","v":1,"id":"bite_size_jp-17"},{"t":"v","en":"culture","pos":"n.","lv":"N3","jp":"{文化|ぶんか}","zh":"文化","g":"🎙️ 本集精選詞彙","v":2,"id":"bite_size_jp-18"},{"t":"v","en":"stress","pos":"n.","lv":"N3","jp":"ストレス","zh":"壓力","g":"🎙️ 本集精選詞彙","v":2,"id":"bite_size_jp-19"},{"t":"v","en":"ordinary","pos":"n./adj.","lv":"N4","jp":"{普通|ふつう}","zh":"普通；一般","g":"🎙️ 本集精選詞彙","v":2,"id":"bite_size_jp-20"},{"t":"v","en":"true feelings","pos":"n.","lv":"N2","jp":"{本音|ほんね}","zh":"真心話；本意","g":"🎙️ 本集精選詞彙","v":3,"id":"bite_size_jp-21"},{"t":"v","en":"read the room","pos":"phr.","lv":"N3","jp":"{空気|くうき}を{読|よ}む","zh":"察言觀色","g":"🎙️ 本集精選詞彙","v":3,"id":"bite_size_jp-22"},{"t":"v","en":"communication","pos":"n.","lv":"N3","jp":"コミュニケーション","zh":"溝通交流","g":"🎙️ 本集精選詞彙","v":3,"id":"bite_size_jp-23"},{"t":"v","en":"actually","pos":"adv.","lv":"N3","jp":"{実際|じっさい}","zh":"實際上","g":"🎙️ 本集精選詞彙","v":3,"id":"bite_size_jp-24"},{"t":"p","en":"maybe; might","lv":"N4","jp":"かもしれません","zh":"說不定；也許","note":"","v":3,"id":"bite_size_jp-25"},{"t":"v","en":"atmosphere","pos":"n.","lv":"N3","jp":"{雰囲気|ふんいき}","zh":"氣氛","g":"🎙️ 本集精選詞彙","v":4,"id":"bite_size_jp-26"},{"t":"v","en":"special","pos":"adj.","lv":"N4","jp":"{特別|とくべつ}","zh":"特別","g":"🎙️ 本集精選詞彙","v":4,"id":"bite_size_jp-27"},{"t":"v","en":"ideal","pos":"n.","lv":"N3","jp":"{理想|りそう}","zh":"理想","g":"🎙️ 本集精選詞彙","v":6,"id":"bite_size_jp-28"},{"t":"p","en":"because of (bad)","lv":"N3","jp":"せいで","zh":"都怪……；因為……","note":"","v":6,"id":"bite_size_jp-29"},{"t":"v","en":"habit; custom","pos":"n.","lv":"N3","jp":"{習慣|しゅうかん}","zh":"習慣；風俗","g":"🎙️ 本集精選詞彙","v":7,"id":"bite_size_jp-30"},{"t":"v","en":"exhausting","pos":"adj.","lv":"N2","jp":"しんどい","zh":"累；吃不消","g":"🎙️ 本集精選詞彙","v":7,"id":"bite_size_jp-31"},{"t":"v","en":"surprised","pos":"adv./v.","lv":"N4","jp":"びっくり","zh":"嚇一跳；驚訝","g":"🎙️ 本集精選詞彙","v":7,"id":"bite_size_jp-32"},{"t":"v","en":"anxiety","pos":"n./adj.","lv":"N3","jp":"{不安|ふあん}","zh":"不安","g":"🎙️ 本集精選詞彙","v":7,"id":"bite_size_jp-33"},{"t":"v","en":"trigger; chance","pos":"n.","lv":"N3","jp":"きっかけ","zh":"契機；起因","g":"🎙️ 本集精選詞彙","v":8,"id":"bite_size_jp-34"},{"t":"p","en":"in other words","lv":"N3","jp":"つまり","zh":"也就是說","note":"","v":8,"id":"bite_size_jp-35"},{"t":"v","en":"important","pos":"adj.","lv":"N4","jp":"{大事|だいじ}","zh":"重要","g":"🎙️ 本集精選詞彙","v":9,"id":"bite_size_jp-36"},{"t":"p","en":"it's not that...","lv":"N2","jp":"わけではない","zh":"並不是說……","note":"","v":9,"id":"bite_size_jp-37"},{"t":"p","en":"by the way","lv":"N3","jp":"ちなみに","zh":"順帶一提","note":"","v":10,"id":"bite_size_jp-38"},{"t":"v","en":"values","pos":"n.","lv":"N2","jp":"{価値観|かちかん}","zh":"價值觀","g":"🎙️ 本集精選詞彙","v":11,"id":"bite_size_jp-39"},{"t":"v","en":"relief","pos":"n./v.","lv":"N4","jp":"{安心|あんしん}","zh":"安心","g":"🎙️ 本集精選詞彙","v":11,"id":"bite_size_jp-40"},{"t":"v","en":"certainly","pos":"adv.","lv":"N3","jp":"{確|たし}かに","zh":"確實","g":"🎙️ 本集精選詞彙","v":12,"id":"bite_size_jp-41"},{"t":"v","en":"relationships","pos":"n.","lv":"N2","jp":"{人間関係|にんげんかんけい}","zh":"人際關係","g":"🎙️ 本集精選詞彙","v":15,"id":"bite_size_jp-42"},{"t":"p","en":"try to do...","lv":"N3","jp":"ようにしています","zh":"盡量做到……","note":"","v":20,"id":"bite_size_jp-43"},{"t":"v","en":"precious; important","pos":"adj.","lv":"N4","jp":"{大切|たいせつ}","zh":"重要；珍貴","g":"🎙️ 本集精選詞彙","v":21,"id":"bite_size_jp-44"},{"t":"p","en":"thanks to","lv":"N3","jp":"おかげで","zh":"多虧了……","note":"","v":22,"id":"bite_size_jp-45"},{"t":"v","en":"souvenir","pos":"n.","lv":"N4","jp":"お{土産|みやげ}","zh":"伴手禮","g":"🎙️ 本集精選詞彙","v":24,"id":"bite_size_jp-46"},{"t":"v","en":"public facade","pos":"n.","lv":"N2","jp":"{建前|たてまえ}","zh":"場面話；客套","g":"🎙️ 本集精選詞彙","v":33,"id":"bite_size_jp-47"},{"t":"v","en":"tough; hard","pos":"adj.","lv":"N4","jp":"{大変|たいへん}","zh":"辛苦；不容易","g":"🎙️ 本集精選詞彙","v":43,"id":"bite_size_jp-48"},{"t":"v","en":"routine","pos":"n.","lv":"N3","jp":"ルーティーン","zh":"日常習慣","g":"🎙️ 本集精選詞彙","v":44,"id":"bite_size_jp-49"},{"t":"v","en":"reason","pos":"n.","lv":"N4","jp":"{理由|りゆう}","zh":"理由","g":"🎙️ 本集精選詞彙","v":48,"id":"bite_size_jp-50"},{"t":"v","en":"I see","pos":"int.","lv":"N3","jp":"なるほど","zh":"原來如此","g":"🎙️ 本集精選詞彙","v":52,"id":"bite_size_jp-51"},{"t":"p","en":"it turns out / decided","lv":"N3","jp":"ことになります","zh":"變成……；結果……","note":"","v":59,"id":"bite_size_jp-52"},{"t":"v","en":"meaning","pos":"n.","lv":"N4","jp":"{意味|いみ}","zh":"意思","g":"🎙️ 本集精選詞彙","v":82,"id":"bite_size_jp-53"},{"t":"v","en":"quite; pretty","pos":"adv.","lv":"N3","jp":"{結構|けっこう}","zh":"相當；滿","g":"🎙️ 本集精選詞彙","v":92,"id":"bite_size_jp-54"},{"t":"v","en":"hospitality","pos":"n.","lv":"N2","jp":"おもてなし","zh":"款待精神","g":"🎙️ 本集精選詞彙","v":97,"id":"bite_size_jp-55"}];
+const VIDEOS=[{"name":"EP 1 · クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753（26 分）","file":"../bite_size_jp/BS_001_noeWBLBSp-U.html"},{"name":"EP 2 · 夢や目標について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.752（23 分）","file":"../bite_size_jp/BS_002_jaN4cpFYHWo.html"},{"name":"EP 3 · 食べることについて話そう😋Japanese Listening Practice N3・N2レベル【中級】Ep.751（28 分）","file":"../bite_size_jp/BS_003_bbV9AnA6muA.html"},{"name":"EP 4 · 日本人はなぜ本音を言わない？ Japanese Listening Practice N3・N2レベル【中級】Ep.750（22 分）","file":"../bite_size_jp/BS_004_BuUoRUQZn2g.html"},{"name":"EP 5 · 日本の12月ってこんな感じ❄️ Japanese Listening Practice N3・N2レベル【中級】Ep.749（25 分）","file":"../bite_size_jp/BS_005_qybUttdE1qo.html"},{"name":"EP 6 · 外国にあこがれる理由Japanese Listening Practice N3・N2レベル【中級】Ep.748（26 分）","file":"../bite_size_jp/BS_006_GcG2m6duubg.html"},{"name":"EP 7 · 日本語で1時間、日常についておしゃべりしよう！ Japanese Listening Practice N3・N2レベル【中級】Ep.747（62 分）","file":"../bite_size_jp/BS_007_8cl_QtWEeb4.html"},{"name":"EP 8 · 仕事がある日の朝のルーティーン Japanese Listening Practice N3・N2レベル【中級】Ep.746（25 分）","file":"../bite_size_jp/BS_008_mEXFG-imvOw.html"},{"name":"EP 9 · 日本語学習で大切な考え方5つ📚 Japanese Listening Practice N3・N2レベル【中級】Ep.745（25 分）","file":"../bite_size_jp/BS_009_JO90VpiBcbo.html"},{"name":"EP 10 · ふるさと・家について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.744（26 分）","file":"../bite_size_jp/BS_010_2xLImLhGzv0.html"},{"name":"EP 11 · 週末、何した？日本語で話そう😊 Japanese Listening Practice N3・N2レベル【中級】Ep.743（29 分）","file":"../bite_size_jp/BS_011_zqgTMeR46Ck.html"},{"name":"EP 12 · 友達について話そう！大人になると友達も変わる？Japanese Listening Practice N3・N2レベル【中級】Ep.742（17 分）","file":"../bite_size_jp/BS_012_EC-rIOJmkqE.html"},{"name":"EP 13 · 日本の11月ってこんな感じ！秋の果物、動物、自然 Japanese Listening Practice N3・N2レベル【中級】Ep.741（23 分）","file":"../bite_size_jp/BS_013_u063lo9BRjM.html"},{"name":"EP 14 · 会話が上手な人の特徴５つ Japanese Listening Practice N3・N2レベル【中級】Ep.740（21 分）","file":"../bite_size_jp/BS_014_3auz1PtBQ1g.html"},{"name":"EP 15 · ちょっと休もう😊日本語リスニングJapanese Listening Practice N3・N2レベル【中級】Ep.739（26 分）","file":"../bite_size_jp/BS_015_ZYscwrzZs4Q.html"},{"name":"EP 16 · 人生が楽になる考え方４つ😊 Japanese Listening Practice N3・N2レベル【中級】Ep.738（23 分）","file":"../bite_size_jp/BS_016_Tpf4CoIrudY.html"},{"name":"EP 17 · 会話のコツ！人と話すと疲れない？ Japanese Listening Practice N3・N2レベル【中級】Ep.737（18 分）","file":"../bite_size_jp/BS_017_TMBSF8AXdoM.html"},{"name":"EP 18 · 散歩の話をしよう！ Japanese Listening Practice N3・N2レベル【中級】Ep.736（25 分）","file":"../bite_size_jp/BS_018_jZxTZq5jfMU.html"},{"name":"EP 19 · 外国人が日本で怒られた理由とは？日本で気をつけること！Japanese Listening Practice N3・N2レベル【中級】Ep.735（22 分）","file":"../bite_size_jp/BS_019_xwAkrbmrU8E.html"},{"name":"EP 20 · 何語で考えてる？日本語で考えるとは？ Japanese Listening Practice N3・N2レベル【中級】Ep.734（19 分）","file":"../bite_size_jp/BS_020_PGp4f-cvDSE.html"},{"name":"EP 21 · 日本語で冗談(じょうだん)言える？日本の冗談・ユーモアを紹介😊｜ Japanese Listening Practice N3・N2レベル【中級】Ep.733（24 分）","file":"../bite_size_jp/BS_021_b5bgLf0o3e4.html"},{"name":"EP 22 · お金の使い方について｜私が大事にしている考え方💰Japanese Listening Practice N3・N2レベル【中級】Ep.732（27 分）","file":"../bite_size_jp/BS_022_ObDXpVyPrF8.html"},{"name":"EP 23 · 旅行の話をしよう！好きな旅行とか旅行のトラブルとか😅🧳 Japanese Listening Practice N3・N2レベル【中級】Ep.731（32 分）","file":"../bite_size_jp/BS_023_tf3YjF1DdOc.html"},{"name":"EP 24 · 日本の秋ってどんな感じ？ Japanese Listening Practice N3・N2レベル【中級】Ep.730（19 分）","file":"../bite_size_jp/BS_024_kWl7muWnuM0.html"},{"name":"EP 25 · 私が苦手な人のタイプ Japanese Listening Practice N3・N2レベル【中級】Ep.729（23 分）","file":"../bite_size_jp/BS_025_Fwj3tH4Uls8.html"},{"name":"EP 26 · 1 hour Immersion! 日本語でおしゃべり（夫の新しい仕事や妹のこと）Japanese Listening Practice N3・N2レベル【中級】Ep.728（57 分）","file":"../bite_size_jp/BS_026_az04VAeCbWs.html"},{"name":"EP 27 · 日本人はどう愛を伝える？(家族やパートナー、友達) Japanese Listening Practice N3・N2レベル【中級】Ep.727（21 分）","file":"../bite_size_jp/BS_027_bhBDf8Q80ao.html"},{"name":"EP 28 · 昔から悩んでいたこと（見た目、人間関係、仕事） Japanese Listening Practice N3・N2レベル【中級】Ep.726（27 分）","file":"../bite_size_jp/BS_028_qGePEF1hU-E.html"},{"name":"EP 29 · 結婚、子ども、そしてこれから Japanese Listening Practice N3・N2レベル【中級】Ep.725（30 分）","file":"../bite_size_jp/BS_029_nFlNM_bLXQ0.html"},{"name":"EP 30 · 日本人の名前について（名前・名字の決め方や意味、ペットの名前、結婚後の名前のルール）Japanese Listening Practice N3・N2レベル【中級】Ep.724（27 分）","file":"../bite_size_jp/BS_030_MMRBGooI7hQ.html"},{"name":"EP 31 · 日本の9月ってこんなかんじ Japanese Listening Practice N3・N2レベル【中級】Ep.723（25 分）","file":"../bite_size_jp/BS_031_ErhdlIX4-88.html"},{"name":"EP 32 · 海外に住んでびっくりしたこと！日本と全然ちがう.... Japanese Listening Practice N3・N2レベル【中級】Ep.722（26 分）","file":"../bite_size_jp/BS_032_af77HRiCNac.html"},{"name":"EP 33 · 本当の友達とは？ Japanese Listening Practice N3・N2レベル【中級】Ep.721（22 分）","file":"../bite_size_jp/BS_033_EVUBb34_2-s.html"},{"name":"EP 34 · 本音と建前について Japanese Listening Practice N3・N2レベル【中級】Ep.720（19 分）","file":"../bite_size_jp/BS_034_umN5_tLafW0.html"},{"name":"EP 35 · 人生で大切にしたいこと Japanese Listening Practice N3・N2レベル【中級】Ep.719（24 分）","file":"../bite_size_jp/BS_035_4RyVZIuxi14.html"},{"name":"EP 36 · なぜ日本人は細い人が多いの？(食事、小さい時の生活習慣、社会のプレッシャーなど)Japanese Listening Practice N3・N2レベル【中級】Ep.718（24 分）","file":"../bite_size_jp/BS_036_YgdtwBfGW34.html"},{"name":"EP 37 · 時間をムダにするのは悪いこと？ Japanese Listening Practice N3・N2レベル【中級】Ep.717（24 分）","file":"../bite_size_jp/BS_037_LofLIHAov8M.html"},{"name":"EP 38 · 日本語学習で大切な習慣と気を付けるべきこと  Japanese Listening Practice N3・N2レベル【中級】Ep.716（24 分）","file":"../bite_size_jp/BS_038_NtnEKxf6beI.html"},{"name":"EP 39 · 日本人が自慢(じまん)したいこと７つ😊 Japanese Listening Practice N3・N2レベル【中級】Ep.715（28 分）","file":"../bite_size_jp/BS_039_HpoJbW9T0xk.html"},{"name":"EP 40 · 私が日本を出た理由 Japanese Listening Practice N3・N2レベル【中級】Ep.714（25 分）","file":"../bite_size_jp/BS_040_UXX2p47i5Jo.html"},{"name":"EP 41 · 日本のおそう式のやり方と考え方 Japanese Listening Practice N3・N2レベル【中級】Ep.713（25 分）","file":"../bite_size_jp/BS_041__9mTBpPyiL4.html"},{"name":"EP 42 · 日本人だけ？「汚い」が許せない国 Japanese Listening Practice N3・N2レベル【中級】Ep.712（20 分）","file":"../bite_size_jp/BS_042_9nX12K206HU.html"},{"name":"EP 43 · お金と幸せについて Japanese Listening Practice N3・N2レベル【中級】Ep.711（25 分）","file":"../bite_size_jp/BS_043_6teqVy3lWts.html"},{"name":"EP 44 · 日本人が考えずに使ってることば Japanese Listening Practice N3・N2レベル【中級】Ep.710（23 分）","file":"../bite_size_jp/BS_044_Xu_7NcaHpoI.html"},{"name":"EP 45 · 一日の過ごし方 Japanese Listening Practice N3・N2レベル【中級】Ep.709（26 分）","file":"../bite_size_jp/BS_045_fz-rYDcTQ5k.html"},{"name":"EP 46 · オーストラリアでの新生活 Japanese Listening Practice N3・N2レベル【中級】Ep.708（47 分）","file":"../bite_size_jp/BS_046_vRqXwLN-Rlo.html"},{"name":"EP 47 · 雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707（39 分）","file":"../bite_size_jp/BS_047_i9bJchG_cBE.html"},{"name":"EP 48 · 日本に住んで初めてわかること Japanese Listening Practice N3・N2レベル【中級】Ep.706（27 分）","file":"../bite_size_jp/BS_048_KGUJb8aS4xY.html"},{"name":"EP 49 · 日本のラブホテルとパチンコ文化 Japanese Listening Practice N3・N2レベル【中級】Ep.705（23 分）","file":"../bite_size_jp/BS_049_lFfnr2IGhOE.html"},{"name":"EP 50 · 日本の夏の過ごし方 Japanese Listening Practice N3・N2レベル【中級】Ep.704（26 分）","file":"../bite_size_jp/BS_050_1kDRCAg7s1Q.html"},{"name":"EP 51 · ずっと悩んでたこと「普通って何？」 Japanese Listening Practice N3・N2レベル【中級】Ep.703（27 分）","file":"../bite_size_jp/BS_051_HZhquh7a5zk.html"},{"name":"EP 52 · 日本に生まれてよかった理由｜社会制度 Japanese Listening Practice N3・N2レベル【中級】Ep.702（27 分）","file":"../bite_size_jp/BS_052_R0ezSZRpakA.html"},{"name":"EP 53 · 日本人の仕事文化と考え方 Japanese Listening Practice N3・N2レベル【中級】Ep.701（24 分）","file":"../bite_size_jp/BS_053_DjdrXY_xLL8.html"},{"name":"EP 54 · 日本語上達が感じられない？中級から上級への壁（かべ） Japanese Listening Practice N3・N2レベル【中級】Ep.700（28 分）","file":"../bite_size_jp/BS_054_EntokPZ-qSQ.html"},{"name":"EP 55 · 日本人が経験する年齢のプレッシャー Japanese Listening Practice N3・N2レベル【中級】Ep.699（25 分）","file":"../bite_size_jp/BS_055_XNNI5oMr7kA.html"},{"name":"EP 56 · 日本人の友達を作る方法 Japanese Listening Practice N3・N2レベル【中級】Ep.698（26 分）","file":"../bite_size_jp/BS_056_vFKIZUryMmg.html"},{"name":"EP 57 · 日本語でおしゃべり｜朝のルーティーン Japanese Listening Practice N3・N2レベル【中級】Ep.697（24 分）","file":"../bite_size_jp/BS_057_xKseU1-6__Y.html"},{"name":"EP 58 · カジュアルで自然な日本語の話し方 Japanese Listening Practice N3・N2レベル【中級】Ep.696（24 分）","file":"../bite_size_jp/BS_058_A8GE2aUMzco.html"},{"name":"EP 59 · 日本の働き方の問題＆働きたくない若者 Japanese Listening Practice N3・N2レベル【中級】Ep.695（25 分）","file":"../bite_size_jp/BS_059_S7phq0nTmp4.html"},{"name":"EP 60 · 日本語でおしゃべり｜移住を決めた理由、日本の好きなところetc Japanese Listening Practice N3・N2レベル【中級】Ep.694（63 分）","file":"../bite_size_jp/BS_060_D27qUGt8B8A.html"},{"name":"EP 61 · 日本人ならみんな知ってること｜知ってると会話がもっと楽しくなるよ！ Japanese Listening Practice N3・N2レベル【中級】Ep.693（27 分）","file":"../bite_size_jp/BS_061_lY0kaZ8oa1c.html"},{"name":"EP 62 · 人生を楽しく生きる方法 Japanese Listening Practice N3・N2レベル【中級】Ep.692（27 分）","file":"../bite_size_jp/BS_062_QYDaQJcCmpQ.html"},{"name":"EP 63 · 自然な日本語の学び方 Japanese Listening Practice N3・N2レベル【中級】Ep.691（27 分）","file":"../bite_size_jp/BS_063_-b4poSHBX7I.html"},{"name":"EP 64 · 日本の食事と飲み会のマナー（居酒屋やレストランで気をつけるポイント！） Japanese Listening Practice N3・N2レベル【中級】Ep.690（30 分）","file":"../bite_size_jp/BS_064_G35452h-oWA.html"},{"name":"EP 65 · 日本の習慣｜おばあちゃんが今も大切にしていること Japanese Listening Practice N3・N2レベル【中級】Ep.689（30 分）","file":"../bite_size_jp/BS_065_0uPwGcSXO_I.html"},{"name":"EP 66 · 日本語がうまく話せない理由と勉強方法 Japanese Listening Practice N3・N2レベル【中級】Ep.688（32 分）","file":"../bite_size_jp/BS_066_SjSpIBe5Ktw.html"},{"name":"EP 67 · 成功する人の特徴とは？ Japanese Listening Practice N3・N2レベル【中級】Ep.687（26 分）","file":"../bite_size_jp/BS_067_BcA4LnosMo4.html"},{"name":"EP 68 · 日本の変わってるルール！｜車・交通についてJapanese Listening Practice N3・N2レベル【中級】Ep.686（27 分）","file":"../bite_size_jp/BS_068_vOOWeXyYbQ8.html"},{"name":"EP 69 · 人間関係について|友達は少なくていい？Japanese Listening Practice N3・N2レベル【中級】Ep.685（28 分）","file":"../bite_size_jp/BS_069_YPrDGmDt3cI.html"},{"name":"EP 70 · 日本の宗教｜日本人はどれくらい信じてる？ Japanese Listening Practice N3・N2レベル【中級】Ep.684（30 分）","file":"../bite_size_jp/BS_070_tU1IKowdxWM.html"},{"name":"EP 71 · 一人の時間 vs 友達といる時間 Japanese Listening Practice N3・N2レベル【中級】Ep.683（26 分）","file":"../bite_size_jp/BS_071_QwXq4TRF1Hk.html"},{"name":"EP 72 · 日本ってどんな国？ Japanese Listening Practice N3・N2レベル【中級】Ep.682（32 分）","file":"../bite_size_jp/BS_072_WZOu4FDuGoQ.html"},{"name":"EP 73 · 仕事と人生 Japanese Listening Practice N3・N2レベル【中級】Ep.681（28 分）","file":"../bite_size_jp/BS_073_bGSIxgnNITk.html"},{"name":"EP 74 · 日本人の話し方４つの特徴 Japanese Listening Practice N3・N2レベル【中級】Ep.680（20 分）","file":"../bite_size_jp/BS_074_ISzQgEqcJwI.html"},{"name":"EP 75 · 理解できない日本の習慣 Japanese Listening Practice N3・N2レベル【中級】Ep.679（26 分）","file":"../bite_size_jp/BS_075_4Yf42zOlW1o.html"},{"name":"EP 76 · 仕事ができる人の特徴６つ Japanese Listening Practice N3・N2レベル【中級】Ep.678（29 分）","file":"../bite_size_jp/BS_076_6L1GrMp2Ij4.html"},{"name":"EP 77 · 雑談！Japanese Immersion | Japanese Listening Practice N3・N2レベル【中級】Ep.677（48 分）","file":"../bite_size_jp/BS_077_1J7Pq4ZCalU.html"},{"name":"EP 78 · 日本はヤバい？若者のお金の不安について Japanese Listening Practice N3・N2レベル【中級】Ep.676（29 分）","file":"../bite_size_jp/BS_078_twAckK4gtag.html"},{"name":"EP 79 · 日本人の季節の楽しみ方 Japanese Listening Practice N3・N2レベル【中級】Ep.675（24 分）","file":"../bite_size_jp/BS_079_Urx4fkpM3r0.html"},{"name":"EP 80 · 日本の家族の文化 Japanese Listening Practice N3・N2レベル【中級】Ep.674（25 分）","file":"../bite_size_jp/BS_080_b3P1qQfya0I.html"},{"name":"EP 81 · 日本の地震と暮らし Japanese Listening Practice N3・N2レベル【中級】Ep.673（29 分）","file":"../bite_size_jp/BS_081_3DlyZJ0zlWg.html"},{"name":"EP 82 · 日本人の春の過ごし方 Japanese Listening Practice N3・N2レベル【中級】Ep.672（27 分）","file":"../bite_size_jp/BS_082_kwbE4Vqf9xM.html"},{"name":"EP 83 · 会話でよく使うあいまいな表現　Japanese Listening Practice N3・N2レベル【中級】Ep.671（22 分）","file":"../bite_size_jp/BS_083_qSEFXBUQAc8.html"},{"name":"EP 84 · 日本の仕事文化 Japanese Listening Practice N3・N2レベル【中級】Ep.670（26 分）","file":"../bite_size_jp/BS_084_f2Q5tPfiSAE.html"},{"name":"EP 85 · 日本人と仲良くなる話し方 Japanese Listening Practice N3・N2レベル【中級】Ep.669（24 分）","file":"../bite_size_jp/BS_085_mv5yYLF826o.html"},{"name":"EP 86 · 日本人は知らない人とどう話す？ Japanese Listening Practice N3・N2レベル【中級】Ep.668（25 分）","file":"../bite_size_jp/BS_086_QDvcfY0jwOs.html"},{"name":"EP 87 · 日本人のいつもの食事 Japanese Listening Practice N3・N2レベル【中級】Ep.667（26 分）","file":"../bite_size_jp/BS_087_yiCMizi4rPA.html"},{"name":"EP 88 · 日本人が外国人について思うこと Japanese Listening Practice N3・N2レベル【中級】Ep.666（25 分）","file":"../bite_size_jp/BS_088_IeuuvLE669A.html"},{"name":"EP 89 · 一日の過ごし方 Japanese Listening Practice N3・N2レベル【中級】Ep.665（29 分）","file":"../bite_size_jp/BS_089_xdbbHzCxxcw.html"},{"name":"EP 90 · 日本人の健康的な生活の仕方 Japanese Listening Practice N3・N2レベル【中級】Ep.664（24 分）","file":"../bite_size_jp/BS_090_Vx4TaJsCpaQ.html"},{"name":"EP 91 · 雑談！1hour Immersion Japanese Listening Practice N3・N2レベル【中級】Ep.663（59 分）","file":"../bite_size_jp/BS_091_4NCO7TES0lA.html"},{"name":"EP 92 · 日本人のお給料が低い理由 Japanese Listening Practice N3・N2レベル【中級】Ep.662（24 分）","file":"../bite_size_jp/BS_092_BA8UxrSco10.html"},{"name":"EP 93 · 日本人の日常会話の話し方 Japanese Listening Practice N3・N2レベル【中級】Ep.661（22 分）","file":"../bite_size_jp/BS_093_Ky39V29HUrk.html"},{"name":"EP 94 · 外国人が日本の生活で困ることJapanese Listening Practice N3・N2レベル【中級】Ep.660（20 分）","file":"../bite_size_jp/BS_094_QUWbsz3wXSQ.html"},{"name":"EP 95 · 日本のデートのマナーJapanese Listening Practice N3・N2レベル【中級】Ep.659（19 分）","file":"../bite_size_jp/BS_095__n3-vNWpG2o.html"},{"name":"EP 96 · 日本の空気を読む文化がしんどい理由Japanese Listening Practice N3・N2レベル【中級】Ep.658（21 分）","file":"../bite_size_jp/BS_096_O5_9irvqUX0.html"},{"name":"EP 97 · 国際恋愛で大変なこと Japanese Listening Practice N3・N2レベル【中級】Ep.657（22 分）","file":"../bite_size_jp/BS_097_GYd6jsZ0wnk.html"},{"name":"EP 98 · すごすぎる日本のおもてなし ８選！Japanese Listening Practice N3・N2レベル【中級】Ep.656（21 分）","file":"../bite_size_jp/BS_098_SbRvAyYoAUI.html"},{"name":"EP 99 · 日本で本当にびっくりしたこと！Japanese Listening Practice N3・N2レベル【中級】Ep.655（21 分）","file":"../bite_size_jp/BS_099_8J1IkyG0nVo.html"},{"name":"EP 100 · 日本人が本当におすすめするお土産🎁Japanese Listening Practice N3・N2レベル【中級】Ep.654（23 分）","file":"../bite_size_jp/BS_100_atcvw3gM7KE.html"}];
+const DECK_ID="bite_size_jp";
+const PRIMARY_LANG="ja";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
