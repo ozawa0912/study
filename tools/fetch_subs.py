@@ -88,6 +88,37 @@ def parse_timestamp_to_sec(ts: str) -> float:
         return 0.0
 
 
+SOUND_TAG_RE = re.compile(
+    r"(?:\[\s*(?:"
+    r"music(?:\s+playing)?|bg\s*music|background\s+music|singing|song|instr(?:umental)?|"
+    r"applause(?:\s+and\s+cheering)?|cheering|laughter|laughing|chuckles?|giggles?|snickers?|"
+    r"sighs?|groans?|gasp(?:s|ing)?|coughs?|sneez(?:es|ing)|clears?\s+throat|yawn(?:s|ing)|"
+    r"scream(?:s|ing)|crying|sobbing|silence|inaudible|unintelligible|crosstalk|"
+    r"sound\s+effects?|sfx|beep(?:ing)?|bell|chime|ding|buzz|static|tape\s+sounds?|camera\s+click|"
+    r"音楽|拍手|笑|笑い|笑い声|歓声|BGM|効果音|無音|咳|ため息|せき|音楽が流れる|音樂|掌聲|音效"
+    r")\s*\]"
+    r"|\(\s*(?:"
+    r"music(?:\s+playing)?|bg\s*music|background\s+music|singing|song|instr(?:umental)?|"
+    r"applause(?:\s+and\s+cheering)?|cheering|laughter|laughing|chuckles?|giggles?|snickers?|"
+    r"sighs?|groans?|gasp(?:s|ing)?|coughs?|sneez(?:es|ing)|clears?\s+throat|yawn(?:s|ing)|"
+    r"scream(?:s|ing)|crying|sobbing|silence|inaudible|unintelligible|crosstalk|"
+    r"sound\s+effects?|sfx|beep(?:ing)?|bell|chime|ding|buzz|static|tape\s+sounds?|camera\s+click|"
+    r"音楽|拍手|笑|笑い|笑い声|歓声|BGM|効果音|無音|咳|ため息|せき|音楽が流れる|音樂|掌聲|音效"
+    r")\s*\)"
+    r"|♪+)",
+    re.IGNORECASE,
+)
+
+
+def strip_sound_tags(text: str) -> str:
+    """移除字幕中的 (music)、[Music]、(laughter)、[音楽]、[拍手]、♪ 等非語音標示。"""
+    t = SOUND_TAG_RE.sub("", text)
+    t = re.sub(r"\s+", " ", t).strip()
+    if re.fullmatch(r"[\s\-–—_.,!?;:。、！？・「」『』]+", t):
+        return ""
+    return t
+
+
 def strip_repeated_phrase(text: str) -> str:
     """消除單句內部因 VTT 雙行滾動造成的『A A』完全重複片段。"""
     t = re.sub(r"\s+", " ", text).strip()
@@ -154,6 +185,7 @@ def parse_vtt_or_srt(path: pathlib.Path) -> list[list]:
         for raw_ln in lines[t_idx + 1 :]:
             ln = re.sub(r"<[^>]+>", "", raw_ln)
             ln = html.unescape(ln)
+            ln = strip_sound_tags(ln)
             ln = re.sub(r"\s+", " ", ln).strip()
             if not ln:
                 continue

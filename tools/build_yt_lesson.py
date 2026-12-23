@@ -32,12 +32,43 @@ TEMPLATE_PATH = TOOLS_DIR / "template.html"
 TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
 
 
+SOUND_TAG_RE = re.compile(
+    r"(?:\[\s*(?:"
+    r"music(?:\s+playing)?|bg\s*music|background\s+music|singing|song|instr(?:umental)?|"
+    r"applause(?:\s+and\s+cheering)?|cheering|laughter|laughing|chuckles?|giggles?|snickers?|"
+    r"sighs?|groans?|gasp(?:s|ing)?|coughs?|sneez(?:es|ing)|clears?\s+throat|yawn(?:s|ing)|"
+    r"scream(?:s|ing)|crying|sobbing|silence|inaudible|unintelligible|crosstalk|"
+    r"sound\s+effects?|sfx|beep(?:ing)?|bell|chime|ding|buzz|static|tape\s+sounds?|camera\s+click|"
+    r"音楽|拍手|笑|笑い|笑い声|歓声|BGM|効果音|無音|咳|ため息|せき|音楽が流れる|音樂|掌聲|音效"
+    r")\s*\]"
+    r"|\(\s*(?:"
+    r"music(?:\s+playing)?|bg\s*music|background\s+music|singing|song|instr(?:umental)?|"
+    r"applause(?:\s+and\s+cheering)?|cheering|laughter|laughing|chuckles?|giggles?|snickers?|"
+    r"sighs?|groans?|gasp(?:s|ing)?|coughs?|sneez(?:es|ing)|clears?\s+throat|yawn(?:s|ing)|"
+    r"scream(?:s|ing)|crying|sobbing|silence|inaudible|unintelligible|crosstalk|"
+    r"sound\s+effects?|sfx|beep(?:ing)?|bell|chime|ding|buzz|static|tape\s+sounds?|camera\s+click|"
+    r"音楽|拍手|笑|笑い|笑い声|歓声|BGM|効果音|無音|咳|ため息|せき|音楽が流れる|音樂|掌聲|音效"
+    r")\s*\)"
+    r"|♪+)",
+    re.IGNORECASE,
+)
+
+
+def strip_sound_tags(text: str) -> str:
+    """移除字幕中的 (music)、[Music]、(laughter)、[音楽]、[拍手]、♪ 等非語音標示。"""
+    t = SOUND_TAG_RE.sub("", text)
+    t = re.sub(r"\s+", " ", t).strip()
+    if re.fullmatch(r"[\s\-–—_.,!?;:。、！？・「」『』]+", t):
+        return ""
+    return t
+
+
 def dedup_auto_cues(raw_cues: list[list]) -> list[list]:
-    """二次淨化 YouTube 自動字幕的 0.01s 殘影與雙行滾動重複（即使讀入舊 .timed.json 也能徹底去重）。"""
+    """二次淨化 YouTube 自動字幕的 0.01s 殘影、音效標示與雙行滾動重複（即使讀入舊 .timed.json 也能徹底去重）。"""
     cleaned: list[list] = []
     for cue in raw_cues:
         s, e = float(cue[0]), float(cue[1])
-        txt = re.sub(r"\s+", " ", str(cue[2])).strip()
+        txt = strip_sound_tags(re.sub(r"\s+", " ", str(cue[2])).strip())
         if not txt or (e - s) < 0.08:
             continue
 
