@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Okkei Japanese Podcast｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Okkei Japanese Podcast｜專輯閃卡</h1><small>正面日文單字／片語（附振假名） · 反面附中英對照與雙語例句 · 🗓️ 製作：2026-12-24 02:32</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"countryside","pos":"n.","lv":"N3","jp":"{田舎|いなか}","zh":"鄉下","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-0"},{"t":"v","en":"moving house","pos":"n./v.","lv":"N4","jp":"{引|ひ}っ{越|こ}し","zh":"搬家","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-1"},{"t":"v","en":"room","pos":"n.","lv":"N5","jp":"{部屋|へや}","zh":"房間","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-2"},{"t":"v","en":"rent","pos":"n.","lv":"N3","jp":"{家賃|やちん}","zh":"房租","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-3"},{"t":"v","en":"part-time job","pos":"n.","lv":"N4","jp":"バイト","zh":"打工","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-4"},{"t":"v","en":"job; work","pos":"n.","lv":"N5","jp":"{仕事|しごと}","zh":"工作","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-5"},{"t":"v","en":"experience","pos":"n./v.","lv":"N3","jp":"{経験|けいけん}","zh":"經驗","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-6"},{"t":"v","en":"memory","pos":"n.","lv":"N4","jp":"{思|おも}い{出|で}","zh":"回憶","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-7"},{"t":"v","en":"life; living","pos":"n./v.","lv":"N4","jp":"{生活|せいかつ}","zh":"生活","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-8"},{"t":"v","en":"friend","pos":"n.","lv":"N5","jp":"{友達|ともだち}","zh":"朋友","g":"🎧 本集精選詞彙","v":0,"id":"okkei_jp-9"},{"t":"p","en":"I think that...","lv":"N4","jp":"と{思|おも}います","zh":"我覺得……","note":"","v":0,"id":"okkei_jp-10"},{"t":"p","en":"maybe; might","lv":"N4","jp":"かもしれません","zh":"說不定","note":"","v":0,"id":"okkei_jp-11"},{"t":"p","en":"sometimes / have done","lv":"N4","jp":"ことがある","zh":"有時會／曾經","note":"","v":0,"id":"okkei_jp-12"},{"t":"p","en":"it turns out","lv":"N3","jp":"ことになります","zh":"結果變成……","note":"","v":0,"id":"okkei_jp-13"},{"t":"p","en":"thanks to","lv":"N3","jp":"おかげで","zh":"多虧了……","note":"","v":0,"id":"okkei_jp-14"},{"t":"v","en":"culture","pos":"n.","lv":"N3","jp":"{文化|ぶんか}","zh":"文化","g":"🎧 本集精選詞彙","v":1,"id":"okkei_jp-15"},{"t":"p","en":"try to do...","lv":"N3","jp":"ようにしています","zh":"盡量做到……","note":"","v":1,"id":"okkei_jp-16"},{"t":"p","en":"about; regarding","lv":"N3","jp":"について","zh":"關於……","note":"","v":1,"id":"okkei_jp-17"},{"t":"v","en":"region; countryside","pos":"n.","lv":"N3","jp":"{地方|ちほう}","zh":"地方；地區","g":"🎧 本集精選詞彙","v":2,"id":"okkei_jp-18"},{"t":"v","en":"big city","pos":"n.","lv":"N3","jp":"{都会|とかい}","zh":"都會","g":"🎧 本集精選詞彙","v":2,"id":"okkei_jp-19"},{"t":"v","en":"family","pos":"n.","lv":"N5","jp":"{家族|かぞく}","zh":"家人","g":"🎧 本集精選詞彙","v":2,"id":"okkei_jp-20"},{"t":"v","en":"everyday life","pos":"n.","lv":"N3","jp":"{日常|にちじょう}","zh":"日常","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-21"},{"t":"v","en":"travel","pos":"n./v.","lv":"N5","jp":"{旅行|りょこう}","zh":"旅行","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-22"},{"t":"v","en":"transport","pos":"n.","lv":"N4","jp":"{交通|こうつう}","zh":"交通","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-23"},{"t":"v","en":"sleep","pos":"n.","lv":"N3","jp":"{睡眠|すいみん}","zh":"睡眠","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-24"},{"t":"v","en":"feeling","pos":"n.","lv":"N4","jp":"{気持|きも}ち","zh":"心情","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-25"},{"t":"v","en":"difference","pos":"n.","lv":"N4","jp":"{違|ちが}い","zh":"差異","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-26"},{"t":"v","en":"as expected","pos":"adv.","lv":"N3","jp":"やっぱり","zh":"果然","g":"🎧 本集精選詞彙","v":3,"id":"okkei_jp-27"},{"t":"p","en":"because of","lv":"N3","jp":"せいで","zh":"都怪……；因為……","note":"","v":5,"id":"okkei_jp-28"},{"t":"v","en":"reason","pos":"n.","lv":"N4","jp":"{理由|りゆう}","zh":"理由","g":"🎧 本集精選詞彙","v":6,"id":"okkei_jp-29"},{"t":"p","en":"for; to someone","lv":"N3","jp":"にとって","zh":"對……而言","note":"","v":6,"id":"okkei_jp-30"},{"t":"v","en":"study abroad","pos":"n./v.","lv":"N4","jp":"{留学|りゅうがく}","zh":"留學","g":"🎧 本集精選詞彙","v":7,"id":"okkei_jp-31"},{"t":"v","en":"bath","pos":"n.","lv":"N4","jp":"お{風呂|ふろ}","zh":"洗澡；泡澡","g":"🎧 本集精選詞彙","v":8,"id":"okkei_jp-32"},{"t":"v","en":"challenge","pos":"n./v.","lv":"N3","jp":"{挑戦|ちょうせん}","zh":"挑戰","g":"🎧 本集精選詞彙","v":8,"id":"okkei_jp-33"},{"t":"v","en":"mysterious; strange","pos":"adj.","lv":"N3","jp":"{不思議|ふしぎ}","zh":"不可思議","g":"🎧 本集精選詞彙","v":8,"id":"okkei_jp-34"},{"t":"v","en":"famous","pos":"adj.","lv":"N4","jp":"{有名|ゆうめい}","zh":"有名","g":"🎧 本集精選詞彙","v":8,"id":"okkei_jp-35"},{"t":"v","en":"tough","pos":"adj.","lv":"N4","jp":"{大変|たいへん}","zh":"辛苦；不容易","g":"🎧 本集精選詞彙","v":8,"id":"okkei_jp-36"},{"t":"v","en":"habit; custom","pos":"n.","lv":"N3","jp":"{習慣|しゅうかん}","zh":"習慣","g":"🎧 本集精選詞彙","v":9,"id":"okkei_jp-37"},{"t":"p","en":"I feel like...","lv":"N3","jp":"{気|き}がします","zh":"有種……的感覺","note":"","v":9,"id":"okkei_jp-38"},{"t":"v","en":"failure; mistake","pos":"n./v.","lv":"N4","jp":"{失敗|しっぱい}","zh":"失敗","g":"🎧 本集精選詞彙","v":10,"id":"okkei_jp-39"},{"t":"p","en":"not necessarily","lv":"N2","jp":"わけではない","zh":"並不是……","note":"","v":10,"id":"okkei_jp-40"},{"t":"v","en":"for example","pos":"adv.","lv":"N4","jp":"{例|たと}えば","zh":"例如","g":"🎧 本集精選詞彙","v":12,"id":"okkei_jp-41"},{"t":"v","en":"quiet","pos":"adj.","lv":"N5","jp":"{静|しず}か","zh":"安靜","g":"🎧 本集精選詞彙","v":12,"id":"okkei_jp-42"},{"t":"v","en":"recommendation","pos":"n.","lv":"N4","jp":"おすすめ","zh":"推薦","g":"🎧 本集精選詞彙","v":12,"id":"okkei_jp-43"},{"t":"p","en":"in other words","lv":"N3","jp":"つまり","zh":"也就是說","note":"","v":12,"id":"okkei_jp-44"},{"t":"v","en":"I see","pos":"int.","lv":"N3","jp":"なるほど","zh":"原來如此","g":"🎧 本集精選詞彙","v":13,"id":"okkei_jp-45"},{"t":"v","en":"quite","pos":"adv.","lv":"N3","jp":"{結構|けっこう}","zh":"相當","g":"🎧 本集精選詞彙","v":13,"id":"okkei_jp-46"},{"t":"v","en":"relax","pos":"n./v.","lv":"N3","jp":"リラックス","zh":"放鬆","g":"🎧 本集精選詞彙","v":14,"id":"okkei_jp-47"},{"t":"v","en":"personality","pos":"n.","lv":"N3","jp":"{性格|せいかく}","zh":"個性","g":"🎧 本集精選詞彙","v":15,"id":"okkei_jp-48"},{"t":"v","en":"especially","pos":"adv.","lv":"N4","jp":"{特|とく}に","zh":"特別；尤其","g":"🎧 本集精選詞彙","v":20,"id":"okkei_jp-49"},{"t":"v","en":"honestly","pos":"adv.","lv":"N3","jp":"{正直|しょうじき}","zh":"老實說","g":"🎧 本集精選詞彙","v":24,"id":"okkei_jp-50"},{"t":"v","en":"surprised","pos":"adv./v.","lv":"N4","jp":"びっくり","zh":"嚇一跳","g":"🎧 本集精選詞彙","v":24,"id":"okkei_jp-51"},{"t":"p","en":"by the way","lv":"N3","jp":"ちなみに","zh":"順帶一提","note":"","v":26,"id":"okkei_jp-52"},{"t":"v","en":"atmosphere","pos":"n.","lv":"N3","jp":"{雰囲気|ふんいき}","zh":"氣氛","g":"🎧 本集精選詞彙","v":36,"id":"okkei_jp-53"},{"t":"v","en":"relief","pos":"n./v.","lv":"N4","jp":"{安心|あんしん}","zh":"安心","g":"🎧 本集精選詞彙","v":37,"id":"okkei_jp-54"},{"t":"v","en":"small talk; chat","pos":"n./v.","lv":"N2","jp":"{雑談|ざつだん}","zh":"閒聊；聊天","g":"🎧 本集精選詞彙","v":46,"id":"okkei_jp-55"},{"t":"v","en":"actually","pos":"adv.","lv":"N3","jp":"{実際|じっさい}","zh":"實際上","g":"🎧 本集精選詞彙","v":56,"id":"okkei_jp-56"},{"t":"v","en":"change","pos":"n./v.","lv":"N3","jp":"{変化|へんか}","zh":"變化","g":"🎧 本集精選詞彙","v":58,"id":"okkei_jp-57"},{"t":"v","en":"trigger; chance","pos":"n.","lv":"N3","jp":"きっかけ","zh":"契機","g":"🎧 本集精選詞彙","v":80,"id":"okkei_jp-58"}];
+const VIDEOS=[{"name":"EP 1 · 1-Hour Japanese Listening 1時間日本語で話す Living in Japan🇯🇵#55 Mega Podcast（63 分）","file":"../okkei_jp/OK_001_-hy10noDopk.html"},{"name":"EP 2 · 1時間日本語で話す | 1-Hour Japanese Stories for Sleep Podcast #99（62 分）","file":"../okkei_jp/OK_002_9N8C2zRF0XU.html"},{"name":"EP 3 · 1-Hour Japanese Listening - Regions of Japan #56 Podcast（60 分）","file":"../okkei_jp/OK_003_Jvid5ttib-4.html"},{"name":"EP 4 · 1-Hour Japanese for sleep and it's boring（60 分）","file":"../okkei_jp/OK_004_EGTiOBRMcR4.html"},{"name":"EP 5 · 1-Hour Japanese Listening 日本語1時間雑談 #58 Podcast（60 分）","file":"../okkei_jp/OK_005_YOHssCsPykg.html"},{"name":"EP 6 · 1 Hour Real Japanese Conversation | About Life, Friends, and Travel #72（58 分）","file":"../okkei_jp/OK_006_MmvaYPjogwQ.html"},{"name":"EP 7 · 50min Japanese with Real Story - My First Part Time Job #59 Podcast（51 分）","file":"../okkei_jp/OK_007_vB-cLybOu-4.html"},{"name":"EP 8 · Japanese Story | My First Study Abroad in the UK #86（51 分）","file":"../okkei_jp/OK_008__3d_84DSvy0.html"},{"name":"EP 9 · Bedtime Japanese Story for Falling Asleep🇯🇵日本語を聞いてリラックス（42 分）","file":"../okkei_jp/OK_009_QhgU1bBwAb4.html"},{"name":"EP 10 · 安い部屋から急いで逃げた話🇯🇵I Had to Move Out of My Cheap Apartment 41.Learn Japanese Podcast（42 分）","file":"../okkei_jp/OK_010_swET_JuZvVg.html"},{"name":"EP 11 · N1でも、ここで止まる Even N1 Learners Get Lost Here | Japanese Podcast (N3-N2) #126（39 分）","file":"../okkei_jp/OK_011_-qQO3pKvWVc.html"},{"name":"EP 12 · Where Would I Live in Tokyo? 5 Famous Stations | Japanese Podcast (N3-N2) #120（37 分）","file":"../okkei_jp/OK_012_ORoU3FANNPk.html"},{"name":"EP 13 · Walking Home After a Frustrating Night - Japanese Listening Podcast | 悔しい夜の帰り道 (N3-N2) #109（36 分）","file":"../okkei_jp/OK_013_c0hRFafzysA.html"},{"name":"EP 14 · Japanese Learning : One Story, Two Ways #57 Podcast（36 分）","file":"../okkei_jp/OK_014_Q9de-S7PlnU.html"},{"name":"EP 15 · Japanese Listening Podcast Outside | Train trip to Yamanashi #77（35 分）","file":"../okkei_jp/OK_015_J0kHFnaXmkA.html"},{"name":"EP 16 · What's life really like in Japan in your 30s? | Japanese Listening Practice #101（35 分）","file":"../okkei_jp/OK_016_sEzDSt7Bcys.html"},{"name":"EP 17 · Miso Soup, the Sea and Love | Japanese Listening Podcast #81（35 分）","file":"../okkei_jp/OK_017_KJjp7w7EWNI.html"},{"name":"EP 18 · Unforgettable School Memories | Japanese Podcast (N3-N2) #115（34 分）","file":"../okkei_jp/OK_018_SnHlH6jJ2kU.html"},{"name":"EP 19 · Stories of My Failures | Japanese Listening Podcast  (N3-N2) #111（34 分）","file":"../okkei_jp/OK_019_w32dafrOtJQ.html"},{"name":"EP 20 · 30min Japanese Conversation | Language, Work and Life #114（34 分）","file":"../okkei_jp/OK_020_gRZdjrxjWvE.html"},{"name":"EP 21 · 日本でこれって失礼？ Is This Rude in Japan? | Japanese Podcast (N3-N2) #123（34 分）","file":"../okkei_jp/OK_021_PNQ48qPGFPI.html"},{"name":"EP 22 · 30 mins Japanese Listening Podcast - Food & Salaryman #70（33 分）","file":"../okkei_jp/OK_022_tnALWDkw1Xk.html"},{"name":"EP 23 · Japanese Conversation Listening | Stereotypes of Prefectures (N4–N2 Level) #76（32 分）","file":"../okkei_jp/OK_023_MBDuDe5rJOQ.html"},{"name":"EP 24 · 日本で安く引っ越す方法 30min Japanese Listening Podcast: Renting Cheap in Japan #104（31 分）","file":"../okkei_jp/OK_024_jGUanF0A_TM.html"},{"name":"EP 25 · 30min Japanese Listening | Casual Episode – Honesty & a Cafe with Rules #83（29 分）","file":"../okkei_jp/OK_025__5wXNNL1dnI.html"},{"name":"EP 26 · How I Stay Motivated Learning a Language | Japanese Podcast (N3-N2) #116（29 分）","file":"../okkei_jp/OK_026_RVq4DEaXnl0.html"},{"name":"EP 27 · I Stopped Buying These 3 Things | Japanese Podcast (N3-N2) #119（29 分）","file":"../okkei_jp/OK_027_MfHxf0UhN-8.html"},{"name":"EP 28 · Late Night Japanese Conversation  寝ながら話す日本語 #91（29 分）","file":"../okkei_jp/OK_028_ehrn6LIb2Kc.html"},{"name":"EP 29 · I Tried to Make a Living From Music in Japan | Japanese Podcast (N3-N2) #117（28 分）","file":"../okkei_jp/OK_029_R057uaxgEEw.html"},{"name":"EP 30 · お金をかけない日本の楽しみ方 How I Enjoy Japan on a Budget | Japanese Podcast (N3-N2) #125（27 分）","file":"../okkei_jp/OK_030_I8igVUQho-M.html"},{"name":"EP 31 · Everything Went Wrong on My Taiwan Trip | Japanese Podcast (N3-N2) #121（26 分）","file":"../okkei_jp/OK_031_re3OwZ2N6Oo.html"},{"name":"EP 32 · 日本語・絵を描くゴッホの話｜Japanese Listening : Van Gogh🇯🇵37.Learn Japanese Podcast（26 分）","file":"../okkei_jp/OK_032_4FS_SA-0ln4.html"},{"name":"EP 33 · My Biggest Freelance Mistake in Japan | Japanese Podcast (N3-N2) #118（26 分）","file":"../okkei_jp/OK_033_uFgVGrrai6o.html"},{"name":"EP 34 · Japanese Podcast - \"Unwritten Rules\" in Japan 日本の見えないルール（25 分）","file":"../okkei_jp/OK_034_HL4zvrRgo8M.html"},{"name":"EP 35 · 25min Japanese Listening Practice - No Vocabulary Control (N3-N1) #103（25 分）","file":"../okkei_jp/OK_035_UJyZMxr3xQg.html"},{"name":"EP 36 · Learn Japanese Naturally | Playing Guitar & Talking about Music #80（24 分）","file":"../okkei_jp/OK_036_hS3K6rL2yTg.html"},{"name":"EP 37 · Japanese Podcast for Listening to Natural Monologues（24 分）","file":"../okkei_jp/OK_037__rf-BsAH_94.html"},{"name":"EP 38 · 6 Big Benefits of Learning a Foreign Language 外国語を学ぶ6つの理由 | Japanese Podcast #75（24 分）","file":"../okkei_jp/OK_038_lcTKLnMH_jk.html"},{"name":"EP 39 · Japanese Listening | \"Mom, Where is Our House?”母さん、家はどこ？ #98（24 分）","file":"../okkei_jp/OK_039_nrVl9s-Il9A.html"},{"name":"EP 40 · Japanese Podcast | What Kind of House Do You Want to Live In? #82（23 分）","file":"../okkei_jp/OK_040_eg5JFWg6CkQ.html"},{"name":"EP 41 · Unexpected Night in Shibuya🇯🇵渋谷での夜 43.Learn Japanese Podcast（23 分）","file":"../okkei_jp/OK_041_8gvtZsSfU68.html"},{"name":"EP 42 · Bad Things I Did as a Kid | Japanese Podcast #113（22 分）","file":"../okkei_jp/OK_042_oD-ftxyaMmc.html"},{"name":"EP 43 · 9.毎日する事| Daily Routine in Japanese 🇯🇵Podcast（22 分）","file":"../okkei_jp/OK_043__ktTDAWgs-k.html"},{"name":"EP 44 · 13. 旅の楽しみ方| Ways to Enjoy a Trip🇯🇵Japanese Podcast（22 分）","file":"../okkei_jp/OK_044_PCzJuso5W1Y.html"},{"name":"EP 45 · 7.外国語を学んでよかった事 | What happens after learning🇯🇵Podcast（21 分）","file":"../okkei_jp/OK_045_zDGg-xsG998.html"},{"name":"EP 46 · 6.日本語のきっかけ | What sparked your interest in Japanese? Podcast 🇯🇵（21 分）","file":"../okkei_jp/OK_046_GZ3RGD6UDVU.html"},{"name":"EP 47 · 日本語会話 カフェで言われた事｜Cafe 🇯🇵28.Learn Japanese Podcast（21 分）","file":"../okkei_jp/OK_047_3_Gsse1MFnQ.html"},{"name":"EP 48 · Easy Japanese Rambling -  I'm left alone in the car #61（21 分）","file":"../okkei_jp/OK_048_pOJ6nnNjvTk.html"},{"name":"EP 49 · 日本語で雑談、歯医者に○万円使う。。45.Learn Japanese Podcast（21 分）","file":"../okkei_jp/OK_049_CvIVn2pLMkA.html"},{"name":"EP 50 · Why I Keep Going Back to This Small Restaurant in Japan | Japanese Podcast (N3-N2) #122（21 分）","file":"../okkei_jp/OK_050_axh1JDdRFdM.html"},{"name":"EP 51 · 10.どんどん間違えよう| Let's keep making mistakes🇯🇵Japanese Podcast（20 分）","file":"../okkei_jp/OK_051_hUXVu1mpgvI.html"},{"name":"EP 52 · Japanese Podcast 知らない人と東京のバーで演奏した | Jamming with Strangers in Tokyo  #94（20 分）","file":"../okkei_jp/OK_052_h8s6faj_NqQ.html"},{"name":"EP 53 · 店で出会った旅行者の日本語と健康の話🇯🇵Japanese of the Tourist I Met at the Restaurant 39.Learn Japanese Podcast（20 分）","file":"../okkei_jp/OK_053_lN_YaGr0yiY.html"},{"name":"EP 54 · One Story, Two Ways: Casual and Polite Japanese (ft. Shun) #108（20 分）","file":"../okkei_jp/OK_054_z0UpbUnTXOw.html"},{"name":"EP 55 · 18.日本に住む外国人｜Foreigners living in Japan🇯🇵Japanese Podcast（20 分）","file":"../okkei_jp/OK_055_hZ2F6iS3IIo.html"},{"name":"EP 56 · Japanese Talk | Relaxing in Yokohama & Japanese Cafe Chains 横浜で過ごす休日 #97 Podcast（20 分）","file":"../okkei_jp/OK_056_Ezkiw1oNM4c.html"},{"name":"EP 57 · 5.質と量のはなし | Quality and Quantity Podcast 🇯🇵（20 分）","file":"../okkei_jp/OK_057_dlH1DjTAInQ.html"},{"name":"EP 58 · 京都できいた日本語の話 Story I heard in Kyoto | Japanese Podcast #92（19 分）","file":"../okkei_jp/OK_058_HScyvCRroFw.html"},{"name":"EP 59 · Learn Japanese Podcast | Growing Up in Japan 日本で生きること #90（19 分）","file":"../okkei_jp/OK_059_jw0YYybvW7k.html"},{"name":"EP 60 · Japanese Listening | 14 Days Japan Travel Itinerary #79 Intermediate（19 分）","file":"../okkei_jp/OK_060_nL9vr8NiXLI.html"},{"name":"EP 61 · Natural Japanese Conversation | Do Japanese people dance? 日本人は踊る？（19 分）","file":"../okkei_jp/OK_061_4K3Lv7zYN7U.html"},{"name":"EP 62 · 話せないけど言語交流に行ってみた🇯🇵I Went to a Language Exchange Without Any Speaking Skills 40.Japanese Podcast（19 分）","file":"../okkei_jp/OK_062_rcDMl96zu8M.html"},{"name":"EP 63 · 田舎に住みたいですか？52.Learn Japanese Podcast（19 分）","file":"../okkei_jp/OK_063_MlQ7IUSlIAs.html"},{"name":"EP 64 · 勉強をやめたあなたへ To Anyone Who Stopped Learning Japanese | Japanese Podcast (N3-N2) #124（17 分）","file":"../okkei_jp/OK_064_w5d6w4mJ5tY.html"},{"name":"EP 65 · Freetalk 日本語で雑談| Manga and radio shows in Japan | Japanese Podcast #93（17 分）","file":"../okkei_jp/OK_065_qu5kP0J53oQ.html"},{"name":"EP 66 · Japanese Podcast - \"I CAME BACK TO LIFE!\" The Old Man at the Soba Shop 「生き返った！」（17 分）","file":"../okkei_jp/OK_066_Z4fPLk7i88A.html"},{"name":"EP 67 · 休みの日はいつも喫茶店にいます Why I Spend My Days Off in Old Cafés | Japanese Podcast (N3-N2) #127（17 分）","file":"../okkei_jp/OK_067_B9GJ4ohNPXE.html"},{"name":"EP 68 · 日本語の慣用句10個・例文と| 10 Japanese Idioms with Examples🇯🇵35.Learn Japanese Podcast（16 分）","file":"../okkei_jp/OK_068_C-pdOqFuwUg.html"},{"name":"EP 69 · Learn Japanese Car Conversation | Why Is Shun So Positive? #85（16 分）","file":"../okkei_jp/OK_069_YOcEPbzi8Wo.html"},{"name":"EP 70 · 母が車を売った話 My Mother Sold Her Car | Japanese Listening #100 Podcast（16 分）","file":"../okkei_jp/OK_070_3cL-1g5f5o8.html"},{"name":"EP 71 · やりたい事をやる人の話 54.Learn Japanese Podcast（16 分）","file":"../okkei_jp/OK_071_VgflUhruvFM.html"},{"name":"EP 72 · Japanese Podcast | A Man Was Playing Harmonica in a Rural Town #84（16 分）","file":"../okkei_jp/OK_072_nrVndVZnZ68.html"},{"name":"EP 73 · 日本語リスニング・男2人でドライブ旅 47. Learn Japanese Podcast（15 分）","file":"../okkei_jp/OK_073_H2e41SXx1JQ.html"},{"name":"EP 74 · 配信ライブとラジオの話| Live Stream & Radio🇯🇵32.Learn Japanese Podcast（15 分）","file":"../okkei_jp/OK_074_YeE2-2wVGg8.html"},{"name":"EP 75 · 12. アクセントのはなし｜The Accent of Japanese🇯🇵Podcast（15 分）","file":"../okkei_jp/OK_075_C_FiqrH8DP0.html"},{"name":"EP 76 · 11.いい勉強の方法！| Effective ways to learn Japanese🇯🇵Podcast（15 分）","file":"../okkei_jp/OK_076_Rw2hC8CM_-M.html"},{"name":"EP 77 · Studio Ghibli Scares Me｜日本語 Japanese Podcast #67（15 分）","file":"../okkei_jp/OK_077_l8dT1EPbYw4.html"},{"name":"EP 78 · 音楽を聴く人の話｜Music and genres🇯🇵31.Learn Japanese Podcast（15 分）","file":"../okkei_jp/OK_078_MAiBcXv5i-0.html"},{"name":"EP 79 · 21.車に乗ってた話| My Tiny Car🇯🇵Learn Japanese Podcast（15 分）","file":"../okkei_jp/OK_079_NKjPEI6hPJY.html"},{"name":"EP 80 · Keeping Japan as a Dream | Japanese Listening Practice  #71（14 分）","file":"../okkei_jp/OK_080_3idpnOKZ8LU.html"},{"name":"EP 81 · 8.友達の作り方| How to make friends 🇯🇵Japanese Podcast（14 分）","file":"../okkei_jp/OK_081_93eASWBvUPc.html"},{"name":"EP 82 · 【日本語】ビデオを見て泣いた話🇯🇵38.Learn Japanese Podcast（14 分）","file":"../okkei_jp/OK_082_xiTdSl5TZ2A.html"},{"name":"EP 83 · 日本語を話すと、あなたは変わる？53.Learn Japanese Podcast（13 分）","file":"../okkei_jp/OK_083_gXuFg9dzf1w.html"},{"name":"EP 84 · 日本語で雑談・スポーツとか| Chatting Episode🇯🇵27.Learn Japanese Podcast（13 分）","file":"../okkei_jp/OK_084_nRBwtrU7eoY.html"},{"name":"EP 85 · 日本語雑談・都会とベッドタウンの違い| Difference between a city and a bedtown🇯🇵33.Learn Japanese Podcast（13 分）","file":"../okkei_jp/OK_085_IXwgZa1SbYc.html"},{"name":"EP 86 · 25. お風呂の失敗| Filling the bathtub🇯🇵Learn Japanese Podcast #25（13 分）","file":"../okkei_jp/OK_086_m8N_FhW2jzA.html"},{"name":"EP 87 · 有名人がいる！話しかける？話さない？Japanese listening podcast #74（13 分）","file":"../okkei_jp/OK_087_7BWEtTQutec.html"},{"name":"EP 88 · 押し入れに、知らない人が住んでいた A Stranger Was Living in His Closet | Japanese Podcast (N3-N2) 本当にあった話 #1（13 分）","file":"../okkei_jp/OK_088_3KR0agIRDw0.html"},{"name":"EP 89 · 日本語で雑談トーク| Chatting Episode🇯🇵26. Learn Japanese Podcast（12 分）","file":"../okkei_jp/OK_089_EobAfmM2S6g.html"}];
+const DECK_ID="okkei_jp";
+const PRIMARY_LANG="ja";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
