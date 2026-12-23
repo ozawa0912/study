@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Volka #75｜A Day in Indonesia</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+  body.en-only .jp-toggle-btn { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 手機／全螢幕純字幕互動模式（不斷音設計） === */
+  .msub-modal {
+    display: none; position: fixed; inset: 0; z-index: 9990;
+    background: #0b1120; color: #f8fafc;
+    flex-direction: column; width: 100vw; height: 100vh; height: 100dvh;
+    --m-sub-fs: 21px;
+  }
+  .msub-modal.open { display: flex; }
+  body.msub-open { overflow: hidden !important; }
+  /* 小視窗預覽模式：不移動 DOM、不中斷音訊，僅把原播放器浮於右上角方便首次點擊播放 */
+  body.msub-open.msub-pip .video-pane { position: static !important; overflow: visible !important; }
+  body.msub-open.msub-pip .video-frame-wrap {
+    position: fixed !important; top: 52px !important; right: 10px !important;
+    width: 176px !important; height: 99px !important; z-index: 9995 !important;
+    border-radius: 8px !important; border: 1.5px solid rgba(253, 224, 71, 0.75) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important; background: #000 !important;
+  }
+  body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay { display: none !important; }
+
+  .msub-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 12px; background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-shrink: 0;
+  }
+  .msub-counter { font-size: 0.78rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .msub-top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .msub-tbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-tbtn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-tbtn.close-btn { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .msub-list {
+    flex: 1; overflow-y: auto; padding: 14px 12px 38vh;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .msub-list.lang-orig .msub-zh { display: none; }
+  .msub-list.lang-zh .msub-orig { display: none; }
+  .msub-item {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 41, 59, 0.45);
+    opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .msub-item.active {
+    opacity: 1; background: rgba(30, 58, 138, 0.55);
+    border-color: #60a5fa; box-shadow: inset 4px 0 0 #3b82f6;
+  }
+  .msub-item.looping {
+    opacity: 1; background: rgba(146, 64, 14, 0.48);
+    border-color: #fbbf24; box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  .msub-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px;
+  }
+  .msub-time {
+    font-size: 0.74rem; font-weight: 800; color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .msub-item.looping .msub-time { color: #fde047; }
+  .msub-row-acts { display: flex; gap: 6px; }
+  .msub-rbtn {
+    border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.7);
+    color: #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-rbtn.active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-orig {
+    font-size: var(--m-sub-fs, 21px); font-weight: 800; color: #ffffff;
+    line-height: 1.48; word-break: break-word;
+  }
+  .msub-zh {
+    font-size: calc(var(--m-sub-fs, 21px) * 0.88); font-weight: 600; color: #fde68a;
+    line-height: 1.44; margin-top: 5px; word-break: break-word;
+  }
+
+  .msub-dock {
+    background: #111827; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .msub-dock-main {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr 1.45fr; gap: 6px;
+  }
+  .msub-dbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: #1e293b;
+    color: #f8fafc; border-radius: 9px; padding: 10px 6px;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: center;
+    touch-action: manipulation;
+  }
+  .msub-dbtn:active { transform: scale(0.97); }
+  .msub-dbtn.play-btn { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-dbtn.loop-active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-dock-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  }
+  .msub-sbtn {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-sbtn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>Volka #75｜A Day in Indonesia</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-23 21:35</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/xmsXFQxWcG8?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 75 · A Day in Indonesia（21 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+      <button class="dock-btn" type="button" onclick="openSubOnlyMode()" title="手機全版只顯示互動同步字幕（可單句循環與繼續播放）">📱 全版字幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=xmsXFQxWcG8" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-23 21:35</span>
+      <h1 class="video-heading">EP 75 · A Day in Indonesia（21 分）</h1>
+      <span class="video-channel">頻道：Volka English</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 Volka English 生活沉浸英語（人工英文字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：A Day in Indonesia | Comprehensible Input Vlog</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜Volka English</span>
+      <h2>EP 75 · A Day in Indonesia（21 分）</h2>
+      <p class="summary-lead">Volka English 生活沉浸英語（人工英文字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：A Day in Indonesia | Comprehensible Input Vlog</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 512 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (512)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<!-- 手機／全版純字幕互動模式 -->
+<div class="msub-modal" id="subOnlyModal" aria-hidden="true">
+  <div class="msub-top">
+    <span class="msub-counter" id="mSubCounter">📱 全版字幕</span>
+    <div class="msub-top-btns">
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(-2)" title="縮小字幕字體">A-</button>
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
+      <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">英＋中</button>
+      <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
+      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="停頓超過 8 秒時，間隔 2 秒後自動跳過空白">⏭ 跳空白</button>
+      <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
+      <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
+    </div>
+  </div>
+  <div class="msub-list" id="mSubList"></div>
+  <div class="msub-dock">
+    <div class="msub-dock-main">
+      <button class="msub-dbtn" type="button" onclick="stepCue(-1)">⏮ 上一句</button>
+      <button class="msub-dbtn play-btn" type="button" id="mPlayBtn" onclick="togglePlayPause()">⏯ 播放</button>
+      <button class="msub-dbtn" type="button" onclick="stepCue(1)">⏭ 下一句</button>
+      <button class="msub-dbtn" type="button" id="mLoopBtn" onclick="toggleCueLoop()">🔁 單句循環</button>
+    </div>
+    <div class="msub-dock-sub">
+      <button class="msub-sbtn" type="button" onclick="replayCurrentCue()">↺ 重播本句</button>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+        <button class="msub-sbtn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const EN_ONLY = false;
+const CHAPTERS = [[0, "1 開場與主題"], [252, "2 實境段落一"], [504, "3 實境段落二"], [757, "4 深入觀察與練習"], [1009, "5 總結與結尾"]];
+const VOCAB = [{"group": "🗣️ 本集精選詞彙", "items": [["exhibition", "n.", "B1-N3", "{展示会|てんじかい}・{展覧会|てんらんかい}", "展覽"], ["entrance", "n.", "A1-N5", "{入口|いりぐち}", "入口"], ["describe", "v.", "A2-N4", "{特徴|とくちょう}を{説明|せつめい}する・{描写|びょうしゃ}する", "描述；形容"], ["marble", "n.", "B2-N2", "{大理石|だいりせき}", "大理石"], ["statue", "n.", "B1-N3", "{像|ぞう}・{彫刻|ちょうこく}", "雕像、佛像"], ["dirty", "adj.", "A1-N5", "{汚|きたな}い・{汚|よご}れた", "髒的"], ["material", "n.", "B1-N3", "{素材|そざい}", "材質、布料"], ["similar", "adj.", "A2-N4", "{似|に}ている", "相似的"]]}];
+const PHRASES = [["kind of", "A2-N4", "ちょっと／まあ", "有點", "本集出現的實用英文片語「kind of」。"], ["check it out", "A2-N4", "チェックしてみて", "去看看吧", "本集出現的實用英文片語「check it out」。"], ["from top to bottom", "B1-N3", "{最初|さいしょ}から{最後|さいご}まで", "從頭到尾（聽完整張專輯）", "本集出現的實用英文片語「from top to bottom」。"], ["in my opinion", "B1-N3", "{私|わたし}の{意見|いけん}では", "依我之見", "本集出現的實用英文片語「in my opinion」。"]];
+const SENTS = [["#01 精選對話句", "A2–B2", "to pay everywhere, dude.", "", "", "點擊時間戳即可直接跳至原聲跟讀。", "to pay everywhere, dude.", 260], ["#02 精選對話句", "A2–B2", "Do you have any other", "", "", "點擊時間戳即可直接跳至原聲跟讀。", "Do you have any other", 536], ["#03 精選對話句", "A2–B2", "This pillar is white and tall.", "", "", "點擊時間戳即可直接跳至原聲跟讀。", "This pillar is white and tall.", 742], ["#04 精選對話句", "A2–B2", "That reminds me that that ride at West", "", "", "點擊時間戳即可直接跳至原聲跟讀。", "That reminds me that that ride at West", 968]];
+const TIPS = [["1. 同步字幕跟讀", "A2–B2", "點擊下方任一句字幕即可跳轉並單句循環。", "搭配 >8 秒停頓 2 秒後自動跳轉更流暢！"], ["2. 英語主卡閃卡複習", "A2–B2", "本專輯閃卡以英文為主，附中英對照與雙語發音。", "可搭配本集高頻詞彙反覆複習。"]];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  if (EN_ONLY) document.body.classList.add("en-only");
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">'+(EN_ONLY?'英語自然發音＋中文釋義':'英日雙語自然發音＋100% 漢字振假名')+'</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + (EN_ONLY ? '' : '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">'+(EN_ONLY?'道地口語語塊＋英語朗讀':'道地口語語塊＋英日雙語朗讀')+'</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + (EN_ONLY ? '' : '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>'+(EN_ONLY?'3️⃣ 實戰英語例句精解':'3️⃣ 實戰雙語例句精解')+'</h2><span class="sec-sub">'+(EN_ONLY?'英語原句＋A1 入門對照＋中文翻譯＋獨立發音鍵':'英日對照＋中文翻譯＋獨立發音鍵')+'</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7]) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      if (!EN_ONLY && jpRaw) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (!EN_ONLY && s[6]) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
+      const enTip = IS_JP_VIDEO ? t[3] : t[2];
+      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (IS_JP_VIDEO) {
+        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
+          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+      } else {
+        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+      }
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+(function initLessonFav(){
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
+  function readWinBag(){
+    if (!IS_FILE) return {};
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch(_){}
+    return {};
+  }
+  function writeWinBag(patch){
+    if (!IS_FILE) return;
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
+  function favTsKey(uid){ return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
+  function getHref(){
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
+    return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+  }
+  function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    const tKey = favTsKey(uid);
+    let list = [];
+    let localTs = 0;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[uid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch(_){}
+      } else if (localTs > 0) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: localTs };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    const now = Date.now();
+    try {
+      localStorage.setItem(favKey(uid), JSON.stringify(list));
+      localStorage.setItem(favTsKey(uid), String(now));
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[uid] = { items: list, ts: now };
+      writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
+  }
+  function syncBtn(){
+    const btn = document.getElementById("favLessonBtn");
+    if (!btn) return;
+    const href = getHref();
+    const exists = loadFavs().some(x => x && x.href === href);
+    btn.classList.toggle("active", exists);
+    btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+  }
+  window.toggleLessonFav = function(){
+    const href = getHref();
+    if (!href) return;
+    const list = loadFavs();
+    const idx = list.findIndex(x => x && x.href === href);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+      const title = (h1 ? h1.textContent : document.title || href).trim();
+      list.unshift({ href: href, title: title });
+    }
+    saveFavs(list);
+    syncBtn();
+  };
+  syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
+})();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612232128" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.0,1.6,"Welcome back to a new video guys.","P1","歡迎回到新影片。"],[1.94,4.84,"Today we have another slow English vlog.","P1","今天我們有另一個慢速英語視訊部落格。"],[5.37,8.78,"I'll be describing everything I see and hear today.","P1","我將描述我今天所看到和聽到的一切。"],[8.78,12.71,"We'll be visiting the National Museum here in Jakarta, Indonesia.","P1","我們將參觀位於印尼雅加達的國家博物館。"],[13.21,16.65,"And we'll also be having conversations in slow English.","P1","我們也將用慢速英語進行對話。"],[16.92,18.82,"So you guys can understand everything.","P1","這樣你們就可以明白一切了。"],[19.15,24.52,"This video is part of my 3000 most common English word series designed to help you","P1","該影片是我的 3000 個最常見英語單字系列的一部分，旨在幫助您"],[24.52,28.43,"understand up to 95% of spoken English.","P1","理解高達 95% 的英語口語。"],[28.73,32.33,"If you guys want to get the PDF with all 3000 words, it's in the description.","P1","如果你們想獲得包含全部 3000 字的 PDF，請在說明中找到。"],[42.91,43.64,"Let's get started.","P1","讓我們開始吧。"],[44.14,46.61,"Okay, so this is the entrance of the museum.","P1","好的，這就是博物館的入口。"],[46.61,49.85,"Right there, you can see that is an underground car park.","P1","就在那裡，你可以看到那是一個地下停車場。"],[50.18,51.48,"And over here is the entrance.","P1","這裡是入口。"],[52.09,52.89,"Yeah, what do you call that?","P1","是啊，你管它叫什麼？"],[54.02,55.49,"So this is called a column.","P1","所以這稱為列。"],[55.95,58.49,"And those right there are also called columns.","P1","右邊的也稱為列。"],[58.49,61.03,"That just kind of support the structure above it.","P1","這只是支撐其上方的結構。"],[61.23,62.59,"So in this case, it's like a roof.","P1","所以在這種情況下，它就像一個屋頂。"],[62.86,64.86,"And in this case, it's also kind of like a roof.","P1","在這種情況下，它也有點像屋頂。"],[65.13,68.33,"What if they had columns like that, but they didn't lift","P1","如果他們有這樣的柱子，但他們沒有舉起怎麼辦？"],[68.33,70.04,"anything or they weren't structural?","P1","任何東西或它們都不是結構性的？"],[70.4,73.07,"If it's more for like design and looks, a better term would be a pillar.","P1","如果更多的是類似的設計和外觀，更好的術語是支柱。"],[73.31,78.44,"But columns and pillars are both that vertical structures that supports something.","P1","但柱子和柱子都是支撐某物的垂直結構。"],[78.84,79.95,"Columns and pillars.","P1","柱子和柱子。"],[111.64,115.15,"But now we're going to head into the entrance of the museum to buy our tickets.","P1","但現在我們要前往博物館入口處買票。"],[115.55,117.12,"We're going to walk down these stairs.","P1","我們要走下這些樓梯。"],[117.65,118.75,"We are not walking fast.","P1","我們走得不快。"],[119.28,120.45,"And we are not walking slow.","P1","而且我們走得併不慢。"],[120.99,122.99,"We're walking at a normal pace.","P1","我們以正常的速度行走。"],[123.66,125.66,"How would you describe these stairs?","P1","你會如何描述這些樓梯？"],[127.29,130.03,"To me, they look a little bit old, don't they?","P1","對我來說，它們看起來有點老了，不是嗎？"],[130.4,132.83,"Yeah, they've definitely been here for a couple of years.","P1","是的，他們肯定已經在這裡待了幾年了。"],[133.13,134.47,"How else would you describe them?","P1","你還能怎麼描述它們？"],[134.67,135.6,"What's one other thing?","P1","還有一件事是什麼？"],[135.97,138.07,"I would describe these as textured.","P1","我將它們描述為有紋理的。"],[138.44,139.57,"They are not slippery.","P1","它們不滑。"],[140.04,144.58,"And even if it rains, you won't slip on them because they are textured.","P1","即使下雨，你也不會滑倒，因為它們有紋理。"],[145.04,146.18,"Yeah, they are textured.","P1","是的，它們有紋理。"],[146.45,148.65,"They're not completely smooth and they're not perfect.","P1","它們並不完全順利，也不完美。"],[148.68,152.05,"There are grooves in them, bumps and other imperfections.","P1","其中有凹槽、凸起和其他缺陷。"],[152.32,155.35,"I would also say they're a little dirty because of the bird poop.","P1","我還想說，由於鳥糞，它們有點髒。"],[155.35,157.76,"But it doesn't really matter since these stairs are outdoors.","P1","但這並不重要，因為這些樓梯在戶外。"],[158.16,161.19,"So it doesn't matter if they are dirty because you'll be only standing on them","P1","所以即使它們髒了也沒關係，因為你只是站在它們上面"],[161.19,162.33,"with your outdoor shoes.","P1","搭配您的戶外鞋。"],[162.59,166.23,"However, some people might sit down on them and then get their butt dirty.","P1","然而，有些人可能會坐在上面，然後把屁股弄髒。"],[166.87,167.97,"But that's not a big deal.","P1","但這沒什麼大不了的。"],[168.27,170.77,"But now we're walking into the entrance of the museum.","P1","但現在我們正走進博物館的入口。"],[171.07,172.37,"Hopefully they let us film.","P1","希望他們讓我們拍攝。"],[172.74,174.81,"If not, we'll just have to go somewhere else.","P1","如果沒有，我們就只能去別的地方了。"],[174.81,175.78,"Are we getting the tickets now?","P1","現在能買到票嗎？"],[176.11,179.55,"Yeah, so now I'm going to purchase the tickets at this kiosk.","P1","是的，所以現在我要在這個售票亭購買門票。"],[179.55,180.58,"I'm going to select English.","P1","我要選擇英語。"],[182.55,183.35,"It's not in English.","P1","它不是英文的。"],[183.75,184.45,"Oh, foreign tourists.","P1","哦，外國遊客。"],[185.65,186.25,"Foreign tourists.","P1","外國遊客."],[186.52,187.55,"That's like $20.","P1","相當於 20 美元。"],[187.89,188.39,"$8.00.","P1","8.00 美元。"],[188.39,189.12,"$12.00.","P1","12.00 美元。"],[189.35,189.99,"$12.00 each.","P1","每張 12.00 美元。"],[190.26,190.69,"$12.00 each?","P1","每個 12.00 美元？"],[191.02,192.72,"Okay, we bought two tickets.","P1","好的，我們買了兩張票。"],[193.19,193.59,"Foreigners.","P1","外國人."],[194.73,199.5,"This is pretty normal in Southeast Asia and South America where they have local","P1","這在東南亞和南美洲是很正常的，那裡有當地的"],[199.5,201.47,"pricing and tourist pricing, right?","P1","定價和遊客定價，對嗎？"],[201.47,202.87,"Yeah, I mean, it makes sense.","P1","是的，我的意思是，這是有道理的。"],[203.44,206.14,"Tourists usually have like a higher ability to pay, but yeah,","P1","遊客通常有較高的支付能力，但是，是的，"],[206.14,208.21,"that's like $24.20 Canadian.","P1","相當於 24.20 加幣。"],[208.81,209.58,"They still want to make it successful.","P1","他們仍然希望成功。"],[210.14,210.34,"Sir.","P1","先生."],[211.18,211.58,"Thank you.","P1","謝謝。"],[213.68,213.98,"Perfect.","P1","完美。"],[214.41,215.01,"Okay, perfect.","P1","好的，完美。"],[215.01,215.18,"Awesome.","P1","太棒了。"],[215.18,216.22,"Thank you very much.","P1","非常感謝。"],[216.52,217.12,"Thank you. What just happened?","P1","謝謝。剛剛發生了什麼事？"],[217.92,221.32,"Yeah, so they just put these bracelets on us so that they know we paid.","P1","是的，所以他們就把這些手鐲戴在我們身上，這樣他們就知道我們付了錢。"],[221.99,222.82,"And they gave us a guidebook.","P1","他們給了我們一本指南。"],[223.19,228.23,"Yeah, and this QR code on this receipt is used to scan into the gates here.","P1","是的，收據上的二維碼用於掃描進入這裡的大門。"],[228.23,230.4,"So we scan in and then we can see the museum.","P1","所以我們掃進去就可以看到博物館了。"],[230.6,232.73,"It's surprising because the one in Korea is free.","P1","令人驚訝的是，韓國的免費。"],[233.27,234.77,"And that's a huge museum too.","P1","那也是一座巨大的博物館。"],[235.03,236.97,"I'll give you yours and I'll scan it here.","P1","我會給你你的，我會在這裡掃描。"],[237.47,237.64,"All right.","P1","好。"],[237.64,241.41,"So we just scanned in with this QR code and now we're going to go see the museum.","P1","所以我們只是用這個二維碼掃描了，現在我們要去參觀博物館。"],[241.41,242.54,"I think this museum is big.","P1","我覺得這座博物館很大。"],[242.84,246.25,"But as I was saying right out there, the National Museum of Korea is actually","P1","但正如我剛才所說，韓國國家博物館實際上是"],[246.25,248.38,"free, which is surprising because when we went there,","P1","免費，這很令人驚訝，因為當我們去那裡時，"],[248.38,250.22,"I was expecting to pay, but it was free.","P1","本來想付費的，結果是免費的。"],[250.65,250.88,"This one makes sense.","P1","這句話說得有道理。"],[251.62,252.28,"$12.00.","P1","12.00 美元。"],[252.28,255.79,"Korea is like a different country too. Actually now that I think","P1","韓國也像一個不同的國家。其實現在我想"],[255.79,259.09,"about it, most National Museum's I've had to pay even in like Japan.","P1","關於這一點，即使在日本，我也必須支付大多數國家博物館的費用。"],[259.43,259.69,"Oh, yeah.","P1","哦，是的。"],[259.93,261.53,"Or in Canada, you have to pay everywhere, dude.","P1","或在加拿大，你到處都得付錢，老兄。"],[261.56,264.5,"Yeah, so Korea is just like an exception.","P1","是的，所以韓國只是個例外。"],[265.13,265.33,"Yeah.","P1","是的。"],[265.53,267.63,"Well, it's nice and that museum is really nice too.","P1","嗯，很不錯，那個博物館也很不錯。"],[267.63,270.8,"For people that are from here, it's only like $3, $4.00.","P1","對於來自這裡的人來說，只需 3 美元、4 美元。"],[271.4,272.34,"So not that bad.","P1","所以還不錯。"],[272.7,272.9,"Yeah.","P1","是的。"],[272.9,273.11,"Okay.","P1","好的。"],[273.11,274.11,"Where do we want to go first?","P1","我們首先要去哪裡？"],[274.84,276.48,"Early history, statue garden.","P1","早期歷史，雕像花園。"],[276.48,278.21,"Early history is usually some nice stuff.","P1","早期歷史通常都是一些好東西。"],[278.21,280.15,"They have an immersive experience.","P1","他們有身臨其境的體驗。"],[280.35,280.91,"Immersify.","P1","沉浸。"],[281.35,283.72,"There was this in Kuala Lumpur as well.","P1","吉隆坡也有這樣的事。"],[284.95,287.99,"That's the word for immersive in Indonesian.","P1","這就是印尼語「沉浸式」的意思。"],[289.06,289.66,"Cut that out.","P1","把它刪掉。"],[290.26,291.99,"Well, they have some guided tours as well.","P1","嗯，他們也有一些導遊服務。"],[292.36,292.56,"Really?","P1","真的嗎？"],[292.76,295.19,"But there's only a few in English and two in Japanese.","P1","但只有少數是英文的，兩個是日文的。"],[295.69,297.96,"This is the days of the week and then they're only at 10 a.m.","P1","這是一週中的幾天，然後只有上午 10 點。"],[298.26,299.03,"Except for this one.","P1","除了這篇。"],[299.5,300.3,"Well, that one's at 1.30.","P1","嗯，那個是 1.30。"],[300.53,300.93,"Oh, we...","P1","哦，我們..."],[300.93,301.63,"No, today's Wednesday.","P1","不，今天是星期三。"],[301.63,302.27,"Today's Wednesday.","P1","今天星期三。"],[324.89,327.13,"How would you describe this museum so far?","P1","到目前為止，您如何描述這個博物館？"],[327.13,328.29,"Like this big area?","P1","喜歡這麼大的區域嗎？"],[328.76,332.4,"Honestly, this center area feels super grand.","P1","老實說，這個中心區域感覺超級宏偉。"],[332.76,333.73,"It's huge, isn't it?","P1","它很大，不是嗎？"],[333.77,336.1,"It's like the ceiling is very, very high.","P1","這就像天花板非常非常高。"],[336.34,337.24,"Very high ceilings.","P1","天花板非常高。"],[337.44,337.94,"You could look up.","P1","你可以抬頭看看。"],[338.44,341.51,"But I was a little confused because that white building with the pillars,","P1","但我有點困惑，因為那座白色的柱子建築，"],[341.74,344.28,"I thought that that was the main entrance to the museum.","P1","我以為那是博物館的正門。"],[344.68,345.35,"Yeah, me too.","P1","是的，我也是。"],[345.35,350.35,"I guess that's like an area of the museum, This type of floor that we're standing on,","P1","我想這就像博物館的一個區域，我們站立的這種地板，"],[350.35,352.02,"this is called carpet.","P1","這就是所謂的地毯。"],[352.52,353.05,"This is carpet.","P1","這是地毯。"],[353.52,354.52,"Carpet is just a material.","P1","地毯只是一種材料。"],[354.75,356.22,"There are different types of materials.","P1","材料有不同類型。"],[356.66,358.73,"You can use as flooring, for example, there.","P1","例如，您可以用作地板。"],[359.09,359.86,"You can see it's stone.","P1","你可以看到它是石頭。"],[360.69,360.96,"Stone.","P1","石頭."],[361.96,367.23,"But you could also have hardwood floors or tiles, carpet, stone, cement.","P1","但您也可以使用硬木地板或瓷磚、地毯、石頭、水泥。"],[367.7,369.3,"There are a lot of different types of materials.","P1","材料有很多不同類型。"],[369.63,371.44,"But this specifically is carpet.","P1","但這具體是地毯。"],[372.0,376.71,"And a rug is similar to a carpet, but a rug is usually a smaller piece that","P1","地毯與地毯相似，但地毯通常是較小的一塊，"],[376.71,378.31,"you can move around and put wherever you want.","P1","您可以隨意移動並放置在任何您想要的地方。"],[378.51,382.28,"But a carpet is usually wall to wall or covers the entire surface of the floor.","P1","但地毯通常是從牆壁到牆或覆蓋地板的整個表面。"],[382.51,383.38,"A rug doesn't.","P1","地毯則不然。"],[383.68,384.75,"Carpet and rug.","P1","地毯和地毯。"],[385.38,387.49,"Now let's go into the museum and check it out.","P1","現在我們走進博物館看看吧。"],[387.72,390.56,"Okay, this is a mammoth skeleton.","P1","好吧，這是一具猛獁象的骨架。"],[390.56,391.02,"A skeleton.","P1","骷髏。"],[391.36,394.59,"And this right here and that one behind it, those are the skulls.","P1","就在這裡，還有在它後面的那個，那些是頭骨。"],[395.16,395.6,"The skull.","P1","頭骨。"],[395.86,397.06,"The skull is...","P1","頭骨是…"],[397.36,398.16,"I think it's that animal.","P1","我想就是那隻動物。"],[399.0,402.2,"Yeah, the skull is this part of a person's skeleton.","P1","是的，頭骨是人類骨骼的這一部分。"],[402.2,402.9,"This part right here.","P1","這部分就在這裡。"],[403.14,403.74,"That's a skull.","P1","那是一個頭骨。"],[404.07,406.74,"And you can see the huge horns of that animal.","P1","你可以看到那種動物巨大的角。"],[407.07,410.01,"It looks like some sort of buffalo or something.","P1","它看起來像某種水牛什麼的。"],[410.01,411.01,"I think that's correct.","P1","我認為這是正確的。"],[411.68,412.08,"A bison.","P1","野牛。"],[412.38,413.05,"A water buffalo.","P1","水牛。"],[413.38,413.81,"Okay, yeah.","P1","好吧，是的。"],[413.81,416.78,"So this was a water buffalo back in prehistoric times.","P1","所以這是史前時代的一頭水牛。"],[417.15,418.35,"This isn't in English, see?","P1","這不是英文的，懂嗎？"],[418.95,420.32,"Yeah, none of this is in English.","P1","是的，這些都不是英文的。"],[420.75,423.22,"I guess not a lot of English-speaking tourists come here.","P1","我猜來這裡的英語遊客不多。"],[423.42,424.79,"But you can see this small one.","P1","但是你可以看到這個小東西。"],[425.02,427.43,"This looks to be the skull of a deer.","P1","這看起來像是鹿的頭骨。"],[427.73,429.33,"Because you can see its antlers.","P1","因為你可以看到它的鹿角。"],[429.66,431.13,"I'm trying to figure out what that is.","P1","我試著弄清楚那是什麼。"],[431.36,431.63,"This?","P1","這個？"],[431.96,432.33,"Yeah.","P1","是的。"],[432.33,433.23,"It's a big horn.","P1","這是一個大號角。"],[433.23,435.0,"So I would assume it's like a hippo?","P1","所以我認為它就像河馬？"],[435.33,435.7,"No way.","P1","沒辦法。"],[436.04,438.47,"Well, you can see it's mouth? or no not a horn.","P1","嗯，你看得到它的嘴嗎？或者不，不是喇叭。"],[438.47,439.31,"Sorry, it's a tooth.","P1","抱歉，這是一顆牙齒。"],[439.64,440.71,"I would say this is a hippo.","P1","我想說這是一匹河馬。"],[440.94,441.57,"What do you guys think?","P1","大家覺得呢？"],[441.77,442.91,"Now let's see who is right.","P1","現在讓我們看看誰是對的。"],[443.74,443.94,"Yeah, bro.","P1","是的，兄弟。"],[443.94,446.61,"This is definitely a hippopotamus.","P1","這絕對是河馬。"],[446.65,449.58,"Yeah, ancient ancient hippopotamus.","P1","是的，古老的河馬。"],[451.55,451.75,"Interesting.","P1","有趣。"],[452.08,454.89,"Okay, so we just entered another exhibition room.","P1","好的，我們剛剛進入另一個展覽室。"],[454.95,457.39,"But you can see here, this looks like stone.","P1","但你可以在這裡看到，這看起來像石頭。"],[457.69,459.09,"And it's meant to look like stone.","P1","它看起來像石頭。"],[459.69,463.33,"Like this is kind of reminding me of like ancient Egypt and pyramids.","P1","這讓我想起了古埃及和金字塔。"],[463.56,464.3,"But it's not.","P1","但事實並非如此。"],[464.3,466.6,"This is like styrofoam or some sort of like cardboard.","P1","這就像是聚苯乙烯泡沫塑膠或某種類似紙板的東西。"],[467.0,467.57,"Feels like foam.","P1","感覺像泡沫。"],[467.77,469.44,"It's not actually stone.","P1","它其實不是石頭。"],[469.44,471.44,"It just is meant to look like stone.","P1","它只是看起來像石頭。"],[471.44,472.2,"It's very similar.","P1","非常相似。"],[472.54,476.81,"Here we have some skulls of prehistoric humans.","P1","這裡我們有一些史前人類的頭骨。"],[477.21,478.11,"Homo erectus.","P1","直立人。"],[478.11,480.01,"Oh, now we know what this means, right?","P1","哦，現在我們知道這代表什麼了吧？"],[480.65,480.98,"Yeah.","P1","是的。"],[481.35,483.65,"That's the volume of the skull.","P1","這是頭骨的體積。"],[484.25,484.98,"In cubic centimeters.","P1","單位為立方公分。"],[485.65,486.29,"Cubic centimeters.","P1","立方公分。"],[487.15,489.06,"I did not know that.","P1","我不知道這一點。"],[490.79,492.93,"This is the skull of a child.","P1","這是一個孩子的頭骨。"],[493.33,494.39,"This is a child skull.","P1","這是一個兒童頭骨。"],[494.39,494.69,"Is it?","P1","是嗎？"],[494.69,496.03,"It says child skull.","P1","它說兒童頭骨。"],[496.03,496.39,"How do you...","P1","你怎麼..."],[496.56,497.06,"What's it called?","P1","它叫什麼？"],[497.73,500.23,"Mojo Kerto child skull.","P1","Mojo Kerto 兒童頭骨。"],[500.87,501.23,"Wow.","P1","哇。"],[501.3,503.0,"This looks like an adult skull.","P1","這看起來像是個成年人的頭骨。"],[503.37,504.07,"It's a lot bigger.","P1","它要大得多。"],[504.07,505.44,"And you can see the eyebrow.","P1","你可以看到眉毛。"],[505.44,507.01,"Like the eyebrow bones.","P1","如眉骨。"],[507.01,509.74,"I don't know the correct term for the bone right where your eyebrow is.","P1","我不知道眉毛所在的骨頭的正確術語。"],[509.74,511.01,"But those are huge.","P1","但這些是巨大的。"],[511.48,513.04,"Imagine getting headbutted by that.","P1","想像一下被它用頭撞的情景。"],[513.04,513.25,"Oh.","P1","哦。"],[513.48,514.15,"That thing is dead.","P1","那東西已經死了。"],[514.25,516.22,"Oh, natural sunshade.","P1","哦，天然遮陽傘。"],[516.68,518.32,"Yeah, it's like a little lip.","P1","是的，它就像一個小嘴唇。"],[518.62,521.89,"Yeah, but these skulls, how would you describe them?","P1","是的，但是這些頭骨，你會如何描述它們？"],[521.89,526.16,"I would describe these as ancient, delicate, brittle, old.","P1","我形容它們是古老、精緻、脆弱、古老。"],[526.86,527.06,"Interesting.","P1","有趣。"],[527.46,528.86,"And one more word.","P1","還有一句話。"],[529.53,529.73,"Brown.","P1","布朗。"],[530.66,531.1,"And brown.","P1","和棕色。"],[531.5,533.03,"Some of them are brown, correct.","P1","其中一些是棕色的，正確的。"],[533.03,535.77,"How would you guys describe these skulls?","P1","你們會如何描述這些頭骨？"],[536.34,539.47,"Do you have any other words to describe them with?","P1","你還有什麼別的詞可以形容他們嗎？"],[540.57,542.41,"At first, I thought these were tombstones.","P1","起初，我以為這些是墓碑。"],[542.81,544.34,"But these are actually just inscriptions.","P1","但這些其實只是銘文。"],[544.81,547.38,"So these are just tablets with writing in them.","P1","所以這些只是寫有文字的平板電腦。"],[547.58,549.08,"So that's what they used before paper?","P1","那麼這就是他們在造紙之前使用的東西？"],[549.35,551.98,"Yeah, they like carved like writing into these stones.","P1","是的，他們喜歡在這些石頭上刻字。"],[552.45,553.35,"So inscriptions.","P1","故銘文。"],[553.72,556.22,"But they look very similar to tombstones, don't they?","P1","但它們看起來很像墓碑，不是嗎？"],[556.22,558.19,"Yeah, especially like the ones that are standing straight up.","P1","是的，尤其喜歡那些直立的。"],[558.22,561.59,"Yeah, the Siwa Gerha inscription.","P1","是的，Siwa Gerha 銘文。"],[562.09,565.0,"This literally looks very similar to tombstones, but it's not.","P1","從字面上看，這與墓碑非常相似，但事實並非如此。"],[565.16,566.87,"You can see the writing on there.","P1","你可以看到上面的文字。"],[567.1,568.63,"Well, tombstones have writing on them too.","P1","嗯，墓碑上也有文字。"],[568.83,571.47,"But this has like a lot, like they're trying to like tell you something.","P1","但這有很多，就像他們想告訴你一些事情。"],[571.7,573.67,"You know, like the Ten Commandments or something.","P1","你知道，就像十誡之類的。"],[575.11,578.61,"Okay, so we just left the first few exhibition halls.","P1","好的，我們就離開前幾個展廳了。"],[579.01,582.65,"And here you can see this is where the rest of the halls are.","P1","在這裡你可以看到其餘大廳都在這裡。"],[582.65,586.45,"And this right here is just a sign of things that you can do and can't do.","P1","這只是你可以做和不能做的事情的標誌。"],[586.52,589.92,"And you can see there are a lot more things you cannot do.","P1","而且你會發現還有很多事情你不能做。"],[590.12,591.69,"For example, you can't touch anything.","P1","例如，你不能碰任何東西。"],[592.06,593.06,"You can't smoke obviously.","P1","顯然你不能抽菸。"],[593.46,594.86,"And you can't use flash.","P1","而且你不能使用閃光燈。"],[594.99,596.1,"honestly makes sense.","P1","說實話，很有道理。"],[596.33,598.83,"But over here, we have a map of Indonesia.","P1","但在這裡，我們有一張印尼地圖。"],[600.1,601.37,"And we are right here, Jakarta.","P1","我們在這裡，雅加達。"],[602.3,606.94,"Another very popular place to go in Indonesia is around, it's around here and all","P1","印尼另一個非常受歡迎的去處是附近，就在這附近等等"],[606.94,608.37,"right there, Bali, Bali.","P1","就在那裡，峇裡島，峇裡島。"],[608.57,611.08,"What most people think of as Indonesia is Bali.","P1","大多數人認為的印尼就是峇裡島。"],[611.28,614.01,"Yeah, most people think of Bali Indonesia because that's just the","P1","是的，大多數人都會想到印尼峇裡島，因為那隻是"],[614.01,615.82,"most popular and famous part.","P2","最受歡迎和最著名的部分。"],[616.01,619.72,"It's always funny to see people comparing Bali to other beach countries.","P2","看到人們將峇裡島與其他海灘國家進行比較總是很有趣。"],[620.12,622.82,"So they would be like, where do you guys think I should go, Bali or Thailand?","P2","所以他們會問，你們認為我應該去哪裡，峇裡島還是泰國？"],[623.19,627.26,"It's like saying, should I go to Bangkok or the Philippines, right?","P2","這就好像在說，我該去曼谷還是菲律賓，對吧？"],[627.26,630.03,"Like it's a, comparing a city to a whole country.","P2","就像它一樣，將一個城市與整個國家進行比較。"],[630.5,630.93,"That's true.","P2","確實如此。"],[632.03,634.8,"But right now My friend is on this island, Lombok.","P2","但現在我的朋友就在龍目島這個島上。"],[634.8,637.44,"And he's doing a bike tour. Four days around the whole island.","P2","他正在騎自行車旅行。四天環島一周。"],[637.74,639.44,"Dude, but Indonesia is so big.","P2","老兄，但印尼太大了。"],[639.64,640.54,"It's actually so big.","P2","其實有這麼大。"],[640.57,641.37,"Have you seen it?","P2","你見過嗎？"],[641.37,644.01,"Like people take Indonesia and put it over like North America.","P2","就像人們把印尼當作北美一樣。"],[644.34,645.75,"It's like, it's wider than the States.","P2","就像，它比美國還要寬。"],[645.95,647.01,"The whole size of North America.","P2","整個北美洲的面積。"],[647.55,648.01,"Even bigger.","P2","甚至更大。"],[648.38,650.52,"And the scale is one to one million.","P2","規模為一比一百萬。"],[650.82,651.95,"So time this by a million.","P2","所以將這個時間乘以一百萬。"],[652.22,653.42,"That's the size of Indonesia.","P2","這就是印尼的面積。"],[654.32,657.26,"Okay, so you can see all these pillars here, all these pillars.","P2","好的，所以你可以在這裡看到所有這些支柱，所有這些支柱。"],[657.46,659.42,"And when we came in, we came in through there.","P2","當我們進來時，我們是從那裡進來的。"],[659.42,659.99,"That was the entrance.","P2","那是入口。"],[660.26,661.49,"But this part is blocked off.","P2","但這部分被封鎖了。"],[661.49,664.8,"So we can't go in here, but this is like a very nice entrance.","P2","所以我們不能進去，但這就像一個非常好的入口。"],[665.43,666.2,"Unfortunately, it's closed.","P2","不幸的是，它已經關閉了。"],[666.57,669.84,"Over here, here you can take a closer look at the pillar or the column.","P2","在這裡，這裡你可以仔細看看柱子或柱子。"],[669.9,670.9,"And it's a little dirty.","P2","而且有點髒。"],[670.9,672.04,"Actually, the whole thing is dirty.","P2","事實上，整件事都很髒。"],[672.04,675.27,"Usually it's just the bottom part that's dirty because people touch it all the time.","P2","通常只有底部很髒，因為人們總是觸摸它。"],[675.27,677.58,"But this one is just dirty from top to bottom.","P2","但這一件從上到下都很髒。"],[677.58,678.88,"Or maybe that was the way it was painted.","P2","或者也許這就是它的繪製方式。"],[679.35,679.88,"But let's continue.","P2","但我們還是繼續。"],[680.15,681.78,"These floors are marble, right?","P2","這些地板是大理石的，對吧？"],[681.88,682.91,"These are marble floors.","P2","這些是大理石地板。"],[683.22,686.18,"This is another type of material you can use for floors.","P2","這是另一種可用於地板的材料。"],[686.18,687.49,"And this material is expensive.","P2","而且這種材料價格昂貴。"],[687.99,688.19,"Marble.","P2","大理石。"],[688.32,689.62,"Here we have wood, wood floors.","P2","這裡有木頭，木地板。"],[690.29,691.39,"This is a statue.","P2","這是一座雕像。"],[691.79,693.36,"Statue of Ganesh.","P2","象頭神鵰像。"],[693.83,694.93,"Ganesh, that's a Hindu god.","P2","Ganesh，那是印度教的神。"],[695.49,695.7,"Hmm.","P2","嗯。"],[696.0,698.23,"I'm not really too familiar with the Hindu gods.","P2","我對印度教諸神不太熟悉。"],[698.56,702.33,"This whole part is like Hindu gods or Hindu-related things.","P2","這整個部分就像印度教的神或與印度教有關的東西。"],[702.33,703.24,"Yeah, but that's only recently.","P2","是的，但那隻是最近。"],[703.64,706.71,"Like in the past, I'm pretty sure the majority was like Hindu.","P2","就像過去一樣，我很確定大多數人都喜歡印度教徒。"],[706.94,710.78,"Because a lot of temples are like Hindu-related or a different religion maybe.","P2","因為很多寺廟都與印度教有關，或者可能是不同的宗教。"],[711.08,711.94,"I have to fact check that.","P2","我必須核實這一點。"],[713.08,713.85,"Statue of a Queen.","P2","女王雕像。"],[714.38,714.58,"Oh.","P2","哦。"],[715.31,716.41,"Maybe you should censor that.","P2","也許你應該對此進行審查。"],[716.92,717.72,"Yeah, close your eyes.","P2","是的，閉上眼睛。"],[718.08,721.75,"You can see these skulls on the bottom of the statue.","P2","你可以在雕像底部看到這些頭骨。"],[722.02,725.76,"This is like kind of giving like god of like death vibes.","P2","這就像是死亡之神般的給予。"],[725.76,727.23,"Well, it should say somewhere now.","P2","嗯，現在應該在某個地方說。"],[727.86,729.43,"It says Buddha.","P2","曰佛。"],[730.53,733.33,"Now let's talk about how we can describe something.","P2","現在讓我們來談談如何描述某事物。"],[733.63,734.47,"I'll start with this.","P2","我就從這個開始吧。"],[734.83,736.7,"First, you can say what it is.","P2","首先，你可以說它是什麼。"],[736.97,738.5,"This is a pillar.","P2","這是一根柱子。"],[738.87,741.71,"Then you can add some basic details.","P2","然後您可以添加一些基本細節。"],[742.17,744.18,"This pillar is white and tall.","P2","這根柱子又白又高。"],[744.61,745.98,"It is white and tall.","P2","它又白又高。"],[746.41,753.82,"Some other details you can add are color, size, shape, number, age, and material.","P2","您可以添加的其他一些詳細資訊包括顏色、尺寸、形狀、數量、年齡和材料。"],[754.29,756.99,"The next thing you can do is say where it is.","P2","接下來你可以做的就是說出它在哪裡。"],[757.36,760.83,"This pillar is on the outside of this square.","P2","這根柱子位於這個廣場的外側。"],[761.13,764.33,"And there are many pillars on the outside of the square.","P2","而且廣場的外側有許多柱子。"],[764.63,767.2,"In some cases, you can say what it is doing.","P2","在某些情況下，你可以說出它在做什麼。"],[767.67,769.87,"This pillar is just supporting the structure.","P2","這根柱子只是支撐結構。"],[770.47,773.74,"If it was an animal, you can say what the animal is doing.","P2","如果是動物，你可以說出該動物在做什麼。"],[774.01,776.71,"Then you can say how it looks or feels.","P2","然後你可以說出它的外觀或感覺如何。"],[777.08,780.65,"This pillar feels very stable, very stable.","P2","這個柱子感覺很穩，很穩。"],[780.65,783.12,"So to describe things, you can just remember this.","P2","所以在描述事物時，你只要記住這件事就可以了。"],[783.72,787.12,"What it is, what does it look like, where it is, what it's doing,","P2","它是什麼，它看起來像什麼，它在哪裡，它在做什麼，"],[787.45,790.66,"and what does it feel like or seem like.","P2","以及它感覺或看起來像什麼。"],[790.92,791.36,"Let's go.","P2","我們走吧。"],[791.79,796.86,"Okay, so we're in another exhibition hall and these right here are herbs and spices.","P2","好的，我們在另一個展廳，這裡是香草和香料。"],[797.3,800.17,"This is ginger, very popular cooking ingredient.","P2","這是生薑，一種非常受歡迎的烹飪原料。"],[800.8,801.3,"What's this?","P2","這是什麼？"],[801.63,802.5,"A root.","P2","根．"],[803.1,807.24,"And in English, depending on what country you live in and what country you're from,","P2","在英語中，取決於您居住在哪個國家以及您來自哪個國家，"],[807.24,809.07,"you say this word differently.","P2","你對這個字的說法不同。"],[809.48,814.05,"In some countries, I believe Australia, the UK, and even some parts of Canada,","P2","在某些國家，我相信澳洲、英國，甚至加拿大的一些地區，"],[814.05,815.01,"people say herbs.","P2","人們說草藥。"],[815.25,817.42,"They pronounce the whole word herbs, herbs.","P2","他們把整個字發音為“herbs”，“herbs”。"],[817.88,821.35,"But in America and some places in Canada, we say herbs.","P2","但在美國和加拿大的一些地方，我們說草藥。"],[821.59,822.59,"So we don't pronounce the H.","P2","所以我們不發音 H."],[822.86,823.72,"I'm not really sure why.","P2","我不太清楚為什麼。"],[823.72,824.96,"It's kind of weird, but herbs.","P2","這有點奇怪，但草藥。"],[825.22,825.96,"That's new to me.","P2","這對我來說是新的。"],[826.36,829.36,"But you can just say whatever you remember and whatever you're","P2","但你可以說出你記得的任何內容以及你的身份"],[829.36,831.3,"comfortable with, herbs or herbs.","P2","舒適，草藥或草藥。"],[831.3,832.53,"People will understand you either way.","P2","無論哪種方式人們都會理解你。"],[832.8,833.6,"It's the same word.","P2","這是同一個字。"],[833.97,839.14,"So we have now entered another exhibition that is showing us jewelry and gold.","P2","現在我們進入了另一個向我們展示珠寶和黃金的展覽。"],[839.4,843.34,"Here you can see different types of necklaces that they used to wear.","P2","在這裡您可以看到他們曾經佩戴過的不同類型的項鍊。"],[843.64,847.28,"This one appears to be gold, but I don't think it is actually real gold.","P2","這個看起來是金子，但我不認為它其實是真金。"],[847.28,848.55,"Maybe it's just gold plated.","P2","也許只是鍍金。"],[848.81,849.88,"It could be real gold.","P2","它可能是真金。"],[849.88,850.68,"Like does it look real?","P2","看起來像真的嗎？"],[850.68,851.15,"It's thin enough.","P2","它夠薄。"],[851.58,854.02,"But that looks like a different shade of gold too, so I don't know.","P2","但這看起來也像是不同色調的金色，所以我不知道。"],[854.25,858.16,"This or that, those crowns, that one right there, really looks fake.","P2","這個或那個，那些王冠，就在那裡的那個，看起來真的是假的。"],[858.22,860.39,"That one on the right-hand side, that could look real.","P2","右手邊的那個，看起來可能是真的。"],[860.73,861.26,"What about this one?","P2","這個呢？"],[861.59,863.53,"That looks like bronze or like brass.","P2","看起來像青銅或黃銅。"],[864.16,865.23,"Oh, it is in English too.","P2","哦，也是英文的。"],[865.66,867.63,"Oh, it doesn't say what it's made of.","P2","哦，它沒有說明它是由什麼製成的。"],[868.37,870.03,"Look at the details on this headpiece.","P2","看看這個頭飾的細節。"],[870.4,870.7,"Wow.","P2","哇。"],[870.7,873.84,"There are like many flowers and like different types of ornaments.","P2","有很多花，也有不同類型的裝飾品。"],[873.84,875.24,"It's got to make a noise when you walk.","P2","走路時必鬚髮出聲音。"],[875.24,875.74,"Oh, yeah.","P2","哦，是的。"],[876.44,878.08,"It's like a crown, no?","P2","它就像一頂王冠，不是嗎？"],[878.44,880.75,"But it looks like something a woman would wear, no?","P2","但這看起來像是女人會穿的東西，不是嗎？"],[880.95,882.98,"The bride's new life, so it is for a woman.","P2","新娘的新生命，對女人來說也是如此。"],[883.28,885.68,"Kind of has like a feminine feel to it.","P2","有點像是女性化的感覺。"],[885.68,887.05,"Yeah, all the flowers and...","P2","是的，所有的花和......"],[887.32,889.72,"Yeah, just in the way that it comes down, like earrings.","P2","是的，就像耳環一樣。"],[890.05,890.99,"Yeah, it makes it look like hair.","P2","是的，它看起來像頭髮。"],[891.66,891.86,"Yeah.","P2","是的。"],[892.66,894.06,"We are outside of the museum now.","P2","我們現在在博物館外面。"],[894.26,897.3,"How would you describe this area outside the museum?","P2","您如何描述博物館外的這個區域？"],[897.33,901.3,"So first of all, I don't know if you can see on my face, but it is hot out here.","P2","首先，我不知道你是否能看到我的臉，但這裡很熱。"],[901.5,902.03,"I'm sweating.","P2","我流汗了。"],[902.4,904.6,"It was a little cloudy when we came in, right?","P2","我們進來的時候有點陰天，對吧？"],[904.6,905.4,"But now it's clear.","P2","但現在一切都清楚了。"],[906.0,909.84,"Yeah, now there are only a few clouds in the sky, but not very many.","P2","是啊，現在天空只有幾朵雲，但不是很多。"],[910.21,911.78,"Yeah, so it's hot out here.","P2","是的，所以這裡很熱。"],[912.04,913.04,"The sky is blue.","P2","天空是藍色的。"],[913.25,914.31,"There's a few clouds.","P2","有一些雲。"],[914.75,916.22,"And it is a little bit windy actually.","P2","其實風有點大。"],[916.78,918.88,"If we get out of this pit area.","P2","如果我們離開這個坑區。"],[919.25,920.39,"There is a slight breeze.","P2","微風徐徐。"],[920.92,922.75,"But yeah, Leon was just saying the sky is blue.","P2","但是，是的，萊昂只是說天空是藍色的。"],[923.15,924.66,"There are some clouds over there.","P2","那邊有一些雲。"],[925.06,927.39,"Behind Leon, there are a bunch of trees.","P2","萊昂的身後有一堆樹。"],[927.86,929.29,"And there are also buses.","P2","還有公車。"],[929.29,930.93,"That right there is a bus stop.","P2","右邊有公車站。"],[930.93,932.33,"So there are buses over there.","P2","那邊有公車。"],[932.33,936.7,"This right here on the ground, this part, that is a grate, a grate.","P2","就在地上，這部分，那是一個格柵，一個格柵。"],[937.14,939.34,"Here you have a path with stone.","P2","這裡有一條石頭路。"],[939.84,943.74,"And right beside it, you can just see grass and a lot of mud.","P2","在它的旁邊，你只能看到草和很多泥土。"],[943.74,944.78,"It's very wet here.","P2","這裡很濕。"],[945.08,946.08,"You can see this is mud.","P2","你可以看到這是泥土。"],[947.08,949.85,"This right here is the entrance to the museum.","P2","這裡就是博物館的入口。"],[950.32,951.25,"This is kind of cool.","P2","這有點酷。"],[951.25,953.49,"It kind of looks like a black hole.","P2","它看起來有點像黑洞。"],[953.89,956.05,"Yeah, like something like a whirlpool.","P2","是的，就像漩渦一樣。"],[956.55,957.29,"Whirlpool, yeah.","P2","漩渦，是的。"],[957.72,959.26,"Actually, I think that's probably what it is.","P2","事實上，我認為可能就是這樣。"],[959.52,959.96,"You think so?","P2","你也這麼認為嗎？"],[960.16,960.99,"Because it looks like they're swimming.","P2","因為看起來他們在游泳。"],[961.69,963.0,"Or it doesn't say whirlpool.","P2","或它沒有說漩渦。"],[963.53,965.36,"Oh, it's like something metaphorical.","P2","哦，這就像是個隱喻。"],[965.7,968.73,"But it literally looks like a whirlpool and people swimming in it.","P2","但它實際上看起來像一個漩渦，人們在裡面游泳。"],[968.73,973.81,"That reminds me that that ride at West Edmonton Mall Waterpark, the toilet bowl.","P2","這讓我想起了西埃德蒙頓購物中心水上樂園的馬桶。"],[973.81,974.71,"Yeah, the toilet bowl.","P2","是的，馬桶。"],[974.71,976.48,"That's what the toilet bowl feels like going down.","P2","這就是馬桶掉下來的感覺。"],[976.67,978.18,"It's getting sucked into the middle.","P2","它被吸到中間了。"],[978.71,978.91,"Literally.","P2","從字面上看。"],[979.14,981.18,"And over here, we have the museum.","P2","在這裡，我們有博物館。"],[981.38,984.12,"So this whole part on the outside is the museum.","P2","所以外面的整個部分都是博物館。"],[984.45,986.12,"You can see there are some benches there.","P2","你可以看到那裡有一些長椅。"],[986.49,992.09,"Right beside the benches, there is a trash bin, a recycling bin, and an organic bin.","P2","長凳旁邊有一個垃圾桶、一個回收箱和一個有機箱。"],[992.52,993.89,"You know what I think that is right there?","P2","你知道我認為那是什麼嗎？"],[994.26,995.39,"I think that's a bonsai tree.","P2","我認為那是一棵盆景樹。"],[995.79,996.7,"Oh, you think so?","P2","哦，你也這麼認為嗎？"],[996.96,997.16,"Yeah.","P2","是的。"],[997.46,997.66,"Maybe.","P2","也許吧。"],[997.86,1001.57,"It doesn't look that well taken care of, but it might just be the species of plant","P2","看起來沒有得到很好的照顧，但這可能只是植物種類的問題"],[1001.57,1003.03,"that just grows like that.","P2","就這樣成長。"],[1003.37,1003.63,"Yeah.","P2","是的。"],[1056.26,1059.69,"And over there, you can see they have a sprinkler going.","P2","在那兒，你可以看到他們有一個灑水裝置。"],[1059.99,1064.0,"So they are watering the lawn here, the lawn at the front of the museum.","P2","所以他們正在給這裡的草坪澆水，博物館前面的草坪。"],[1064.2,1064.8,"It's a sprinkler.","P2","這是一個灑水器。"],[1065.33,1068.03,"So I'm not sure if you guys remember from one of my previous videos,","P2","所以我不確定你們是否還記得我之前的一個視頻，"],[1068.3,1072.0,"but this is how you ask someone politely to take a photo of you.","P2","但這就是你禮貌地要求別人為你拍照的方式。"],[1072.24,1075.51,"Yo, can you please take a photo of me as I stand in front of this vortex?","P2","喲，你能拍一張我站在這個漩渦前的照片嗎？"],[1076.14,1076.67,"No problem.","P2","沒問題。"],[1076.97,1079.14,"Get me flicked up for that thumbnail.","P2","讓我快速查看該縮圖。"],[1079.58,1082.45,"I should zoom in to get the optimal focal length.","P2","我應該放大以獲得最佳焦距。"],[1082.82,1084.05,"So now I am posing.","P2","所以現在我擺姿勢。"],[1084.55,1085.35,"I'm posing.","P2","我在擺姿勢。"],[1085.85,1086.65,"Why don't you smile?","P2","為什麼不笑？"],[1088.15,1090.06,"I don't smile, but I'm posing.","P2","我沒有微笑，但我在擺姿勢。"],[1090.59,1092.99,"I'm just changing my position and I'm sweating.","P2","我剛換個姿勢，就出汗了。"],[1093.33,1095.33,"Dude, it has gotten a lot hotter.","P2","夥計，天氣變得更熱了。"],[1095.83,1097.2,"I should have brought my umbrella.","P2","我該帶傘的。"],[1097.53,1098.43,"What time is it right now?","P2","現在幾點了？"],[1098.73,1100.87,"It is 1 p.m.","P2","現在是下午 1 點。"],[1101.13,1103.07,"So yeah, after someone takes a photo for you,","P2","所以，是的，在有人為你拍了張照片之後，"],[1103.07,1106.4,"something nice you could say or offer is, \"Would you like a photo?\"","P2","你可以說或提出的一些好話是：“你想要一張照片嗎？”"],[1106.4,1109.17,"So someone takes a photo, then I'll ask, \"Oh, would you like a photo?\"","P2","所以有人拍照，然後我會問，“哦，你想要一張照片嗎？”"],[1109.17,1111.44,"And if they say no, you can just say, \"Hey, thank you very much.","P2","如果他們拒絕，你可以說：「嘿，非常感謝。"],[1111.44,1113.08,"Take your phone back and then go on your way.\"","P2","拿回手機，然後繼續上路。 」"],[1114.11,1117.78,"Anyways, that was just a quick tip on how to be polite in English.","P2","無論如何，這只是關於如何用英語保持禮貌的快速提示。"],[1118.35,1119.02,"Always say please.","P2","總是說「請」。"],[1119.52,1120.35,"Always say thank you.","P2","永遠說謝謝。"],[1120.75,1121.69,"Canadians say please.","P2","加拿大人說請。"],[1122.05,1122.72,"Thank you a lot.","P2","非常感謝。"],[1123.02,1125.59,"I assume most people do, although I'm not sure about Americans.","P2","我想大多數人都會這樣做，儘管我不確定美國人的情況。"],[1126.36,1127.66,"What did you guys think of the museum?","P2","你們覺得博物館怎麼樣？"],[1127.66,1128.39,"Did you like it?","P2","你喜歡嗎？"],[1128.39,1129.36,"Did you not like it?","P2","你不喜歡嗎？"],[1129.36,1131.5,"In my opinion, it was a little small.","P2","在我看來，它有點小。"],[1131.8,1132.6,"The museum was small.","P2","博物館很小。"],[1132.6,1133.83,"There wasn't a lot to see.","P2","沒什麼好看的。"],[1133.83,1137.84,"I felt like we could have seen everything in like 20 minutes, like max.","P2","我覺得我們可以在 20 分鐘內看完所有內容，就像最多一樣。"],[1138.17,1138.8,"What do you think?","P2","你覺得怎麼樣？"],[1138.8,1139.77,"Yeah, I think so too.","P2","是啊，我也這麼認為。"],[1139.77,1142.61,"For a national museum, it was a little underwhelming, but...","P2","對於一個國家博物館來說，這有點平庸，但是..."],[1142.67,1144.54,"Yeah, a little bit, but it wasn't bad.","P2","是的，有一點，但還不錯。"],[1144.54,1149.52,"I like the prehistoric section where you saw the mammoth skeleton.","P2","我喜歡你看到猛獁象骨架的史前部分。"],[1150.05,1151.02,"That was really beautiful.","P2","那真是太美了。"],[1151.38,1154.32,"It reminded me of the one we saw in Drumheller.","P2","這讓我想起了我們在德蘭赫勒看到的那個。"],[1154.52,1155.49,"It's in Drumheller, right?","P2","是在德蘭赫勒，對吧？"],[1155.69,1155.89,"Yeah.","P2","是的。"],[1155.89,1157.22,"In Drumheller, Alberta, Canada.","P2","加拿大艾伯塔省德蘭赫勒。"],[1157.59,1161.73,"It's one of the largest collections of dinosaur fossils in the world.","P2","它是世界上最大的恐龍化石收藏之一。"],[1161.73,1165.1,"So we saw many, many mammoths there and really big ones too.","P2","所以我們在那裡看到了很多很多猛獁象，而且也很大。"],[1165.1,1166.46,"Overall, though, not bad.","P2","整體而言，還不錯。"],[1166.77,1169.2,"If I had to summarize it, I would say if you like museums,","P2","如果我必須總結一下，我會說如果你喜歡博物館，"],[1169.54,1170.57,"definitely come and check it out.","P2","一定要來看看。"],[1170.57,1171.84,"If you don't, you don't really need to.","P2","如果你不這樣做，你真的不需要。"],[1171.87,1174.71,"But I would come again if I never came before.","P2","但如果我以前沒有來過，我會再來的。"],[1175.01,1176.31,"Now we're going to go head somewhere else.","P2","現在我們要去別的地方了。"],[1176.31,1178.51,"Probably head to Grab a Bite to Eat, have some lunch.","P2","可能會去Grab a Bite to Eat，吃點午餐。"],[1178.88,1184.45,"Remember guys, the framework on how to describe things in English and use that","P2","請記住，夥計們，如何用英語描述事物並使用它的框架"],[1184.45,1186.29,"next time you want to describe something.","P2","下次你想描述某件事時。"],[1186.52,1188.69,"And you could even use it right now in your room.","P2","您甚至可以立即在您的房間中使用它。"],[1211.21,1214.41,"describe these as textured outdoor shoes.","P2","將其描述為有紋理的戶外鞋。"],[1214.45,1217.02,"However, some people might sit down on them.","P2","然而，有些人可能會坐在上面。"],[1217.02,1218.45,"This is called carpet.","P2","這就是所謂的地毯。"],[1218.95,1219.55,"This is carpet.","P2","這是地毯。"],[1219.85,1222.99,"The rug is usually a smaller piece that you can move around.","P2","地毯通常是較小的一塊，您可以四處移動。"],[1223.19,1225.96,"So we just entered another exhibition room.","P2","於是我們進入了另一個展廳。"],[1225.96,1227.99,"This is the skull of a child.","P2","這是一個孩子的頭骨。"],[1228.43,1229.13,"This is a child.","P2","這是一個孩子。"],[1229.36,1229.66,"Is it?","P2","是嗎？"],[1229.83,1230.03,"Old.","P2","舊。"],[1230.66,1230.86,"Interesting.","P2","有趣。"],[1231.26,1232.9,"And one more word.","P2","還有一句話。"],[1232.9,1235.93,"I thought these were tombstones, but these are actually just inscriptions.","P2","我以為這些是墓碑，但其實只是銘文。"],[1236.34,1238.0,"These floors are marble, right?","P2","這些地板是大理石的，對吧？"],[1238.14,1239.17,"These are marble doors.","P2","這些是大理石門。"],[1239.54,1241.47,"This pillar is white and tall.","P2","這根柱子又白又高。"],[1241.94,1243.31,"It is white and tall.","P2","它又白又高。"],[1243.31,1244.51,"People say herbs.","P2","人們說草藥。"],[1244.84,1247.55,"They spell the whole word or they pronounce the whole word, herbs.","P2","他們拼寫整個單字或發音整個單字「herbs」。"],[1247.88,1250.72,"I don't know if you can see on my face, but it is hot out here.","P2","我不知道你是否能看到我的臉，但這裡很熱。"],[1250.72,1253.12,"You can just see grass and a lot of mud.","P2","你只能看到草和很多泥巴。"],[1253.12,1254.19,"It's very wet here.","P2","這裡很濕。"],[1254.65,1255.55,"Like Whirlpool?","P2","像漩渦一樣？"],[1255.95,1256.76,"Whirlpool, yeah.","P2","漩渦，是的。"],[1256.99,1259.36,"So they are watering the lawn here.","P2","所以他們正在給這裡的草坪澆水。"],[1259.89,1261.79,"You will become fluent in English.","P2","你的英語將會變得流利。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let mSubFontPx = 21;
+  let isPlayingState = false;
+  let autoPipOpened = false;
+  let lastKnownTime = 0;
+  const SKIP_GAP_SEC = 8;
+  let skipGaps = true;
+  let lastSkipAt = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const mf = Number(localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+      const sg = localStorage.getItem("yt_skip_gaps");
+      if (sg === "0") skipGaps = false;
+    } catch (e) {}
+    applySubPrefs(false);
+    syncSkipGapsButtons();
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){
+      b.classList.toggle("active", b.textContent.replace("×","") === String(rate) || (rate === 1 && b.textContent === "1.0×"));
+    });
+  };
+  window.togglePlayPause = function(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      if (isPlayingState) ytPost("pauseVideo");
+      else ytPost("playVideo");
+      isPlayingState = !isPlayingState;
+      syncPlayBtnLabel();
+    }
+  };
+  function syncPlayBtnLabel(){
+    const pb = document.getElementById("mPlayBtn");
+    if (pb) pb.textContent = isPlayingState ? "⏸ 暫停" : "▶ 播放";
+  }
+  window.stepCue = function(delta){
+    if (!SUBS.length) return;
+    let base = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (base < 0) base = 0;
+    const target = Math.max(0, Math.min(SUBS.length - 1, base + delta));
+    if (loopCueIdx >= 0) {
+      loopCueIdx = -1;
+      syncLoopButtons();
+    }
+    window.seekVideo(SUBS[target][0], true);
+  };
+  function syncLoopButtons(){
+    const on = loopCueIdx >= 0;
+    const btn = document.getElementById("loopCueBtn");
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    const mBtn = document.getElementById("mLoopBtn");
+    if (mBtn) {
+      mBtn.classList.toggle("loop-active", on);
+      mBtn.textContent = on ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+    }
+  }
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    syncLoopButtons();
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    else {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else ytPost("playVideo");
+    }
+    updateSubListHighlights();
+  };
+
+  window.openSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    renderMSubList();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("msub-open");
+    // 若影片尚未啟動過播放（手機首次需點擊原生播放器一次），自動先開啟右上小畫面方便一鍵啟動
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === -1 || st === 5) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        const pipBtn = document.getElementById("mPipBtn");
+        if (pipBtn) pipBtn.classList.add("active");
+      }
+    }
+    updateSubListHighlights(true);
+  };
+  window.closeSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("msub-open", "msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.remove("active");
+  };
+  window.toggleMSubPip = function(){
+    autoPipOpened = false;
+    const on = document.body.classList.toggle("msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.toggle("active", on);
+  };
+  window.adjustMSubFont = function(delta){
+    mSubFontPx = Math.max(15, Math.min(36, mSubFontPx + delta));
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+    try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t, livePlaying){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    const playingNow = (typeof livePlaying === "boolean") ? livePlaying : isPlayingState;
+    if (skipGaps && playingNow && idx < 0 && loopCueIdx < 0 && SUBS.length) {
+      const prevIdx = findLastCueBefore(t);
+      const nextIdx = prevIdx + 1;
+      if (nextIdx < SUBS.length) {
+        const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
+        const gapEnd = SUBS[nextIdx][0];
+        const gapDur = gapEnd - gapStart;
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 2.0 && t < gapEnd - 0.4) {
+          const now = Date.now();
+          if (now - lastSkipAt > 1200) {
+            lastSkipAt = now;
+            if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">⏭ 自動跳過 ' + Math.round(gapDur) + ' 秒停頓…</span>';
+            window.seekVideo(Math.max(0, gapEnd), true);
+            return;
+          }
+        }
+      }
+    }
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", {
+      events: {
+        onReady: function(){ ytReady = true; },
+        onStateChange: function(ev){
+          isPlayingState = (ev && ev.data === 1);
+          syncPlayBtnLabel();
+          if (isPlayingState && autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            const pipBtn = document.getElementById("mPipBtn");
+            if (pipBtn) pipBtn.classList.remove("active");
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      if (st === 1 && !isPlayingState) { isPlayingState = true; syncPlayBtnLabel(); }
+      else if (st === 2 && isPlayingState) { isPlayingState = false; syncPlayBtnLabel(); }
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t, st === 1); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    ["subList", "mSubList"].forEach(function(id){
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) list.classList.add(cur.cls);
+    });
+    const b1 = document.getElementById("subLangBtn");
+    const b2 = document.getElementById("mSubLangBtn");
+    if (b1) b1.textContent = cur.label;
+    if (b2) b2.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(){
+    autoFollow = !autoFollow;
+    const b1 = document.getElementById("autoFollowBtn");
+    const b2 = document.getElementById("mFollowBtn");
+    if (b1) b1.classList.toggle("active", autoFollow);
+    if (b2) b2.classList.toggle("active", autoFollow);
+  };
+  function syncSkipGapsButtons(){
+    const b1 = document.getElementById("skipGapsBtn");
+    const b2 = document.getElementById("mSkipGapsBtn");
+    if (b1) {
+      b1.classList.toggle("active", skipGaps);
+      b1.textContent = skipGaps ? "⏭ 跳>8秒空白" : "⏭ 不跳空白";
+    }
+    if (b2) {
+      b2.classList.toggle("active", skipGaps);
+      b2.textContent = skipGaps ? "⏭ 跳空白" : "⏭ 不跳";
+    }
+  }
+  window.toggleSkipGaps = function(){
+    skipGaps = !skipGaps;
+    lastSkipAt = 0;
+    try { localStorage.setItem("yt_skip_gaps", skipGaps ? "1" : "0"); } catch (_) {}
+    syncSkipGapsButtons();
+  };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  let mSubRendered = false;
+  function renderMSubList(){
+    const mList = document.getElementById("mSubList");
+    if (!mList || mSubRendered) return;
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      const zh = c[4] || "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="msub-item" data-mcue="'+idx+'">'
+        + '<div class="msub-item-head">'
+        + '<span class="msub-time">#'+(idx+1)+' · '+_fmtT(c[0])+'</span>'
+        + '<div class="msub-row-acts">'
+        + '<button class="msub-rbtn" type="button" data-mloop="'+idx+'">🔁 循環</button>'
+        + (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'">🔊</button>' : '')
+        + '</div></div>'
+        + '<div class="msub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="msub-zh">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+      );
+    });
+    mList.innerHTML = parts.join("");
+    mSubRendered = true;
+  }
+
+  function updateSubListHighlights(forceCenter){
+    const modalOpen = document.body.classList.contains("msub-open");
+    const cntEl = document.getElementById("mSubCounter");
+    if (cntEl) {
+      if (loopCueIdx >= 0) cntEl.textContent = "🔒 循環 #" + (loopCueIdx + 1) + " / " + SUBS.length;
+      else if (activeCueIdx >= 0) cntEl.textContent = "#" + (activeCueIdx + 1) + " / " + SUBS.length + " · " + _fmtT(SUBS[activeCueIdx][0]);
+      else cntEl.textContent = "📱 全版字幕（共 " + SUBS.length + " 句）";
+    }
+
+    const list = document.getElementById("subList");
+    if (list) {
+      list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+      if (loopCueIdx >= 0) {
+        const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+        if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+      }
+      if (activeCueIdx >= 0) {
+        const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+        if (el) {
+          el.classList.add("active");
+          if (!modalOpen && autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+            const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+            list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    const mList = document.getElementById("mSubList");
+    if (mList && mSubRendered) {
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function(b){ b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (loopCueIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="'+loopCueIdx+'"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = activeCueIdx >= 0 ? activeCueIdx : (loopCueIdx >= 0 ? loopCueIdx : -1);
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="'+targetIdx+'"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (modalOpen && (autoFollow || forceCenter)) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  const mSubListEl = document.getElementById("mSubList");
+  if (mSubListEl) {
+    mSubListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-mloop"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) { loopCueIdx = -1; syncLoopButtons(); }
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape") {
+      if (document.body.classList.contains("msub-open")) window.closeSubOnlyMode();
+      else if (videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) videoFrameWrap.classList.remove("web-fs");
+    }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
