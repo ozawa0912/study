@@ -498,22 +498,185 @@ html[data-theme="robot"] .msub-dock { background: rgba(36, 59, 74, 0.96) !import
 html[data-theme="robot"] .msub-dbtn.play-btn,
 html[data-theme="robot"] .msub-sbtn.active { background: var(--tin-amber) !important; color: #fff !important; }
 
-/* Cute retro robot companion mascot (only visible in robot theme) */
+/* Cute retro robot companion mascot — top-right corner (only visible in robot theme) */
 .robot-buddy {
   display: none;
   position: fixed;
-  right: 16px;
-  bottom: 14px;
-  width: 86px;
+  right: 12px;
+  top: 42px;
+  width: 68px;
   height: auto;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.92;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 4px 10px rgba(34, 49, 61, 0.14));
+  filter: drop-shadow(0 3px 8px rgba(34, 49, 61, 0.14));
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 html[data-theme="robot"] .robot-buddy { display: block; }
-@media (max-width: 720px) {
-  html[data-theme="robot"] .robot-buddy { width: 58px; right: 8px; bottom: 86px; opacity: 0.8; }
+
+/* === MOBILE LESSON LAYOUT OPTIMIZATION (all 4 themes) === */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+@media (max-width: 820px) {
+  .split-layout,
+  .split-layout.pane-half {
+    display: block !important;
+    padding: 8px 12px 104px !important;
+    gap: 0 !important;
+    max-width: 100% !important;
+  }
+  .video-pane {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    padding: 8px !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+    border-radius: 3px !important;
+  }
+  .video-heading {
+    font-size: 0.9rem !important;
+    line-height: 1.38 !important;
+  }
+  .pane-controls,
+  .transport-row,
+  .sec-links {
+    gap: 4px !important;
+  }
+  .dock-btn {
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+  }
+  .sub-pos-bar {
+    padding: 5px 6px !important;
+    gap: 4px !important;
+    font-size: 0.71rem !important;
+  }
+  .sub-pos-slider {
+    width: 72px !important;
+  }
+  .live-sub-stage {
+    height: auto !important;
+    min-height: 68px !important;
+    padding: 8px 10px !important;
+  }
+  .live-sub-orig { font-size: 1rem !important; line-height: 1.48 !important; }
+  .live-sub-zh { font-size: 0.9rem !important; line-height: 1.42 !important; }
+
+  .content-wrap {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .summary-card {
+    padding: 6px 0 10px 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .summary-card h2 { font-size: 1rem !important; }
+  .summary-lead { font-size: 0.88rem !important; line-height: 1.62 !important; }
+  .summary-grid { grid-template-columns: 1fr !important; gap: 6px !important; }
+
+  .sec-block {
+    margin-bottom: 20px !important;
+    scroll-margin-top: 64px !important;
+  }
+  .sec-header h2 { font-size: 1rem !important; }
+  .vocab-grid,
+  .phrase-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2px !important;
+  }
+  .vocab-card,
+  .phrase-card,
+  .sent-card {
+    padding: 9px 2px !important;
+    word-break: break-word;
+  }
+  .v-jp, .p-jp, .jp-text { font-size: 0.98rem !important; line-height: 1.8 !important; }
+  .v-en, .p-en, .en-text { font-size: 0.92rem !important; }
+  .v-zh, .p-zh, .zh-row { font-size: 0.86rem !important; line-height: 1.5 !important; }
+  .lang-row {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 4px 8px !important;
+    padding: 4px 2px !important;
+  }
+  .lang-row .jp-text,
+  .lang-row .en-text,
+  .lang-row .n5-text,
+  .lang-row .a1-text {
+    flex: 1 1 68% !important;
+  }
+  .speak-btn {
+    padding: 3px 7px !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Crisp full-width transcript rows on mobile */
+  .sub-toolbar {
+    padding: 6px 0 !important;
+    gap: 6px !important;
+  }
+  .sub-tools-right {
+    width: 100% !important;
+  }
+  .sub-search {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 110px !important;
+  }
+  .sub-list {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  .sub-row {
+    padding: 8px 4px !important;
+    gap: 8px !important;
+    align-items: flex-start !important;
+  }
+  .sub-time {
+    font-size: 0.72rem !important;
+    min-width: 40px !important;
+  }
+  .sub-orig { font-size: 0.94rem !important; line-height: 1.52 !important; }
+  .sub-zh { font-size: 0.85rem !important; line-height: 1.46 !important; margin-top: 2px !important; }
+
+  /* Compact bottom mobile dock with safe-area padding */
+  .msub-dock {
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom)) !important;
+    gap: 4px !important;
+  }
+  .msub-dbtn {
+    padding: 6px 8px !important;
+    font-size: 0.75rem !important;
+  }
+  .msub-sbtn {
+    padding: 3px 7px !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* Mobile robot mascot tucked cleanly under top-right of toolbar */
+  html[data-theme="robot"] .robot-buddy {
+    top: 56px;
+    right: 6px;
+    width: 46px;
+    opacity: 0.88;
+  }
+  /* Give toolbar titles slight breathing room on phones */
+  .toolbar-controls .ctrl-btn,
+  .toolbar-controls .album-nav-step {
+    height: 27px !important;
+    line-height: 27px !important;
+    font-size: 0.73rem !important;
+    padding: 0 7px !important;
+  }
+  .toolbar-controls .search-input,
+  .toolbar-controls .album-nav-select,
+  .theme-switcher-sel {
+    height: 27px !important;
+    font-size: 0.73rem !important;
+  }
 }
