@@ -102,11 +102,11 @@
   }
 })();
 
-/* Lesson Theme Switcher: Hermès / Issey Miyake / Classic (per User ID) */
+/* Lesson Theme Switcher: Hermès / Issey Miyake / Robot / Classic (per User ID) */
 (function () {
   const UID_KEY = 'bilingual_flashcard_user_id_v1';
   const THEME_PREFIX = 'bilingual_lesson_theme_v1::';
-  const VALID = ['hermes', 'issey', 'classic'];
+  const VALID = ['hermes', 'issey', 'robot', 'classic'];
 
   function getUid() {
     try { return (localStorage.getItem(UID_KEY) || 'default').trim().replace(/\s+/g, '_').slice(0, 40) || 'default'; }
@@ -133,6 +133,20 @@
   applyTheme(loadTheme());
 
   function mountSwitcher() {
+    // Deduplicate any repeated back-to-index links inside toolbar & compact label
+    const bar = document.querySelector('.toolbar');
+    if (bar) {
+      const backLinks = Array.from(bar.querySelectorAll('a[href*="index.html"]'));
+      backLinks.forEach(function (a, idx) {
+        if (idx === 0) {
+          a.textContent = '← 目錄';
+          a.title = '返回目錄首頁';
+        } else {
+          a.remove();
+        }
+      });
+    }
+
     if (document.getElementById('lessonThemeSel')) return;
     const tb = document.querySelector('.toolbar-controls');
     if (!tb) return;
@@ -142,9 +156,10 @@
     sel.setAttribute('aria-label', '切換教材風格');
     sel.title = '切換教材視覺風格（依 User ID 記憶）';
     const opts = [
-      ['hermes', '🎨 愛馬仕'],
-      ['issey', '🎨 三宅一生'],
-      ['classic', '🎨 經典原版'],
+      ['hermes', '愛馬仕'],
+      ['issey', '三宅一生'],
+      ['robot', '🤖 機器人'],
+      ['classic', '經典'],
     ];
     const cur = loadTheme();
     opts.forEach(function (pair) {
