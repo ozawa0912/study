@@ -101,3 +101,69 @@
     init();
   }
 })();
+
+/* Lesson Theme Switcher: Hermès / Issey Miyake / Classic (per User ID) */
+(function () {
+  const UID_KEY = 'bilingual_flashcard_user_id_v1';
+  const THEME_PREFIX = 'bilingual_lesson_theme_v1::';
+  const VALID = ['hermes', 'issey', 'classic'];
+
+  function getUid() {
+    try { return (localStorage.getItem(UID_KEY) || 'default').trim().replace(/\s+/g, '_').slice(0, 40) || 'default'; }
+    catch (e) { return 'default'; }
+  }
+  function loadTheme() {
+    try {
+      const v = localStorage.getItem(THEME_PREFIX + getUid()) || localStorage.getItem('bilingual_lesson_theme_v1') || 'hermes';
+      return VALID.indexOf(v) >= 0 ? v : 'hermes';
+    } catch (e) { return 'hermes'; }
+  }
+  function saveTheme(v) {
+    try {
+      localStorage.setItem(THEME_PREFIX + getUid(), v);
+      localStorage.setItem('bilingual_lesson_theme_v1', v);
+    } catch (e) {}
+  }
+  function applyTheme(v) {
+    const clean = VALID.indexOf(v) >= 0 ? v : 'hermes';
+    document.documentElement.setAttribute('data-theme', clean);
+  }
+
+  // Apply immediately to avoid flash
+  applyTheme(loadTheme());
+
+  function mountSwitcher() {
+    if (document.getElementById('lessonThemeSel')) return;
+    const tb = document.querySelector('.toolbar-controls');
+    if (!tb) return;
+    const sel = document.createElement('select');
+    sel.id = 'lessonThemeSel';
+    sel.className = 'theme-switcher-sel';
+    sel.setAttribute('aria-label', '切換教材風格');
+    sel.title = '切換教材視覺風格（依 User ID 記憶）';
+    const opts = [
+      ['hermes', '🎨 愛馬仕'],
+      ['issey', '🎨 三宅一生'],
+      ['classic', '🎨 經典原版'],
+    ];
+    const cur = loadTheme();
+    opts.forEach(function (pair) {
+      const o = document.createElement('option');
+      o.value = pair[0];
+      o.textContent = pair[1];
+      if (pair[0] === cur) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () {
+      saveTheme(this.value);
+      applyTheme(this.value);
+    });
+    tb.appendChild(sel);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountSwitcher);
+  } else {
+    mountSwitcher();
+  }
+})();
