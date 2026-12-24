@@ -696,7 +696,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">812 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-25 00:22</span></span>
+      <span class="brand-meta">812 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-25 00:28</span></span>
     </div>
     <div class="masthead-tools">
       <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
@@ -9635,6 +9635,142 @@
     if (!document.hidden) { renderFavorites(); syncFavoritesFromCloud(false); }
   });
 
+  function getSectionItemCount(sb) {
+    if (!sb.dataset.itemCount) {
+      const cnt = sb.querySelectorAll(".dir-item").length;
+      sb.dataset.itemCount = String(cnt || sb.querySelectorAll('a[href$=".html"]').length || 0);
+    }
+    return Number(sb.dataset.itemCount) || 0;
+  }
+
+  function getActiveColCount() {
+    const w = window.innerWidth || 1280;
+    if (w <= 680) return 1;
+    if (w <= 1180) return 2;
+    return 4;
+  }
+
+  function estimateSectionHeight(sb) {
+    // Measure actual rendered height when available; otherwise estimate from visible items + unit groups
+    if (sb.offsetHeight > 0) return sb.offsetHeight;
+    const isAlbum = (sb.dataset.topic || "").indexOf("album-") === 0;
+    const ugs = sb.querySelectorAll(".unit-group:not([style*='display: none'])").length;
+    const visItems = sb.querySelectorAll(".dir-item:not([style*='display: none'])").length;
+    const shownItems = Math.min(visItems, isAlbum ? 3 * Math.max(1, ugs) : visItems);
+    return 56 + ugs * 95 + shownItems * 58;
+  }
+
+  let lastRebalanceCols = getActiveColCount();
+  function rebalanceColumns(topic) {
+    const grid = document.getElementById("directoryGrid");
+    if (!grid) return;
+    const cols = Array.from(grid.querySelectorAll(":scope > .news-col"));
+    if (cols.length < 2) return;
+
+    const activeCols = (topic && topic !== "all") ? 1 : Math.min(getActiveColCount(), cols.length);
+    lastRebalanceCols = activeCols;
+
+    const allSecs = Array.from(grid.querySelectorAll(".sec-block"));
+    const visibleSecs = allSecs.filter(function (sb) { return sb.style.display !== "none"; });
+    const hiddenSecs = allSecs.filter(function (sb) { return sb.style.display === "none"; });
+
+    const pinned = [];
+    const regular = [];
+    visibleSecs.forEach(function (sb) {
+      const t = sb.dataset.topic || "";
+      if (sb.id === "favSection" || t === "flashcards") pinned.push(sb);
+      else regular.push(sb);
+    });
+
+    // Keep favorites above flashcards
+    pinned.sort(function (a, b) {
+      const aw = a.id === "favSection" ? 0 : 1;
+      const bw = b.id === "favSection" ? 0 : 1;
+      return aw - bw;
+    });
+
+    // Sort albums descending by lesson count (albums first, then general topics, each descending)
+    regular.sort(function (a, b) {
+      const aAlb = (a.dataset.topic || "").indexOf("album-") === 0 ? 0 : 1;
+      const bAlb = (b.dataset.topic || "").indexOf("album-") === 0 ? 0 : 1;
+      if (aAlb !== bAlb) return aAlb - bAlb;
+      const diff = getSectionItemCount(b) - getSectionItemCount(a);
+      if (diff !== 0) return diff;
+      return (a.dataset.topic || "").localeCompare(b.dataset.topic || "");
+    });
+
+    // Pre-measure heights while still in DOM (fallback to estimate)
+    const hMap = new Map();
+    visibleSecs.forEach(function (sb) {
+      hMap.set(sb, estimateSectionHeight(sb));
+    });
+
+    // Distribute using greedy shortest-column-first; pinned sections sit at top of col 0
+    const buckets = Array.from({ length: activeCols }, function () { return []; });
+    const heights = Array.from({ length: activeCols }, function () { return 0; });
+
+    pinned.forEach(function (sb) {
+      buckets[0].push(sb);
+      heights[0] += hMap.get(sb) || 180;
+    });
+
+    regular.forEach(function (sb) {
+      let best = 0;
+      for (let i = 1; i < activeCols; i++) {
+        if (heights[i] < heights[best]) best = i;
+      }
+      buckets[best].push(sb);
+      heights[best] += (hMap.get(sb) || 180) + 20;
+    });
+
+    // Ensure largest albums sit at the top within each column (after any pinned section)
+    for (let i = 0; i < activeCols; i++) {
+      const col = cols[i];
+      const pinInCol = buckets[i].filter(function (sb) {
+        return sb.id === "favSection" || sb.dataset.topic === "flashcards";
+      });
+      const restInCol = buckets[i].filter(function (sb) {
+        return sb.id !== "favSection" && sb.dataset.topic !== "flashcards";
+      });
+      restInCol.sort(function (a, b) {
+        const aAlb = (a.dataset.topic || "").indexOf("album-") === 0 ? 0 : 1;
+        const bAlb = (b.dataset.topic || "").indexOf("album-") === 0 ? 0 : 1;
+        if (aAlb !== bAlb) return aAlb - bAlb;
+        return getSectionItemCount(b) - getSectionItemCount(a);
+      });
+      const frag = document.createDocumentFragment();
+      pinInCol.concat(restInCol).forEach(function (sb) { frag.appendChild(sb); });
+      col.appendChild(frag);
+    }
+
+    // Keep hidden sections parked in the last column so DOM queries still find them
+    if (hiddenSecs.length) {
+      const hFrag = document.createDocumentFragment();
+      hiddenSecs.forEach(function (sb) { hFrag.appendChild(sb); });
+      cols[cols.length - 1].appendChild(hFrag);
+    }
+
+    cols.forEach(function (col, idx) {
+      if (idx >= activeCols) {
+        col.style.display = "none";
+      } else {
+        const hasVisible = col.querySelectorAll(".sec-block:not([style*='display: none'])").length > 0;
+        col.style.display = hasVisible ? "" : "none";
+      }
+    });
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (getActiveColCount() !== lastRebalanceCols) {
+        const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
+        rebalanceColumns(topic);
+      }
+    }, 150);
+  });
+
   function applyFilter() {
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
@@ -9674,10 +9810,7 @@
       if ((q || topic !== "all") && hasVisible) sb.classList.remove("collapsed");
     });
 
-    document.querySelectorAll(".news-col").forEach(function (col) {
-      const hasVisible = col.querySelectorAll(".sec-block:not([style*='display: none'])").length > 0;
-      col.style.display = hasVisible ? "" : "none";
-    });
+    rebalanceColumns(topic);
 
     const grid = document.getElementById("directoryGrid");
     if (grid) {
