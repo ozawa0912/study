@@ -648,6 +648,46 @@
     .album-mini-note { font-size: 0.92rem; }
     .fold-toggle-btn { font-size: 0.95rem; padding: 9px 12px; }
   }
+
+  .lang-checks {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-right: auto;
+  }
+  .lang-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .lang-chk:hover { border-color: #2563eb; background: #eff6ff; }
+  .lang-chk input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin: 0;
+  }
+  .lang-chk:has(input:checked) {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  @media (max-width: 680px) {
+    .lang-checks { width: 100%; margin-right: 0; gap: 6px; }
+    .lang-chk { font-size: 0.88rem; padding: 5px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -656,7 +696,7 @@
   <div class="masthead-inner">
     <div class="brand">
       <h1>雙語學習手札</h1>
-      <span class="brand-meta">812 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-24 23:43</span></span>
+      <span class="brand-meta">812 篇有聲教材 · <span id="lastUpdated">最後更新：2026-12-25 00:22</span></span>
     </div>
     <div class="masthead-tools">
       <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchIndexUserId()" title="點擊切換使用者 ID（各自紀錄專輯展開狀態與我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
@@ -667,6 +707,11 @@
 
 <nav class="filter-bar" aria-label="檢視篩選">
   <div class="filter-inner">
+    <div class="lang-checks" role="group" aria-label="依專輯語言顯示">
+      <label class="lang-chk"><input type="checkbox" id="chkLangEn" checked onchange="onLangCheckChange()"> 英文專輯</label>
+      <label class="lang-chk"><input type="checkbox" id="chkLangJa" checked onchange="onLangCheckChange()"> 日文專輯</label>
+      <label class="lang-chk"><input type="checkbox" id="chkLangMix" checked onchange="onLangCheckChange()"> 混合專輯</label>
+    </div>
     <div class="filter-right">
       <select id="topicSelect" class="topic-select" onchange="applyFilter()" aria-label="依主題篩選">
         <option value="all">📑 全部主題</option>
@@ -732,7 +777,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-cards" data-topic="flashcards">
+<section class="sec-block theme-cards" data-topic="flashcards" data-lang="mix">
         <div class="sec-head">
           <h2>🃏 閃卡專區</h2>
           <span class="sec-count">4 組閃卡</span>
@@ -748,7 +793,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-volka" data-topic="album-cnbc">
+<section class="sec-block theme-volka" data-topic="album-cnbc" data-lang="en">
         <div class="sec-head">
           <h2>CNBC Make It</h2>
           <span class="sec-count">總專欄 · 3 專輯・154 篇</span>
@@ -2328,7 +2373,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-volka" data-topic="album-volka">
+<section class="sec-block theme-volka" data-topic="album-volka" data-lang="en">
         <div class="sec-head">
           <h2>Volka English 生活沉浸英語</h2>
           <span class="sec-count">獨立專輯 · 141 篇（全集完結）</span>
@@ -3756,7 +3801,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-interview" data-topic="album-interview">
+<section class="sec-block theme-interview" data-topic="album-interview" data-lang="en">
         <div class="sec-head">
           <h2>名人英語訪談精選</h2>
           <span class="sec-count">獨立專輯 · 13 篇</span>
@@ -3904,7 +3949,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-ci" data-topic="album-ci">
+<section class="sec-block theme-ci" data-topic="album-ci" data-lang="en">
         <div class="sec-head">
           <h2>Comprehensible Input English</h2>
           <span class="sec-count">獨立專輯 · 12 篇</span>
@@ -4042,7 +4087,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-cooking" data-topic="album-cooking">
+<section class="sec-block theme-cooking" data-topic="album-cooking" data-lang="en">
         <div class="sec-head">
           <h2>名人下廚英語實境</h2>
           <span class="sec-count">獨立專輯 · 6 篇</span>
@@ -4121,7 +4166,7 @@
       </section>
     </div>
     <div class="news-col">
-<section class="sec-block theme-anime" data-topic="album-anime">
+<section class="sec-block theme-anime" data-topic="album-anime" data-lang="en">
         <div class="sec-head">
           <h2>櫻桃小丸子 英文版</h2>
           <span class="sec-count">獨立專輯 · 12 篇</span>
@@ -4259,7 +4304,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-shorts" data-topic="album-shorts">
+<section class="sec-block theme-shorts" data-topic="album-shorts" data-lang="en">
         <div class="sec-head">
           <h2>短影音精選</h2>
           <span class="sec-count">獨立專欄 · 1 篇</span>
@@ -4286,7 +4331,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-travel" data-topic="travel">
+<section class="sec-block theme-travel" data-topic="travel" data-lang="mix">
         <div class="sec-head">
           <h2>旅遊基礎與交通</h2>
           <span class="sec-count">10 篇</span>
@@ -4373,7 +4418,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-car" data-topic="car">
+<section class="sec-block theme-car" data-topic="car" data-lang="mix">
         <div class="sec-head">
           <h2>租車與駕駛</h2>
           <span class="sec-count">6 篇</span>
@@ -4439,7 +4484,7 @@
       </section>
     </div>
     <div class="news-col">
-<section class="sec-block theme-jpbook" data-topic="album-jpbook">
+<section class="sec-block theme-jpbook" data-topic="album-jpbook" data-lang="ja">
         <div class="sec-head">
           <h2>日語越說越地道</h2>
           <span class="sec-count">獨立專輯 · 全 8 冊</span>
@@ -4472,7 +4517,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-food" data-topic="food">
+<section class="sec-block theme-food" data-topic="food" data-lang="mix">
         <div class="sec-head">
           <h2>餐飲與咖啡</h2>
           <span class="sec-count">8 篇</span>
@@ -4545,7 +4590,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-shop" data-topic="shop">
+<section class="sec-block theme-shop" data-topic="shop" data-lang="mix">
         <div class="sec-head">
           <h2>購物與生活</h2>
           <span class="sec-count">5 篇</span>
@@ -4601,7 +4646,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-design" data-topic="design">
+<section class="sec-block theme-design" data-topic="design" data-lang="mix">
         <div class="sec-head">
           <h2>設計美學與文學</h2>
           <span class="sec-count">3 篇</span>
@@ -4623,7 +4668,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-talk" data-topic="talk">
+<section class="sec-block theme-talk" data-topic="talk" data-lang="mix">
         <div class="sec-head">
           <h2>口說與溝通</h2>
           <span class="sec-count">2 篇</span>
@@ -4646,7 +4691,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-phrasal" data-topic="phrasal">
+<section class="sec-block theme-phrasal" data-topic="phrasal" data-lang="en">
         <div class="sec-head">
           <h2>片語動詞與名人實戰</h2>
           <span class="sec-count">1 篇</span>
@@ -4669,7 +4714,7 @@
       </section>
     </div>
     <div class="news-col">
-<section class="sec-block theme-miku" data-topic="album-okkei">
+<section class="sec-block theme-miku" data-topic="album-okkei" data-lang="ja">
         <div class="sec-head">
           <h2>OkkeiJapanese</h2>
           <span class="sec-count">母專欄 · 2 專輯・106 集（人工日文 CC）</span>
@@ -5758,7 +5803,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-miku" data-topic="album-bitesize">
+<section class="sec-block theme-miku" data-topic="album-bitesize" data-lang="ja">
         <div class="sec-head">
           <h2>Bite Size Japanese</h2>
           <span class="sec-count">獨立專輯 · 100 集（人工 99＋自動 1）</span>
@@ -6776,7 +6821,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-miku" data-topic="album-miku">
+<section class="sec-block theme-miku" data-topic="album-miku" data-lang="ja">
         <div class="sec-head">
           <h2>Miku Real Japanese</h2>
           <span class="sec-count">獨立專輯 · 83 篇（人工日文 CC）</span>
@@ -7624,7 +7669,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-sayuri" data-topic="album-sayuri">
+<section class="sec-block theme-sayuri" data-topic="album-sayuri" data-lang="ja">
         <div class="sec-head">
           <h2>Sayuri Saying</h2>
           <span class="sec-count">獨立專輯 · 43 篇（人工日文 CC）</span>
@@ -8072,7 +8117,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-serika" data-topic="album-serika">
+<section class="sec-block theme-serika" data-topic="album-serika" data-lang="ja">
         <div class="sec-head">
           <h2>Serika's Japanese</h2>
           <span class="sec-count">獨立專輯 · 24 篇（會話＋散步＋生活）</span>
@@ -8330,7 +8375,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-sayuri" data-topic="album-akane">
+<section class="sec-block theme-sayuri" data-topic="album-akane" data-lang="ja">
         <div class="sec-head">
           <h2>あかね的日本語教室</h2>
           <span class="sec-count">獨立專輯 · 17 集（人工日中雙語 CC）</span>
@@ -8518,7 +8563,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-jsi" data-topic="album-jsi">
+<section class="sec-block theme-jsi" data-topic="album-jsi" data-lang="ja">
         <div class="sec-head">
           <h2>Japanese Super Immersion</h2>
           <span class="sec-count">獨立專輯 · 17 篇</span>
@@ -8706,7 +8751,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-walktalk" data-topic="album-walktalk">
+<section class="sec-block theme-walktalk" data-topic="album-walktalk" data-lang="ja">
         <div class="sec-head">
           <h2>Walk and Talk 日語散步</h2>
           <span class="sec-count">獨立專輯 · 14 篇</span>
@@ -8864,7 +8909,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-sakura" data-topic="album-sakura">
+<section class="sec-block theme-sakura" data-topic="album-sakura" data-lang="ja">
         <div class="sec-head">
           <h2>Sakura 慢速日語聽力</h2>
           <span class="sec-count">獨立專輯 · 10 篇</span>
@@ -8982,7 +9027,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-kensan" data-topic="album-kensan">
+<section class="sec-block theme-kensan" data-topic="album-kensan" data-lang="ja">
         <div class="sec-head">
           <h2>Ken先生 日語聽力猜謎卡</h2>
           <span class="sec-count">獨立專輯 · 6 篇</span>
@@ -9060,7 +9105,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-kansai" data-topic="kansai">
+<section class="sec-block theme-kansai" data-topic="kansai" data-lang="mix">
         <div class="sec-head">
           <h2>關西與大阪旅遊</h2>
           <span class="sec-count">9 篇</span>
@@ -9088,7 +9133,7 @@
         </div>
       </section>
 
-<section class="sec-block theme-kr" data-topic="kr">
+<section class="sec-block theme-kr" data-topic="kr" data-lang="mix">
         <div class="sec-head">
           <h2>韓語入門</h2>
           <span class="sec-count">1 篇</span>
@@ -9227,6 +9272,68 @@
 
   function favStorageKey(uid) { return "bilingual_favorites_v1::" + (uid || currentUid); }
   function favTsStorageKey(uid) { return "bilingual_favorites_ts_v1::" + (uid || currentUid); }
+  function langFilterKey(uid) { return "bilingual_lang_filter_v1::" + (uid || currentUid); }
+  function loadLangFilter(uid) {
+    const u = uid || currentUid;
+    let state = { en: true, ja: true, mix: true };
+    try {
+      const raw = localStorage.getItem(langFilterKey(u));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            en: parsed.en !== false,
+            ja: parsed.ja !== false,
+            mix: parsed.mix !== false,
+          };
+        }
+      } else if (IS_FILE) {
+        const bag = readWinBag();
+        const saved = bag.langByUid && bag.langByUid[u];
+        if (saved && typeof saved === "object") {
+          state = {
+            en: saved.en !== false,
+            ja: saved.ja !== false,
+            mix: saved.mix !== false,
+          };
+        }
+      }
+    } catch (_) {}
+    return state;
+  }
+  function saveLangFilter(state, uid) {
+    const u = uid || currentUid;
+    try { localStorage.setItem(langFilterKey(u), JSON.stringify(state)); } catch (_) {}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const map = Object.assign({}, bag.langByUid || {});
+      map[u] = state;
+      writeWinBag({ uid: u, langByUid: map });
+    }
+  }
+  function syncLangCheckboxesFromUid(uid) {
+    const st = loadLangFilter(uid);
+    const e = document.getElementById("chkLangEn");
+    const j = document.getElementById("chkLangJa");
+    const m = document.getElementById("chkLangMix");
+    if (e) e.checked = !!st.en;
+    if (j) j.checked = !!st.ja;
+    if (m) m.checked = !!st.mix;
+  }
+  function getActiveLangFilter() {
+    const e = document.getElementById("chkLangEn");
+    const j = document.getElementById("chkLangJa");
+    const m = document.getElementById("chkLangMix");
+    return {
+      en: e ? e.checked : true,
+      ja: j ? j.checked : true,
+      mix: m ? m.checked : true,
+    };
+  }
+  function onLangCheckChange() {
+    saveLangFilter(getActiveLangFilter(), currentUid);
+    applyFilter();
+  }
 
   // === 專欄摺疊：回復原本單純模式，一律預設展開 3 個 ===
   const foldState = {};
@@ -9508,12 +9615,14 @@
     try { localStorage.setItem(UID_KEY, currentUid); } catch (_) {}
     writeWinBag({ uid: currentUid });
     renderUidPill();
+    syncLangCheckboxesFromUid(currentUid);
     renderFavorites();
     applyFilter();
     syncFavoritesFromCloud(true);
   }
 
   initFoldLists();
+  syncLangCheckboxesFromUid(currentUid);
   populateFavSelect();
   injectItemFavButtons();
   renderFavorites();
@@ -9529,6 +9638,7 @@
   function applyFilter() {
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const topic = (document.getElementById("topicSelect") && document.getElementById("topicSelect").value) || "all";
+    const langState = getActiveLangFilter();
     syncAllFoldLists(q, topic);
     const items = document.querySelectorAll(".dir-item");
     let visibleCount = 0;
@@ -9536,10 +9646,12 @@
     items.forEach(function (li) {
       const container = li.closest("[data-topic]");
       const itemTopic = li.dataset.topic || (container ? container.dataset.topic : "");
+      const itemLang = (container && container.dataset.lang) || "mix";
+      const matchLang = (topic !== "all") || Boolean(langState[itemLang]);
       const matchTopic = (topic === "all") || (itemTopic === topic);
       const matchLv = (activeLevel === "all") || (li.dataset.lv === activeLevel);
       const matchQ = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
-      const show = matchTopic && matchLv && matchQ;
+      const show = matchLang && matchTopic && matchLv && matchQ;
       li.style.display = show ? "" : "none";
       if (show) visibleCount++;
     });
