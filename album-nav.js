@@ -174,6 +174,21 @@
       applyTheme(this.value);
     });
     tb.appendChild(sel);
+
+    // Mount cute retro robot buddy mascot (shown only in robot theme via CSS)
+    if (!document.getElementById('robotBuddy')) {
+      const ROBOT_IMGS = ['3.jpg', '4.jpg', '7.jpg', '10.jpg', '13.jpg'];
+      const p = String(window.location.pathname || '');
+      let h = 0;
+      for (let i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+      const img = document.createElement('img');
+      img.id = 'robotBuddy';
+      img.className = 'robot-buddy';
+      img.src = '../style/robot/' + ROBOT_IMGS[h % ROBOT_IMGS.length];
+      img.alt = 'Robot companion';
+      img.loading = 'lazy';
+      document.body.appendChild(img);
+    }
   }
 
   if (document.readyState === 'loading') {
