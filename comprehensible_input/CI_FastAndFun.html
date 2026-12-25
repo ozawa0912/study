@@ -535,11 +535,11 @@ const PHRASES = [["Why the heck", "B1-N3", "いったいなぜ", "到底為什�
 const SENTS = [["開場", "A2-N4", "Today we're going to have a lot of fun.", "{今日|きょう}はたくさん{楽|たの}しみます。", "今天我們要玩得很開心。", "be going to 表示預定", "{今日|きょう}は{楽|たの}しいです。", "Today is fun.", 40], ["闖紅燈", "B1-N3", "Why the heck would you stay or sit and wait, right?", "どうしてわざわざ{座|すわ}って{待|ま}つんですか。", "幹嘛還要坐著等呢，對吧？", "the heck 加強疑問", "ここで{待|ま}ちます。", "I wait here.", 160], ["喜歡紐約", "B1-N3", "You know what I really like about New York City?", "{私|わたし}がニューヨークの{何|なに}が{本当|ほんとう}に{好|す}きか{知|し}っていますか。", "你知道我最喜歡紐約什麼嗎？", "You know what ~? 引起注意", "ニューヨークが{好|す}きです。", "I like New York.", 443], ["時尚", "B1-N3", "Fashion is a part of the trend in New York City.", "ファッションはニューヨークの{流行|りゅうこう}の{一部|いちぶ}です。", "時尚是紐約潮流的一部分。", "a part of", "ファッションが{好|す}きです。", "I like fashion.", 480], ["爬樓梯", "B1-N3", "Let's go through stairs so we could shake our bodies a little bit.", "{階段|かいだん}を{使|つか}って、ちょっと{体|からだ}を{動|うご}かしましょう。", "我們走樓梯吧，活動一下身體。", "so we could 表示目的", "{階段|かいだん}を{上|のぼ}ります。", "We go up the stairs.", 765], ["搭話", "A2-N4", "Hey, quick question.", "ねえ、ちょっと{質問|しつもん}があります。", "嘿，借問一下。", "向路人開口的常用語", "ちょっといいですか。", "Excuse me.", 810], ["來自喬治亞", "A2-N4", "I'm from Georgia.", "{私|わたし}はジョージア{出身|しゅっしん}です。", "我來自喬治亞。", "from 表示出身", "{私|わたし}は{台湾|たいわん}{出身|しゅっしん}です。", "I am from Taiwan.", 880], ["精力", "B1-N3", "You look so energetic. Where do you take your energy from?", "すごく{元気|げんき}そうですね。そのエネルギーはどこから{来|き}るんですか。", "你看起來精力充沛，你的活力從哪來？", "look + adj 看起來", "{元気|げんき}ですね。", "You look well.", 1004]];
 const TIPS = [["跟讀：搭話", "A2-N4", "Hi there. Quick question.", "こんにちは。ちょっと{質問|しつもん}があります。", "語調上揚，自然友善"], ["跟讀：稱讚", "B1-N3", "You look so energetic.", "すごく{元気|げんき}そうですね。", "energetic 重音在第二音節"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

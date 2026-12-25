@@ -537,11 +537,11 @@ const PHRASES = [["{時間|じかん}は{有限|ゆうげん}だから", "B2-N2"
 const SENTS = [["#01 請人幫忙｜每週請來幫忙一次", "A2-N4", "{週|しゅう}に{1回|いっかい}{手伝|てつだ}いに{来|き}てもらう。", "I have someone come help once a week.", "每週請人來幫忙一次。", "「頻率＋に＋次數」是固定表示法。", "いっしゅうかん に いっかい てつだって もらいます。", "They help me once a week.", 205], ["#02 語言發展｜開始有意義地說話了", "B2-N2", "ちゃんと{意味|いみ}を{持|も}って{発|はっ}するようにはなってきた。", "They've started uttering words with actual meaning.", "開始會帶著真正的意思說話了。", "「〜ようになってくる」表示逐漸出現的變化。", "いみ が わかる ことば を はなす ように なりました。", "They started speaking meaningful words.", 313], ["#03 生活比較｜岩手雖然很鄉下但剛剛好", "B1-N3", "{岩手|いわて}はめちゃくちゃ{田舎|いなか}だけど、ちょうどいいじゃん。", "Iwate is super rural, but it's just right, isn't it?", "岩手雖然超鄉下，但這裡不大不小剛剛好對吧。", "口語「じゃん」＝「じゃないか／對吧」。", "いなか だけど とても すみやすい です。", "It's rural, but very comfortable to live in.", 624], ["#04 飲食共感｜大人不餓的時候也吃不下", "B1-N3", "うちら{大人|おとな}もお腹{空|す}いてない{時|とき}に{食|た}べろって{言|い}っても{無理|むり}だし。", "Even us adults can't eat when told to if we're not hungry.", "連我們大人在不餓時被叫吃飯也辦不到啊。", "「うちら」是女性及年輕人間親切的「我們」。", "おなか が すいて いない とき は たべられません。", "We can't eat when we aren't hungry.", 879]];
 const TIPS = [["1. 口語「〜じゃん」", "B1-N3", "ちょうどいいじゃん！（剛剛好嘛！）", "關東年輕人超常用的確認／認同語氣詞。"], ["2. 口語「〜てもらう」", "A2-N4", "{来|き}てもらう（請對方來）", "表達得到別人的幫助與照顧。"], ["3. 主觀感受「〜気がする」", "A2-N4", "そうかもしれない{気|き}がする。", "表達「總覺得好像……」。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

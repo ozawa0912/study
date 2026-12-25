@@ -535,11 +535,11 @@ const PHRASES = [["fashionably late", "B1-N3", "わざと{少|すこ}し{遅|お
 const SENTS = [["姍姍來遲", "B1-N3", "This time I am a little bit Brazilian cuz I'm fashionably late.", "{今回|こんかい}は{私|わたし}、ちょっとブラジル{人|じん}みたいに、わざと{遅|おく}れちゃった。", "這次我有點像巴西人，姍姍來遲。", "fashionably late 是帶幽默的遲到說法。", "{少|すこ}し{遅|おく}れました。", "I am a little late.", 50], ["打探背景", "A2-N4", "So, your name is Sophie. And where are you from?", "じゃあ、{名前|なまえ}はソフィーだね。どこの{出身|しゅっしん}？", "所以你叫 Sophie，來自哪裡呢？", "初次見面最自然的兩個問題。", "どこから{来|き}ましたか。", "Where are you from?", 99], ["穿著文化差異", "B1-N3", "I get dirty looks if I go out in sweatpants.", "スウェットで{出|で}かけると、{冷|つめ}たい{目|め}で{見|み}られるの。", "我穿運動褲出門會被白眼。", "get dirty looks 是日常好用的語塊。", "{周|まわ}りの{人|ひと}が{私|わたし}を{見|み}ます。", "People look at me.", 162], ["工作生活平衡", "B1-N3", "I like the work-life balance here. If you're off at 5, you're off.", "ここのワークライフバランスが{好|す}き。{五時|ごじ}に{終|お}われば、{本当|ほんとう}に{終|お}わりなの。", "我喜歡這裡的工作生活平衡，五點下班就真的下班。", "you're off 是下班的口語說法。", "{五時|ごじ}に{仕事|しごと}が{終|お}わります。", "Work ends at five.", 223], ["學英文的方法", "B1-N3", "I would start by just listening to it as much as you can.", "できるだけたくさん{聞|き}くことから{始|はじ}めるかな。", "我會從盡可能多聽開始。", "would start by + V-ing 是給建議的好句型。", "まず{英語|えいご}を{聞|き}きます。", "First, I listen to English.", 363], ["點外帶", "A2-N4", "Hi. Can I get a large coffee to go?", "こんにちは。ラージサイズのコーヒーをテイクアウトでください。", "你好，可以幫我外帶一杯大杯咖啡嗎？", "Can I get ~ to go? 是點餐必學句。", "コーヒーをください。", "A coffee, please.", 740], ["旅遊結語", "A2-N4", "Guys, if you ever travel throughout the world, you got to come to Prague.", "みんな、{世界中|せかいじゅう}を{旅|たび}するなら、プラハには{絶対|ぜったい}{来|き}て。", "各位，如果你環遊世界，一定要來布拉格。", "you got to 是 you have got to 的口語縮略。", "プラハに{来|き}てください。", "Please come to Prague.", 650], ["隨性旅行", "B1-N3", "I like being spontaneous, like coming to a city with no accommodation at all.", "{私|わたし}は{思|おも}いつきで{動|うご}くのが{好|す}き。{宿|やど}も{取|と}らずに{街|まち}へ{行|い}くみたいに。", "我喜歡隨性，像是完全沒訂住宿就來到一座城市。", "like 後面接 V-ing 舉例，accommodation 指住宿。", "{宿|やど}を{予約|よやく}しませんでした。", "I did not book a hotel.", 1010]];
 const TIPS = [["點外帶飲料", "A2-N4", "Can I get a large coffee to go?", "ラージサイズのコーヒーをテイクアウトでお{願|ねが}いします。", "Can I 連音成 /kənaɪ/，to go 放輕音但結尾要清楚。"], ["表達習慣", "B1-N3", "I'm still getting used to that.", "まだそれに{慣|な}れている{途中|とちゅう}です。", "getting used to 的 used 發 /juːst/，to 輕讀連在一起。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

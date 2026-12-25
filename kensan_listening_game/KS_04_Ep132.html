@@ -537,11 +537,11 @@ const PHRASES = [["{気持|きも}ちがいい", "A1-N5", "feels good / refreshi
 const SENTS = [["#01 描述形狀｜圓形且裡面包著章魚", "A1-N5", "この{食|た}べ{物|もの}の{形|かたち}は{丸|まる}いです。この{食|た}べ{物|もの}の{中|なか}に、タコが{入|はい}っています。", "The shape of this food is round. There is octopus inside this food.", "這個食物的形狀是圓形的，裡面包著章魚。", "介紹物品外觀用「形は〜いです」，描述內含物用「中に〜が入っています」。", "この たべものは まるいです。なかに タコが あります。", "This food is round. There is octopus inside.", 121], ["#02 溫泉禮儀｜男女分開且全裸入浴", "A2-N4", "ここは{普通|ふつう}、{男性|だんせい}と{女性|じょせい}に{別|わか}れています。", "This place is usually separated into men and women.", "這個地方通常會分成男性和女性兩區。", "「〜に分（わ）かれている」用來描述場地或制度被劃分成不同區域。", "ここは おとこのひと と おんなのひと に わかれて います。", "This place is split into men and women.", 326], ["#03 機場心情｜一去機場就覺得很興奮", "A2-N4", "{空港|くうこう}に{行|い}くと、いつもワクワクします！", "When I go to the airport, I always get excited!", "只要一去機場，我總是覺得好興奮期待！", "「〜と」表示每次只要發生前項條件，就會自然出現後項結果。", "くうこうに いくと、いつも うれしく なります。", "When I go to the airport, I always feel happy.", 600], ["#04 時間習慣｜我出國總是很壓線", "B1-N3", "でも{僕|ぼく}はね、いつもギリギリです。{海外|かいがい}に{行|い}く{時|とき}、1{時間|じかん}30{分|ぷん}{前|まえ}とか、ちょっとギリギリですね。", "But I'm always cutting it close. When going abroad, like 1 hour 30 minutes before, that's a bit tight.", "不過我啊，總是壓線。出國的時候常常提前一小時三十分鐘到，真的有點趕呢。", "「ギリギリ」用來形容時間、預算或名額快到極限、非常驚險。", "ぼくは いつも 時間が ぎりぎりです。", "I am always just barely on time.", 673], ["#05 社會變化｜日本的稅金漸漸變高了", "B1-N3", "でも、{最近|さいきん}、{日本|にほん}はこの{払|はら}わなきゃいけないお{金|かね}、だんだん{高|たか}くなってきました。", "Recently in Japan, this money we have to pay has gradually become more expensive.", "不過最近日本這種必須付的錢（稅金）變得越來越貴了呢。", "「〜なってきました」表示從過去一路演變到現在的趨勢變化。", "さいきん にほんの ぜいきんは まえより たかいです。", "Recently taxes in Japan are higher than before.", 1137], ["#06 結尾提問｜吃著飯順便想想作業", "A2-N4", "ごはんを{食|た}べながら、この{宿題|しゅくだい}を{考|かんが}えるのもいいと{思|おも}います！", "I think it's also good to think about this homework while eating your meal!", "我覺得一邊吃飯，一邊想想這個作業也很不錯喔！", "「動詞ます形＋ながら」表示同時進行兩個動作。", "ごはんを たべながら、しゅくだいを かんがえて ください。", "Please think about the homework while eating.", 1467]];
 const TIPS = [["1. 用擬態詞「ワクワク」與「ギリギリ」讓日語更生動", "A2-N4", "{旅行|りょこう}{前|まえ}はワクワクする。／ {時間|じかん}ギリギリに{着|つ}いた。", "Excited before a trip. / Arrived just in time.", "「ワクワク」是充滿期待的興奮，「ギリギリ」是壓線趕上或快到極限，這兩個詞在日本日常對話中出場率極高。"], ["2. 記住動詞變化「〜てきた」", "B1-N3", "だんだん{寒|さむ}くなってきました。", "It has gradually gotten colder.", "形容詞或名詞＋「になってきた」用來描述趨勢或氣候、物價隨時間產生的變化。"], ["3. 日本溫泉名詞「温泉（おんせん）」與名所", "A1-N5", "{草津|くさつ}{温泉|おんせん}・{有馬|ありま}{温泉|おんせん}・{下呂|げろ}{温泉|おんせん}", "Kusatsu / Arima / Gero Onsen", "影片中 Ken 剛好提到日本三大名泉：群馬縣草津、兵庫縣有馬、岐阜縣下呂，還有旅遊熱點箱根。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

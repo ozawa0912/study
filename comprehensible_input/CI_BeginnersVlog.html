@@ -535,11 +535,11 @@ const PHRASES = [["Why the heck am I here", "B1-N3", "なんで{私|わたし}�
 const SENTS = [["解釋 commando", "B1-N3", "There is something called commando. Commando is when you do not wear any underwear.", "コマンドーというものがあります。{下着|したぎ}をつけないことです。", "有個叫 commando 的說法，意思是不穿內衣褲。", "There is something called ~ 是介紹新詞的好句型。", "ひとつ ことばを おしえます。", "Let me teach you a word.", 28], ["西班牙很熱", "A2-N4", "Spain is quite hot country and I prefer not to have anything extra.", "スペインはかなり{暑|あつ}い{国|くに}なので、よけいなものは{着|き}たくない。", "西班牙是個相當熱的國家，我不想多穿任何東西。", "prefer not to + 原形，表示偏好不做某事。", "スペインは あついです。", "Spain is hot.", 49], ["沒有魔法除非你創造", "B1-N3", "There is no magic in the world unless you create it.", "{自分|じぶん}で{作|つく}らない{限|かぎ}り、{世界|せかい}に{魔法|まほう}はない。", "除非你自己創造，否則世界上沒有魔法。", "unless = if not，用於提出唯一條件。", "まほうは じぶんで つくります。", "You make your own magic.", 97], ["seafood diet 笑話", "B1-N3", "It's when you see food, you eat it.", "{食|た}べ{物|もの}を{見|み}たら{食|た}べる、ということです。", "就是你看到食物，就把它吃掉。", "see food 與 seafood 諧音。", "たべものを みたら たべます。", "I eat food when I see it.", 123], ["推薦必去景點", "B1-N3", "This is a place where you got to go if you're ever in Alicante.", "アリカンテに{来|く}ることがあれば、ここは{絶対|ぜったい}{行|い}くべき{場所|ばしょ}です。", "如果你哪天來阿利坎特，這是必去的地方。", "got to 是 have got to 的口語省略。", "ここは いい ばしょです。", "This is a good place.", 162], ["獨自約會", "B1-N3", "She's on a solo date with her book in her hands, just reading and enjoying her time.", "{彼女|かのじょ}は{本|ほん}を{手|て}に、ひとりデートで{読書|どくしょ}を{楽|たの}しんでいる。", "她手拿著書在自己一人約會，只是閱讀並享受時光。", "with + 名詞 + in her hands 是伴隨狀態。", "かのじょは ほんを よんで います。", "She is reading a book.", 239], ["喝水保持水分", "B1-N3", "I did my research and I discovered that your body really needs water.", "{調|しら}べてみたら、{体|からだ}は{本当|ほんとう}に{水|みず}が{必要|ひつよう}だと{分|わ}かりました。", "我做了功課，發現身體真的需要水。", "I did my research 是常用的口語表達。", "からだには みずが ひつようです。", "Your body needs water.", 460], ["還好很好走", "B1-N3", "Thank God Spain is walkable. That's a good phrase for you to learn.", "スペインが{歩|ある}きやすくて{助|たす}かる。いい{表現|ひょうげん}なので{覚|おぼ}えてね。", "還好西班牙適合步行。這是個值得學的好片語。", "Thank God + 子句表示慶幸。", "スペインは あるきやすいです。", "Spain is easy to walk in.", 387], ["海與大洋的差別", "B1-N3", "Whenever I see water, it's always ocean for me.", "{水|みず}を{見|み}ると、いつも{私|わたし}には{大洋|たいよう}に{見|み}える。", "每當我看到水，對我來說永遠都是 ocean。", "Whenever 表示「每當」。", "うみが すきです。", "I like the sea.", 594]];
 const TIPS = [["介紹新單字", "A2-N4", "There is something called commando.", "コマンドーというものがあります。", "用 There is something called 加上新詞，介紹你學到的單字。"], ["推薦景點", "B1-N3", "If you're ever in Alicante, come and check it out.", "もしアリカンテに{来|く}ることがあれば、ぜひ{見|み}てみてください。", "把地名換成你的城市，練習 if you're ever in 的推薦語氣。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

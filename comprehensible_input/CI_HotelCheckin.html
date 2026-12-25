@@ -535,11 +535,11 @@ const PHRASES = [["check into", "A2-N4", "～にチェックインする", "辦�
 const SENTS = [["詢問訂房", "A2-N4", "Hello and welcome to our hotel. Do you have a reservation?", "いらっしゃいませ。ご{予約|よやく}はございますか。", "歡迎光臨，請問您有訂房嗎？", "櫃檯接待第一句，必聽懂。", "{予約|よやく}はありますか。", "Do you have a reservation?", 30], ["確認拼寫", "A2-N4", "How do you spell it?", "つづりはどう{書|か}きますか。", "請問怎麼拼？", "簡短好用，各種場合都能問姓名拼法。", "{名前|なまえ}を{書|か}いてください。", "Please write your name.", 49], ["確認住宿天數", "A2-N4", "You booked one room for three nights, correct?", "ひと{部屋|へや}を{三泊|さんぱく}ご{予約|よやく}ですね。", "您訂了一間房三晚，對嗎？", "句尾加 correct? 做確認。", "{三日|みっか}ここに{泊|と}まります。", "I stay here for three days.", 67], ["詢問付款", "A2-N4", "How would you like to pay? With credit card or cash?", "お{支払|しはら}いはどうなさいますか。クレジットカードですか、{現金|げんきん}ですか。", "您想怎麼付款？信用卡還是現金？", "How would you like to ... 是服務業常見的選項問法。", "カードで{払|はら}います。", "I pay with a card.", 85], ["說明早餐與退房", "B1-N3", "The breakfast is from 7:00 a.m. until 10:00 a.m. on the second floor. Check-out is at 11:00 a.m.", "{朝食|ちょうしょく}は{二階|にかい}で{七時|しちじ}から{十時|じゅうじ}までです。チェックアウトは{十一時|じゅういちじ}です。", "早餐在二樓，七點到十點；退房是十一點。", "from ... until ... 與 on the second floor 一次學會。", "{朝|あさ}ごはんは{七時|しちじ}からです。", "Breakfast is at seven.", 109], ["婉拒行李協助", "A2-N4", "Nah, I'm good. I have only one carry-on and a backpack.", "いや、{大丈夫|だいじょうぶ}。{機内持|きないも}ち{込|こ}みひとつとリュックだけだから。", "不用了，我只有一個隨身行李和一個背包。", "Nah, I'm good 是輕鬆婉拒的口語。", "{荷物|にもつ}は{少|すこ}しだけです。", "I have a few bags.", 127], ["認識滅火器", "B1-N3", "This is called a fire extinguisher. I want you to try to say it.", "これは「ファイヤー・エクスティンギッシャー」と{言|い}います。{言|い}ってみてください。", "這叫 fire extinguisher，請你試著唸唸看。", "This is called ... 是介紹新單字的好句型。", "これは{何|なん}ですか。", "What is this?", 238], ["介紹插座", "B1-N3", "This is a wall plug. That's where you can plug in your device to get some juice.", "これはコンセント。ここにスマホなどをつないで{充電|じゅうでん}できます。", "這是牆上插座，你可以在這裡插上裝置充電。", "get some juice 是「充電」的口語講法。", "ここで{充電|じゅうでん}します。", "I charge my phone here.", 319]];
 const TIPS = [["入住問答", "A2-N4", "Yes, I did book it online through booking.com.", "はい、ネットで{予約|よやく}しました。", "did book 用來強調，did 重讀。"], ["指引位置", "B1-N3", "The elevator is around the corner on your left.", "エレベーターは{角|かど}を{曲|ま}がった{左側|ひだりがわ}です。", "around the corner 連讀，注意 corner 的 r 音。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

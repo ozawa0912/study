@@ -537,11 +537,11 @@ const PHRASES = [["{上野|うえの}といえばパンダ", "B1-N3", "speaking 
 const SENTS = [["#01 上野印象｜說到上野當然是熊貓", "A2-N4", "{上野|うえの}といえばやっぱりパンダですよね。", "Speaking of Ueno, it has to be pandas, right?", "說到上野果然還是熊貓對吧。", "「〜といえば」帶出大家共同的代表印象，「やっぱり」表示果然如此。", "うえの は パンダ が ゆうめいです。", "Ueno is famous for pandas.", 55], ["#02 結帳確認｜外帶加冰咖啡", "A2-N4", "じゃ、こちらお{持|も}ち{帰|かえ}りでアイスコーヒー{1つ|ひとつ}お{願|ねが}いします。", "Then, I'll take this to go and one iced coffee, please.", "那這些外帶，再麻煩一杯冰咖啡。", "「お持ち帰り（外帶）」常與「店内（內用）」對比使用。", "これを もってかえります。アイスコーヒーを ひとつ ください。", "I will take this home. One iced coffee, please.", 531], ["#03 剛出爐｜烤好沒多久的美味", "B1-N3", "{焼|や}き{立|た}ては{焼|や}いてからほとんど{時間|じかん}が{経|た}っていません。", "Freshly baked means almost no time has passed since baking.", "剛出爐的意思是烤好後幾乎沒過什麼時間。", "動詞ます形去ます＋「たて」表示剛完成，如「炊きたて（剛煮好飯）」。", "やいた ばかりで、とても あたらしいです。", "It was just baked and is very fresh.", 955], ["#04 柔軟表達｜用「かな」柔和說出偏好", "B1-N3", "{僕|ぼく}ならカスタードかな。", "If it were me, maybe custard.", "如果是我的話，大概會選卡士達吧。", "名詞後直接加「かな」可以緩和語氣，聽起來自然不強勢。", "ぼくは カスタードが すきです。", "I like custard.", 1100]];
 const TIPS = [["1. 聯想句型「〜といえば」", "B1-N3", "{上野|うえの}といえばアメ{横|よこ}だよね。", "Speaking of Ueno, it's Ameyoko.", "聽到名詞後想補充代表事物或延伸話題時，用「名詞＋といえば」最自然。"], ["2. 剛完成「〜たて」", "A2-N4", "{焼|や}き{立|た}てパン ／ {炊|た}き{立|た}てご{飯|はん}", "freshly baked bread / freshly cooked rice", "動詞ます形去ます＋「たて」，常用於食物新鮮出爐或剛做好的狀態。"], ["3. 猶豫選擇「〜ようかな」", "A2-N4", "どっちから{食|た}べようかな。", "Which one should I eat first?", "動詞意志形＋「かな」適合用來表達自言自語或溫和提出想法。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

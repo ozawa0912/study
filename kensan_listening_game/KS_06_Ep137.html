@@ -537,11 +537,11 @@ const PHRASES = [["{傘|かさ}をさす", "A2-N4", "hold up an umbrella", "撐�
 const SENTS = [["#01 撐傘動詞｜打開來撐著的雨傘", "A2-N4", "{手|て}に{持|も}って、これをさします。{開|ひら}いて、さしますね。", "You hold it in your hand and put it up. You open it and hold it up.", "拿在手上，把它撐起來。打開來撐呢。", "記住搭配：開傘「傘を開く」、撐傘「傘をさす」、收傘「傘を閉じる」。", "かさを ひらいて さします。", "You open and hold up an umbrella.", 515], ["#02 評價兩極｜納豆是愛恨分明的食物", "B1-N3", "{混|ま}ぜると、ネバネバして、{結構|けっこう}{好|す}き{嫌|きら}いが{分|わ}かれる。", "When you mix it, it gets sticky, and opinions are quite divided.", "攪拌之後會黏呼呼的，大家的喜好相當兩極呢。", "「ネバネバ」形容納豆、秋葵那種牽絲的黏稠感。", "まぜると ねばねばして、すきな ひとと きらいな ひとが います。", "When mixed, it is sticky; some love it and some hate it.", 830], ["#03 物價比較｜台灣的納豆大約是日本的五倍", "A2-N4", "{台湾|たいわん}の{納豆|なっとう}は{日本|にほん}の{納豆|なっとう}の5{倍|ばい}ぐらいです。", "Natto in Taiwan is about 5 times the price of natto in Japan.", "台灣的納豆大約是日本納豆的五倍價錢呢。", "表達倍數直接用數字＋「倍（ばい）」，例如 2倍、3倍、5倍。", "たいわんの なっとうは にほんより 5ばい たかいです。", "Natto in Taiwan is 5 times more expensive than in Japan.", 935], ["#04 獨居開伙｜大學開始自己做飯", "B1-N3", "{僕|ぼく}は{大学生|だいがくせい}の{時|とき}に{初|はじ}めて1{人暮|ひとりぐ}らしをしたので、そのアパートでこれを{始|はじ}めました。", "When I was a college student, I lived alone for the first time, so I started doing this in that apartment.", "我大學時第一次一個人住，所以就在那間公寓開始自己開伙了。", "在日本「一人暮らし（ひとりぐらし）」常搭配「自炊（じすい）」一起使用。", "だいがくの とき、ひとりで すみはじめて、じぶんで りょうりしました。", "In college, I started living alone and cooked for myself.", 1461], ["#05 咖啡廳詢問｜請問要吸菸席還是禁菸席", "A2-N4", "「{喫煙席|きつえんせき}と{禁煙席|きんえんせき}ありますけど、どちらがよろしいですか？」って。", "'We have smoking and non-smoking seats, which would you prefer?'", "店員問我：「我們有吸菸席和禁菸席，請問您想要哪一種呢？」", "「どちらがよろしいですか」是店員詢問選擇時最標準的敬語句型。", "「きつえんせき と きんえんせき、どちらが いいですか。」", "'Which do you prefer, smoking or non-smoking seat?'", 1620], ["#06 越往大城越貴｜房租隨著城市規模上升", "B1-N3", "{大|おお}きい{街|まち}に{行|い}けば{行|い}くほど、これは{高|たか}くなります。", "The bigger the city you go to, the more expensive this gets.", "越去大城市，這個（房租）就越貴。", "「〜ば〜ほど」是 N3 超高頻句型，前項放假定形，後項接「ほど」。", "おおきい まちに いくと、やちんが たかく なります。", "When you go to a big city, rent becomes expensive.", 1749]];
 const TIPS = [["1. 用「〜ば〜ほど」表達「越……越……」", "B1-N3", "{大|おお}きい{街|まち}に{行|い}けば{行|い}くほど、{家賃|やちん}が{高|たか}くなります。", "The bigger the city, the higher the rent.", "這個句型會重複同一個動詞或形容詞，例如「練習すればするほど上手になる（越練習越進步）」。"], ["2. 日本餐廳＆生活常見對比詞", "A2-N4", "{喫煙席|きつえんせき} vs {禁煙席|きんえんせき} ／ {片道|かたみち} vs {往復|おうふく}", "smoking vs non-smoking / one-way vs round-trip", "把反義詞成對記憶最快，本集還出現了「家賃（房租）」與「ローン（房貸）」的對比。"], ["3. 「雨傘」與「陽傘」的不同說法", "B1-N3", "{傘|かさ}・{折|お}りたたみ{傘|がさ}・{日傘|ひがさ}", "umbrella / folding umbrella / parasol", "注意連濁變化：「折りたたみ＋傘」唸成「おりたたみがさ」、「日＋傘」唸成「ひがさ」。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

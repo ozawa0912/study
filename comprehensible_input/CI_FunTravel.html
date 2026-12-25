@@ -535,11 +535,11 @@ const PHRASES = [["comprehensible input", "B1-N3", "{理解可能|りかいか�
 const SENTS = [["介紹學習方法", "B1-N3", "Let's learn English the natural way where I'll be traveling through Switzerland.", "{自然|しぜん}な{方法|ほうほう}で{英語|えいご}を{学|まな}ぼう。スイスを{旅|たび}しながらね。", "讓我們用自然的方式學英文，我會在瑞士旅行。", "the natural way 指理解式輸入，邊旅行邊學。", "たびをしながらえいごをべんきょうします。", "I learn English and travel.", 0], ["解釋坡道", "B1-N3", "I'm walking uphill a little bit right here. So, it's called a ramp.", "ここは{少|すこ}し{上|のぼ}り{坂|ざか}。これはスロープと{呼|よ}ばれる。", "我在這裡稍微往上坡走，這叫做 ramp。", "uphill＝往上坡；it's called… 是教學解釋用語時的好句型。", "ここはさかです。", "This is a slope.", 212], ["訪問路人", "A2-N4", "Excuse me, ladies. Are you Swiss?", "すみません、お{嬢|じょう}さんたち。スイスの{方|かた}ですか。", "打擾一下，女士們，你們是瑞士人嗎？", "Excuse me 加稱呼，自然的搭話開場。", "あなたはスイスじんですか。", "Are you Swiss?", 235], ["談約會付帳", "B1-N3", "In Scotland, when you're dating a guy, does the guy pay in a restaurant or do you split it?", "スコットランドでは、{男性|だんせい}とデートするとき、{男性|だんせい}が{払|はら}いますか、それとも{割|わ}り{勘|かん}ですか。", "在蘇格蘭，和男生約會時，是男生付錢還是各付各的？", "pay or split 的二選一問法，split it＝平分。", "わりかんにしますか。", "Do you pay half?", 273], ["表示不挑剔", "B1-N3", "Oh, I'm not picky, as long as he's nice and friendly.", "ああ、{私|わたし}はえり{好|ご}みしないよ。{優|やさ}しくて{親切|しんせつ}なら。", "喔，我不挑，只要他人好又友善。", "as long as 引導條件；picky 形容挑剔。", "やさしいひとがすきです。", "I like kind people.", 307], ["說明城堡", "B1-N3", "A castle is just like a house. A large house usually made out of stone.", "{城|しろ}は{家|いえ}のようなもの。{普通|ふつう}は{石|いし}で{造|つく}られた{大|おお}きな{家|いえ}だよ。", "城堡就像房子，通常是石頭造的大房子。", "made out of 表示材料；用簡單詞解釋新字。", "しろはおおきないえです。", "A castle is a big house.", 359], ["通道很窄", "B1-N3", "That's narrow. That's very narrow. My shoulders can barely fit through here, guys.", "せまいなあ、とても{狭|せま}い。{肩|かた}がぎりぎり{通|とお}るくらいだよ。", "好窄，非常窄，我的肩膀勉強才擠得過去。", "barely 表示「勉強、幾乎不」。", "このみちはせまいです。", "This road is narrow.", 480], ["高個子彎腰", "B1-N3", "You guys got to bend down if you are pretty tall.", "{背|せ}が{高|たか}いなら、かがまなきゃいけないよ。", "如果你滿高的，就得彎下身。", "got to＝have to；pretty tall 的 pretty 是「相當」。", "せがたかいと、あたまをさげます。", "Tall people bend down.", 549], ["與學生閒聊", "B1-N3", "I wasn't prepared for this. I thought I was having a casual lunch.", "{準備|じゅんび}してなかった。{気軽|きがる}な{昼食|ちゅうしょく}のつもりだったのに。", "我沒準備好，我以為只是輕鬆吃個午餐。", "be prepared for 表示有所準備；casual lunch＝輕鬆午餐。", "ひるごはんをたべます。", "I eat lunch.", 839]];
 const TIPS = [["搭話與詢問來歷", "A2-N4", "Excuse me, ladies. Where are you from?", "すみません。どこの{出身|しゅっしん}ですか。", "Excuse me 尾音略降，Where are you from 重音在 where 與 from。"], ["表達不挑剔", "B1-N3", "I'm not picky, as long as he's nice and friendly.", "えり{好|ご}みしません。{優|やさ}しくて{親切|しんせつ}なら。", "as long as 連讀成 as-long-as，nice and 連音為 nice-n。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

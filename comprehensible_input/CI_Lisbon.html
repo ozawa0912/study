@@ -535,11 +535,11 @@ const PHRASES = [["do you mind being recorded", "B1-N3", "{録画|ろくが}さ�
 const SENTS = [["徵求錄影同意", "B1-N3", "Do you mind being recorded for the YouTube channel?", "YouTubeチャンネルのために{録画|ろくが}されても{構|かま}いませんか。", "你介意為了 YouTube 頻道被錄影嗎？", "Do you mind + 動名詞是禮貌請求；對方答 No 才代表不介意。", "ビデオをとってもいいですか。", "Can I film a video?", 18], ["隨口邀約同行", "A2-N4", "I'm on the way to the market, so you can join me.", "{市場|いちば}へ{行|い}く{途中|とちゅう}なので、{一緒|いっしょ}に{来|き}てもいいですよ。", "我正要去市場，所以你可以跟我一起。", "on the way to 後接地點，so you can join me 是自然的邀請。", "いちばへ いっしょに いきましょう。", "Let's go to the market together.", 37], ["坦承過去的英文很爛", "B1-N3", "Even in 2009, my English sucked, to be honest.", "{正直|しょうじき}、2009{年|ねん}になっても{私|わたし}の{英語|えいご}はひどかった。", "老實說，到 2009 年我的英文都還很糟。", "sucked 是口語的「很爛」，後面接 to be honest 緩和語氣。", "わたしは えいごが にがてでした。", "My English was bad.", 140], ["什麼叫習慣", "B1-N3", "A habit is something that you got used to, something that you are doing over and over again.", "{習慣|しゅうかん}とは、{慣|な}れていて、{何度|なんど}も{繰|く}り{返|かえ}してやることです。", "習慣就是你已經習慣、一再重複去做的事。", "用 is something that 來下定義，是解釋單字的好句型。", "まいにち ほんを よみます。", "I read a book every day.", 270], ["對旅行仍充滿渴望", "B1-N3", "But for now, I'm still hungry for travels.", "でも{今|いま}はまだ、{旅|たび}がしたくてたまらない。", "不過現在，我還是渴望旅行。", "hungry for 用來比喻強烈渴望，不限於食物。", "まだ たびが したいです。", "I still want to travel.", 397], ["天氣熱但還好", "B1-N3", "It could be worse, to be honest.", "{正直|しょうじき}、もっとひどいこともあり{得|え}る。", "老實說，也可能更糟。", "could be worse 是「還算可以」的看開用法。", "あつい ですが、いい てんきです。", "It is hot, but it is nice.", 221], ["幸運趕上爵士音樂節", "B1-N3", "And they have a jazz festival every year, and I was lucky to get there.", "{毎年|まいとし}ジャズフェスティバルがあって、{運|うん}よくそこに{行|い}けた。", "他們每年都有爵士音樂節，我很幸運能去到那裡。", "lucky to + 原形動詞 表示「很幸運能…」。", "ジャズの おまつりに いきました。", "I went to a jazz festival.", 454], ["解釋海鮮飲食的雙關", "B1-N3", "Seafood diet means you eat food only when you see it.", "シーフードダイエットとは、{食|た}べ{物|もの}を{見|み}たときだけ{食|た}べるという{意味|いみ}です。", "Seafood diet 的意思是：只要看到食物就吃。", "see food 與 seafood 同音，是英文常見的文字遊戲。", "たべものを みたら たべます。", "I eat when I see food.", 738], ["留言幫助影片被推薦", "B1-N3", "If you leave a comment, YouTube will see that more people are leaving comments below our videos.", "コメントを{残|のこ}すと、{動画|どうが}にコメントが{増|ふ}えているとYouTubeが{判断|はんだん}します。", "如果你留言，YouTube 就會看到我們影片下有更多人留言。", "If + 現在式, will + 原形 是典型的條件句。", "コメントを かいて ください。", "Please write a comment.", 619]];
 const TIPS = [["問對方意願", "A2-N4", "Would you like to do a video with me?", "{私|わたし}と{一緒|いっしょ}に{動画|どうが}を{撮|と}りませんか。", "Would you like to 後接原形動詞，是禮貌邀請，可替換成任何活動。"], ["描述所見之物", "A2-N4", "This is a sidewalk, and this is the road.", "これは{歩道|ほどう}で、これは{道路|どうろ}です。", "邊走邊描述眼前事物，是理解式輸入最簡單的練習法。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

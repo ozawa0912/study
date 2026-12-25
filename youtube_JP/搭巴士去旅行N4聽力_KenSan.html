@@ -392,11 +392,11 @@ const PHRASES = [["{早|はや}めに{行|い}きますね", "A2-N4", "I'll head
 const SENTS = [["開玩笑說不是包車", "A2-N4", "このバスは{貸切|かしきり}じゃないですよ。たまたま{空|す}いているだけです。", "This bus isn't chartered—it just happens to be empty!", "這台巴士不是包車喔，只是剛好很空而已。", "餐廳包場或旅遊包車都叫「貸切（かしきり）」。"], ["提早出發搭車", "A2-N4", "{道|みち}が{混|こ}むかもしれないので、{早|はや}めに{行|い}きますね。", "The road might be busy, so I'll leave a bit early.", "路上可能會塞車，所以我提早一點出門喔。", "「〜かもしれない」表示「也許、可能」。"], ["稱讚小鎮與建築", "A2-N4", "ここは{雰囲気|ふんいき}もいいし、{建物|たてもの}もすごいきれいです。", "The atmosphere here is great, and the buildings are super pretty too.", "這裡的氛圍很好，而且建築物也非常漂亮。", "旅遊打卡形容景點最道地的讚美句！"], ["出門找午餐", "A1-N5", "おなかがすいたので、お{昼|ひる}ご{飯|はん}を{探|さが}しに{行|い}きます。", "I'm hungry, so I'm going to look for lunch.", "肚子餓了，我去附近找午餐吃。", "「おなかがすいた」＋「〜しに行く」超實用組合。"], ["滿足地回飯店", "A2-N4", "だいたい{雰囲気|ふんいき}を{味|あじ}わったので、そろそろホテルに{帰|かえ}ります。", "I've pretty much soaked in the atmosphere, so I'll head back to the hotel soon.", "差不多把這裡的氛圍都感受過了，差不多要回飯店囉。", "「そろそろ」表示「差不多該…了」。"]];
 const TIPS = [];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -478,7 +478,7 @@ function render(){
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>'
         + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(t[2])+'</div>'+jpB(t[2])+'</div>'
         + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(t[3])+'</div>'+enB(t[3])+'</div>'
-        + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+        + '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

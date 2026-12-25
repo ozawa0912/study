@@ -535,11 +535,11 @@ const PHRASES = [["get the heck out of", "B1-N3", "~からさっさと{出|で}�
 const SENTS = [["拍片初衷", "B1-N3", "I travel a lot all over the world, and I record videos like this so you could learn your English and have fun.", "{私|わたし}は{世界中|せかいじゅう}をよく{旅行|りょこう}して、こんなビデオを{撮|と}って、みなさんが{楽|たの}しく{英語|えいご}を{学|まな}べるようにしています。", "我常常環遊世界，拍這樣的影片，讓你們能開心學英文。", "so you could 表示目的", "{私|わたし}は{旅行|りょこう}が{好|す}きです。", "I like to travel.", 40], ["期待", "A2-N4", "I'm looking forward to seeing it myself.", "{私|わたし}も{自分|じぶん}で{見|み}るのを{楽|たの}しみにしています。", "我自己也很期待看到它。", "looking forward to + V-ing", "{私|わたし}はそれを{楽|たの}しみにしています。", "I am happy to see it.", 122], ["學習建議", "B1-N3", "I always tell people you should learn phrases not words.", "{私|わたし}はいつも、{単語|たんご}ではなくフレーズを{学|まな}ぶべきだと{言|い}っています。", "我總是告訴大家，應該學片語而不是單字。", "should 給建議，not 做對比", "フレーズを{学|まな}びましょう。", "Learn phrases.", 282], ["公車趣事", "B1-N3", "That guy in the bus told us to get the heck out of the bus.", "あのバスの{男|おとこ}の{人|ひと}が、{私|わたし}たちにバスから{降|お}りろと{言|い}いました。", "公車上那個人叫我們趕快滾下車。", "tell someone to + V", "バスから{降|お}ります。", "We get off the bus.", 322], ["活在當下", "B1-N3", "We're not so worried about tomorrow.", "{私|わたし}たちはあまり{明日|あした}のことを{心配|しんぱい}しません。", "我們不太擔心明天。", "be worried about", "{明日|あした}は{大丈夫|だいじょうぶ}です。", "Tomorrow is fine.", 402], ["耐心", "B1-N3", "It teaches you the power of patience.", "それは{忍耐|にんたい}の{力|ちから}を{教|おし}えてくれます。", "它教你耐心的力量。", "teach you the power of ~", "{待|ま}つのは{大切|たいせつ}です。", "Waiting is important.", 563], ["成就", "B1-N3", "It's not about how much you have achieved.", "どれだけ{成|な}し{遂|と}げたかが{大事|だいじ}なのではありません。", "重點不在於你成就了多少。", "It's not about ~ 句型", "{大事|だいじ}なのは{気持|きも}ちです。", "Feelings are important.", 640], ["文化差異", "B1-N3", "What's the biggest difference between US and Europe?", "アメリカとヨーロッパの{一番|いちばん}の{違|ちが}いは{何|なん}ですか。", "美國和歐洲最大的差異是什麼？", "the biggest difference between A and B", "{違|ちが}いは{何|なん}ですか。", "What is the difference?", 840], ["海邊", "A2-N4", "All right, we're next to the sea.", "よし、{海|うみ}のそばに{来|き}ました。", "好，我們到海邊了。", "next to 表示旁邊", "{海|うみ}が{見|み}えます。", "I can see the sea.", 920]];
 const TIPS = [["跟讀：學片語", "A2-N4", "You should learn phrases, not words.", "{単語|たんご}ではなく、フレーズを{学|まな}ぶべきです。", "注意 should 弱讀、phrases 結尾的 s 音"], ["跟讀：活在當下", "B1-N3", "We live most of the time in the moment.", "{私|わたし}たちはほとんどの{時間|じかん}を{今|いま}この{瞬間|しゅんかん}に{生|い}きています。", "練習 most of the time 的連音"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

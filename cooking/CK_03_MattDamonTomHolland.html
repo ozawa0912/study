@@ -535,11 +535,11 @@ const PHRASES = [["bait and switch", "B2-N2", "{おとり商法|しょうほう}
 const SENTS = [["#01 廚房怨念｜洗起司刨絲器超麻煩", "B1-N3", "Cleaning a cheese grater is an absolute nightmare.", "チーズおろし{器|き}を{洗|あら}うのはまさに{悪夢|あくむ}です。", "清洗起司刨絲器簡直是一場惡夢。", "absolute 用於加強名詞 nightmare 的語氣。", "おろし{器|き}を{洗|あら}うのはとても{大変|たいへん}です。", "Washing a grater is very hard.", 0], ["#02 口味立場｜不喜歡鹹甜混搭的披薩", "B1-N3", "I don't like sweet with my savory when it comes to pizza.", "ピザに関しては、しょっぱいものに{甘|あま}いものが{混|ま}ざるのは{好|す}きではありません。", "講到披薩，我不喜歡鹹味裡面混著甜味（鳳梨）。", "when it comes to... 表示「說到……、論及……」。", "パイナップルがのったピザはあまり{好|す}きではありません。", "I don't really like pizza with pineapple.", 39], ["#03 健康轉變｜改吃無麩質飲食後好多了", "B1-N3", "I didn't know until a couple years ago that I had a gluten intolerance, and I feel so much better without it.", "2、3{年前|ねんまえ}までグルテン{不耐症|ふたいしょう}だと{知|し}りませんでしたが、やめたら{体調|たいちょう}がずっと{良|よ}くなりました。", "直到幾年前我才知道自己有麩質不耐，戒掉之後身體舒服多了。", "a couple years ago 幾年前；feel so much better 感覺好多了。", "パンをやめたら、おなかの{調子|ちょうし}が{良|よ}くなりました。", "After stopping bread, my stomach felt better.", 160], ["#04 英美詞彙｜酒吧洗碗工的名稱差異", "B1-N3", "In England I worked as a pot wash in a pub—that's what we call a dishwasher.", "イギリスではパブでポットウォッシュ（{皿洗|さらあらい}）として{働|はたら}いていました。", "我在英國的酒吧當過 pot wash——那就是我們對洗碗工的稱呼。", "what we call... 我們稱之為……。", "{昔|むかし}、レストランでアルバイトをしていました。", "I worked part-time at a restaurant before.", 200], ["#05 默契培養｜一起合作前先培養感情", "B1-N3", "Actually, cooking together is how we bonded before we started filming the movie.", "{実|じつ}は、{一緒|いっしょ}に{料理|りょうり}することで{撮影|さつえい}の{前|まえ}に{絆|きずな}を{深|ふか}めたんです。", "其實，開拍電影前我們就是靠一起做菜培養默契的。", "bond 當不及物動詞表示「建立緊密情誼」。", "{撮影|さつえい}の{前|まえ}にみんなでよく{食事|しょくじ}をしました。", "We often ate together before filming.", 250]];
 const TIPS = [["疊韻調侃", "B1-N3", "Spoon, schmoon!", "スプーンなんてどうでもいいよ！", "英文口語中將字首換成 schm-（源自意第緒語）用來表示「……算什麼、管它的」，帶點俏皮不屑的語氣。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

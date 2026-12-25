@@ -537,11 +537,11 @@ const PHRASES = [["テントを{立|た}てる", "A2-N4", "pitch a tent", "搭�
 const SENTS = [["#01 描述麵食｜通常用叉子吃的義大利麵", "A1-N5", "これはイタリアの{麺|めん}です。{普通|ふつう}、フォークで{食|た}べます。", "These are Italian noodles. Usually you eat them with a fork.", "這是義大利的麵條，通常用叉子吃。", "工具助詞用「で」，例如「フォークで」「箸（はし）で」。", "イタリアの たべものです。フォークで たべます。", "It is Italian food. You eat it with a fork.", 117], ["#02 簡稱說明｜日本人常把自動販賣機簡稱自販機", "A2-N4", "{日本人|にほんじん}は{話|はな}す{時|とき}、「{自販機|じはんき}」って{言|い}います。", "When Japanese people talk, they say 'jihanki'.", "日本人說話的時候，會簡稱為「自販機」。", "正式名稱「自動販売機」較長，口語取前、中、後三字縮為「自販機」。", "にほんじんは はなすとき、じはんきと いいます。", "When Japanese people talk, they say jihanki.", 590], ["#03 義務表達｜在家裡必須做的事情", "A2-N4", "{家|いえ}でしなきゃいけないことはたくさんあります。{例|たと}えば、{掃除|そうじ}、{洗濯|せんたく}、{料理|りょうり}、ごみ{捨|す}て。", "There are many things you have to do at home. For example, cleaning, laundry, cooking, taking out the trash.", "在家裡必須做的事情有很多，例如打掃、洗衣服、做菜、倒垃圾。", "「しなきゃいけない」是「しなければいけない」的口語縮略形式。", "いえで する ことが たくさん あります。そうじ、せんたく、りょうりです。", "There are many things to do at home: cleaning, laundry, cooking.", 702], ["#04 婉拒邀約｜不好意思明天我有事", "A2-N4", "「あ、{明日|あした}すいません、{用事|ようじ}があります」って{言|い}えます。", "You can say, 'Oh, sorry, I have an errand tomorrow.'", "可以說：「啊，不好意思，我明天有事情。」", "「家事」專指家務事；「用事」泛指所有要辦的私事，是禮貌拒絕邀約的萬用詞。", "すみません、あした ようじが あります。", "Sorry, I have plans tomorrow.", 853], ["#05 便利家電｜加熱超市或超商買的食物", "A2-N4", "スーパーとかコンビニで{買|か}った{食|た}べ{物|もの}、ちょっと{温|あたた}めたい{時|とき}、この{機械|きかい}で{温|あたた}めることができます。", "When you want to warm up food bought at a supermarket or convenience store, you can heat it with this machine.", "想稍微加熱在超市或超商買的食物時，可以用這台機器加熱。", "「〜ことができます」表示「可以做……」，是 N5 最基礎的可能表達。", "コンビニの たべものを この きかいで あたためます。", "You warm up convenience store food with this machine.", 994], ["#06 超商禮貌｜請店員幫忙加熱的說法", "A2-N4", "{店員|てんいん}さんに{温|あたた}めてもらいたい{時|とき}、その{時|とき}は「{温|あたた}めてください」って{言|い}います。", "When you want the clerk to heat it up for you, you say 'Please warm it up.'", "想請店員幫忙加熱的時候，這時候會說「請幫我加熱（温めてください）」。", "切記對店員不要說「チンしてください」，用「温めてください」才禮貌自然。", "おみせの ひとに「あたためてください」と いいます。", "You say 'Please warm it up' to the store staff.", 1137]];
 const TIPS = [["1. 分辨「家事（かじ）」與「用事（ようじ）」", "A2-N4", "{家事|かじ}（{掃除|そうじ}・{洗濯|せんたく}） vs {用事|ようじ}（{予定|よてい}）", "housework vs personal errand", "「家事」是打掃、洗衣服、做飯、倒垃圾等家務；「用事」則是指需要處理的私事或行程，拒絕邀約時說「用事があります」最萬用。"], ["2. 什麼時候說「チンする」？", "A2-N4", "{家族|かぞく}：{チンして！} ／ {店員|てんいん}：{温|あたた}めてください。", "Family: Zap it! / Clerk: Please heat it up.", "在家對家人或朋友可以說「レンジでチンする」，但在超商對店員一定要說「温めてください」，聽店員問「温めますか？」則回「お願いします」或「大丈夫です」。"], ["3. 口語縮略「〜なきゃいけない」", "A2-N4", "しなきゃいけない ＝ しなければいけない", "have to do", "日本人在日常聊天中極少唸完「なければ」，幾乎都縮成「なきゃ」或「なくちゃ」，聽力練習時務必熟悉。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

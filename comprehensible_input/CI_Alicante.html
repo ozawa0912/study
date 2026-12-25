@@ -535,11 +535,11 @@ const PHRASES = [["live in the moment", "B1-N3", "{今|いま}を{生|い}きる
 const SENTS = [["西班牙的生活哲學", "B1-N3", "In Spain, we live in the moment.", "スペインでは、{私|わたし}たちは{今|いま}を{生|い}きています。", "在西班牙，我們活在當下。", "live in the moment 是常見的生活態度片語。", "スペインの ひとは いまを たのしみます。", "People in Spain enjoy the moment.", 15], ["美國人的態度", "B1-N3", "In the US, we're all about future.", "アメリカでは、{未来|みらい}が{何|なに}より{大事|だいじ}です。", "在美國，我們最重視未來。", "be all about 強調「最看重」，口語自然。", "アメリカでは みらいが たいせつです。", "In the US, the future is important.", 17], ["住在海邊的夢想", "B1-N3", "I've always wanted to live close to the beach. It was a dream. Now I'm living the dream.", "ずっと{海|うみ}の{近|ちか}くに{住|す}みたかった。{今|いま}は{夢|ゆめ}を{生|い}きている。", "我一直想住在海邊。現在我正過著夢想的生活。", "現在完成式表示一直以來的願望。", "うみの ちかくに すみたいです。", "I want to live near the sea.", 25], ["相信並努力", "B1-N3", "When you believe it and you work hard for it, it's possible.", "{信|しん}じて{努力|どりょく}すれば、{可能|かのう}になる。", "當你相信它並為它努力，就有可能。", "When 子句表示一般真理。", "がんばれば できます。", "If you try hard, you can do it.", 42], ["怕被放鴿子", "B1-N3", "If they're not going to bail on me.", "ドタキャンされなければ、ポーランドで{動画|どうが}を{撮|と}ります。", "如果她們不放我鴿子，我會在波蘭拍影片。", "bail on 是口語的「爽約」。", "ともだちが きたら、いっしょに いきます。", "If my friends come, we go together.", 104], ["引體向上還在練", "A2-N4", "One pull-up. I'm still working on it.", "{懸垂|けんすい}は1{回|かい}。まだ{練習中|れんしゅうちゅう}です。", "一下引體向上。我還在努力中。", "still working on it 謙虛又自然。", "まだ れんしゅうちゅうです。", "I am still practicing.", 211], ["明天要回健身房", "A2-N4", "I have to be back in the gym tomorrow morning.", "{明日|あした}の{朝|あさ}はジムに{戻|もど}らなければなりません。", "我明天早上得回到健身房。", "have to be back in 是影片中被推薦的實用句型。", "あした ジムに いきます。", "I go to the gym tomorrow.", 278], ["改變人生的一句話", "B1-N3", "Would you like to take another person on your farm?", "もう{一人|ひとり}{農場|のうじょう}で{雇|やと}っていただけませんか。", "你願意在農場再多收一個人嗎？", "Would you like to 是禮貌詢問，可套用在各種邀約。", "コーヒーは いかがですか。", "Would you like some coffee?", 352], ["戶外運動區", "B1-N3", "Outdoor exercising. That's something the US misses quite a lot.", "{屋外|おくがい}での{運動|うんどう}は、アメリカにはかなり{足|た}りないものです。", "戶外運動空間，這是美國很缺乏的。", "miss 在此是「缺少」，並非「想念」。", "ソトで うんどうします。", "I exercise outside.", 395]];
 const TIPS = [["練習邀請句型", "A2-N4", "Would you like to play soccer?", "サッカーをしませんか。", "把 Would you like to 後面換成你想邀請的活動，反覆練習。"], ["說出行程責任", "A2-N4", "I have to be back in the gym tomorrow morning.", "{明日|あした}の{朝|あさ}はジムに{戻|もど}らなければなりません。", "替換地點與時間，造出自己的 have to be back 句子。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

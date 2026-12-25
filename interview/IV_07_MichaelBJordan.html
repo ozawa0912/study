@@ -535,11 +535,11 @@ const PHRASES = [["leave one's mark", "B1-N3", "{足跡|そくせき}・{功績|
 const SENTS = [["#01 名字意義｜中間名 Bakari 的含義", "B1-N3", "The B stands for Bakari; it's Swahili and it means noble promise.", "Bはバカリの{略|りゃく}で、スワヒリ{語|ご}で「{気高|けだか}い{約束|やくそく}」という{意味|いみ}です。", "B 代表 Bakari，是史瓦希里語，意思是「高貴的承諾」。", "stand for 表示字母縮寫「代表……」。", "ミドルネームには{特別|とくべつ}な{意味|いみ}があります。", "My middle name has a special meaning.", 52], ["#02 人生志向｜想在世界上留下印記", "B1-N3", "I think I'm pretty passionate, and I really want to leave my mark on this world.", "{自分|じぶん}はかなり{情熱的|じょうねつてき}だと{思|おも}いますし、この{世界|せかい}に{足跡|そくせき}を{残|のこ}したいです。", "我覺得自己很有熱情，也真的很想在這個世界上留下屬於自己的印記。", "leave one's mark on... 是常見的勵志表達。", "{世界|せかい}に{良|よ}い{影響|えいきょう}を{与|あた}えたいです。", "I want to have a good impact on the world.", 80], ["#03 家庭價值｜從父母身上學到的特質", "B1-N3", "The best trait I got from my parents is compassion.", "{両親|りょうしん}から{受|う}け{継|つ}いだ一番の{長所|ちょうしょ}は{思|おも}いやりです。", "我從父母身上學到最棒的特質，就是同理心與關懷。", "trait 指人的「性格特質」。", "{両親|りょうしん}から{優|やさ}しさを{学|まな}びました。", "I learned kindness from my parents.", 165], ["#04 旅遊嚮往｜最想去東京而且超愛動漫", "A2-N4", "The location I'd love to go to is Tokyo, Japan—I'm obsessed, anime is the best.", "{行|い}ってみたい{場所|ばしょ}は{東京|とうきょう}です。アニメが{最高|さいこう}で{夢中|むちゅう}なんです。", "我最想去的地方是日本東京——我超迷的，動漫最棒了。", "be obsessed (with...) 口語指「超著迷」。", "{日本|にほん}の{東京|とうきょう}に{行|い}ってアニメを{見|み}たいです。", "I want to go to Tokyo, Japan and watch anime.", 195], ["#05 體能極限｜為《金牌拳手》接受魔鬼訓練", "B1-N3", "Training for Creed was intense—the hardest thing I ever had to do physically.", "『クリード』の{トレーニング|とれーにんぐ}は{過酷|かこく}で、{肉体的|にくたいてき}にこれまでで一番つらかったです。", "為《金牌拳手》做訓練非常高強度，是我體能上做過最辛苦的事。", "physically 副詞限定「在體能方面」。", "{映画|えいが}のための{練習|れんしゅう}はとても{大変|たいへん}でした。", "The training for the movie was very hard.", 236], ["#06 夢幻感受｜在電玩裡操控自己", "B1-N3", "Playing myself in a video game feels surreal—I played it so much growing up.", "ゲームで{自分自身|じぶんじしん}を{操作|そうさ}するのは{夢|ゆめ}のようです。{子供|こども}のころずっと{遊|あそ}んでいましたから。", "在電玩裡操控自己感覺超不真實，我從小玩這款遊戲長大。", "growing up 當時間副詞「在成長過程中」。", "{子|こ}どものころの{夢|ゆめ}がかなって{嬉|うれ}しいです。", "I am happy my childhood dream came true.", 270], ["#07 約會禮儀｜主動買單與貼心開門", "B1-N3", "My number one dating rule is to always pick up the tab, and she never touches a doorknob.", "デートの一番のルールは、まず{お会計|かいけい}を{持|も}つことと、{彼女|かのじょ}にドアノブを{触|さわ}らせないことです。", "我的頭號約會準則是：一開始一定要主動買單，而且絕不讓她自己開門。", "pick up the tab 表示「付帳買單」。", "デートではいつも{相手|あいて}に{優|やさ}しくします。", "I am always kind on a date.", 311]];
 const TIPS = [["口語反應", "B2-N2", "That's a loaded question.", "それは答えにくい（罠のある）質問ですね。", "被問到容易引發粉絲爭論的話題（誰是今年 MVP）時，用 loaded question 幽默帶過。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

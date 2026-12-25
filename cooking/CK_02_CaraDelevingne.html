@@ -535,11 +535,11 @@ const PHRASES = [["to the brim", "B1-N3", "{縁|ふち}いっぱいまで・な�
 const SENTS = [["#01 學習心態｜允許犯錯才會進步", "A2-N4", "Don't worry, mistakes are allowed—that's how we learn.", "{心配|しんぱい}しないで、{失敗|しっぱい}してもいいんです。そうやって{学|まな}ぶのですから。", "別擔心，犯錯是被允許的——我們就是這樣學習的。", "that's how we learn 表示「這就是我們成長學習的方式」。", "{失敗|しっぱい}してもだいじょうぶ。そこから{学|まな}べます。", "It is okay to make mistakes; we learn from them.", 49], ["#02 社交偏好｜比起正式晚餐更喜歡自由走動", "B1-N3", "I don't like formal dinners because they feel like forced intimacy—I like to move around.", "かしこまったディナーは{無理|むり}やり{親密|しんみつ}にさせられる{気|き}がして{苦手|にがて}です。{動|うご}き{回|まわ}るのが{好|す}きなんです。", "我不喜歡正式坐著吃晚餐，因為感覺像被迫親密，我喜歡四處走動聊天。", "move around 四處走動。", "パーティーでは{自由|じゆう}に{歩|ある}き{回|まわ}って{話|はな}すのが{好|す}きです。", "At parties, I like walking around and talking freely.", 99], ["#03 英美用語｜英國把牛絞肉稱為 mince", "B1-N3", "We need ground beef—or in England, as we call it, mince.", "{牛挽|ぎゅうひ}き{肉|にく}が{必要|ひつよう}です。イギリスでは「ミンス」と{呼|よ}びます。", "我們需要牛絞肉——或者照我們英國人的說法，叫做 mince。", "as we call it 正如我們所稱呼的。", "イギリスとアメリカでは{言葉|ことば}の{呼|よ}び{方|かた}が{違|ちが}います。", "British and American words can be different.", 158], ["#04 廚藝實話｜女友做的這道菜超好吃", "B1-N3", "My partner is way better at cooking, and she cooks a mean meal.", "パートナーのほうがずっと{料理|りょうり}が{上手|じょうず}で、{本当|ほんとう}に{絶品|ぜっぴん}の{料理|りょうり}を{作|つく}ります。", "我伴侶的廚藝好太多了，而且她非常擅長做這道拿手菜。", "way better 口語強調「好得多」。", "パートナーは{料理|りょうり}がとても{上手|じょうず}です。", "My partner is very good at cooking.", 210], ["#05 情緒出口｜用藝術釋放壓抑的感受", "B2-N2", "If you ever have locked-up, pent-up emotions, find some sort of art to express them.", "{心|こころ}に{閉|と}じ{込|こ}めた{感情|かんじょう}があるなら、それを{表現|ひょうげん}できるアートを{見|み}つけてください。", "如果你心裡有壓抑累積的情緒，找一種藝術形式來表達它們吧。", "pent-up 形容長期累積未宣洩的情緒。", "{音楽|おんがく}や{絵|え}で{気持|きも}ちを{表現|ひょうげん}するのはいいことです。", "Expressing feelings through music or art is good.", 312]];
 const TIPS = [["發音趣味", "B1-N3", "Worcestershire sauce.", "ウスターソース（ウスターシャー・ソース）。", "英國最難唸的地名與醬料名之一，正統唸法為 /ˈwʊstərʃər/（Woos-ter-sher），連英國人自己都常唸打結。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

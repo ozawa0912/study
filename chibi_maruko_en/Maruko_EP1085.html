@@ -535,11 +535,11 @@ const PHRASES = [["to be honest", "A2-N4", "{正直|しょうじき}に{言|い}
 const SENTS = [["睡前坦白忘記帶抹布", "A2-N4", "Well, to be honest, I forgot about it.", "ええと、{正直|しょうじき}に{言|い}うと、{忘|わす}れていたんだ。", "嗯，老實說，我把它忘得一乾二淨了。", "to be honest 放在句首當緩衝語，坦白小過錯時非常自然。", "{正直|しょうじき}、{忘|わす}れました。", "Sorry, I forgot it.", 106], ["爸爸通知媽媽感冒臥床", "A1-N5", "She's in bed with a cold and fever.", "お{母|かあ}さんは{風邪|かぜ}と{熱|ねつ}で{寝込|ねこ}んでいるんだよ。", "媽媽感冒又發燒，正臥病在床呢。", "be in bed with + 病症，簡潔道出「因某病臥床不起」。", null, null, 161], ["上學路上擔心媽媽的高燒", "A2-N4", "Her temperature must be quite high. I'm so worried about her.", "{体温|たいおん}がかなり{高|たか}いにちがいないわ。すごく{心配|しんぱい}だよ。", "她的體溫一定非常高。我好擔心她喔。", "must be 表示高度肯定的推測；be worried about 擔心某人。", "{熱|ねつ}が{高|たか}いです。{心配|しんぱい}です。", "Her fever is very high. I worry about her.", 277], ["音樂老師叮嚀讓媽媽好好休息", "B1-N3", "Make sure your mother doesn't strain herself. Just let her get some rest.", "お{母|かあ}さんに{無理|むり}をさせないようにしてね。しっかり{休|やす}ませてあげて。", "一定要確保妳媽媽別勉強自己，就讓她好好休息吧。", "make sure + 子句表「務必確保」；strain oneself 是「勉強自己／操勞過度」。", "お{母|かあ}さんに{休|やす}ませてあげてください。", "Please let your mom rest.", 386], ["跑腿時體會媽媽每日買菜的辛勞", "A2-N4", "But she goes shopping every day no matter what the weather is like.", "でもお{母|かあ}さんはどんな{天気|てんき}でも{毎日|まいにち}{買|か}い{物|もの}に{行|い}っているんだね。", "但媽媽不管天氣怎麼樣，每天都出門去買菜呢。", "no matter what + 主詞 + be like 是表達「無論…如何」的萬用句型。", "お{母|かあ}さんは{毎日|まいにち}{買|か}い{物|もの}に{行|い}きます。", "Mom goes shopping every day in any weather.", 530], ["餐桌上體會媽媽為家人的付出", "B1-N3", "This is a good opportunity to realize just how hard your mom works for all of us.", "お{母|かあ}さんがみんなのためにどれだけ{頑張|がんば}っているか{気|き}づくいい{機会|きかい}だな。", "這是個好機會，讓你們體會媽媽平常為了我們大家有多辛苦。", "just how + 副詞/形容詞 強化程度，帶出「到底有多…」的感嘆語氣。", "お{母|かあ}さんはとても{頑張|がんば}っています。", "Mom works very hard for all of us.", 732], ["親手做家事後徹底改觀", "B1-N3", "It opened our eyes to how much time and effort Mom puts into the house and family every day.", "お{母|かあ}さんが{毎日|まいにち}{家|いえ}と{家族|かぞく}にどれだけの{時間|じかん}と{労力|ろうりょく}をかけているか、{目|め}が{覚|さ}める{思|おも}いだったよ。", "這讓我們徹底明白，媽媽每天在這個家和家人身上投入了多少時間與心力。", "open one's eyes to... 讓某人看清事實；put time and effort into... 投入時間與心力。", "お{母|かあ}さんの{大変|たいへん}さがわかりました。", "Now we know Mom works very hard every day.", 1094], ["爸爸提早回家也感冒了", "A2-N4", "What? You've come down with a cold as well?", "えっ、お{父|とう}さんまで{風邪|かぜ}をひいたの？", "什麼？連你也感冒了嗎？", "現在完成式 have come down with 強調「剛染上且現在正生病」，as well 放句尾表「也」。", "お{父|とう}さんも{風邪|かぜ}ですか。", "Did you catch a cold too?", 1164]];
 const TIPS = [["關心生病家人與叮嚀休息", "A2-N4", "Make sure you don't strain yourself. Just get some rest, okay?", "{無理|むり}をしないでね。ちゃんと{休|やす}んでね。", "連讀練習：Make sure 連成「meyk-shur」，strain yourself 的 n 與 y 順暢銜接，語氣溫柔放慢。"], ["表達體會與感謝家人的辛勞", "B1-N3", "I never realized how much hard work it is to take care of the house every day.", "{毎日|まいにち}{家|いえ}の{事|こと}をするのがこんなに{大変|たいへん}だとは{思|おも}わなかったよ。", "重音放在 never、realized、hard work 與 every day，帶出恍然大悟又帶點愧疚的語氣。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

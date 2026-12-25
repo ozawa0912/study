@@ -537,11 +537,11 @@ const PHRASES = [["{反対|はんたい}の{意味|いみ}の{言葉|ことば}"
 const SENTS = [["#01 借車出遊｜跟爸爸借車來到這個地方", "A1-N5", "{僕|ぼく}はお{父|とう}さんの{車|くるま}を{借|か}りて、この{場所|ばしょ}に{来|き}ました。", "I borrowed my father's car and came to this place.", "我借了爸爸的車，來到了這個地方。", "「借りる（かりる）」是借入，「貸す（かす）」是借出，初學最常搞混。", "ちちの くるまを かりて、ここに きました。", "I borrowed my dad's car and came here.", 245], ["#02 區分時間｜平日是週一到五，週末是六日", "A2-N4", "{平日|へいじつ}は{月曜日|げつようび}から{金曜日|きんようび}まで。{週末|しゅうまつ}は{土曜日|どようび}と{日曜日|にちようび}です。", "Weekdays are from Monday to Friday. The weekend is Saturday and Sunday.", "平日是星期一到星期五，週末是星期六和星期日。", "這句一次把一週的切分方式講清楚，搭配「〜が休みです」就能聊休假。", "へいじつは げつようびから きんようび。しゅうまつは どにちです。", "Weekdays are Mon to Fri. Weekends are Sat and Sun.", 452], ["#03 比較喜好｜喜歡鄉下還是喜歡都市", "A2-N4", "{田舎|いなか}が{好|す}きな{人|ひと}と{都会|とかい}が{好|す}きな{人|ひと}、{結構|けっこう}{分|わ}かれますね。", "People who like the countryside and people who like the city are quite divided.", "喜歡鄉下的人和喜歡都市的人，分歧還滿明顯的呢。", "「分（わ）かれる」用來形容大家的意見、喜好分成兩派。", "いなかと とかい、どちらが すきか ひとによって ちがいます。", "Whether people like the countryside or city differs by person.", 831], ["#04 都會不便｜找停車場又麻煩費用又貴", "B1-N3", "どこに{行|い}っても、{駐車場|ちゅうしゃじょう}を{探|さが}すのも{大変|たいへん}だし、{駐車場|ちゅうしゃじょう}{代|だい}も{高|たか}いですよね。", "Wherever you go, finding a parking lot is tough, and parking fees are also expensive.", "不管去哪裡，找停車場很麻煩，停車費也很貴呢。", "「〜し、〜し」用來自然並列兩個以上的理由。", "ちゅうしゃじょうを さがすのは たいへんで、おかねも たかいです。", "Finding parking is hard, and the fee is expensive.", 1182], ["#05 定義一日遊｜早上出發當天回家", "B1-N3", "{朝|あさ}{出発|しゅっぱつ}して、その{日|ひ}のうちに{帰|かえ}ってくる{旅行|りょこう}を{日本語|にほんご}で{何|なん}と{言|い}いますか？", "What do you call a trip where you leave in the morning and return the same day in Japanese?", "早上出發，當天之內回來的旅行，日文怎麼說呢？", "答案是「日帰り旅行（ひがえりりょこう）」，泡湯當天來回則是「日帰り温泉」。", "あさ でて、おなじ ひに かえる りょこうを なんと いいますか。", "What do you call a trip leaving in the morning and returning the same day?", 1254], ["#06 詢問推薦｜去你住的城市會推薦哪裡", "A2-N4", "もし{僕|ぼく}が{遊|あそ}びに{行|い}ったら、どこをおすすめしてくれますか？", "If I came to visit, where would you recommend to me?", "如果我去玩的話，你會推薦我哪裡呢？", "「もし〜たら」帶出假設情境，「おすすめしてくれる」表示對方為我推薦。", "わたしに どこを おすすめしますか。", "Where do you recommend to me?", 1430]];
 const TIPS = [["1. 用「〜し、〜し」自然並列理由", "A2-N4", "{景色|けしき}もきれいだし、{空気|くうき}もきれいです。", "The scenery is pretty, and the air is clean too.", "口語裡要一口氣講出兩三個優點或缺點時，「〜し」比「そして」更流暢自然。"], ["2. 旅遊必學「日帰り（ひがえり）」與費用詞尾「〜代（だい）」", "B1-N3", "{日帰|ひがえ}り{温泉|おんせん} ／ {駐車場|ちゅうしゃじょう}{代|だい}", "day-trip hot spring / parking fee", "看到「日帰り」就知道是當天來回、不用過夜；名詞接「〜代」就是該項目的費用。"], ["3. 區分「借りる」與「貸す」", "A1-N5", "{父|ちち}の{車|くるま}を{借|か}りた。／ {友達|ともだち}に{車|くるま}を{貸|か}した。", "I borrowed dad's car. / I lent a car to a friend.", "動作方向朝「自己」是借りる（借來），朝「別人」是貸す（借給別人）。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -620,18 +620,25 @@ function render(){
   } else {
     h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
     TIPS.forEach((t,i)=>{
-      const jpTip = IS_JP_VIDEO ? t[2] : t[3];
-      const enTip = IS_JP_VIDEO ? t[3] : t[2];
-      h += '<div class="sent-card searchable" data-lv="'+t[1]+'">'
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
         + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
       if (IS_JP_VIDEO) {
-        h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>'
-          + '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
       } else {
-        h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
         if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

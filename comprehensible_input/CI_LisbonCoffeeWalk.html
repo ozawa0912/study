@@ -535,11 +535,11 @@ const PHRASES = [["hit the cafe", "B1-N3", "カフェに{寄|よ}る・カフェ
 const SENTS = [["決定去哪家店", "B1-N3", "So, let's give it a shot.", "じゃあ、ちょっと{試|ため}してみよう。", "那麼，來試試看吧。", "give it a shot 常用於嘗試新店或新事物。", "やってみましょう。", "Let's try it.", 85], ["徵求錄影許可", "A2-N4", "Is it okay if I record?", "{録画|ろくが}してもいいですか。", "我可以錄影嗎？", "Is it okay if I… 是禮貌徵求許可的固定句型。", "とってもいいですか。", "Can I take a video?", 149], ["詢問推薦飲品", "B1-N3", "What's the best coffee based drink that you guys have?", "{店|みせ}で{一番|いちばん}おすすめのコーヒーベースの{飲|の}み{物|もの}は{何|なん}ですか。", "你們店裡最好喝的咖啡類飲品是什麼？", "coffee based drink 指含咖啡的飲料；you guys 是口語的「你們」。", "おすすめのコーヒーは{何|なん}ですか。", "What is the best coffee?", 167], ["詢問甜度", "A2-N4", "How sweet is it from 1 to 10?", "1から10で{言|い}うと、どのくらい{甘|あま}いですか。", "以1到10來說，有多甜？", "用 how + 形容詞 詢問程度，並以數字回答。", "これはとても{甘|あま}いですか。", "Is it very sweet?", 234], ["詢問付款方式", "A2-N4", "By the way, do you guys accept payments by card?", "ところで、カード{払|ばら}いはできますか。", "順帶一問，你們可以刷卡嗎？", "By the way 用來順勢轉換話題。", "カードでいいですか。", "Can I pay by card?", 291], ["忘記付錢", "B1-N3", "Oh, I got to pay for it.", "あ、{払|はら}わなきゃ。", "啊，我得付錢才行。", "I got to＝I have got to，口語縮略；表示突然想起該做的事。", "おかねをはらいます。", "I must pay.", 392], ["拒絕貨幣轉換", "B1-N3", "We're going to reject conversion.", "{通貨換算|つうかかんざん}は{断|ことわ}ります。", "我們要拒絕貨幣轉換。", "旅行刷卡時選當地貨幣可避免被重複換算。", "げんちのおかねではらいます。", "I pay with local money.", 459], ["咖啡的提振感", "B1-N3", "So you could get much more energy. You could get that boost.", "そうすれば、もっと{元気|げんき}が{出|で}て、あの{活力|かつりょく}アップが{得|え}られる。", "這樣你就能得到更多能量，得到那股提振感。", "get a boost 指突然的提升，能量、心情、表現皆可用。", "コーヒーをのむと、げんきになります。", "Coffee gives me energy.", 535], ["向身體借貸", "B1-N3", "It's called taking a loan from your body.", "それは{体|からだ}から{借金|しゃっきん}をすることと{呼|よ}ばれる。", "這就叫向身體借貸。", "用 loan 比喻透支體力，之後要「還債」（pay off）。", "からだはつかれます。", "The body gets tired.", 613]];
 const TIPS = [["點餐時詢問許可", "A2-N4", "Is it okay if I record? What's the best drink that you have?", "{録画|ろくが}してもいいですか。おすすめの{飲|の}み{物|もの}は{何|なん}ですか。", "連音 Is it okay if I 放鬆唸成一串，結尾 record 的重音在第二音節。"], ["結帳與道別", "A2-N4", "Do you guys accept payments by card? Have an amazing rest of the day.", "カード{払|ばら}いはできますか。{残|のこ}りの{一日|いちにち}を{楽|たの}しんでください。", "accept payments 注意 accept 重音在後；道別時語調上揚更親切。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

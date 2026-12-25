@@ -535,11 +535,11 @@ const PHRASES = [["gather around", "A2-N4", "{集|あつ}まる", "圍過來；�
 const SENTS = [["請求去拜訪朋友家", "A2-N4", "Can I come over to your house to visit one day, please?", "いつかお{宅|たく}に{遊|あそ}びに{行|い}ってもいいですか？", "請問我改天可以去你家拜訪嗎？", "come over 是口語中去別人家串門子最自然的說法，句尾加上 please 讓請求更禮貌親切。", "お{家|うち}に{行|い}ってもいいですか。", "Can I visit your house?", 144], ["臨時收到邀約", "B1-N3", "Really? It's rather short notice, don't you think?", "{本当|ほんとう}？ちょっと{急|きゅう}すぎると{思|おも}わない？", "真的嗎？你不覺得這太臨時了嗎？", "short notice 指「臨時通知」，搭配 rather（相當）與附加問句 don't you think? 語氣委婉道地。", "ちょっと{急|きゅう}ですね。", "That is very sudden.", 177], ["久候出來查看狀況", "A2-N4", "You took so long, I came out to check on you.", "なかなか{来|こ}ないから、{様子|ようす}を{見|み}に{出|で}てきたよ。", "你們太久沒進來，我就出來看看情況了。", "take so long 表示「花太久時間」，check on + 人 則是「查看某人狀況、關心是否還好」。", "{様子|ようす}を{見|み}に{来|き}ました。", "I came to check on you.", 311], ["派對熱情招呼客人", "A2-N4", "Don't hesitate to help yourself to anything, my babies.", "{遠慮|えんりょ}しないで、{好|す}きなものを{自由|じゆう}に{取|と}ってね。", "別客氣，想吃什麼儘管自己拿吧，親愛的朋友們。", "Don't hesitate to ...（儘管……別猶豫）結合 help yourself to ...（請自便），是待客黃金句型。", "{好|す}きなものを{食|た}べてください。", "Please eat anything you like.", 465], ["熟悉的面孔讓人放鬆", "B1-N3", "Your familiar face makes me feel relaxed.", "{見慣|みな}れた{顔|かお}を{見|み}るとホッとするよ。", "看到你熟悉的面孔讓我放鬆多了。", "make + 受詞 + feel + 形容詞 用來表達「某人事物讓人感到……」，是超實用的情感句型。", "{安心|あんしん}します。", "I feel relaxed with you.", 490], ["坦白說出文化衝擊", "B1-N3", "To be frank, it was like culture shock.", "{率直|そっちょく}に{言|い}うと、カルチャーショックみたいだったよ。", "坦白說，這簡直就像一場文化衝擊。", "句首用 To be frank, 引出直率的內心話，在日常分享真實感受時非常自然。", "{本当|ほんとう}にびっくりしました。", "Honestly, I was very surprised.", 809], ["溫柔詢問思念之情", "A2-N4", "You miss us, don't you?", "{私|わたし}たちのことが{恋|こい}しいんでしょう？", "你很想我們，對吧？", "miss + 人 表示「想念某人」，加上附加問句 don't you? 表現出媽媽溫柔確認孩子心意的語氣。", "{寂|さび}しいですか。", "Do you miss us?", 1066], ["珍惜與家人相伴的溫暖", "A2-N4", "I'm glad that I was born into this family.", "この{家族|かぞく}のもとに{生|う}まれてきてよかった。", "我真高興自己出生在這個家庭。", "be born into + 家庭／環境 表示「出生於某個家庭」，搭配 I'm glad that ... 表達真摯的感恩。", "この{家族|かぞく}が{好|す}きです。", "I am happy in this family.", 1285]];
 const TIPS = [["待客禮儀與連音跟讀", "A2-N4", "Don't hesitate to help yourself to anything.", "{遠慮|えんりょ}しないで、{何|なん}でも{自由|じゆう}にどうぞ。", "練習 help yourself 中 p 與 y 的自然連讀，以及 hesitate to 兩個 t 音的合併停頓，語氣輕快熱情。"], ["附加問句與情感語調", "A2-N4", "You miss us, don't you?", "{私|わたし}たちのことが{恋|こい}しいんでしょう？", "附加問句 don't you? 在關懷確認時語調微微上揚，t + y 常連讀成近似 /tʃ/ 的音，放慢速度體會溫柔語氣。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

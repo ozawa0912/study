@@ -535,11 +535,11 @@ const PHRASES = [["go to plan", "B1-N3", "{計画通|けいかくどお}りに�
 const SENTS = [["#01 下廚契機｜在隔離期間養成每天做菜的習慣", "B1-N3", "I started cooking through quarantine—it was something that I did every day.", "{隔離期間中|かくりきかんちゅう}に{料理|りょうり}を{始|はじ}めて、{毎日|まいにち}欠かさずやっていたことでした。", "我在疫情隔離期間開始學做菜，那成了我每天都會做的事。", "through 在此表示「貫穿整段期間」。", "{家|いえ}にいる{時間|じかん}に{料理|りょうり}を{始|はじ}めました。", "I started cooking while staying at home.", 53], ["#02 揉麵秘訣｜壓下去會輕輕回彈就是好了", "B1-N3", "The consistency that you want is when you poke it, it starts to bounce back at you.", "{目指|めざ}す{固|かた}さは、{指|ゆび}でつついたときに少し{弾力|だんりょく}で{戻|もど}ってくる{感|かん}じです。", "你想要的麵糰手感，就是手指戳下去時它會稍微回彈。", "poke 用手指輕戳；bounce back 彈回來。", "{生地|きじ}がちょうどよい{柔らか|やわらか}さになるまでこねます。", "Knead the dough until it has the right softness.", 140], ["#03 器材保養｜製麵機千萬不能用水洗", "B1-N3", "With pasta makers, you're not supposed to wash them—never wash them.", "パスタマシンは{水洗|みずあら}いしてはいけません。{絶対|ぜったい}に{洗|あら}わないでください。", "製麵機照規定是不該水洗的——絕對不要拿去洗。", "因為金屬滾軸進水容易生鏽且麵粉會結塊。", "この{道具|どうぐ}は{水|みず}で{洗|あら}わずに{拭|ふ}きます。", "Wipe this tool instead of washing it with water.", 187], ["#04 料理細節｜下蒜末後立刻關火以免燒焦", "A2-N4", "As soon as I add the garlic, I turn the heat off because you don't want to burn it.", "ニンニクを{入|い}れたらすぐに{火|ひ}を{止|と}めます。{焦|こ}がしたくないので。", "我一加入蒜頭就立刻關火，因為你不希望把蒜頭炒焦。", "as soon as... 一……就……。", "ニンニクが{焦|こ}げないように{弱火|よわび}にします。", "Keep the heat low so the garlic doesn't burn.", 245], ["#05 飲食意識｜越來越注意吃進身體的食物", "B1-N3", "Now that I live in the US, I am much more aware of what I eat and what I put in my body.", "アメリカに{住|す}むようになってから、{何|なに}を{食|た}べるかをずっと{意識|いしき}するようになりました。", "現在搬到美國住之後，我對自己吃什麼、把什麼放進身體裡更有意識了。", "now that... 既然現在已經……；be aware of 意識到。", "{健康|けんこう}のために{食|た}べるものに{気|き}をつけています。", "I pay attention to what I eat for my health.", 415]];
 const TIPS = [["英式雙關", "B1-N3", "Cutting the cheese.", "チーズを切る（英語スラングで「おならをする」のダジャレも）。", "Brooklyn 一邊切巨型起司輪一邊笑著說 cutting the cheese，這在英文口語裡同時是個著名的「放屁」雙關冷笑話。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

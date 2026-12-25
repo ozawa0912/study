@@ -535,11 +535,11 @@ const PHRASES = [["change of pace", "B1-N3", "{気分転換|きぶんてんか�
 const SENTS = [["#01 熱愛馬術｜把馬兒當成最好的朋友", "A2-N4", "I fell in love with riding when I realized that horses can be my best friend.", "{馬|うま}が一番の{親友|しんゆう}になれると{気|き}づいたとき、このスポーツが{大好|だいす}きになりました。", "當我發現馬兒可以成為我最好的朋友時，我就深深愛上了這項運動。", "fall in love with... 表示「愛上……」。", "{馬|うま}といるととても{幸|しあわ}せな{気分|きぶん}になります。", "I feel very happy when I am with horses.", 20], ["#02 攝影初心｜捕捉當下的時間與情感", "B1-N3", "I love holding a camera, setting a time and place, and capturing emotion.", "カメラを{持|も}って、その{時|とき}・その{場所|ばしょ}を{切|き}り{取|と}り、{感情|かんじょう}を{捉|と}えるのが{大好|だいす}きです。", "我喜歡握著相機，定格一個時間與空間，並捕捉當下的情感。", "capture emotion 指透過鏡頭留住瞬間的情感。", "{写真|しゃしん}を{撮|と}って{思|おも}い{出|で}を{残|のこ}すのが{好|す}きです。", "I like taking photos to keep memories.", 97], ["#03 自我接納｜健康與自信是最美的時刻", "B1-N3", "I feel the most beautiful when I feel healthy and confident in myself.", "{自分|じぶん}が{健康|けんこう}で{自信|じしん}を持てているとき、一番{美|うつく}しいと{感|かん}じます。", "當我覺得自己健康且對自己有自信時，就是我感覺自己最美的時候。", "confident in oneself 對自己有自信。", "{元気|げんき}で{前向|まえむ}きなときがいちばん{輝|かがや}いています。", "I shine brightest when I am healthy and positive.", 200], ["#04 家庭傳統｜忙裡偷閒的團聚時光", "B1-N3", "We all have such busy schedules these days that it's nice to finally take time for ourselves.", "みんなスケジュールが{忙|いそが}しいので、こうして{自分|じぶん}たちの{時間|じかん}を{持|も}てるのは{素敵|すてき}です。", "我們現在行程都這麼滿，終於能留點時間給彼此真的很好。", "so/such ... that ... 表達「如此……以至於……」。", "{忙|いそが}しくても{家族|かぞく}と{一緒|いっしょ}に{過|す}ごしたいです。", "Even when busy, I want to spend time with family.", 242], ["#05 天秤性格｜希望每個人都開心卻選不出來", "B1-N3", "I want everybody to be happy all the time, and I can never make a decision for myself.", "いつもみんなに{幸|しあわ}せでいてほしいし、{自分|じぶん}のことはなかなか{決|き}められません。", "我希望每個人時時刻刻都開心，而且我自己永遠做不了決定。", "make a decision 做決定。", "{優柔不断|ゆうじゅうふだん}なところがあります。", "I can be a bit indecisive sometimes.", 180]];
 const TIPS = [["社群語氣", "B1-N3", "What's an emoji that sums you up right now?", "今のあなたをひとことで表す絵文字は何ですか？", "sum up 常於受訪時用來請對方「用一個詞／表情符號概括」。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }

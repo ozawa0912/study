@@ -535,11 +535,11 @@ const PHRASES = [["cook from the land", "B1-N3", "{地元|じもと}の{採|と}
 const SENTS = [["#01 花園豐收｜就地取材的新鮮沙拉", "B1-N3", "Lately I've been using all this gorgeous lettuce to cook really fresh meals from the land.", "{最近|さいきん}はこの{立派|りっぱ}なレタスを{使|つか}って、{土地|とち}の{恵|めぐ}みをそのまま{料理|りょうり}しています。", "最近我都用這些漂亮的生菜，真正實踐就地取材來下廚。", "lately 最近；cook from the land 指運用自家或在地農產烹飪。", "{庭|にわ}で{育|そだ}てた{野菜|やさい}でサラダを{作|つく}ります。", "I make salads with vegetables grown in the garden.", 33], ["#02 待客之道｜派對必備起司拼盤", "B1-N3", "My number one hosting tip is to always have a beautiful cheeseboard.", "おもてなしの{一番|いちばん}のコツは、いつも{素敵|すてき}なチーズボードを{用意|ようい}することです。", "我最重要的待客秘訣，就是永遠要準備一個擺盤漂亮的起司拼盤。", "hosting tip 指「當主人招待客人時的訣竅」。", "パーティーのときはチーズを{出|だ}します。", "I serve cheese when I have a party.", 140], ["#03 保養三要素｜去角質、保濕與營養", "B1-N3", "Three specific tips for maintaining the best skin are exfoliation, hydration, and nutrition.", "{最高|さいこう}の{肌|はだ}を{保|たも}つ3つのコツは、{角質ケア|かくしつけあ}、{保湿|ほしつ}、そして{栄養|えいよう}です。", "維持最佳膚況的三個具體秘訣是：去角質、保濕和營養。", "maintain 表示「維持、保養」。", "{肌|はだ}のために{水|みず}をたくさん{飲|の}んで、よく{眠|ねむ}ります。", "I drink lots of water and sleep well for my skin.", 211], ["#04 婚姻智慧｜無論如何都要堅持下去", "B1-N3", "The most valuable thing I've learned from my parents' marriage is to stick it out.", "{両親|りょうしん}の{結婚生活|けっこんせいかつ}から{学|まな}んだ一番{大切|たいせつ}なことは、{最後|さいご}までやり{抜|ぬ}くことです。", "我從父母婚姻中學到最寶貴的一件事，就是彼此扶持、堅持走下去。", "stick it out 為道地片語「撐到底」。", "{家族|かぞく}で{助|たす}け{合|あ}うことが{大切|たいせつ}です。", "Helping each other as a family is important.", 248], ["#05 創業初衷｜讓生活更美好有趣", "B1-N3", "My original goal 15 years ago was really to connect people to information that makes life better.", "15{年前|ねんまえ}の{最初|さいしょ}の{目標|もくひょう}は、{人生|じんせい}をより{良|よ}くする{情報|じょうほう}に{人々|ひとびと}をつなぐことでした。", "十五年前我最初的目標，其實只是把人們連結到能讓生活更美好、更有趣的資訊。", "connect A to B 表示「把 A 連結到 B」。", "みんなの{生活|せいかつ}が{楽|たの}しくなる{情報|じょうほう}を{届|とど}けたいです。", "I want to share information that makes life fun.", 385], ["#06 親子分享｜衣櫃裡沒有什麼不能借", "B1-N3", "Nothing in my closet is off limits for my daughter.", "{私|わたし}のクローゼットには、{娘|むすめ}に{貸|か}せないものなんて{何|なに}もありません。", "我衣櫃裡沒有任何東西是不准女兒借去穿的。", "off limits 指「禁止使用／不開放」。", "{娘|むすめ}とよく{服|ふく}を{共有|きょうゆう}します。", "I often share clothes with my daughter.", 344]];
 const TIPS = [["文化典故", "B2-N2", "What is one sliding doors moment in your life?", "あなたの人生における「スライディング・ドア」的な分岐点は何ですか？", "源自 Gwyneth 1998 年主演的經典電影《雙面情人》，現已成為英文常用語，指「一個微小的決定改變整個人生走向的時刻」。"]];
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function jpMain(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
-function jpKana(s){ return s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
-function lvPill(lv){ const cls = lv.startsWith("A1")?"lv-a1":lv.startsWith("A2")?"lv-a2":"lv-b1"; const txt = lv.startsWith("A1")?"入門 N5 · A1":lv.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
 function mkBtn(kind, cls, label, text, kana){
   const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
   return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
@@ -628,7 +628,7 @@ function render(){
         h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>'
           + '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
       }
-      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(t[4].replace(/^練習重點：/,""))+'</div></div>';
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
     });
     pracEl.innerHTML = h;
   }
