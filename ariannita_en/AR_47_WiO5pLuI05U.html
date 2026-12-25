@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Ariannita #47｜Pump Gas with your English Teacher</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+  body.en-only .jp-toggle-btn { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 手機／全螢幕純字幕互動模式（不斷音設計） === */
+  .msub-modal {
+    display: none; position: fixed; inset: 0; z-index: 9990;
+    background: #0b1120; color: #f8fafc;
+    flex-direction: column; width: 100vw; height: 100vh; height: 100dvh;
+    --m-sub-fs: 21px;
+  }
+  .msub-modal.open { display: flex; }
+  body.msub-open { overflow: hidden !important; }
+  /* 小視窗預覽模式：不移動 DOM、不中斷音訊，僅把原播放器浮於右上角方便首次點擊播放 */
+  body.msub-open.msub-pip .video-pane { position: static !important; overflow: visible !important; }
+  body.msub-open.msub-pip .video-frame-wrap {
+    position: fixed !important; top: 52px !important; right: 10px !important;
+    width: 176px !important; height: 99px !important; z-index: 9995 !important;
+    border-radius: 8px !important; border: 1.5px solid rgba(253, 224, 71, 0.75) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important; background: #000 !important;
+  }
+  body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay { display: none !important; }
+
+  .msub-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 12px; background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-shrink: 0;
+  }
+  .msub-counter { font-size: 0.78rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .msub-top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .msub-tbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-tbtn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-tbtn.close-btn { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .msub-list {
+    flex: 1; overflow-y: auto; padding: 14px 12px 38vh;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .msub-list.lang-orig .msub-zh { display: none; }
+  .msub-list.lang-zh .msub-orig { display: none; }
+  .msub-item {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 41, 59, 0.45);
+    opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .msub-item.active {
+    opacity: 1; background: rgba(30, 58, 138, 0.55);
+    border-color: #60a5fa; box-shadow: inset 4px 0 0 #3b82f6;
+  }
+  .msub-item.looping {
+    opacity: 1; background: rgba(146, 64, 14, 0.48);
+    border-color: #fbbf24; box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  .msub-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px;
+  }
+  .msub-time {
+    font-size: 0.74rem; font-weight: 800; color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .msub-item.looping .msub-time { color: #fde047; }
+  .msub-row-acts { display: flex; gap: 6px; }
+  .msub-rbtn {
+    border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.7);
+    color: #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-rbtn.active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-orig {
+    font-size: var(--m-sub-fs, 21px); font-weight: 800; color: #ffffff;
+    line-height: 1.48; word-break: break-word;
+  }
+  .msub-zh {
+    font-size: calc(var(--m-sub-fs, 21px) * 0.88); font-weight: 600; color: #fde68a;
+    line-height: 1.44; margin-top: 5px; word-break: break-word;
+  }
+
+  .msub-dock {
+    background: #111827; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .msub-dock-main {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr 1.45fr; gap: 6px;
+  }
+  .msub-dbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: #1e293b;
+    color: #f8fafc; border-radius: 9px; padding: 10px 6px;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: center;
+    touch-action: manipulation;
+  }
+  .msub-dbtn:active { transform: scale(0.97); }
+  .msub-dbtn.play-btn { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-dbtn.loop-active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-dock-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  }
+  .msub-sbtn {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-sbtn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
+</style>
+<link rel="stylesheet" href="../issey-theme.css?v=202612251220">
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>Ariannita #47｜Pump Gas with your English Teacher</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-26 01:04</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/WiO5pLuI05U?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 47 · Pump Gas with your English Teacher（13 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+      <button class="dock-btn" type="button" onclick="openSubOnlyMode()" title="手機全版只顯示互動同步字幕（可單句循環與繼續播放）">📱 全版字幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=WiO5pLuI05U" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-26 01:04</span>
+      <h1 class="video-heading">EP 47 · Pump Gas with your English Teacher（13 分）</h1>
+      <span class="video-channel">頻道：Ariannita la Gringa</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 Ariannita la Gringa 實境生活美語（A2–B2，人工英文 CC 字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：Pump Gas with your English Teacher</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜Ariannita la Gringa</span>
+      <h2>EP 47 · Pump Gas with your English Teacher（13 分）</h2>
+      <p class="summary-lead">Ariannita la Gringa 實境生活美語（A2–B2，人工英文 CC 字幕＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：Pump Gas with your English Teacher</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 181 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (181)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<!-- 手機／全版純字幕互動模式 -->
+<div class="msub-modal" id="subOnlyModal" aria-hidden="true">
+  <div class="msub-top">
+    <span class="msub-counter" id="mSubCounter">📱 全版字幕</span>
+    <div class="msub-top-btns">
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(-2)" title="縮小字幕字體">A-</button>
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
+      <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">英＋中</button>
+      <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
+      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="停頓超過 8 秒時，間隔 2 秒後自動跳過空白">⏭ 跳空白</button>
+      <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
+      <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
+    </div>
+  </div>
+  <div class="msub-list" id="mSubList"></div>
+  <div class="msub-dock">
+    <div class="msub-dock-main">
+      <button class="msub-dbtn" type="button" onclick="stepCue(-1)">⏮ 上一句</button>
+      <button class="msub-dbtn play-btn" type="button" id="mPlayBtn" onclick="togglePlayPause()">⏯ 播放</button>
+      <button class="msub-dbtn" type="button" onclick="stepCue(1)">⏭ 下一句</button>
+      <button class="msub-dbtn" type="button" id="mLoopBtn" onclick="toggleCueLoop()">🔁 單句循環</button>
+    </div>
+    <div class="msub-dock-sub">
+      <button class="msub-sbtn" type="button" onclick="replayCurrentCue()">↺ 重播本句</button>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+        <button class="msub-sbtn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const EN_ONLY = false;
+const CHAPTERS = [[0, "1 開場與今日主題"], [152, "2 實境情境一"], [304, "3 實境情境二"], [456, "4 實用表達與互動"], [608, "5 總結與結尾"]];
+const VOCAB = [{"group": "🗣️ 本集精選詞彙", "items": [["station", "n.", "A1-N5", "{駅|えき}", "車站"], ["actually", "adv.", "A2-N4", "{実|じつ}は・{実際|じっさい}に", "其實；實際上"], ["expensive", "adj.", "A2-N4", "{高|たか}い", "昂貴的"], ["gallon", "n.", "B1-N3", "ガロン", "加侖"], ["grade", "n.", "A2-N4", "{学年|がくねん}", "年級"], ["shorten", "v.", "B1-N3", "{短|みじか}くする", "縮短"], ["price", "n.", "A1-N5", "{値段|ねだん}", "價格"], ["park", "n.", "A1-N5", "{公園|こうえん}", "公園"], ["cash", "n.", "A2-N4", "{現金|げんきん}", "現金"], ["a bunch of", "phr.", "A2-N4", "たくさんの", "一堆、許多"]]}];
+const PHRASES = [["next to", "A1-N5", "～の{隣|となり}に", "在～旁邊", "描述位置"], ["for example", "A1-N5", "{例|たと}えば", "例如", ""], ["down below", "A2-N4", "{下|した}のほうに", "在下面", "從高處或展望台往下看時用。"], ["a bunch of", "A2-N4", "たくさんの", "一堆、許多", "本集出現的實用英文片語「a bunch of」。"]];
+const SENTS = [["#01 生活美語句", "A2–B2", "I just ran out of gas!", "", "我剛剛沒油了！", "", "", "", 1], ["#02 生活美語句", "A2–B2", "people might think I'm talking about the substance", "", "人們可能會認為我在談論實質內容", "", "", "", 173], ["#03 生活美語句", "A2–B2", "full service gas and that state is New Jersey.", "", "全面服務天然氣，該州是新澤西州。", "", "", "", 319], ["#04 生活美語句", "A2–B2", "For example, regular gas costs $3.35, but diesel costs $3.69.", "", "例如，普通汽油價格為 3.35 美元，但柴油價格為 3.69 美元。", "", "", "", 462], ["#05 生活美語句", "A2–B2", "twist it to make sure your gas tank is fully closed.", "", "扭轉它以確保您的油箱完全關閉。", "", "", "", 598]];
+const TIPS = [["1. 人工英文 CC 字幕精聽", "A2–B2", "搭配真實美國生活情境與街頭對話，適合聽力輸入與 Shadowing 跟讀。", "善用單句循環與 0.85× 語速練習！"], ["2. 善用全版字幕與盲聽模式", "A2–B2", "可先開「盲聽模糊」聽原聲，再點字幕確認拼字與繁中對照。", "點任一句時間戳即可即時跳播。"]];
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  if (EN_ONLY) document.body.classList.add("en-only");
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">'+(EN_ONLY?'英語自然發音＋中文釋義':'英日雙語自然發音＋100% 漢字振假名')+'</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + (EN_ONLY ? '' : '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">'+(EN_ONLY?'道地口語語塊＋英語朗讀':'道地口語語塊＋英日雙語朗讀')+'</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + (EN_ONLY ? '' : '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>'+(EN_ONLY?'3️⃣ 實戰英語例句精解':'3️⃣ 實戰雙語例句精解')+'</h2><span class="sec-sub">'+(EN_ONLY?'英語原句＋A1 入門對照＋中文翻譯＋獨立發音鍵':'英日對照＋中文翻譯＋獨立發音鍵')+'</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6] && /[\u3040-\u30ff\u4e00-\u9fff]/.test(String(s[6]))) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      if (enRaw) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7] && /[A-Za-z]{2,}/.test(String(s[7]))) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7] && /[A-Za-z]{2,}/.test(String(s[7]))) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      if (!EN_ONLY && jpRaw) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (!EN_ONLY && s[6] && /[\u3040-\u30ff\u4e00-\u9fff]/.test(String(s[6]))) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
+      if (IS_JP_VIDEO) {
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+      } else {
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+      }
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+(function initLessonFav(){
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
+  function readWinBag(){
+    if (!IS_FILE) return {};
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch(_){}
+    return {};
+  }
+  function writeWinBag(patch){
+    if (!IS_FILE) return;
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
+  function favTsKey(uid){ return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
+  function getHref(){
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
+    return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+  }
+  function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    const tKey = favTsKey(uid);
+    let list = [];
+    let localTs = 0;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[uid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch(_){}
+      } else if (localTs > 0) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: localTs };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    const now = Date.now();
+    try {
+      localStorage.setItem(favKey(uid), JSON.stringify(list));
+      localStorage.setItem(favTsKey(uid), String(now));
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[uid] = { items: list, ts: now };
+      writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
+  }
+  function syncBtn(){
+    const btn = document.getElementById("favLessonBtn");
+    if (!btn) return;
+    const href = getHref();
+    const exists = loadFavs().some(x => x && x.href === href);
+    btn.classList.toggle("active", exists);
+    btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+  }
+  window.toggleLessonFav = function(){
+    const href = getHref();
+    if (!href) return;
+    const list = loadFavs();
+    const idx = list.findIndex(x => x && x.href === href);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+      const title = (h1 ? h1.textContent : document.title || href).trim();
+      list.unshift({ href: href, title: title });
+    }
+    saveFavs(list);
+    syncBtn();
+  };
+  syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
+})();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612260104" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.2,1.36,"Oh no!","P1","喔不！"],[1.36,3.44,"I just ran out of gas!","P1","我剛剛沒油了！"],[3.44,8.24,"My light just turned on and now I need to head to the gas station","P1","我的燈剛亮，現在我需要前往加油站"],[19.92,20.72,"Oh no!","P1","喔不！"],[20.72,24.24,"My car won't turn on. I ran out of gas!","P1","我的車無法啟動。我沒油了！"],[24.24,28.28,"I might have to push my car all the way to the gas station...","P1","我可能得把車一路推到加油站…"],[28.28,33.84,"I need to find the closest gas station so I'm going to use the GPS on my phone.","P1","我需要找到最近的加油站，因此我將使用手機上的 GPS。"],[33.84,37.8,"Now I have to push my car all","P1","現在我必須全力推我的車"],[37.8,42.88,"At least it's only one mile away...","P1","至少只有一英里遠..."],[42.88,46.28,"Hello everybody! Welcome back to my YouTube channel.","P1","大家好！歡迎回到我的 YouTube 頻道。"],[46.28,53.6,"My name's Ariannita la Gringa and in today's video I will teach all of you gas station vocabulary.","P1","我的名字是 Ariannita la Gringa，在今天的影片中我將教你們所有人加油站詞彙。"],[53.6,61.32,"As you just saw, I ran out of gas and I had to push my car all the way to this gas station.","P1","正如你剛才看到的，我的汽油用完了，我不得不把車一路推到這個加油站。"],[61.32,65.44,"This is a gas station where I will fill my car up with gas.","P1","這是一個加油站，我將在那裡為我的車加油。"],[65.44,69.36,"If someone says, \"I ran out of gas\" that just means","P1","如果有人說“我沒油了”，這只是意味著"],[69.36,72.04,"they don't have any gas in their gas tank","P1","他們的油箱裡沒有汽油"],[72.04,77.8,"and they can't keep driving a car or a truck because they don't have any more fuel.","P1","他們無法繼續駕駛汽車或卡車，因為他們沒有更多的燃料。"],[77.8,82.88,"And if you do run out of gas, here are some more phrases you can say:","P1","如果您確實耗盡了汽油，您也可以說以下一些短語："],[82.88,85.96,"I need to fill up my gas tank","P1","我需要為我的油箱加滿油"],[85.96,87.28,"I need gas","P1","我需要汽油"],[87.28,92.32,"or I need to fill up my car or my truck with gas.","P1","或者我需要給我的汽車或卡車加油。"],[92.32,96.0,"How do I know if my car ran out of gas?","P1","我如何知道我的車是否沒油了？"],[96.0,101.44,"First I will open the door, I will hop into my car, and then","P1","首先我會打開車門，跳進我的車，然後"],[101.44,105.76,"I will turn on the car with the car key, and once you turn","P1","我會用車鑰匙打開汽車，一旦你打開"],[105.76,111.68,"on the car (this is the dashboard) and you'll see a bunch of bright lights on the dashboard.","P1","在汽車上（這是儀表板），您會在儀表板上看到一束明亮的燈光。"],[111.68,115.28,"And right now you can see my fuel gauge or my gas gauge","P1","現在你可以看到我的電量表或瓦斯表"],[115.28,120.2,"and the arrow is closer to 'E' and 'E' stands for empty so that","P1","箭頭更接近“E”，“E”代表空，因此"],[120.2,124.36,"means my car is running out of gas (it's almost empty).","P1","表示我的車沒油了（幾乎沒油了）。"],[124.36,128.12,"Now if this fuel gauge was closer to 'F', 'F' stands","P1","現在，如果該燃油表更接近“F”，則“F”代表"],[128.12,131.44,"for full that means I would have a full gas tank.","P1","滿意味著我的油箱是滿的。"],[131.44,136.24,"Thank God I'm at the gas station because I will finally fill up my car with gas.","P1","感謝上帝，我到了加油站，因為我終於要幫我的車加滿油了。"],[136.24,139.6,"Another way to tell if your car or your truck is running out","P1","判斷您的汽車或卡車是否耗盡的另一種方法"],[139.6,144.08,"of gas is by waiting for a yellow light to turn on.","P1","瓦斯是透過等待黃燈亮起。"],[144.08,148.52,"This is the yellow light and it's right next to the fuel gauge or the gas gauge.","P1","這是黃燈，位於燃油表或瓦斯表旁。"],[148.52,155.12,"In my car or in this SUV, when this yellow light turns on that does not mean that my gas tank","P1","在我的汽車或這輛 SUV 中，當黃燈亮起時，並不代表我的油箱已損壞"],[155.12,161.76,"is completely empty. That means that I still have around 18 to 20 miles left, but I still have to be","P1","完全是空的。這意味著我還剩下大約 18 到 20 英里，但我仍然必須"],[161.76,166.32,"aware and head to the nearest gas station, because I'm running low on gas.","P1","意識到並前往最近的加油站，因為我的汽油快用完了。"],[166.32,172.96,"Now, a lot of people might get confused because in English, we refer to gasoline as gas so some","P1","現在，很多人可能會感到困惑，因為在英語中，我們將汽油稱為gas，所以有些人"],[172.96,175.48,"people might think I'm talking about the substance","P1","人們可能會認為我在談論實質內容"],[175.48,178.96,"(the gas in the air... not the solid and not the liquid).","P1","（空氣中的氣體......不是固體也不是液體）。"],[178.96,182.96,"In English, we like to shorten gasoline and we call it gas.","P1","在英語中，我們喜歡將汽油縮寫為gas。"],[182.96,185.4,"So next time that you hear that someone is going","P1","所以下次當你聽到有人要去的時候"],[185.4,188.76,"to fill up their car with gas or if they're heading","P1","給汽車加滿油或如果他們要前往"],[188.76,193.44,"to the gas station that means they're going to the \"gasoline station\".","P1","到加油站，這意味著他們要去「加油站」。"],[193.44,199.88,"But in English, we don't say \"gasoline station\" we just shorten this word and we say gas station.","P1","但在英語中，我們不說“gasoline station”，我們只是縮短這個詞，我們說gas station。"],[199.88,203.32,"In most gas stations you'll find a small convenience","P1","在大多數加油站，您會發現一個小便利設施"],[203.32,206.68,"store and sometimes inside the store there might","P1","商店，有時在商店內可能會有"],[206.68,211.6,"be a fast food chain like White Castle or even over here at that","P1","是像 White Castle 這樣的速食連鎖店，甚至是這裡"],[211.6,215.44,"gas station over there, they have Subway and Dunkin Donuts.","P1","那邊加油站，有 Subway 和 Dunkin Donuts。"],[226.4,231.76,"So this is what the convenience store looks like. Inside the gas station, you can buy some snacks,","P1","這是便利商店的樣子。加油站裡面可以買一些零食，"],[231.76,235.32,"you can use the restroom, you can get something to drink, and then","P1","你可以去洗手間，可以喝點東西，然後"],[235.32,238.92,"you can also go over there and eat something at White Castle.","P1","你也可以去白色城堡吃點東西。"],[238.92,242.96,"Now it's time to to fill up my car with gas so to fill it up I","P1","現在是時候為我的車加滿油了，所以我要加滿油"],[242.96,247.04,"will have to park my car over there at one of the gas pumps.","P1","必須把我的車停在那裡的加油站處。"],[247.04,249.32,"But where is the gas tank door?","P1","但是瓦斯罐門在哪裡？"],[249.32,251.84,"Well some cars vary, but normally it's either on","P1","嗯，有些車有所不同，但通常都是開著"],[251.84,255.88,"the left side or the right side next to the rear tire.","P1","後輪胎旁的左側或右側。"],[255.88,261.24,"So my SUV has the gas tank door on the left side so I will have to park","P1","所以我的 SUV 的油箱門在左側，所以我必須停車"],[261.24,266.12,"this side of the car (the left side) next to one of these gas pumps.","P1","汽車的這一側（左側）靠近其中一個加油泵。"],[266.12,270.96,"Now if you don't want to hop outside your car and see where your gas tank door is at","P1","現在，如果您不想跳出車外看看油箱門在哪裡"],[270.96,274.12,"you can just look on the dashboard and you'll see a little","P1","你只要看一下儀表板，就會看到一些"],[274.12,277.76,"arrow pointing to which side so the arrow is pointing","P1","箭頭指向哪一側，因此箭頭指向"],[277.76,282.0,"to the left side so that means my gas tank door is on the left side.","P1","向左，這表示我的油箱門在左側。"],[282.0,284.56,"After you park your car you'll have to turn off the","P1","停車後，您必須關閉汽車電源"],[284.56,288.0,"car or turn off the engine and some cars will have","P1","開車或關掉引擎有的車會有"],[288.0,292.88,"a little lever to open up the gas tank door or the fuel door.","P1","一個小槓桿，用於打開油箱門或燃油門。"],[292.88,298.48,"This SUV doesn't have that. I actually have to get outside the car and open it up.","P1","這款 SUV 沒有這個。實際上我必須走出車門並打開它。"],[298.48,303.52,"This is the gas tank door or the fuel door and now it's open.","P1","這是油箱門或燃油門，現在它打開了。"],[303.52,306.76,"Here in the United States, you actually have to pump","P1","在美國，你實際上必須泵奶"],[306.76,311.2,"your own gas so you physically have to get out of the car","P1","你自己加油，所以必須下車"],[311.2,315.56,"because there won't be an attendant to pump the gas for you.","P1","因為不會有服務生為您加油。"],[315.56,318.8,"But in the U.S., there's actually one state that has","P1","但在美國，其實有一個州已經"],[318.8,322.4,"full service gas and that state is New Jersey.","P1","全面服務天然氣，該州是新澤西州。"],[322.4,328.2,"Right now I'm currently in Ohio so I physically have to pump my own gas but in New Jersey","P1","現在我在俄亥俄州，所以我必須自己加油，但在新澤西州"],[328.2,330.84,"there's an attendant who will pump the gas for you.","P1","有一位服務生會為您加油。"],[330.84,333.08,"So let me know down below in the comments","P1","所以請在下面的評論中告訴我"],[333.08,336.32,"if you have a full-service gas station in your country","P1","如果您所在的國家/地區有全方位服務的加油站"],[336.32,339.28,"where you have an attendant pumping your gas for you","P1","有服務生為您加油"],[339.28,342.48,"or do you have a self-service gas station where you","P1","或是您有自助加油站嗎？"],[342.48,346.12,"actually have to get out of the car and pump your own gas.","P1","實際上必須下車並自己加油。"],[346.12,353.36,"This is a gas pump (gas pump) and there are some words like gasoline and fueling on the pump.","P1","這是一個加油泵（gas Pump），泵上有一些汽油、加油等字樣。"],[353.36,356.28,"In English, you can call gasoline many things.","P1","在英語中，汽油可以有多種稱呼。"],[356.28,360.68,"You can shorten the word and just call it gas or it can be called fuel.","P1","您可以縮短這個詞，將其稱為“gas”，也可以稱為“fuel”。"],[360.68,366.52,"But in England, they call gas petrol, but in American English we just call it gas.","P1","但在英國，他們稱gas為petrol，但在美式英語中我們只稱之為gas。"],[366.52,370.24,"You won't be able to pump gas without paying so you","P1","如果不付費，您將無法抽氣，因此您"],[370.24,374.76,"can pay here at the gas pump or inside the gas station.","P1","可以在加油站或加油站內支付。"],[374.76,379.12,"But this gas pump only takes debit or credit cards","P1","但是這個加油站只接受金融卡或信用卡"],[379.12,383.4,"so in order to pay I have to insert my card right over here.","P1","所以為了付款，我必須在這裡插入我的卡片。"],[383.4,386.36,"But what happens if you want to pay in cash?","P1","但是如果您想用現金支付怎麼辦？"],[386.36,392.52,"This gas pump does not accept cash so if you do want to pay in cash you'll have to walk inside","P1","該加油站不接受現金，因此如果您確實想用現金支付，則必須走進去"],[392.52,395.8,"but you'll have to let the cashier know which pump you're at.","P1","但您必須讓收銀員知道您所在的加油站。"],[395.8,399.52,"For example, I'm standing next to pump number one,","P2","例如，我站在一號幫浦旁邊，"],[399.52,403.8,"but my car is behind this pump it's at pump number two.","P2","但我的車在這個泵後面，它在二號泵處。"],[403.8,409.64,"Before filling up my car with gas I want to teach you guys the different kinds of fuel grades.","P2","在為我的車加油之前，我想教你們不同種類的燃油等級。"],[409.64,416.76,"These are fuel grades and they're three different types 87, 89, and 93.","P2","這些是燃料等級，分為三種不同類型 87、89 和 93。"],[416.76,419.36,"The higher you go the more expensive it gets.","P2","越高，價格就越貴。"],[419.36,425.2,"For example, regular costs $3.35 per gallon, plus costs","P2","例如，常規成本為每加侖 3.35 美元，另加成本"],[425.2,432.24,"$3.85 per gallon, and premium costs $4.45 per gallon.","P2","每加侖 3.85 美元，溢價每加侖 4.45 美元。"],[432.24,436.4,"This gas station also has the option to choose diesel.","P2","該加油站亦可選擇柴油。"],[436.4,439.64,"So you can pump diesel in your car and diesel is a special","P2","所以你可以在你的車裡泵入柴油，柴油是一種特殊的"],[439.64,444.04,"fuel that is normally used in vehicles like trucks (large trucks),","P2","通常用於卡車（大型卡車）等車輛的燃料，"],[444.04,447.76,"construction equipment like big bulldozers, or some cars.","P2","大型推土機等建築設備，或一些汽車。"],[447.76,451.96,"I can't pump diesel in my SUV, but some cars do run on diesel.","P2","我的 SUV 無法使用柴油，但有些汽車確實使用柴油。"],[451.96,455.12,"Do you have a car or big truck that runs on diesel?","P2","您有使用柴油的汽車或大卡車嗎？"],[455.12,456.52,"Let me know down below.","P2","請在下面告訴我。"],[456.52,462.04,"You can also see the price of gas by looking at the big sign next to the gas station.","P2","您也可以透過查看加油站旁的大牌來了解汽油的價格。"],[462.04,468.68,"For example, regular gas costs $3.35, but diesel costs $3.69.","P2","例如，普通汽油價格為 3.35 美元，但柴油價格為 3.69 美元。"],[468.68,471.0,"I think it's nice having a sign right in front of the","P2","我認為前面有一個標誌很好"],[471.0,475.0,"gas station because gas prices vary each day.","P2","加油站因為汽油價格每天都有所不同。"],[475.0,480.52,"So tomorrow gas prices might be cheaper or more expensive, but during the summertime gas prices","P2","所以明天汽油價格可能會比較便宜或更貴，但在夏季汽油價格"],[480.52,484.72,"increase because there's higher demand of people driving on the streets.","P2","增加是因為人們在街上開車的需求較高。"],[484.72,488.36,"Right now we're in the middle of the summer (it's really hot)","P2","現在正值盛夏（真的很熱）"],[488.36,491.84,"and gas prices are a little bit higher than normal","P2","天然氣價格比正常水準略高"],[491.84,494.32,"so I'll have to pay a little bit more money.","P2","所以我得多付一點錢。"],[494.32,497.04,"Another interesting fact is that here in the United","P2","另一個有趣的事實是，在美國"],[497.04,500.56,"States we use gallons and not liters.","P2","說明我們使用加侖而不是公升。"],[500.56,506.48,"So if you want to know the price of the cheapest gas it'll be around $1 per liter.","P2","因此，如果您想知道最便宜的汽油價格，其價格約為每公升 1 美元。"],[506.48,509.72,"Let me know down below if in your country you use gallons","P2","如果在您的國家/地區您使用加侖，請在下面告訴我"],[509.72,513.04,"or liters and how much do you normally pay for gas?","P2","或公升，您通常會支付多少汽油費？"],[513.04,517.28,"Now I will pay for gas. I will insert my card right here","P2","現在我要付汽油費了。我將在這裡插入我的卡"],[517.28,520.0,"and now it says leave card inserted.","P2","現在它說保留卡插入。"],[520.0,523.72,"Now it says please remove card and now it says","P2","現在它說請取出卡，現在又說"],[523.72,528.64,"lift handle and push button below to select fuel grade.","P2","提起手把並按下下方的按鈕選擇燃油等級。"],[528.64,534.0,"I can choose any fuel grade, but I like the cheapest option (the regular option).","P2","我可以選擇任何燃油等級，但我喜歡最便宜的選項（常規選項）。"],[534.0,538.92,"I will press this button and then I will open the gas tank door","P2","我會按下這個按鈕，然後我會打開油箱門"],[538.92,545.64,"and then right here this is the gas cap so to remove it I have to twist it like that","P2","然後這裡是油箱蓋，所以要拆下它，我必須像這樣扭轉它"],[545.64,548.72,"and now I have access to the gas tank.","P2","現在我可以使用油箱了。"],[548.72,553.0,"Now I will put this nozzle in the gas tank and then I","P2","現在我將把這個噴嘴放入油箱中，然後我"],[553.0,557.76,"will press this handle and start filling up my car with gas.","P2","將按下此手柄並開始為我的車加油。"],[557.76,561.36,"While I pump gas in my SUV you can actually see how","P2","當我在 SUV 中加油時，您實際上可以看到如何"],[561.36,564.48,"much gas you're pumping by watching this meter.","P2","透過觀察該儀表，您泵送了多少氣體。"],[564.48,569.44,"So you can see how much it'll cost and how many gallons are going to be in my car.","P2","這樣你就可以看到它要花多少錢以及我的車裡有多少加侖。"],[569.44,573.96,"Right now the price is increasing because I'm putting a bunch of gallons in my car.","P2","現在價格正在上漲，因為我在車上放了一堆加侖。"],[573.96,576.08,"Let's see how much I'm going to spend.","P2","讓我們看看我要花多少錢。"],[576.08,578.84,"I'm crossing my fingers and I hope it's not too much.","P2","我正在祈禱，希望不要太過分。"],[578.84,581.96,"So far I have $40 and it's still going up.","P2","到目前為止我有 40 美元，而且還在上漲。"],[581.96,586.44,"This car takes around 18 gallons to fill it up all the way","P2","這輛車大約需要 18 加侖才能加滿"],[586.44,591.52,"and it costs me $60 to fill up my car with a full tank.","P2","我花了 60 美元給我的車加滿油。"],[591.52,594.32,"And then when you're finished pumping your car with gas","P2","然後當你幫汽車加油後"],[594.32,598.12,"you can just take out the nozzle you will have to put your cap","P2","您只需取出噴嘴即可，但必須戴上蓋子"],[598.12,601.6,"twist it to make sure your gas tank is fully closed.","P2","扭轉它以確保您的油箱完全關閉。"],[601.6,604.12,"And then you will close the gas tank door and","P2","然後你將關閉油箱門並"],[604.12,608.2,"then don't forget to return this nozzle right here.","P2","然後別忘了把這個噴嘴放回這裡。"],[608.2,610.8,"Sometimes people do leave their nozzle in the gas","P2","有時人們確實會將噴嘴留在氣體中"],[610.8,614.6,"tank and the hose will literally rip off so don't do that.","P2","水箱和軟管實際上會撕裂，所以不要這樣做。"],[614.6,617.72,"And then finally it says: \"Do you want a receipt?\"","P2","最後它說：“你想要收據嗎？”"],[617.72,622.04,"I clicked yes and now it just printed out my receipt.","P2","我點擊“是”，現在它只列印了我的收據。"],[622.04,624.64,"And it says I spent $60.","P2","它說我花了 60 美元。"],[624.64,627.76,"Hi, what's your name? -They call me Willie Dee Walnut Hills.","P2","嗨，你叫什麼名字？ -他們叫我威利迪核桃山。"],[627.76,630.84,"Hi Willie Dee Walnut Hills. What kind of car do you drive?","P2","你好，威利迪核桃山。你開什麼樣的車？"],[630.84,631.6,"-A Hummer.","P2","- 悍馬。"],[631.6,634.92,"Okay, and what fuel grade do you normally choose?","P2","好的，您通常會選擇什麼等級的燃油？"],[634.92,637.28,"-I gotta use plus or regular.","P2","-我必須使用plus或regular。"],[637.28,640.76,"Plus or regular. And then how much do you normally pay for gas?","P2","附加或常規。那麼您通常支付多少汽油費？"],[640.76,642.16,"-$60 or more.","P2","- 60 美元或更多。"],[642.16,646.76,"$60. Do you think that's expensive? -Yeah yeah.","P2","60 美元。你覺得貴嗎？ -是啊是啊。"],[646.76,648.76,"Hi, what's your name? -My name is Reggie.","P2","你好，你叫什麼名字？ -我叫雷吉。"],[648.76,652.4,"Hi Reggie, what kind of car do you drive? -I drive a Lexus.","P2","嗨雷吉，你開什麼樣的車？ -我開雷克薩斯。"],[652.4,655.0,"A Lexus. And then what fuel grade do you normally choose?","P2","雷克薩斯。那麼您通常會選擇什麼等級的燃油呢？"],[655.0,656.72,"-89.","P2","-89。"],[656.72,661.4,"How much do you normally pay for gas? -I normally pay about $3.31 a gallon.","P2","您通常支付多少汽油費？ -我通常支付每加侖 3.31 美元左右。"],[661.4,664.52,"And do you think that's expensive? -Yeah it's too expensive.","P2","你認為這貴嗎？ -是啊，太貴了。"],[664.52,668.36,"I just filled up my car with gas. My gas tank is finally full,","P2","我剛剛為我的車加滿油。我的油箱終於加滿了"],[682.04,687.4,"If you were observant at the very beginning of the video you would know that on my dashboard","P2","如果您在影片一開始就很細心，您就會知道在我的儀表板上"],[687.4,693.08,"I have another light that turned on that means I need to put more air in my tires.","P2","我的另一個燈亮了，這意味著我需要為輪胎充更多氣。"],[693.08,697.48,"So by the gas station literally right next to the gas station,","P2","所以在加油站旁邊，其實就在加油站旁邊，"],[697.48,701.92,"there is an air station where you can pump air in each tire.","P2","有一個充氣站，您可以在每個輪胎中充氣。"],[701.92,705.68,"So if you want to put air in each tire you'll pay over here","P2","因此，如果您想给每个轮胎充气，您需要在这里付费"],[705.68,708.72,"with this machine with a credit card or debit card","P2","本機附有信用卡或金融卡"],[708.72,715.8,"and it costs $1.50 and you'll have a time limit around 5 minutes so you can put air in each tire.","P2","費用為 1.50 美元，您有大約 5 分鐘的時間限制，以便您可以為每個輪胎充氣。"],[715.8,719.0,"Also, if you want to buy gas at the gas station and take","P2","另外，如果您想在加油站購買汽油並採取"],[719.0,722.36,"it home with you you can buy a portable container","P2","它帶你回家你可以買一個便攜式容器"],[722.36,726.16,"called a gas can that way you can fill up your lawn mower","P2","稱為汽油罐，這樣你就可以為你的割草機加滿油"],[726.16,729.28,"with gas or any type of equipment that uses gas.","P2","使用氣體或任何使用氣體的設備。"],[729.28,733.2,"Okay, everybody! That's it for today's video. I hope you all enjoyed it","P2","好的，大家好！今天的影片就到此為止。我希望你們都喜歡它"],[733.2,736.6,"and I hope you guys learned a lot about gas station vocabulary","P2","我希望你們學到了很多關於加油站詞彙的知識"],[736.6,740.32,"because this is an activity that people do almost every week.","P2","因為這是人們幾乎每週都會進行的活動。"],[740.32,742.88,"And don't forget to subscribe because that actually helped","P2","不要忘記訂閱，因為這確實有幫助"],[742.88,747.04,"me to pay for my gas and it allows me to keep recording videos","P2","我支付汽油費，這讓我可以繼續錄製視頻"],[747.04,748.68,"and teaching you guys English.","P2","教你們英文。"],[748.68,751.84,"I hope you guys have a nice week and I'll see you guys next week.","P2","希望你們有個愉快的一周，下週再見。"],[751.84,752.8,"Bye!","P2","再見！"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let mSubFontPx = 21;
+  let isPlayingState = false;
+  let autoPipOpened = false;
+  let lastKnownTime = 0;
+  const SKIP_GAP_SEC = 8;
+  let skipGaps = true;
+  let lastSkipAt = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const mf = Number(localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+      const sg = localStorage.getItem("yt_skip_gaps");
+      if (sg === "0") skipGaps = false;
+    } catch (e) {}
+    applySubPrefs(false);
+    syncSkipGapsButtons();
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){
+      b.classList.toggle("active", b.textContent.replace("×","") === String(rate) || (rate === 1 && b.textContent === "1.0×"));
+    });
+  };
+  window.togglePlayPause = function(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      if (isPlayingState) ytPost("pauseVideo");
+      else ytPost("playVideo");
+      isPlayingState = !isPlayingState;
+      syncPlayBtnLabel();
+    }
+  };
+  function syncPlayBtnLabel(){
+    const pb = document.getElementById("mPlayBtn");
+    if (pb) pb.textContent = isPlayingState ? "⏸ 暫停" : "▶ 播放";
+  }
+  window.stepCue = function(delta){
+    if (!SUBS.length) return;
+    let base = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (base < 0) base = 0;
+    const target = Math.max(0, Math.min(SUBS.length - 1, base + delta));
+    if (loopCueIdx >= 0) {
+      loopCueIdx = -1;
+      syncLoopButtons();
+    }
+    window.seekVideo(SUBS[target][0], true);
+  };
+  function syncLoopButtons(){
+    const on = loopCueIdx >= 0;
+    const btn = document.getElementById("loopCueBtn");
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    const mBtn = document.getElementById("mLoopBtn");
+    if (mBtn) {
+      mBtn.classList.toggle("loop-active", on);
+      mBtn.textContent = on ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+    }
+  }
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    syncLoopButtons();
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    else {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else ytPost("playVideo");
+    }
+    updateSubListHighlights();
+  };
+
+  window.openSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    renderMSubList();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("msub-open");
+    // 若影片尚未啟動過播放（手機首次需點擊原生播放器一次），自動先開啟右上小畫面方便一鍵啟動
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === -1 || st === 5) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        const pipBtn = document.getElementById("mPipBtn");
+        if (pipBtn) pipBtn.classList.add("active");
+      }
+    }
+    updateSubListHighlights(true);
+  };
+  window.closeSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("msub-open", "msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.remove("active");
+  };
+  window.toggleMSubPip = function(){
+    autoPipOpened = false;
+    const on = document.body.classList.toggle("msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.toggle("active", on);
+  };
+  window.adjustMSubFont = function(delta){
+    mSubFontPx = Math.max(15, Math.min(36, mSubFontPx + delta));
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+    try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t, livePlaying){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    const playingNow = (typeof livePlaying === "boolean") ? livePlaying : isPlayingState;
+    if (skipGaps && playingNow && idx < 0 && loopCueIdx < 0 && SUBS.length) {
+      const prevIdx = findLastCueBefore(t);
+      const nextIdx = prevIdx + 1;
+      if (nextIdx < SUBS.length) {
+        const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
+        const gapEnd = SUBS[nextIdx][0];
+        const gapDur = gapEnd - gapStart;
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 2.0 && t < gapEnd - 0.4) {
+          const now = Date.now();
+          if (now - lastSkipAt > 1200) {
+            lastSkipAt = now;
+            if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">⏭ 自動跳過 ' + Math.round(gapDur) + ' 秒停頓…</span>';
+            window.seekVideo(Math.max(0, gapEnd), true);
+            return;
+          }
+        }
+      }
+    }
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", {
+      events: {
+        onReady: function(){ ytReady = true; },
+        onStateChange: function(ev){
+          isPlayingState = (ev && ev.data === 1);
+          syncPlayBtnLabel();
+          if (isPlayingState && autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            const pipBtn = document.getElementById("mPipBtn");
+            if (pipBtn) pipBtn.classList.remove("active");
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      if (st === 1 && !isPlayingState) { isPlayingState = true; syncPlayBtnLabel(); }
+      else if (st === 2 && isPlayingState) { isPlayingState = false; syncPlayBtnLabel(); }
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t, st === 1); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    ["subList", "mSubList"].forEach(function(id){
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) list.classList.add(cur.cls);
+    });
+    const b1 = document.getElementById("subLangBtn");
+    const b2 = document.getElementById("mSubLangBtn");
+    if (b1) b1.textContent = cur.label;
+    if (b2) b2.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(){
+    autoFollow = !autoFollow;
+    const b1 = document.getElementById("autoFollowBtn");
+    const b2 = document.getElementById("mFollowBtn");
+    if (b1) b1.classList.toggle("active", autoFollow);
+    if (b2) b2.classList.toggle("active", autoFollow);
+  };
+  function syncSkipGapsButtons(){
+    const b1 = document.getElementById("skipGapsBtn");
+    const b2 = document.getElementById("mSkipGapsBtn");
+    if (b1) {
+      b1.classList.toggle("active", skipGaps);
+      b1.textContent = skipGaps ? "⏭ 跳>8秒空白" : "⏭ 不跳空白";
+    }
+    if (b2) {
+      b2.classList.toggle("active", skipGaps);
+      b2.textContent = skipGaps ? "⏭ 跳空白" : "⏭ 不跳";
+    }
+  }
+  window.toggleSkipGaps = function(){
+    skipGaps = !skipGaps;
+    lastSkipAt = 0;
+    try { localStorage.setItem("yt_skip_gaps", skipGaps ? "1" : "0"); } catch (_) {}
+    syncSkipGapsButtons();
+  };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  let mSubRendered = false;
+  function renderMSubList(){
+    const mList = document.getElementById("mSubList");
+    if (!mList || mSubRendered) return;
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      const zh = c[4] || "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="msub-item" data-mcue="'+idx+'">'
+        + '<div class="msub-item-head">'
+        + '<span class="msub-time">#'+(idx+1)+' · '+_fmtT(c[0])+'</span>'
+        + '<div class="msub-row-acts">'
+        + '<button class="msub-rbtn" type="button" data-mloop="'+idx+'">🔁 循環</button>'
+        + (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'">🔊</button>' : '')
+        + '</div></div>'
+        + '<div class="msub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="msub-zh">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+      );
+    });
+    mList.innerHTML = parts.join("");
+    mSubRendered = true;
+  }
+
+  function updateSubListHighlights(forceCenter){
+    const modalOpen = document.body.classList.contains("msub-open");
+    const cntEl = document.getElementById("mSubCounter");
+    if (cntEl) {
+      if (loopCueIdx >= 0) cntEl.textContent = "🔒 循環 #" + (loopCueIdx + 1) + " / " + SUBS.length;
+      else if (activeCueIdx >= 0) cntEl.textContent = "#" + (activeCueIdx + 1) + " / " + SUBS.length + " · " + _fmtT(SUBS[activeCueIdx][0]);
+      else cntEl.textContent = "📱 全版字幕（共 " + SUBS.length + " 句）";
+    }
+
+    const list = document.getElementById("subList");
+    if (list) {
+      list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+      if (loopCueIdx >= 0) {
+        const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+        if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+      }
+      if (activeCueIdx >= 0) {
+        const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+        if (el) {
+          el.classList.add("active");
+          if (!modalOpen && autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+            const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+            list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    const mList = document.getElementById("mSubList");
+    if (mList && mSubRendered) {
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function(b){ b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (loopCueIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="'+loopCueIdx+'"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = activeCueIdx >= 0 ? activeCueIdx : (loopCueIdx >= 0 ? loopCueIdx : -1);
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="'+targetIdx+'"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (modalOpen && (autoFollow || forceCenter)) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  const mSubListEl = document.getElementById("mSubList");
+  if (mSubListEl) {
+    mSubListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-mloop"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) { loopCueIdx = -1; syncLoopButtons(); }
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape") {
+      if (document.body.classList.contains("msub-open")) window.closeSubOnlyMode();
+      else if (videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) videoFrameWrap.classList.remove("web-fs");
+    }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="../album-nav.js?v=202612260115"></script>
+</body>
+</html>

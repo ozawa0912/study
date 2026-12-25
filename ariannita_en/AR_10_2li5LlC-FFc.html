@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Ariannita #10｜Where to Tip in USA</title>
+<style>
+  :root { --bg:#fffaf5; --surface:#fff; --text:#0f172a; --muted:#64748b; --border:#fed7aa; --navy:#0f172a; --primary:#c2410c; --primary-dark:#9a3412; --primary-soft:#fff7ed; --jp-color:#7c2d12; --jp-bg:#fff7ed; --pane-w:430px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif; background:var(--bg); color:var(--text); line-height:1.62; font-size:15px; }
+  ruby { ruby-align:center; }
+  rt { font-size:.62em; color:#9a3412; font-weight:500; }
+  body.hide-rt rt { display:none; }
+  body.hide-jp .jp-row, body.hide-jp .n5-row, body.hide-jp .v-jp, body.hide-jp .p-jp { display:none; }
+  body.hide-zh .zh-text { display:none; }
+  body.en-only .jp-toggle-btn { display:none; }
+
+  .toolbar { position:sticky; top:0; z-index:150; background:#ffffff; border-bottom:1px solid var(--border); padding:7px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 1px 6px rgba(15,23,42,.05); }
+  .toolbar-title { font-weight:800; color:var(--jp-color); font-size:.94rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .level-pill { background:#ffedd5; color:#9a3412; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:10px; }
+  .toolbar-controls { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .search-input { padding:4px 10px; border:1px solid #cbd5e1; border-radius:5px; font-size:.81rem; width:165px; outline:none; }
+  .search-input:focus { border-color:var(--primary); }
+  .ctrl-btn { background:#fff; border:1px solid #cbd5e1; color:var(--text); padding:4px 8px; border-radius:5px; font-size:.77rem; cursor:pointer; font-weight:600; }
+  .ctrl-btn:hover { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+  .ctrl-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .split-layout { max-width:1580px; margin:0 auto; padding:14px 18px 64px; display:grid; grid-template-columns:var(--pane-w) minmax(0,1fr); gap:20px; align-items:start; }
+  .split-layout.video-hidden { grid-template-columns:1fr; }
+  .video-pane { position:sticky; top:56px; background:#1c1917; color:#fafaf9; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(28,25,23,.22); max-height:calc(100vh - 68px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+  .split-layout.video-hidden .video-pane { display:none; }
+  .video-frame-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:9px; overflow:hidden; border:1px solid rgba(255,255,255,.16); flex-shrink:0; }
+  .video-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .video-title-row { display:flex; flex-direction:column; gap:3px; }
+  .video-kicker { font-size:.7rem; font-weight:800; color:#fdba74; letter-spacing:.04em; }
+  .video-heading { margin:0; font-size:.94rem; font-weight:800; color:#fff; line-height:1.34; }
+  .video-channel { font-size:.75rem; color:#d6d3d1; }
+  .pane-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .dock-btn { background:rgba(255,255,255,.1); color:#e7e5e4; border:1px solid rgba(255,255,255,.2); border-radius:5px; padding:3px 8px; font-size:.73rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  .dock-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+  .dock-btn.active { background:#c2410c; border-color:#fb923c; color:#fff; }
+  .dock-btn.yt-ext { background:rgba(220,38,38,.88); border-color:#ef4444; color:#fff; }
+  .pane-section-label { font-size:.72rem; font-weight:800; color:#fdba74; letter-spacing:.04em; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+  .sec-links { display:flex; flex-wrap:wrap; gap:5px; }
+  .sec-links a { background:rgba(255,255,255,.08); color:#f5f5f4; text-decoration:none; font-size:.73rem; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .sec-links a:hover { background:#c2410c; color:#fff; }
+  .embed-note { font-size:.7rem; color:#a8a29e; line-height:1.45; }
+
+  .content-wrap { min-width:0; }
+  .content-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+  .show-video-btn { display:none; background:var(--primary); color:#fff; border:none; border-radius:6px; padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .split-layout.video-hidden .show-video-btn { display:inline-flex; }
+  .lv-filter { display:flex; flex-wrap:wrap; gap:5px; }
+  .lv-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:3px 10px; border-radius:14px; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .lv-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  .summary-card { background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border:1.5px solid #fdba74; border-left:5px solid var(--primary); border-radius:12px; padding:15px 17px; margin-bottom:24px; }
+  .summary-kicker { display:inline-block; background:var(--primary); color:#fff; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; margin-bottom:7px; }
+  .summary-card h2 { margin:0 0 7px; font-size:1.08rem; color:var(--navy); }
+  .summary-lead { margin:0 0 11px; font-size:.9rem; color:#334155; line-height:1.65; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .summary-box { background:#fff; border:1px solid #fed7aa; border-radius:9px; padding:9px 11px; }
+  .summary-box h3 { margin:0 0 4px; font-size:.82rem; color:var(--primary-dark); }
+  .summary-box ul { margin:0; padding-left:16px; font-size:.8rem; color:#334155; line-height:1.55; }
+
+  .sec-block { margin-bottom:28px; scroll-margin-top:64px; }
+  .sec-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:2.5px solid var(--primary); padding-bottom:5px; margin-bottom:13px; }
+  .sec-header h2 { margin:0; font-size:1.12rem; color:var(--jp-color); }
+  .sec-sub { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .sub-group { margin-bottom:18px; }
+  .sub-head { margin-bottom:9px; }
+  .sub-head h3 { margin:0; font-size:.96rem; color:var(--primary-dark); }
+  .vocab-grid, .phrase-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .vocab-card, .phrase-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; }
+  .v-top, .p-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .v-jp, .p-jp { font-size:.98rem; color:var(--jp-color); font-weight:700; line-height:1.85; }
+  .v-pos { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .v-lv { font-size:.69rem; font-weight:700; background:#ffedd5; color:#9a3412; padding:1px 7px; border-radius:9px; white-space:nowrap; }
+  .v-en, .p-en { font-size:.89rem; color:#0f172a; font-weight:600; }
+  .v-zh, .p-zh { font-size:.84rem; color:#334155; }
+  .p-note { font-size:.79rem; color:#64748b; background:#fffaf5; border:1px solid #ffedd5; padding:5px 8px; border-radius:6px; margin-top:2px; }
+  .v-btns { display:flex; gap:6px; margin-top:4px; }
+
+  .sent-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:13px 15px; margin-bottom:12px; }
+  .sent-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .sent-title { margin:0; font-size:.98rem; color:var(--navy); }
+  .lv-pill { font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .lv-a1 { background:#dcfce7; color:#166534; }
+  .lv-a2 { background:#dbeafe; color:#1d4ed8; }
+  .lv-b1 { background:#fef3c7; color:#92400e; }
+  .lang-row { display:flex; align-items:flex-start; gap:9px; padding:7px 10px; border-radius:7px; margin-bottom:6px; }
+  .jp-row { background:var(--jp-bg); border:1px solid #fed7aa; }
+  .n5-row { background:#ecfdf5; border:1px solid #a7f3d0; }
+  .en-row { background:#f8fafc; border:1px solid #e2e8f0; }
+  .a1-row { background:#f0fdf4; border:1px solid #bbf7d0; }
+  .lang-tag { flex-shrink:0; font-size:.69rem; font-weight:800; padding:2px 7px; border-radius:5px; margin-top:2px; }
+  .tag-jp { background:#c2410c; color:#fff; }
+  .tag-n5 { background:#047857; color:#fff; }
+  .tag-en { background:#0f172a; color:#fff; }
+  .tag-a1 { background:#15803d; color:#fff; }
+  .jp-text { flex:1; font-size:.98rem; color:var(--jp-color); line-height:1.9; font-weight:600; }
+  .n5-text { flex:1; font-size:.95rem; color:#065f46; line-height:1.9; font-weight:600; }
+  .en-text { flex:1; font-size:.93rem; font-weight:600; color:#0f172a; }
+  .a1-text { flex:1; font-size:.91rem; font-weight:600; color:#14532d; }
+  .speak-btn { flex-shrink:0; border:1px solid transparent; border-radius:6px; padding:3px 8px; font-size:.74rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .speak-jp { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+  .speak-jp:hover, .speak-jp.speaking { background:#c2410c; color:#fff; }
+  .speak-n5 { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+  .speak-n5:hover, .speak-n5.speaking { background:#047857; color:#fff; }
+  .speak-en { background:#e2e8f0; color:#0f172a; border-color:#cbd5e1; }
+  .speak-en:hover, .speak-en.speaking { background:#0f172a; color:#fff; }
+  .speak-a1 { background:#dcfce7; color:#166534; border-color:#86efac; }
+  .speak-a1:hover, .speak-a1.speaking { background:#15803d; color:#fff; }
+  .zh-row { font-size:.88rem; color:#334155; padding:3px 2px; }
+  .tip-box { margin-top:6px; background:#fefce8; border:1px solid #fde047; color:#854d0e; border-radius:7px; padding:6px 10px; font-size:.82rem; }
+  .step-tag { display:inline-block; background:var(--primary); color:#fff; font-size:.73rem; padding:2px 7px; border-radius:5px; margin-right:5px; }
+
+  @media (max-width:1020px) {
+    .split-layout { grid-template-columns:1fr; padding:10px 14px 56px; }
+    .video-pane { top:52px; z-index:100; max-height:none; }
+    .summary-grid { grid-template-columns:1fr; }
+    .sec-block { scroll-margin-top:340px; }
+  }
+  @media (max-width:680px) { .vocab-grid, .phrase-grid { grid-template-columns:1fr; } .lang-row { flex-direction:column; } }
+
+  /* === 全片互動同步字幕 & 預設超寬半螢幕升級 === */
+  .split-layout.pane-half {
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .split-layout.video-hidden { grid-template-columns: 1fr !important; }
+  .video-pane { scrollbar-gutter: stable; }
+  .video-frame-wrap {
+    position: relative;
+    contain: layout style;
+    --sub-bottom: 18%;
+    --sub-fs: 20px;
+  }
+  .video-frame-wrap:fullscreen,
+  .video-frame-wrap:-webkit-full-screen,
+  .video-frame-wrap.web-fs {
+    position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+    border-radius: 0 !important; border: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; background: #000 !important;
+  }
+  .fs-exit-btn {
+    display: none; position: absolute; top: 12px; right: 14px; z-index: 25;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .video-frame-wrap:fullscreen .fs-exit-btn,
+  .video-frame-wrap:-webkit-full-screen .fs-exit-btn,
+  .video-frame-wrap.web-fs .fs-exit-btn { display: inline-flex; }
+
+  .video-sub-overlay {
+    position: absolute; left: 3%; right: 3%; bottom: var(--sub-bottom, 18%); margin: 0 auto;
+    max-width: 94%; width: fit-content; padding: 7px 14px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); text-align: center; z-index: 15;
+    cursor: ns-resize; user-select: none; touch-action: none; transform: translateZ(0);
+    transition: opacity 0.12s, outline-color 0.12s; outline: 1px solid transparent;
+  }
+  .video-sub-overlay:hover { outline: 1px dashed rgba(253, 186, 116, 0.9); }
+  .video-sub-overlay.dragging { outline: 1.5px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+  .video-sub-overlay.is-empty, .video-sub-overlay.mode-off { opacity: 0; pointer-events: none; }
+  .video-sub-overlay.mode-orig .vsub-zh { display: none; }
+  .video-sub-overlay.mode-zh .vsub-orig { display: none; }
+  .vsub-orig { color: #ffffff; font-size: var(--sub-fs, 20px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .vsub-zh { color: #fde68a; font-size: calc(var(--sub-fs, 20px) * 0.92); font-weight: 600; line-height: 1.4; margin-top: 3px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98); }
+  .split-layout.pane-half .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.12); }
+  .split-layout.pane-half .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.02); }
+  .video-frame-wrap:fullscreen .vsub-orig, .video-frame-wrap:-webkit-full-screen .vsub-orig, .video-frame-wrap.web-fs .vsub-orig { font-size: calc(var(--sub-fs, 20px) * 1.55); }
+  .video-frame-wrap:fullscreen .vsub-zh, .video-frame-wrap:-webkit-full-screen .vsub-zh, .video-frame-wrap.web-fs .vsub-zh { font-size: calc(var(--sub-fs, 20px) * 1.38); }
+
+  .video-pane.blind-mode .video-sub-overlay .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay .vsub-zh,
+  .video-pane.blind-mode .live-sub-text { filter: blur(7px); }
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-orig,
+  .video-pane.blind-mode .video-sub-overlay:hover .vsub-zh,
+  .video-pane.blind-mode .live-sub-text:hover { filter: none; }
+
+  .sub-pos-bar {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; font-size: 0.74rem; color: #e2e8f0;
+  }
+  .sub-pos-slider { width: 96px; accent-color: #fb923c; cursor: pointer; }
+  .sub-pos-val { font-variant-numeric: tabular-nums; color: #fde68a; font-weight: 800; min-width: 32px; }
+
+  .live-sub-stage {
+    background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(253, 186, 116, 0.35);
+    border-radius: 9px; padding: 10px 13px; height: 114px; flex-shrink: 0;
+    overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .live-sub-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #fde68a; font-weight: 700; }
+  .live-sub-text { text-align: center; transition: filter 0.18s; cursor: pointer; }
+  .live-sub-orig { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.48; }
+  .live-sub-zh { font-size: 1.0rem; font-weight: 600; color: #fde68a; line-height: 1.42; margin-top: 3px; }
+  .live-sub-empty { color: #94a3b8; font-size: 0.84rem; font-weight: 500; }
+  body.hide-zh .live-sub-zh { display: none; }
+
+  .transport-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dock-btn.loop-on { background: #d97706 !important; border-color: #fde047 !important; color: #fff !important; }
+
+  .sub-panel { background: #fff; border: 1.5px solid var(--border, #cbd5e1); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .sub-toolbar { background: var(--primary-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0); padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-tab { border: 1px solid var(--border, #cbd5e1); background: #fff; color: var(--primary, #1d4ed8); padding: 3px 9px; border-radius: 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .sub-tab.active { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sub-search { padding: 3px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.79rem; width: 165px; outline: none; background: #fff; }
+  .sub-list { max-height: 460px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sub-list.expanded { max-height: none; }
+  .sub-list.collapsed { display: none; }
+  .sub-item { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+  .sub-item:hover { background: var(--primary-soft, #f8fafc); border-color: var(--border, #cbd5e1); }
+  .sub-item.active { background: var(--primary-soft, #eff6ff); border-color: var(--primary, #1d4ed8); box-shadow: inset 3px 0 0 var(--primary, #1d4ed8); }
+  .sub-item.looping { background: #fef3c7; border-color: #d97706; box-shadow: inset 3px 0 0 #d97706; }
+  .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
+  .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
+  .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-list.lang-orig .sub-zh { display: none; }
+  .sub-list.lang-zh .sub-orig { display: none; }
+  .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 5px; padding: 3px 7px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary, #1d4ed8); color: var(--primary, #1d4ed8); background: var(--primary-soft, #eff6ff); }
+  .mini-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+  @media (max-width: 1020px) {
+    .split-layout, .split-layout.pane-half { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 手機／全螢幕純字幕互動模式（不斷音設計） === */
+  .msub-modal {
+    display: none; position: fixed; inset: 0; z-index: 9990;
+    background: #0b1120; color: #f8fafc;
+    flex-direction: column; width: 100vw; height: 100vh; height: 100dvh;
+    --m-sub-fs: 21px;
+  }
+  .msub-modal.open { display: flex; }
+  body.msub-open { overflow: hidden !important; }
+  /* 小視窗預覽模式：不移動 DOM、不中斷音訊，僅把原播放器浮於右上角方便首次點擊播放 */
+  body.msub-open.msub-pip .video-pane { position: static !important; overflow: visible !important; }
+  body.msub-open.msub-pip .video-frame-wrap {
+    position: fixed !important; top: 52px !important; right: 10px !important;
+    width: 176px !important; height: 99px !important; z-index: 9995 !important;
+    border-radius: 8px !important; border: 1.5px solid rgba(253, 224, 71, 0.75) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important; background: #000 !important;
+  }
+  body.msub-open.msub-pip .video-frame-wrap .video-sub-overlay { display: none !important; }
+
+  .msub-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 12px; background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-shrink: 0;
+  }
+  .msub-counter { font-size: 0.78rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .msub-top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .msub-tbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-tbtn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-tbtn.close-btn { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .msub-list {
+    flex: 1; overflow-y: auto; padding: 14px 12px 38vh;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .msub-list.lang-orig .msub-zh { display: none; }
+  .msub-list.lang-zh .msub-orig { display: none; }
+  .msub-item {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 41, 59, 0.45);
+    opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .msub-item.active {
+    opacity: 1; background: rgba(30, 58, 138, 0.55);
+    border-color: #60a5fa; box-shadow: inset 4px 0 0 #3b82f6;
+  }
+  .msub-item.looping {
+    opacity: 1; background: rgba(146, 64, 14, 0.48);
+    border-color: #fbbf24; box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  .msub-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px;
+  }
+  .msub-time {
+    font-size: 0.74rem; font-weight: 800; color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .msub-item.looping .msub-time { color: #fde047; }
+  .msub-row-acts { display: flex; gap: 6px; }
+  .msub-rbtn {
+    border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.7);
+    color: #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-rbtn.active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-orig {
+    font-size: var(--m-sub-fs, 21px); font-weight: 800; color: #ffffff;
+    line-height: 1.48; word-break: break-word;
+  }
+  .msub-zh {
+    font-size: calc(var(--m-sub-fs, 21px) * 0.88); font-weight: 600; color: #fde68a;
+    line-height: 1.44; margin-top: 5px; word-break: break-word;
+  }
+
+  .msub-dock {
+    background: #111827; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .msub-dock-main {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr 1.45fr; gap: 6px;
+  }
+  .msub-dbtn {
+    border: 1px solid rgba(148, 163, 184, 0.35); background: #1e293b;
+    color: #f8fafc; border-radius: 9px; padding: 10px 6px;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: center;
+    touch-action: manipulation;
+  }
+  .msub-dbtn:active { transform: scale(0.97); }
+  .msub-dbtn.play-btn { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .msub-dbtn.loop-active { background: #d97706; border-color: #fde047; color: #fff; }
+  .msub-dock-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  }
+  .msub-sbtn {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .msub-sbtn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
+</style>
+<link rel="stylesheet" href="../issey-theme.css?v=202612251220">
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-title">
+    <span>Ariannita #10｜Where to Tip in USA</span>
+    <span class="level-pill">EN A1–B1 × JP N5–N3</span>
+    <span class="level-pill" style="background:#f1f5f9;color:#475569;">🗓️ 製作：2026-12-26 00:54</span>
+  </div>
+  <div class="toolbar-controls">
+    <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">📚 回目錄</a>
+    <button class="ctrl-btn" type="button" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
+    <input id="searchBox" class="search-input" type="search" placeholder="搜尋單字、敬語、例句..." oninput="applyFilters()">
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-rt', this, '隱藏假名', '顯示假名')">隱藏假名</button>
+    <button class="ctrl-btn jp-toggle-btn" type="button" onclick="toggleBodyClass('hide-jp', this, '隱藏日文', '顯示日文')">隱藏日文</button>
+    <button class="ctrl-btn" type="button" onclick="toggleBodyClass('hide-zh', this, '隱藏中文', '顯示中文')">隱藏中文</button>
+  </div>
+</header>
+
+<div class="split-layout pane-half" id="splitLayout">
+  <aside class="video-pane" id="videoPane">
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <div id="ytPlayerMount" style="width:100%;height:100%;">
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/2li5LlC-FFc?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 10 · Where to Tip in USA（15 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
+      <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
+        <div class="vsub-orig" id="vsubOrig"></div>
+        <div class="vsub-zh" id="vsubZh"></div>
+      </div>
+    </div>
+
+    <!-- 畫面字幕位置與大小手動調整 -->
+    <div class="sub-pos-bar">
+      <span style="color:#fde68a;font-weight:800;">↕ 字幕高度</span>
+      <input id="subPosSlider" class="sub-pos-slider" type="range" min="4" max="82" value="18" oninput="setSubBottom(Number(this.value))" title="手動上下移動影片上的字幕位置">
+      <span id="subPosVal" class="sub-pos-val">18%</span>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(-1)" title="縮小畫面字幕">A-</button>
+      <button class="dock-btn" type="button" onclick="adjustSubFont(1)" title="放大畫面字幕">A+</button>
+      <button class="dock-btn active" type="button" id="overlayModeBtn" onclick="cycleOverlayMode()" title="切換影片畫面上的字幕語言">畫面：英+中</button>
+      <button class="dock-btn" type="button" onclick="toggleCustomFullscreen()" title="全螢幕並保留可調高度的雙語字幕">⛶ 全螢幕</button>
+      <button class="dock-btn" type="button" onclick="openSubOnlyMode()" title="手機全版只顯示互動同步字幕（可單句循環與繼續播放）">📱 全版字幕</button>
+    </div>
+
+    <!-- 即時同步字幕舞台 -->
+    <div class="live-sub-stage" id="liveSubStage">
+      <div class="live-sub-meta">
+        <span id="liveSubIndex">即時同步字幕 · 準備播放</span>
+        <button class="dock-btn" type="button" id="blindToggleBtn" onclick="toggleBlindMode()">👁 盲聽模糊</button>
+      </div>
+      <div class="live-sub-text" id="liveSubText" title="盲聽模式下移上來即可偷看">
+        <span class="live-sub-empty">按下播放或點擊任一句字幕／章節即可同步顯示英＋中字幕</span>
+      </div>
+    </div>
+
+    <!-- 學習快控列 -->
+    <div class="transport-row">
+      <button class="dock-btn" type="button" onclick="stepVideo(-3)" title="倒退 3 秒 (←)">⏪ -3s</button>
+      <button class="dock-btn" type="button" onclick="replayCurrentCue()" title="重播這句 (R)">🔁 重播這句</button>
+      <button class="dock-btn" type="button" onclick="stepVideo(3)" title="快進 3 秒 (→)">⏩ +3s</button>
+      <button class="dock-btn" type="button" id="loopCueBtn" onclick="toggleCueLoop()" title="重複循環當前這一句">🔒 單句循環</button>
+    </div>
+
+    <div class="transport-row">
+      <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+      <button class="dock-btn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+      <button class="dock-btn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      <a class="dock-btn yt-ext" href="https://www.youtube.com/watch?v=2li5LlC-FFc" target="_blank" rel="noopener">▶ 原片</a>
+    </div>
+    <div class="video-title-row">
+      <span class="video-kicker">🎬 英文實境影音教材 · 製作：2026-12-26 00:54</span>
+      <h1 class="video-heading">EP 10 · Where to Tip in USA（15 分）</h1>
+      <span class="video-channel">頻道：Ariannita la Gringa</span>
+    </div>
+    <div class="pane-controls">
+      <button class="dock-btn" type="button" onclick="setPaneWidth(360, this)">精簡</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(460, this)">標準</button>
+      <button class="dock-btn" type="button" onclick="setPaneWidth(580, this)">寬版</button>
+      <button class="dock-btn active" type="button" onclick="setPaneWidth('half', this)">超寬 (半螢幕)</button>
+      <button class="dock-btn" type="button" onclick="toggleVideoPane(true)">收合</button>
+    </div>
+    <div class="pane-section-label">⏱ 影片章節快跳</div>
+    <nav class="sec-links" id="chapterNav"></nav>
+    <div class="pane-section-label">📑 教材目錄快轉</div>
+    <nav class="sec-links">
+      <a href="#sec-subtitles">🎬 同步字幕</a>
+      <a href="#sec-summary">🎯 主旨速覽</a>
+      <a href="#sec-vocab">1️⃣ 核心生字</a>
+      <a href="#sec-phrases">2️⃣ 必背片語</a>
+      <a href="#sec-sentences">3️⃣ 實戰例句</a>
+      <a href="#sec-practice">4️⃣ 開口實戰</a>
+    </nav>
+    <div class="embed-note">💡 Ariannita la Gringa 實境生活美語（A2–B2，自動英文字幕智慧斷句合併＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：Where to Tip in USA</div>
+  </aside>
+
+  <main class="content-wrap">
+    <div class="content-topbar">
+      <button class="show-video-btn" type="button" onclick="toggleVideoPane(false)">📺 展開左上影片</button>
+      <div class="lv-filter" aria-label="難易程度篩選">
+        <button class="lv-btn active" type="button" onclick="setLevelFilter('all', this)">全部程度</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A1-N5', this)">🟢 入門 N5·A1</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('A2-N4', this)">🔵 基礎 N4·A2</button>
+        <button class="lv-btn" type="button" onclick="setLevelFilter('B1-N3', this)">🟡 進階 N3·B1</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="sec-summary">
+      <span class="summary-kicker">🎯 本片主旨速覽｜Ariannita la Gringa</span>
+      <h2>EP 10 · Where to Tip in USA（15 分）</h2>
+      <p class="summary-lead">Ariannita la Gringa 實境生活美語（A2–B2，自動英文字幕智慧斷句合併＋自動繁中翻譯，含音效標示過濾與 &gt;8 秒停頓自動跳轉）。原標題：Where to Tip in USA</p>
+    </section>
+
+    <!-- 全片互動同步字幕 -->
+    <section class="sec-block" id="sec-subtitles">
+      <div class="sec-header">
+        <h2>🎬 全片互動同步字幕（共 190 句｜英文＋繁體中文對照）</h2>
+        <span class="sec-sub">點任一句立即跳播・播放自動反白追蹤・支援雙語搜尋與單句循環</span>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-toolbar">
+          <div class="sub-tabs" id="subTabs">
+            <button class="sub-tab active" type="button" onclick="setSubPart('ALL', this)">全部 (190)</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P1', this)">前半</button>
+            <button class="sub-tab" type="button" onclick="setSubPart('P2', this)">後半</button>
+          </div>
+          <div class="sub-tools-right">
+            <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋英文或中文台詞..." oninput="renderSubList()">
+            <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">英＋中</button>
+            <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
+            <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
+            <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
+            <button class="ctrl-btn" type="button" id="expandSubBtn" onclick="toggleExpandSubs(this)">展開全部高度</button>
+            <button class="ctrl-btn" type="button" id="collapseSubBtn" onclick="toggleCollapseSubs(this)">收合清單</button>
+          </div>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="sec-vocab"></section>
+    <section class="sec-block" id="sec-phrases"></section>
+    <section class="sec-block" id="sec-sentences"></section>
+    <section class="sec-block" id="sec-practice"></section>
+  </main>
+</div>
+
+<!-- 手機／全版純字幕互動模式 -->
+<div class="msub-modal" id="subOnlyModal" aria-hidden="true">
+  <div class="msub-top">
+    <span class="msub-counter" id="mSubCounter">📱 全版字幕</span>
+    <div class="msub-top-btns">
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(-2)" title="縮小字幕字體">A-</button>
+      <button class="msub-tbtn" type="button" onclick="adjustMSubFont(2)" title="放大字幕字體">A+</button>
+      <button class="msub-tbtn active" type="button" id="mSubLangBtn" onclick="cycleSubListLang()">英＋中</button>
+      <button class="msub-tbtn active" type="button" id="mFollowBtn" onclick="toggleAutoFollow()">📍 跟隨</button>
+      <button class="msub-tbtn active" type="button" id="mSkipGapsBtn" onclick="toggleSkipGaps()" title="停頓超過 8 秒時，間隔 2 秒後自動跳過空白">⏭ 跳空白</button>
+      <button class="msub-tbtn" type="button" id="mPipBtn" onclick="toggleMSubPip()" title="顯示／隱藏右上角小影片畫面">📺 小畫面</button>
+      <button class="msub-tbtn close-btn" type="button" onclick="closeSubOnlyMode()">✕ 返回</button>
+    </div>
+  </div>
+  <div class="msub-list" id="mSubList"></div>
+  <div class="msub-dock">
+    <div class="msub-dock-main">
+      <button class="msub-dbtn" type="button" onclick="stepCue(-1)">⏮ 上一句</button>
+      <button class="msub-dbtn play-btn" type="button" id="mPlayBtn" onclick="togglePlayPause()">⏯ 播放</button>
+      <button class="msub-dbtn" type="button" onclick="stepCue(1)">⏭ 下一句</button>
+      <button class="msub-dbtn" type="button" id="mLoopBtn" onclick="toggleCueLoop()">🔁 單句循環</button>
+    </div>
+    <div class="msub-dock-sub">
+      <button class="msub-sbtn" type="button" onclick="replayCurrentCue()">↺ 重播本句</button>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="font-size:.72rem;color:#fde68a;font-weight:700;">語速</span>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.75, this)">0.75×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(0.85, this)">0.85×</button>
+        <button class="msub-sbtn speed-btn active" type="button" onclick="setSpeed(1, this)">1.0×</button>
+        <button class="msub-sbtn speed-btn" type="button" onclick="setSpeed(1.25, this)">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LV = { "A1-N5":"N5·A1", "A2-N4":"N4·A2", "B1-N3":"N3·B1" };
+const IS_JP_VIDEO = false;
+const EN_ONLY = false;
+const CHAPTERS = [[0, "1 開場與今日主題"], [175, "2 實境情境一"], [350, "3 實境情境二"], [525, "4 實用表達與互動"], [700, "5 總結與結尾"]];
+const VOCAB = [{"group": "🗣️ 本集精選詞彙", "items": [["server", "n.", "A2-N4", "{店員|てんいん}・ウェイター", "服務生"], ["culture", "n.", "B1-N3", "{文化|ぶんか}", "文化"], ["probably", "adv.", "A2-N4", "たぶん・おそらく", "大概；可能"], ["language", "n.", "A1-N5", "{言語|げんご}／{言葉|ことば}", "語言"], ["receipt", "n.", "A2-N4", "レシート・{領収書|りょうしゅうしょ}", "收據、發票"], ["expect", "v.", "A2-N4", "{期待|きたい}する・{予想|よそう}する", "預期、期待"], ["price", "n.", "A1-N5", "{値段|ねだん}", "價格"], ["bill", "n.", "A2-N4", "{勘定|かんじょう}／お{会計|かいけい}", "帳單"], ["cash", "n.", "A2-N4", "{現金|げんきん}", "現金"], ["appreciation", "n.", "B1-N3", "{感謝|かんしゃ}・{評価|ひょうか}", "感恩、欣賞"]]}];
+const PHRASES = [["for example", "A1-N5", "{例|たと}えば", "例如", ""], ["depend on", "A2-N4", "～{次第|しだい}だ", "取決於、視……而定", "It depends on my mood really."], ["in real life", "A2-N4", "{実際|じっさい}の{生活|せいかつ}で", "在現實生活中", ""], ["move abroad", "B1-N3", "{海外移住|かいがいいじゅう}する", "移居海外", ""]];
+const SENTS = [["#01 生活美語句", "A2–B2", "Tipping. It's a big part of life here in", "", "小費。這是美國生活的重要組成部分，而且可以", "", "", "", 1], ["#02 生活美語句", "A2–B2", "tip well or at all? For a server, that's", "", "給足小費還是根本不給小費？對於伺服器來說，這並不是糟糕的一天。它本質上可以", "", "", "", 192], ["#03 生活美語句", "A2–B2", "top part of something. The tip of a pen,", "", "意義。例如，某物的最末端或頂部部分。筆尖，", "", "", "", 367], ["#04 生活美語句", "A2–B2", "instead of having to do the math, it", "", "此處將顯示 18%、20% 和 25%。因此，不必進行數學計算，而是", "", "", "", 547], ["#05 生活美語句", "A2–B2", "Let's talk about another type of", "", "我們來談另一種服務，理髮。我在這裡帶著一個", "", "", "", 686]];
+const TIPS = [["1. 自動英文字幕智慧斷句合併精聽", "A2–B2", "搭配真實美國生活情境與街頭對話，適合聽力輸入與 Shadowing 跟讀。", "善用單句循環與 0.85× 語速練習！"], ["2. 善用全版字幕與盲聽模式", "A2–B2", "可先開「盲聽模糊」聽原聲，再點字幕確認拼字與繁中對照。", "點任一句時間戳即可即時跳播。"]];
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function ruby(s){ return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>"); }
+function jpMain(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$1"); }
+function jpKana(s){ return String(s==null?"":s).replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"); }
+function lvPill(lv){ const s = String(lv||""); const cls = s.startsWith("A1")?"lv-a1":s.startsWith("A2")?"lv-a2":"lv-b1"; const txt = s.startsWith("A1")?"入門 N5 · A1":s.startsWith("A2")?"基礎 N4 · A2":"進階 N3 · B1"; return '<span class="lv-pill '+cls+'">'+txt+'</span>'; }
+function mkBtn(kind, cls, label, text, kana){
+  const k = kana ? ' data-kana="'+esc(kana)+'"' : "";
+  return '<button class="speak-btn '+cls+'" type="button" data-lang="'+kind+'" data-text="'+esc(text)+'"'+k+'>'+label+'</button>';
+}
+function jpB(s,cls,label){ return mkBtn("ja-JP", cls||"speak-jp", label||"🔊 日語", jpMain(s), jpKana(s)); }
+function enB(text,cls,label){ return mkBtn("en-US", cls||"speak-en", label||"🔊 英語", text); }
+
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function seekVideo(sec){
+  const f = document.getElementById("ytPlayer");
+  const send = (func,args)=>f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+  send("seekTo",[sec,true]); send("playVideo");
+}
+
+function render(){
+  if (EN_ONLY) document.body.classList.add("en-only");
+  document.getElementById("chapterNav").innerHTML = CHAPTERS.map(c=>'<a href="#" data-seek="'+c[0]+'">'+esc(c[1])+'</a>').join("");
+
+  const totalVocab = VOCAB.reduce((n,g)=>n+g.items.length,0);
+  let h = '<div class="sec-header"><h2>1️⃣ 核心生字辭典（'+totalVocab+' 個精選詞彙）</h2><span class="sec-sub">'+(EN_ONLY?'英語自然發音＋中文釋義':'英日雙語自然發音＋100% 漢字振假名')+'</span></div>';
+  VOCAB.forEach(g=>{
+    h += '<div class="sub-group"><div class="sub-head"><h3>'+g.group+'</h3></div><div class="vocab-grid">';
+    g.items.forEach(v=>{
+      const jpRaw = IS_JP_VIDEO ? v[0] : v[3];
+      const enRaw = IS_JP_VIDEO ? v[3] : v[0];
+      h += '<div class="vocab-card searchable" data-lv="'+v[2]+'">'
+        + '<div class="v-top"><div class="v-jp">'+ruby(IS_JP_VIDEO ? jpRaw : enRaw)+' <span class="v-pos">'+esc(v[1])+'</span></div><span class="v-lv">'+(LV[v[2]]||v[2])+'</span></div>'
+        + (EN_ONLY ? '' : '<div class="v-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+        + '<div class="v-zh zh-text">'+esc(v[4])+'</div>'
+        + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+    });
+    h += '</div></div>';
+  });
+  document.getElementById("sec-vocab").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>2️⃣ 實戰必備 '+PHRASES.length+' 大高頻片語</h2><span class="sec-sub">'+(EN_ONLY?'道地口語語塊＋英語朗讀':'道地口語語塊＋英日雙語朗讀')+'</span></div><div class="phrase-grid">';
+  PHRASES.forEach(p=>{
+    const jpRaw = IS_JP_VIDEO ? p[0] : p[2];
+    const enRaw = IS_JP_VIDEO ? p[2] : p[0];
+    h += '<div class="phrase-card searchable" data-lv="'+p[1]+'">'
+      + '<div class="p-head"><div class="p-jp">'+(IS_JP_VIDEO ? ruby(jpRaw) : esc(enRaw))+'</div><span class="v-lv">'+(LV[p[1]]||p[1])+'</span></div>'
+      + (EN_ONLY ? '' : '<div class="p-en">'+(IS_JP_VIDEO ? esc(enRaw) : ruby(jpRaw))+'</div>')
+      + '<div class="p-zh zh-text"><strong>中文：</strong>'+esc(p[3])+'</div>'
+      + (p[4] ? '<div class="p-note zh-text">💡 '+esc(p[4])+'</div>' : '')
+      + '<div class="v-btns">'+(EN_ONLY ? enB(enRaw) : (IS_JP_VIDEO ? jpB(jpRaw)+enB(enRaw) : enB(enRaw)+jpB(jpRaw)))+'</div></div>';
+  });
+  h += '</div>';
+  document.getElementById("sec-phrases").innerHTML = h;
+
+  h = '<div class="sec-header"><h2>'+(EN_ONLY?'3️⃣ 實戰英語例句精解':'3️⃣ 實戰雙語例句精解')+'</h2><span class="sec-sub">'+(EN_ONLY?'英語原句＋A1 入門對照＋中文翻譯＋獨立發音鍵':'英日對照＋中文翻譯＋獨立發音鍵')+'</span></div>';
+  SENTS.forEach(s=>{
+    const lvTxt = (s[1]||"A2-N4").split("-");
+    const jpRaw = IS_JP_VIDEO ? s[2] : s[3];
+    const enRaw = IS_JP_VIDEO ? s[3] : s[2];
+    h += '<article class="sent-card searchable" data-lv="'+s[1]+'">'
+      + '<div class="sent-head"><h3 class="sent-title">'+esc(s[0])+'</h3><span>'+(s[8]!=null?'<button class="ctrl-btn" type="button" data-seek="'+s[8]+'">▶ '+fmtT(s[8])+'</button> ':'')+lvPill(s[1])+'</span></div>';
+    if (IS_JP_VIDEO) {
+      h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (s[6] && /[\u3040-\u30ff\u4e00-\u9fff]/.test(String(s[6]))) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+      if (enRaw) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7] && /[A-Za-z]{2,}/.test(String(s[7]))) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+    } else {
+      h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN '+(lvTxt[0]||"")+'</span><div class="en-text">'+esc(enRaw)+'</div>'+enB(enRaw)+'</div>';
+      if (s[7] && /[A-Za-z]{2,}/.test(String(s[7]))) h += '<div class="lang-row a1-row"><span class="lang-tag tag-a1">EN 入門 A1</span><div class="a1-text">'+esc(s[7])+'</div>'+enB(s[7],"speak-a1","🔊 A1 英語")+'</div>';
+      if (!EN_ONLY && jpRaw) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP '+(lvTxt[1]||"")+'</span><div class="jp-text">'+ruby(jpRaw)+'</div>'+jpB(jpRaw)+'</div>';
+      if (!EN_ONLY && s[6] && /[\u3040-\u30ff\u4e00-\u9fff]/.test(String(s[6]))) h += '<div class="lang-row n5-row"><span class="lang-tag tag-n5">JP 入門 N5</span><div class="n5-text">'+ruby(s[6])+'</div>'+jpB(s[6],"speak-n5","🔊 N5 日語")+'</div>';
+    }
+    h += '<div class="zh-row zh-text"><strong>中文翻譯：</strong>'+esc(s[4])+'</div>'
+      + (s[5] ? '<div class="tip-box zh-text"><strong>🎯 語境與亮點：</strong>'+esc(s[5])+'</div>' : '') + '</article>';
+  });
+  document.getElementById("sec-sentences").innerHTML = h;
+
+  const pracEl = document.getElementById("sec-practice");
+  if (!TIPS.length) {
+    pracEl.style.display = "none";
+  } else {
+    h = '<div class="sec-header"><h2>4️⃣ 邊看邊開口：實戰練習模板</h2><span class="sec-sub">直接開口複誦最有效</span></div>';
+    TIPS.forEach((t,i)=>{
+      const isNoteTip = t.length < 5 || t[4] == null;
+      const jpTip = IS_JP_VIDEO ? (t[2]||"") : (t[3]||"");
+      const enTip = IS_JP_VIDEO ? (t[3]||"") : (t[2]||"");
+      h += '<div class="sent-card searchable" data-lv="'+esc(t[1])+'">'
+        + '<div class="sent-head"><h3 class="sent-title"><span class="step-tag">TIP '+(i+1)+'</span> '+esc(t[0])+'</h3></div>';
+      if (isNoteTip) {
+        if (t[2]) h += '<div class="zh-row zh-text">'+esc(t[2])+'</div>';
+        if (t[3]) h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[3]).replace(/^練習重點：/,""))+'</div>';
+        h += '</div>';
+        return;
+      }
+      if (IS_JP_VIDEO) {
+        if (jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+      } else {
+        if (enTip) h += '<div class="lang-row en-row"><span class="lang-tag tag-en">EN</span><div class="en-text">'+esc(enTip)+'</div>'+enB(enTip)+'</div>';
+        if (!EN_ONLY && jpTip) h += '<div class="lang-row jp-row"><span class="lang-tag tag-jp">JP</span><div class="jp-text">'+ruby(jpTip)+'</div>'+jpB(jpTip)+'</div>';
+      }
+      h += '<div class="zh-row zh-text"><strong>練習重點：</strong>'+esc(String(t[4]||"").replace(/^練習重點：/,""))+'</div></div>';
+    });
+    pracEl.innerHTML = h;
+  }
+}
+
+let currentLevel = "all";
+function setPaneWidth(px, btn){
+  document.getElementById("splitLayout").classList.remove("video-hidden");
+  document.documentElement.style.setProperty("--pane-w", px+"px");
+  document.querySelectorAll(".pane-controls .dock-btn").forEach(b=>{ if(!b.classList.contains("yt-ext")) b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+function toggleVideoPane(hide){ document.getElementById("splitLayout").classList.toggle("video-hidden", hide); }
+function toggleBodyClass(cls, btn, labelOff, labelOn){
+  const active = document.body.classList.toggle(cls);
+  btn.classList.toggle("active", active);
+  btn.textContent = active ? labelOn : labelOff;
+}
+function setLevelFilter(lv, btn){
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b=>b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  applyFilters();
+}
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  document.querySelectorAll(".searchable").forEach(el=>{
+    const lv = el.getAttribute("data-lv") || "";
+    const ok = (currentLevel==="all" || lv===currentLevel) && (!q || el.textContent.toLowerCase().indexOf(q)!==-1);
+    el.style.display = ok ? "" : "none";
+  });
+}
+render();
+(function initLessonFav(){
+  const UID_KEY = "bilingual_flashcard_user_id_v1";
+  const IS_FILE = location.protocol === "file:";
+  function readWinBag(){
+    if (!IS_FILE) return {};
+    try {
+      if (window.name && window.name.indexOf("__BF_SYNC__:") === 0) {
+        return JSON.parse(window.name.slice(12)) || {};
+      }
+    } catch(_){}
+    return {};
+  }
+  function writeWinBag(patch){
+    if (!IS_FILE) return;
+    try {
+      const bag = Object.assign(readWinBag(), patch || {});
+      window.name = "__BF_SYNC__:" + JSON.stringify(bag);
+    } catch(_){}
+  }
+  function getUid(){
+    const bag = readWinBag();
+    let u = "";
+    try { u = (localStorage.getItem(UID_KEY) || "").trim().replace(/\s+/g,"_").slice(0,40); } catch(_){}
+    if (!u && bag.uid) u = String(bag.uid).trim().replace(/\s+/g,"_").slice(0,40);
+    if (!u) u = "user_" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(UID_KEY, u); } catch(_){}
+    writeWinBag({ uid: u });
+    return u;
+  }
+  function favKey(uid){ return "bilingual_favorites_v1::" + (uid || getUid()); }
+  function favTsKey(uid){ return "bilingual_favorites_ts_v1::" + (uid || getUid()); }
+  function getHref(){
+    let raw = location.pathname || "";
+    try { raw = decodeURIComponent(raw); } catch(_){}
+    const parts = raw.replace(/\\/g,"/").split("/").filter(Boolean);
+    return parts.length >= 2 ? parts.slice(-2).join("/") : (parts[0] || "");
+  }
+  function loadFavs(){
+    const uid = getUid();
+    const key = favKey(uid);
+    const tKey = favTsKey(uid);
+    let list = [];
+    let localTs = 0;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(parsed)) list = parsed;
+      localTs = Number(localStorage.getItem(tKey) || "0") || 0;
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const entry = bag.favMeta && bag.favMeta[uid];
+      if (entry && Array.isArray(entry.items) && Number(entry.ts || 0) > localTs) {
+        list = entry.items;
+        localTs = Number(entry.ts);
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+          localStorage.setItem(tKey, String(localTs));
+        } catch(_){}
+      } else if (localTs > 0) {
+        const meta = Object.assign({}, bag.favMeta || {});
+        meta[uid] = { items: list, ts: localTs };
+        writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+      }
+    }
+    return list;
+  }
+  function saveFavs(list){
+    const uid = getUid();
+    const now = Date.now();
+    try {
+      localStorage.setItem(favKey(uid), JSON.stringify(list));
+      localStorage.setItem(favTsKey(uid), String(now));
+    } catch(_){}
+    if (IS_FILE) {
+      const bag = readWinBag();
+      const meta = Object.assign({}, bag.favMeta || {});
+      meta[uid] = { items: list, ts: now };
+      writeWinBag({ uid: uid, favMeta: meta, favsByUid: undefined });
+    }
+    if (window.FlashcardCloudSync && window.FlashcardCloudSync.pushFavorites) {
+      window.FlashcardCloudSync.pushFavorites(uid, list, now).catch(function(){});
+    }
+  }
+  function syncBtn(){
+    const btn = document.getElementById("favLessonBtn");
+    if (!btn) return;
+    const href = getHref();
+    const exists = loadFavs().some(x => x && x.href === href);
+    btn.classList.toggle("active", exists);
+    btn.textContent = exists ? "★ 已加最愛" : "☆ 加入最愛";
+  }
+  window.toggleLessonFav = function(){
+    const href = getHref();
+    if (!href) return;
+    const list = loadFavs();
+    const idx = list.findIndex(x => x && x.href === href);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      const h1 = document.querySelector(".video-heading") || document.querySelector("h1");
+      const title = (h1 ? h1.textContent : document.title || href).trim();
+      list.unshift({ href: href, title: title });
+    }
+    saveFavs(list);
+    syncBtn();
+  };
+  syncBtn();
+  window.addEventListener("pageshow", syncBtn);
+  window.addEventListener("storage", syncBtn);
+})();
+document.addEventListener("click", function(e){
+  const sk = e.target.closest("[data-seek]");
+  if (sk) { e.preventDefault(); seekVideo(Number(sk.getAttribute("data-seek"))); return; }
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  speakText(b.getAttribute("data-text"), b.getAttribute("data-lang"), b.getAttribute("data-kana"), b);
+});
+</script>
+<script src="../tts-engine.js?v=202612260054" charset="utf-8"></script>
+
+<script>
+(function initSyncedSubtitlesEngine(){
+  const SUBS = [[0.96,6.47,"Tipping. It's a big part of life here in the United States, and it can be","P1","小費。這是美國生活的重要組成部分，而且可以"],[6.48,10.07,"confusing even for people who live here.","P1","即使對於住在這裡的人也是如此。"],[10.08,12.95,"How much should you tip? When should you","P1","你該給多少小費？你什麼時候應該"],[12.96,19.03,"tip? And is it 10%, 15%, or 20%. And","P1","小費？是 10%、15% 還是 20%？並且"],[19.04,21.35,"what happens if you don't tip at all?","P1","如果您根本不給小費會怎樣？"],[21.36,26.63,"Today, I'm going to explain American tipping culture in an easy and simple","P1","今天，我將深入淺出地解釋美國的小費文化。"],[26.64,33.11,"way. Let's start. The most common place to tip is at a fullervice restaurant","P1","方式.讓我們開始吧。最常見給小費的地方是在fullervice餐廳"],[33.12,40.39,"like the one I'm in right now. A normal tip for good service is around 15 to","P1","就像我現在所處的。良好服務的正常小費約為 15 至"],[40.4,42.15,"25%.","P1","25%。"],[42.16,48.87,"But why is it so high? When the server brings your bill, he or she will bring","P1","但為什麼這麼高呢？當服務生為你帶來帳單時，他或她會帶來"],[48.88,55.51,"you two copies. One for the restaurant or the merchant copy and one for you. On","P1","你們兩份。一份給餐廳或商家副本，一份給您。開"],[55.52,58.63,"your copy, there's a line that says tip.","P1","你的副本，有一行寫著小費。"],[58.64,62.79,"So, my total for my food is $34.95.","P1","所以，我的食物總額為 34.95 美元。"],[62.8,68.71,"But I do have to tip my server for her service. So, if I leave a tip, the total","P1","但我確實需要為服務生的服務付小費。所以，如果我留下小費，總共"],[68.72,73.75,"will be a lot higher than I thought. So, you're not just paying for your meal.","P1","會比我想像的高很多。所以，您不僅僅是支付餐費。"],[73.76,81.27,"I'm not only paying $34.95. I'm going to be paying 15 to 25% more because I do","P1","我不僅支付 34.95 美元。我將多付 15% 到 25% 因為我這樣做"],[81.28,86.55,"have to leave a tip. Also, I do want to add that if you are with a group of six","P1","必須留下小費。另外，我想補充一點，如果您是六人一組"],[86.56,91.51,"or more people at your table, some restaurants will add an automatic tip,","P1","同桌人數或以上，部分餐廳會自動加小費，"],[91.52,96.15,"which means that the tip is already included with your order. So, if you are","P1","這表示小費已包含在您的訂單中。所以，如果你是"],[96.16,101.67,"with a big group of people, go ahead and check that bill and check for gratuitity","P1","和一大群人一起，去檢查賬單並檢查小費"],[101.68,107.67,"and it'll be 18 to 20% already added to your bill. And why am I telling you","P1","並且 18% 到 20% 已經添加到您的帳單中。我為什麼要告訴你"],[107.68,112.95,"that? Well, one time I went out with a big group of friends and of course I","P1","那個？嗯，有一次我和一大群朋友出去，當然我"],[112.96,117.91,"didn't know the restaurant already had a tip included in the receipt. So when I","P1","不知道餐廳的收據中已經包含了小費。所以當我"],[117.92,122.63,"received the bill, I put a tip amount in this section without looking at the","P1","收到帳單後，我在這部分輸入了小費金額，而沒有查看"],[122.64,126.95,"original price with the tip already included. I'm telling you this to be","P1","原價已包含小費。我告訴你這是"],[126.96,131.19,"careful and double check the receipt to make sure you don't leave a double tip.","P1","仔細檢查收據，確保沒有留下雙重小費。"],[131.2,135.27,"But if the service was really good and you do want to leave a double tip,","P1","但如果服務真的很好而且你確實想給雙倍小費，"],[135.28,139.19,"that's totally fine. But I do know some people don't know the rules here in","P1","完全沒問題。但我知道有些人不知道這裡的規則"],[139.2,143.59,"America. So make sure and double check if you are sitting with a group of six","P1","美國。因此，請務必仔細檢查您是否與六人一組坐在一起"],[143.6,148.31,"or more people. Just ask the restaurant if the tip is already included in the","P1","或更多人。只要詢問餐廳小費是否已包含在費用中即可"],[148.32,154.95,"check. Why do we tip so much? And where does the system come from? Well, in many","P1","檢查。為什麼我們給這麼多小費？系統從哪裡來？嗯，在很多"],[154.96,161.03,"states, restaurant workers, especially servers, earn a subminimum wage. That","P1","各州規定，餐廳工人，尤其是服務員，賺取的工資低於最低標準。那"],[161.04,165.91,"means their wage is a lot lower than the normal minimum wage. And that's the","P1","意味著他們的薪水比正常最低工資低很多。這就是"],[165.92,171.11,"reason why many servers and restaurant workers depend on tips because most of","P1","許多服務生和餐廳工作人員依賴小費的原因是因為大多數"],[171.12,176.79,"their income comes from that. The idea is that this encourages better service.","P1","他們的收入就來自於此。我們的想法是，這鼓勵更好的服務。"],[176.8,182.07,"So the more attentive and more friendly your server is, the more likely you are","P1","所以你的服務生越細心、越友好，你就越有可能"],[182.08,186.95,"able to tip well, which means your server will make more money. And this is","P1","能夠給好小費，這意味著你的服務生會賺更多的錢。這是"],[186.96,192.39,"all based on a performance-based payment system. But what happens if you don't","P1","全部基於績效為基礎的支付系統。但如果你不這樣做會發生什麼"],[192.4,199.67,"tip well or at all? For a server, that's just not a bad day. It can essentially","P1","給足小費還是根本不給小費？對於伺服器來說，這並不是糟糕的一天。它本質上可以"],[199.68,206.55,"mean they worked for free or even lost money since they often have to tip out a","P1","意味著他們免費工作，甚至賠錢，因為他們經常需要給小費"],[206.56,211.91,"portion of their tips to busers or other workers in the restaurant. This is a","P1","他們給公車司機或餐廳其他工作人員的小費的一部分。這是一個"],[211.92,216.15,"highstake system for them. But now, let's go ahead and ask my server,","P1","他們的高風險系統。但現在，讓我們繼續詢問我的伺服器，"],[216.16,221.19,"Evelyn, what she thinks about tipping culture in America. This is my wonderful","P1","Evelyn，她對美國小費文化的看法。這就是我的精彩"],[221.2,225.51,"server, Evelyn. She took care of me today. So, Evelyn, what do you think","P1","伺服器，伊芙琳。今天她照顧我。那麼，伊芙琳，你覺得怎麼樣"],[225.52,229.43,"about tipping culture? I think it depends on every circumstance in every","P1","關於小費文化？我認為這取決於每個情況"],[229.44,235.03,"restaurant. Um, like here, we make a little bit more below um minimum wage","P1","餐廳。嗯，就像這裡一樣，我們的薪水比最低工資多一點"],[235.04,240.07,"just because we do make bigger tips. Um, tipping is not always necessary by any","P1","只是因為我們確實提供了更大的小費。嗯，小費並不總是需要的"],[240.08,242.07,"means. If you can't tip, you can't tip.","P1","的意思。如果你不能給小費，你就不能給小費。"],[242.08,247.03,"It's honestly appreciated, but as someone who mainly works for tips, um","P1","老實說，很感激，但作為一個主要為小費工作的人，嗯"],[247.04,250.95,"it's a little frustrating when I do get stipped or when somebody doesn't tip","P1","當我被小費或有人不給小費時，我會感到有點沮喪"],[250.96,255.35,"like according to the bill. Have you had times where someone left like zero tips?","P1","喜歡按照法案。你是否遇過有人像零小費一樣離開的經驗？"],[255.36,258.87,">> Uh yes, all the time. Um it could either depend on they felt as if they didn't","P1",">> 呃，是的，一直都是。嗯，這可能取決於他們感覺好像他們沒有"],[258.88,263.67,"get as good service or they didn't like the food. Um anything can go into it.","P1","獲得同樣好的服務，否則他們不喜歡食物。嗯，任何東西都可以放進去。"],[263.68,266.23,"I've had times where I've gotten zero tips, but I've had times where I've","P1","我曾經有過零小費的時候，但也有過我拿到零小費的時候。"],[266.24,267.99,"gotten up to $300 at a time.","P1","一次最多可獲得 300 美元。"],[268.0,271.75,">> So, since you work as a server, how do you tip in real life? Like, do you tip","P1",">> 那麼，既然你是服務員，那麼在現實生活中你是如何給小費的呢？例如，你給小費嗎"],[271.76,274.15,"at restaurants? Do you tip at cafes?","P1","在餐廳？你在咖啡館給小費嗎？"],[274.16,279.11,">> I tip everywhere, even on Door Dash and deliveries. Um, I typically tip always","P1",">> 我到處給小費，甚至在門衝刺和送貨時也是如此。嗯，我通常總是給小費"],[279.12,282.23,"20%. Um, and then if it's really great service, I go beyond that.","P1","20%。嗯，如果服務真的很棒，我會超越這一點。"],[282.24,284.79,">> And then here's your tip. Thank you so much.","P1",">> 然後這是你的提示。太感謝了。"],[284.8,290.79,">> I just tipped my server in cash. So, on the receipt, I'm going to write cash","P1",">> 我剛剛給服務生現金小費。所以，我要在收據上寫現金"],[290.8,297.59,"tip. And then I will add my total, which is $34.95. But in theory, I did give her","P1","提示。然後我將添加我的總額，即 34.95 美元。但理論上我確實給了她"],[297.6,300.71,"$20. And now I will sign the receipt.","P1","20 美元。現在我要在收據上簽名。"],[300.72,305.59,"And I will do that to the other copy too. Talking about tips, did you know","P1","我也會對另一個副本這樣做。談技巧，你知道嗎"],[305.6,310.63,"the word tip has so many different meanings? It really depends on if you're","P1","tip這個字有這麼多不同的意思？這真的取決於你是否"],[310.64,317.59,"using tip as a verb, so an action word or as a noun meaning a thing. Depending","P1","使用tip作為動詞，因此是一個動作詞或作為表示事物的名詞。取決於"],[317.6,323.91,"on the situation, when tip is a verb, it can mean to make something lean, fall,","P1","就這種情況而言，當tip是動詞時，它可以表示使某物傾斜、掉落、"],[323.92,329.99,"or accidentally push it over. For example, oops, I accidentally tipped the","P1","或不小心將其推倒。例如，哎呀，我不小心打翻了"],[330.0,335.51,"glass of water. Tip can also mean to secretly give someone information.","P1","一杯水。 Tip 也可以指秘密地向某人提供資訊。"],[335.52,340.79,"Someone tipped the police off about the robbery, meaning they told the police","P1","有人向警方舉報這起搶劫案，意思是他們告訴了警方"],[340.8,346.63,"secretly. Tip can also mean to touch something very lightly or quickly. She","P1","秘密地。 Tip 也可以表示非常輕或快速地觸摸某物。她"],[346.64,351.75,"tipped her hat to greet someone. Just a quick touch of the hat. And of course,","P1","向某人傾斜帽子打招呼。只需快速觸摸帽子即可。當然，"],[351.76,358.15,"the one we all probably know, to give a small amount of money for a service. Did","P1","我們可能都知道，為一項服務提供少量資金。有嗎"],[358.16,363.59,"you tip the taxi driver? Now, when tip is a noun, it also has many different","P1","你給計程車司機小費嗎？現在，當tip是名詞時，它也有許多不同的意義"],[363.6,369.83,"meanings. For example, the very end or top part of something. The tip of a pen,","P1","意義。例如，某物的最末端或頂部部分。筆尖，"],[369.84,376.15,"the tip of an iceberg, or the tip of your finger. Tip can also mean a piece","P1","冰山一角，或是你的指尖。 Tip也可以表示一塊"],[376.16,382.31,"of advice or a helpful suggestion. She gave me a useful tip for baking. As you","P1","建議或有用的建議。她給了我一個有用的烘焙技巧。正如你"],[382.32,388.71,"can see, tip is an incredibly versatile word with many meanings. This is a great","P1","可以看出，tip 是一個非常通用的詞，具有多種意義。這是一個偉大的"],[388.72,393.43,"example of how important context is in language, and it's something that","P1","語境在語言中的重要性的例子，它是"],[393.44,398.87,"platforms like Busu, our sponsor today, help you understand when you're learning","P1","像我們今天的贊助商博樹這樣的平台可以幫助您了解您的學習狀況"],[398.88,404.55,"a new language. Many of my students want to move abroad to the United States and","P1","一種新語言。我的許多學生想移居美國"],[404.56,409.51,"some feel a little overwhelmed when it comes to speaking English. Well,","P1","有些人在說英語時感到有點不知所措。嗯，"],[409.52,414.15,"speaking of helpful tips and feeling confident if you're learning English or","P1","談論有用的提示，並在您學習英語或英語時感到自信"],[414.16,419.35,"any of the 14 languages offered by Busu, you'll find tons of great support there","P1","Busu 提供的 14 種語言中的任何一種，您都會在那裡找到大量強大的支持"],[419.36,424.95,"to help you on your way. In fact, Busu even has a specific English course","P1","助您一臂之力。事實上，Busu 甚至還有專門的英語課程"],[424.96,429.59,"called Life in the US, and it's designed for people who want to move there. So","P1","名為“美國生活”，它是為想要搬到那裡的人設計的。所以"],[429.6,434.31,"you can learn not just the language but also the culture and everyday","P1","你不僅可以學習語言，還可以學習文化和日常生活"],[434.32,439.35,"communication you'll need. Busu is an interactive language learning platform.","P1","您需要的溝通。 Busu是一個互動語言學習平台。"],[439.36,444.63,"With Busu, you can practice with real native speakers directly in the app,","P1","使用 Busu，您可以直接在應用程式中與真正的母語人士練習，"],[444.64,448.87,"which makes your learning feel truly authentic and practical for daily","P1","這讓你的學習感覺真正真實且實用"],[448.88,453.43,"conversations. They also give you personalized study plans to help you","P1","對話。他們還為您提供個人化的學習計劃來幫助您"],[453.44,456.23,"motivated and on track with your goals.","P1","充滿動力並朝著您的目標前進。"],[456.24,461.11,"And Busu's AI tools provide instant feedback so you can correct mistakes","P1","Busu 的人工智慧工具提供即時回饋，讓您糾正錯誤"],[461.12,465.27,"right away and improve your pronunciation. So if you're ready to","P1","立即提升你的發音。所以如果你準備好"],[465.28,470.47,"master a new language and get all the best tips for real life conversations, I","P1","掌握一門新語言並獲得現實生活對話的所有最佳技巧，我"],[470.48,475.11,"highly recommend checking them out. You can sign up for Busu today and enjoy a","P2","強烈建議查看它們。您今天就可以註冊 Busu 並享受"],[475.12,480.63,"7-day free premium trial. Thanks to Busu for sponsoring this part of the video.","P2","7 天免費高級試用。感謝 Busu 贊助這部分影片。"],[480.64,485.67,"Now, let's get back to learning more about tipping culture in the US. Tipping","P2","現在，讓我們回過頭來了解更多美國的小費文化。小費"],[485.68,490.95,"at a bar is a little bit different, but just as important. You'll tip every time","P2","在酒吧有點不同，但同樣重要。每次你都會給小費"],[490.96,495.59,"you get a drink, or you'll probably tip at the very end if you have a tab.","P2","你會得到一杯飲料，或者如果你有賬單的話，你可能會在最後給小費。"],[495.6,501.03,"Here's a quick tip. If you do order a drink at the bar, think of the tip as","P2","這是一個快速提示。如果您確實在酒吧點了一杯飲料，請將小費視為"],[501.04,507.19,"the price of the drink. So, for example, if you order a cocktail that costs $10,","P2","飲料的價格。舉例來說，如果您點了一杯 10 美元的雞尾酒，"],[507.2,512.63,"you'll probably want to tip around $2 to $3 for that. So, instead of paying $10,","P2","您可能需要為此支付約 2 至 3 美元的小費。因此，與其支付 10 美元，"],[512.64,518.79,"the cocktail will be $13. That's the price you'll pay. If you're not willing","P2","雞尾酒售價 13 美元。這就是你要付出的代價。如果你不願意"],[518.8,523.75,"to pay for a tip, that's totally fine, but you'll probably not want to go to a","P2","付小費，這完全沒問題，但你可能不想去"],[523.76,528.39,"bar. Instead, it's probably better to just drink at home. But now, let's go","P2","酒吧。相反，最好在家喝酒。但現在，我們走吧"],[528.4,533.19,"ahead and ask the bartender what she thinks of tipping. Hi, Sierra. What is","P2","事先詢問調酒師她對小費的看法。嗨，塞拉。什麼是"],[533.2,535.59,"the process like to tip at a bar?","P2","酒吧過程喜歡給小費嗎？"],[535.6,542.79,"Basically, they tip either 18, 20, or 25% of however much the total is. So,","P2","基本上，他們給的小費要不是總金額的 18%、20%，就是 25%。所以，"],[542.8,548.31,"here it'll show you 18, 20, and 25%. So, instead of having to do the math, it","P2","此處將顯示 18%、20% 和 25%。因此，不必進行數學計算，而是"],[548.32,551.27,"does it for you, and you can just check mark the box and sign.","P2","為您完成，您只需勾選複選框並簽名即可。"],[551.28,553.43,">> Do you basically live on tips, I guess?","P2",">> 我猜你基本上是靠小費過活嗎？"],[553.44,558.07,">> Yeah. So, our hourly wage is going to be significantly less than anywhere else.","P2",">> 是的。因此，我們的小時工資將比其他地方低得多。"],[558.08,560.39,"And we basically live off tips. Yeah.","P2","我們基本上是靠小費過活。是的。"],[560.4,563.91,">> Have you ever been in a circumstance or position someone just drank something","P2",">> 您是否曾經遇到過有人剛喝了東西的情況或位置"],[563.92,565.43,"and then they never left a tip?","P2","然後他們就沒有留下小費了？"],[565.44,567.43,">> It has happened, but it's super rare.","P2",">> 這種事確實發生過，但非常罕見。"],[567.44,570.55,"It's not really etiquette to not tip.","P2","不給小費並不是真正的禮儀。"],[570.56,574.47,">> And you working in the service industry, do you always tip wherever you go?","P2",">> 您從事服務業，無論走到哪裡都給小費嗎？"],[574.48,577.03,">> I over tip cuz I'm in the industry. Yes.","P2",">> 我多付小費是因為我從事這個行業。是的。"],[577.04,577.99,">> Perfect. Thank you so much.","P2",">> 完美。太感謝了。"],[578.0,579.27,">> Yeah. You're welcome.","P2",">> 是的。不客氣。"],[579.28,585.43,">> This one is a bit tricky. Right now, I'm inside a coffee shop. So unlike a","P2",">> 這個有點棘手。現在，我在咖啡店。所以不像"],[585.44,589.91,"full-ervice restaurant, there are baristas working behind the counter and","P2","全方位服務的餐廳，有咖啡師在櫃檯後面工作，"],[589.92,594.31,"they are usually the ones that earn a full minimum wage. So is tipping","P2","他們通常賺取全額最低工資。小費也是如此"],[594.32,599.27,"required here? The new way of tipping, especially with those big tablet","P2","這裡需要嗎？新的小費方式，尤其是那些大平板電腦"],[599.28,603.75,"screens, can feel like you're under a lot of pressure. I mean, they're right","P2","螢幕，你會感覺自己承受著很大的壓力。我的意思是，他們是對的"],[603.76,608.95,"in front of you, so it feels like everybody is watching. But remember, you","P2","在你面前，所以感覺每個人都在看著。但請記住，你"],[608.96,614.39,"don't have to tip. That being said, giving tips is a very kind gesture,","P2","不必給小費。話雖這麼說，給小費是一種非常友善的舉動，"],[614.4,619.59,"especially for baristas, because remember, they earn a full minimum wage.","P2","特別是對於咖啡師來說，因為請記住，他們賺取全額最低工資。"],[619.6,624.07,"So, when you do give tips, that increases their wage and makes a big","P2","所以，當你給小費時，他們的薪水就增加了，賺了一大筆錢"],[624.08,629.27,"difference in their take-home pay. So, a dollar or a couple of dollars in the tip","P2","他們的實得工資的差異。所以，一美元或幾美元的小費"],[629.28,634.71,"jar will make them feel appreciated. Hi, what do you think about tipping culture","P2","jar 會讓他們感到被重視。你好，你對小費文化有何看法"],[634.72,639.11,"in the United States? Uh, I think tipping is a way to show appreciation to","P2","在美國？呃，我認為給小費是表達謝意的一種方式"],[639.12,641.43,"workers, but also it's a two-way street.","P2","工人，但也是雙向街。"],[641.44,644.95,"So, like if I'm giving good service, I don't expect that tip. However, it's","P2","所以，如果我提供良好的服務，我不會期望得到小費。然而，它是"],[644.96,647.59,"it's up to the customer to get the tip ultimately. So,","P2","最終獲得小費取決於顧客。所以，"],[647.6,649.51,">> so do you normally tip at restaurants?","P2",">> 那麼您通常在餐廳給小費嗎？"],[649.52,650.95,">> Oh, 100%. Absolutely. Yeah.","P2",">>哦，100%。絕對地。是的。"],[650.96,655.19,">> Do people normally tip on this little iPad or do they give cash tips?","P2",">> 人們通常會給這個小 iPad 小費還是現金小費？"],[655.2,658.47,">> Either or. Whatever is easier. So, if they have a card tip, you know, they'll","P2",">> 要嘛或。不管怎樣都比較容易。所以，如果他們有卡片小費，你知道，他們會"],[658.48,661.83,"do that or if they have cash, they'll do that as well. I don't expect it, you","P2","這樣做，或者如果他們有現金，他們也會這樣做。我沒想到，你"],[661.84,665.99,"know. But if they said it's great, but it's not whatever, you know. I'm not","P2","知道。但如果他們說這很棒，但那不是什麼，你知道。我不是"],[666.0,668.71,"accepting of it. So, >> and you don't expect it because you earn","P2","接受它。所以，>>你不會期望它，因為你賺了"],[668.72,672.23,"a full minimum wage unlike other restaurants, for example, where they","P2","與其他餐廳不同的全額最低工資，例如，他們"],[672.24,674.31,"live off their tips, >> I would say. So, yeah, I would say so.","P2","靠他們的小費過活，>>我會說。所以，是的，我會這麼說。"],[674.32,677.59,"Yeah. Yeah. In in a sense, you know, I earn a good wage, so it's like I don't","P2","是的。是的。從某種意義上說，你知道，我的薪水很高，所以就好像我沒有"],[677.6,681.03,"need that tip necessarily, but it's a way for I guess customers to like kind","P2","一定需要小費，但我想這是顧客喜歡的方式"],[681.04,684.55,"of show their appreciation, which is neat. But again, I don't expect it as much. But","P2","表達他們的欣賞，這很整潔。但話又說回來，我對此的期望並不高。但是"],[684.56,685.43,">> thank you so much.","P2",">> 非常感謝。"],[685.44,685.83,">> Yeah.","P2",">> 是的。"],[685.84,691.03,">> Let's talk about another type of service, haircuts. I'm here with a","P2",">> 我們來談另一種服務，理髮。我在這裡帶著一個"],[691.04,693.99,"barber. Do your clients tip you after a haircut?","P2","理髮師.你的客戶理髮後會給你小費嗎？"],[694.0,697.75,">> Yeah, they normally do around 20% from the price of a haircut.","P2",">> 是的，他們通常會收取理髮價格的 20% 左右。"],[697.76,700.39,">> And have your clients never given you a tip before?","P2",">> 您的客戶以前從未給過您小費嗎？"],[700.4,704.31,">> It depends of the client and where they from. It's more like a culture thing.","P2",">> 這取決於客戶及其來自哪裡。這更像是一種文化。"],[704.32,707.67,"You know, something that they do here in United States is that they tip the","P2","你知道，他們在美國做的事情就是給小費"],[707.68,711.59,"barber like where I'm from is Venezuela and South America and we don't like have","P2","理髮師就像我來自委內瑞拉和南美洲，我們不喜歡有"],[711.6,715.19,"to tip the barber. Usually they put everything on the price of the haircut,","P2","給理髮師小費。通常他們把一切都放在理髮的價格上，"],[715.2,716.71,"but it's something that it's from here.","P2","但它是來自這裡的東西。"],[716.72,719.99,"So that's why you expect your clients to tip you, right?","P2","這就是為什麼你希望你的客戶給你小費，對嗎？"],[720.0,720.87,">> Yeah, I do.","P2",">> 是的，我願意。"],[720.88,726.63,">> As you can see, tips show appreciation and they are a big part of income for","P2",">> 正如你所看到的，小費代表著感激之情，它們是收入的很大一部分。"],[726.64,733.67,"barbers and stylists. A common tip is 20%, but it can be up to 25 to 30% if","P2","理髮師和造型師。常見的小費是 20%，但如果"],[733.68,739.11,"it's a great service. Tipping culture extends far beyond just restaurants and","P2","這是一項很棒的服務。小費文化不僅限於餐廳和"],[739.12,744.95,"bars. You'll find yourself tipping in many other situations. For example, a","P2","酒吧。您會發現自己在許多其他情況下都要給小費。例如，一個"],[744.96,750.55,"car valet. So, you'll probably tip a few bucks once they bring you back your keys","P2","汽車代客.所以，一旦他們把你的鑰匙拿回來，你可能會給一些小費"],[750.56,756.31,"and your car. Hotel bellboys. Yes, the people that bring your luggage or your","P2","和你的車。飯店服務生。是的，為您帶來行李或您的行李的人"],[756.32,761.75,"suitcases up to your room. It'll probably be a few dollars per bag. Uber","P2","手提箱到您的房間。每袋大概要幾塊錢。優步"],[761.76,766.71,"or lift drivers. So the people that give you a ride to a certain place like an","P2","或電梯司機。所以那些載你去某個地方的人，例如"],[766.72,771.83,"airport or to your hotel, you can leave a tip easily on the app and it makes a","P2","機場或飯店，您可以在應用程式上輕鬆留下小費，這樣就可以"],[771.84,776.07,"huge difference because you are paying for their service. Door Dash and other","P2","巨大的差異，因為你要為他們的服務付費。門板及其他"],[776.08,781.11,"food deliveries. Just like a restaurant, you are ordering a service where they","P2","食品配送。就像一家餐廳一樣，您訂購的服務是他們提供的"],[781.12,785.75,"bring you your food directly to your door. So this is a great way to","P2","將食物直接送到家門口。所以這是一個很好的方法"],[785.76,791.91,"appreciate the people doing the service for you. Also, for spas, massages, or","P2","感謝為您提供服務的人。此外，還可用於水療、按摩或"],[791.92,798.79,"beauty treatments, I would recommend a tip 15 to 25%. And remember, always,","P2","美容護理，我建議給小費15%到25%。並且永遠記住，"],[798.8,804.39,"always check the receipt because some places add gratuitity automatically.","P2","一定要檢查收據，因為有些地方會自動加小費。"],[804.4,807.19,"Also, here are some extra tipping tips.","P2","此外，這裡還有一些額外的小費提示。"],[807.2,811.91,"Always bring cash because workers can just bring it home that same day and it","P2","一定要帶現金，因為工人可以在當天把現金帶回家，而且"],[811.92,818.55,"doesn't get taxed. Now for the final and most confusing part where you don't tip.","P2","不徵稅。現在是最後也是最令人困惑的部分，就是不要給小費。"],[818.56,824.07,"The general rule of thumb is this. If you're at a fast food restaurant, a","P2","一般的經驗法則是這樣的。如果你在一家快餐店，"],[824.08,828.87,"self-service counter where you literally just order your food, or maybe a food","P2","自助服務櫃檯，您只需點餐，或點餐"],[828.88,834.31,"court, you don't need to tip. The person behind the counter is not a server. They","P2","法庭，你不需要給小費。櫃檯後面的人不是服務生。他們"],[834.32,840.55,"are an employee earning a minimum wage, which right now it's actually $23.","P2","是一名賺取最低工資的員工，目前實際工資為 23 美元。"],[840.56,846.55,"So there you have it. Tipping in America isn't a simple transaction. It's part of","P2","所以你已經明白了。在美國給小費並不是一件簡單的事。它是的一部分"],[846.56,851.67,"how many workers get paid. Understanding the why is what makes it a lot easier.","P2","有多少工人得到報酬。了解原因會讓事情變得容易得多。"],[851.68,856.79,"Thanks for watching my video about tipping culture in the United States.","P2","感謝您觀看我有關美國小費文化的影片。"],[856.8,861.75,"Also, what's your take on tipping? Do you guys tip in your country? Let me","P2","另外，您對小費有何看法？你們在你們國家給小費嗎？讓我"],[861.76,866.39,"know down below. If you guys like this video, go ahead and give me a like and","P2","下面就知道了。如果大家喜歡這個視頻，就給我點個讚吧"],[866.4,872.2,"subscribe. And I'll see you guys next week. Bye.","P2","訂閱。下週見。再見。"]];
+  const LANG_SHORT = "英";
+  const LANG_FULL = "英文";
+  const TTS_CODE = "en-US";
+
+  function _esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function _fmtT(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
+  const videoSubOverlay = document.getElementById("videoSubOverlay");
+  const vsubOrig = document.getElementById("vsubOrig");
+  const vsubZh = document.getElementById("vsubZh");
+  const liveSubText = document.getElementById("liveSubText");
+  const liveSubIndex = document.getElementById("liveSubIndex");
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let activeCueIdx = -1;
+  let loopCueIdx = -1;
+  let autoFollow = true;
+  let activeSubPart = "ALL";
+  let subListLangIdx = 0;
+  let overlayModeIdx = 0;
+  let subBottomPct = 18;
+  let subFontPx = 20;
+  let mSubFontPx = 21;
+  let isPlayingState = false;
+  let autoPipOpened = false;
+  let lastKnownTime = 0;
+  const SKIP_GAP_SEC = 8;
+  let skipGaps = true;
+  let lastSkipAt = 0;
+
+  const OVERLAY_MODES = [
+    { cls: "", label: "畫面：" + LANG_SHORT + "+中" },
+    { cls: "mode-orig", label: "畫面：僅" + LANG_SHORT },
+    { cls: "mode-zh", label: "畫面：僅中" },
+    { cls: "mode-off", label: "畫面：關閉" }
+  ];
+  const SUBLIST_LANGS = [
+    { cls: "", label: LANG_SHORT + "＋中" },
+    { cls: "lang-orig", label: "僅" + LANG_FULL },
+    { cls: "lang-zh", label: "僅中文" }
+  ];
+
+  function loadSubPrefs(){
+    try {
+      const b = Number(localStorage.getItem("yt_sub_bottom"));
+      if (!isNaN(b) && b >= 4 && b <= 82) subBottomPct = b;
+      const f = Number(localStorage.getItem("yt_sub_fs"));
+      if (!isNaN(f) && f >= 12 && f <= 32) subFontPx = f;
+      const m = Number(localStorage.getItem("yt_sub_omode"));
+      if (!isNaN(m) && m >= 0 && m < OVERLAY_MODES.length) overlayModeIdx = m;
+      const mf = Number(localStorage.getItem("yt_msub_fs"));
+      if (!isNaN(mf) && mf >= 15 && mf <= 36) mSubFontPx = mf;
+      const sg = localStorage.getItem("yt_skip_gaps");
+      if (sg === "0") skipGaps = false;
+    } catch (e) {}
+    applySubPrefs(false);
+    syncSkipGapsButtons();
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+  }
+
+  function applySubPrefs(save){
+    if (videoFrameWrap) {
+      videoFrameWrap.style.setProperty("--sub-bottom", subBottomPct + "%");
+      videoFrameWrap.style.setProperty("--sub-fs", subFontPx + "px");
+    }
+    const sl = document.getElementById("subPosSlider");
+    const sv = document.getElementById("subPosVal");
+    if (sl) sl.value = String(Math.round(subBottomPct));
+    if (sv) sv.textContent = Math.round(subBottomPct) + "%";
+    if (videoSubOverlay) {
+      videoSubOverlay.classList.remove("mode-orig", "mode-zh", "mode-off");
+      const m = OVERLAY_MODES[overlayModeIdx];
+      if (m.cls) videoSubOverlay.classList.add(m.cls);
+      const mb = document.getElementById("overlayModeBtn");
+      if (mb) { mb.textContent = m.label; mb.classList.toggle("active", overlayModeIdx !== 3); }
+    }
+    if (save) {
+      try {
+        localStorage.setItem("yt_sub_bottom", String(Math.round(subBottomPct)));
+        localStorage.setItem("yt_sub_fs", String(subFontPx));
+        localStorage.setItem("yt_sub_omode", String(overlayModeIdx));
+      } catch (e) {}
+    }
+  }
+
+  window.setSubBottom = function(pct){ subBottomPct = Math.max(4, Math.min(82, pct)); applySubPrefs(true); };
+  window.adjustSubFont = function(delta){ subFontPx = Math.max(12, Math.min(32, subFontPx + delta)); applySubPrefs(true); };
+  window.cycleOverlayMode = function(){ overlayModeIdx = (overlayModeIdx + 1) % OVERLAY_MODES.length; applySubPrefs(true); };
+  window.toggleCustomFullscreen = function(){
+    if (!videoFrameWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      videoFrameWrap.classList.remove("web-fs");
+      return;
+    }
+    if (videoFrameWrap.classList.contains("web-fs")) { videoFrameWrap.classList.remove("web-fs"); return; }
+    const req = videoFrameWrap.requestFullscreen || videoFrameWrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(videoFrameWrap);
+        if (p && p.catch) p.catch(function(){ videoFrameWrap.classList.add("web-fs"); });
+      } catch (_) { videoFrameWrap.classList.add("web-fs"); }
+    } else { videoFrameWrap.classList.add("web-fs"); }
+  };
+
+  if (videoSubOverlay && videoFrameWrap) {
+    let dragging = false, startY = 0, startPct = 18;
+    videoSubOverlay.addEventListener("pointerdown", function(e){
+      dragging = true; startY = e.clientY; startPct = subBottomPct;
+      videoSubOverlay.classList.add("dragging");
+      if (videoSubOverlay.setPointerCapture) videoSubOverlay.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation();
+    });
+    videoSubOverlay.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const h = videoFrameWrap.getBoundingClientRect().height || 300;
+      window.setSubBottom(startPct + ((startY - e.clientY) / h) * 100);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false; videoSubOverlay.classList.remove("dragging");
+      if (e && videoSubOverlay.releasePointerCapture) { try { videoSubOverlay.releasePointerCapture(e.pointerId); } catch (_) {} }
+    }
+    videoSubOverlay.addEventListener("pointerup", stopDrag);
+    videoSubOverlay.addEventListener("pointercancel", stopDrag);
+  }
+
+  function ytPost(func, args){
+    const f = document.getElementById("ytPlayer");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:"command", func:func, args:args||[] }), "*");
+  }
+  function getCurrentTime(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; return t; }
+    }
+    return lastKnownTime;
+  }
+
+  window.seekVideo = function(sec, btnOrAutoPlay){
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    let autoPlay = true;
+    if (typeof btnOrAutoPlay === "boolean") {
+      autoPlay = btnOrAutoPlay;
+    } else if (btnOrAutoPlay && btnOrAutoPlay.classList && btnOrAutoPlay.classList.contains("ch-jump-btn")) {
+      document.querySelectorAll(".ch-jump-btn").forEach(function(b){ b.classList.remove("active"); });
+      btnOrAutoPlay.classList.add("active");
+    }
+    const s = Math.max(0, Number(sec) || 0);
+    lastKnownTime = s;
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(s, true);
+      if (autoPlay && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+    } else {
+      ytPost("seekTo", [s, true]);
+      if (autoPlay) ytPost("playVideo");
+    }
+    syncCueForTime(s);
+  };
+
+  window.stepVideo = function(delta){ window.seekVideo(getCurrentTime() + delta, true); };
+  window.replayCurrentCue = function(){
+    const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (idx >= 0) window.seekVideo(SUBS[idx][0], true);
+    else window.stepVideo(-3);
+  };
+  window.setSpeed = function(rate, btn){
+    if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(rate);
+    else ytPost("setPlaybackRate", [rate]);
+    document.querySelectorAll(".speed-btn").forEach(function(b){
+      b.classList.toggle("active", b.textContent.replace("×","") === String(rate) || (rate === 1 && b.textContent === "1.0×"));
+    });
+  };
+  window.togglePlayPause = function(){
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      if (isPlayingState) ytPost("pauseVideo");
+      else ytPost("playVideo");
+      isPlayingState = !isPlayingState;
+      syncPlayBtnLabel();
+    }
+  };
+  function syncPlayBtnLabel(){
+    const pb = document.getElementById("mPlayBtn");
+    if (pb) pb.textContent = isPlayingState ? "⏸ 暫停" : "▶ 播放";
+  }
+  window.stepCue = function(delta){
+    if (!SUBS.length) return;
+    let base = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+    if (base < 0) base = 0;
+    const target = Math.max(0, Math.min(SUBS.length - 1, base + delta));
+    if (loopCueIdx >= 0) {
+      loopCueIdx = -1;
+      syncLoopButtons();
+    }
+    window.seekVideo(SUBS[target][0], true);
+  };
+  function syncLoopButtons(){
+    const on = loopCueIdx >= 0;
+    const btn = document.getElementById("loopCueBtn");
+    if (btn) {
+      btn.classList.toggle("loop-on", on);
+      btn.textContent = on ? ("🔒 循環 #" + (loopCueIdx + 1)) : "🔒 單句循環";
+    }
+    const mBtn = document.getElementById("mLoopBtn");
+    if (mBtn) {
+      mBtn.classList.toggle("loop-active", on);
+      mBtn.textContent = on ? "▶ 解除循環・繼續播" : "🔁 單句循環";
+    }
+  }
+  window.toggleBlindMode = function(){
+    const pane = document.getElementById("videoPane");
+    const btn = document.getElementById("blindToggleBtn");
+    if (!pane || !btn) return;
+    const on = pane.classList.toggle("blind-mode");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "👁 顯示字幕" : "👁 盲聽模糊";
+  };
+  window.toggleCueLoop = function(forceIdx){
+    if (typeof forceIdx === "number") loopCueIdx = (loopCueIdx === forceIdx) ? -1 : forceIdx;
+    else if (loopCueIdx >= 0) loopCueIdx = -1;
+    else {
+      const idx = activeCueIdx >= 0 ? activeCueIdx : findLastCueBefore(getCurrentTime());
+      loopCueIdx = idx >= 0 ? idx : 0;
+    }
+    const on = loopCueIdx >= 0;
+    syncLoopButtons();
+    if (on) window.seekVideo(SUBS[loopCueIdx][0], true);
+    else {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else ytPost("playVideo");
+    }
+    updateSubListHighlights();
+  };
+
+  window.openSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    const layout = document.getElementById("splitLayout");
+    if (layout) layout.classList.remove("video-hidden");
+    renderMSubList();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("msub-open");
+    // 若影片尚未啟動過播放（手機首次需點擊原生播放器一次），自動先開啟右上小畫面方便一鍵啟動
+    if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      const st = ytPlayer.getPlayerState();
+      if (st === -1 || st === 5) {
+        autoPipOpened = true;
+        document.body.classList.add("msub-pip");
+        const pipBtn = document.getElementById("mPipBtn");
+        if (pipBtn) pipBtn.classList.add("active");
+      }
+    }
+    updateSubListHighlights(true);
+  };
+  window.closeSubOnlyMode = function(){
+    const modal = document.getElementById("subOnlyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("msub-open", "msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.remove("active");
+  };
+  window.toggleMSubPip = function(){
+    autoPipOpened = false;
+    const on = document.body.classList.toggle("msub-pip");
+    const pipBtn = document.getElementById("mPipBtn");
+    if (pipBtn) pipBtn.classList.toggle("active", on);
+  };
+  window.adjustMSubFont = function(delta){
+    mSubFontPx = Math.max(15, Math.min(36, mSubFontPx + delta));
+    const modal = document.getElementById("subOnlyModal");
+    if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
+    try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+
+  window.setPaneWidth = function(size, btn){
+    const layout = document.getElementById("splitLayout");
+    if (!layout) return;
+    layout.classList.remove("video-hidden");
+    const isHalf = (size === "half");
+    layout.classList.toggle("pane-half", isHalf);
+    if (!isHalf) document.documentElement.style.setProperty("--pane-w", size + "px");
+    document.querySelectorAll(".pane-controls .dock-btn").forEach(function(b){
+      if (!b.classList.contains("yt-ext")) b.classList.remove("active");
+    });
+    if (btn) btn.classList.add("active");
+  };
+
+  function findCueAt(t){
+    let lo = 0, hi = SUBS.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < SUBS[mid][0]) hi = mid - 1;
+      else if (t > SUBS[mid][1]) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function findLastCueBefore(t){
+    let lo = 0, hi = SUBS.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (SUBS[mid][0] <= t) { ans = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return ans;
+  }
+  function syncCueForTime(t, livePlaying){
+    if (loopCueIdx >= 0) {
+      const c = SUBS[loopCueIdx];
+      if (t >= c[1] - 0.12 || t < c[0] - 0.6) {
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(c[0], true);
+        else ytPost("seekTo", [c[0], true]);
+        return;
+      }
+    }
+    const idx = findCueAt(t);
+    const playingNow = (typeof livePlaying === "boolean") ? livePlaying : isPlayingState;
+    if (skipGaps && playingNow && idx < 0 && loopCueIdx < 0 && SUBS.length) {
+      const prevIdx = findLastCueBefore(t);
+      const nextIdx = prevIdx + 1;
+      if (nextIdx < SUBS.length) {
+        const gapStart = prevIdx >= 0 ? SUBS[prevIdx][1] : 0;
+        const gapEnd = SUBS[nextIdx][0];
+        const gapDur = gapEnd - gapStart;
+        if (gapDur > SKIP_GAP_SEC && t >= gapStart + 2.0 && t < gapEnd - 0.4) {
+          const now = Date.now();
+          if (now - lastSkipAt > 1200) {
+            lastSkipAt = now;
+            if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">⏭ 自動跳過 ' + Math.round(gapDur) + ' 秒停頓…</span>';
+            window.seekVideo(Math.max(0, gapEnd), true);
+            return;
+          }
+        }
+      }
+    }
+    if (idx !== activeCueIdx) {
+      activeCueIdx = idx;
+      if (idx >= 0) {
+        const c = SUBS[idx];
+        if (liveSubIndex) liveSubIndex.textContent = "字幕 #" + (idx + 1) + " / " + SUBS.length + " · " + _fmtT(c[0]) + "–" + _fmtT(c[1]);
+        if (liveSubText) liveSubText.innerHTML = '<div class="live-sub-orig">'+_esc(c[2])+'</div>' + (c[4] ? '<div class="live-sub-zh">'+_esc(c[4])+'</div>' : '');
+        if (vsubOrig) vsubOrig.textContent = c[2];
+        if (vsubZh) vsubZh.textContent = c[4] || "";
+        if (videoSubOverlay) videoSubOverlay.classList.remove("is-empty");
+      } else {
+        if (liveSubIndex) liveSubIndex.textContent = "即時同步字幕 · " + _fmtT(t);
+        if (liveSubText) liveSubText.innerHTML = '<span class="live-sub-empty">（停頓／過場）</span>';
+        if (vsubOrig) vsubOrig.textContent = "";
+        if (vsubZh) vsubZh.textContent = "";
+        if (videoSubOverlay) videoSubOverlay.classList.add("is-empty");
+      }
+      updateSubListHighlights();
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    if (!window.YT || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayer", {
+      events: {
+        onReady: function(){ ytReady = true; },
+        onStateChange: function(ev){
+          isPlayingState = (ev && ev.data === 1);
+          syncPlayBtnLabel();
+          if (isPlayingState && autoPipOpened) {
+            autoPipOpened = false;
+            document.body.classList.remove("msub-pip");
+            const pipBtn = document.getElementById("mPipBtn");
+            if (pipBtn) pipBtn.classList.remove("active");
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  setInterval(function(){
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+    const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : 1;
+    if (st === 1 || st === 2 || st === 3) {
+      if (st === 1 && !isPlayingState) { isPlayingState = true; syncPlayBtnLabel(); }
+      else if (st === 2 && isPlayingState) { isPlayingState = false; syncPlayBtnLabel(); }
+      const t = ytPlayer.getCurrentTime();
+      if (typeof t === "number" && !isNaN(t)) { lastKnownTime = t; syncCueForTime(t, st === 1); }
+    }
+  }, 200);
+
+  window.setSubPart = function(part, btn){
+    activeSubPart = part;
+    document.querySelectorAll("#subTabs .sub-tab").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    window.renderSubList();
+  };
+  window.cycleSubListLang = function(btn){
+    subListLangIdx = (subListLangIdx + 1) % SUBLIST_LANGS.length;
+    const cur = SUBLIST_LANGS[subListLangIdx];
+    ["subList", "mSubList"].forEach(function(id){
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove("lang-orig", "lang-zh");
+      if (cur.cls) list.classList.add(cur.cls);
+    });
+    const b1 = document.getElementById("subLangBtn");
+    const b2 = document.getElementById("mSubLangBtn");
+    if (b1) b1.textContent = cur.label;
+    if (b2) b2.textContent = cur.label;
+  };
+  window.toggleAutoFollow = function(){
+    autoFollow = !autoFollow;
+    const b1 = document.getElementById("autoFollowBtn");
+    const b2 = document.getElementById("mFollowBtn");
+    if (b1) b1.classList.toggle("active", autoFollow);
+    if (b2) b2.classList.toggle("active", autoFollow);
+  };
+  function syncSkipGapsButtons(){
+    const b1 = document.getElementById("skipGapsBtn");
+    const b2 = document.getElementById("mSkipGapsBtn");
+    if (b1) {
+      b1.classList.toggle("active", skipGaps);
+      b1.textContent = skipGaps ? "⏭ 跳>8秒空白" : "⏭ 不跳空白";
+    }
+    if (b2) {
+      b2.classList.toggle("active", skipGaps);
+      b2.textContent = skipGaps ? "⏭ 跳空白" : "⏭ 不跳";
+    }
+  }
+  window.toggleSkipGaps = function(){
+    skipGaps = !skipGaps;
+    lastSkipAt = 0;
+    try { localStorage.setItem("yt_skip_gaps", skipGaps ? "1" : "0"); } catch (_) {}
+    syncSkipGapsButtons();
+  };
+  window.toggleExpandSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    list.classList.remove("collapsed");
+    const exp = list.classList.toggle("expanded");
+    if (btn) { btn.classList.toggle("active", exp); btn.textContent = exp ? "恢復精簡高度" : "展開全部高度"; }
+  };
+  window.toggleCollapseSubs = function(btn){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const col = list.classList.toggle("collapsed");
+    if (btn) { btn.classList.toggle("active", col); btn.textContent = col ? "展開清單" : "收合清單"; }
+  };
+
+  window.renderSubList = function(){
+    const list = document.getElementById("subList");
+    if (!list) return;
+    const input = document.getElementById("subSearchInput");
+    const q = (input ? input.value : "").trim().toLowerCase();
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      if (activeSubPart !== "ALL" && c[3] !== activeSubPart) return;
+      const zh = c[4] || "";
+      if (q && c[2].toLowerCase().indexOf(q) === -1 && zh.toLowerCase().indexOf(q) === -1) return;
+      const isAct = idx === activeCueIdx ? " active" : "";
+      const isLoop = idx === loopCueIdx ? " looping" : "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="sub-item'+isAct+isLoop+'" data-cue="'+idx+'">'
+        + '<span class="sub-time">'+_fmtT(c[0])+'</span>'
+        + '<div class="sub-txt"><div class="sub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="sub-zh zh-text">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+        + '<div class="sub-actions">'
+        + '<button class="mini-btn'+(idx===loopCueIdx?' active':'')+'" type="button" data-loop-cue="'+idx+'" title="單句循環這句">🔁</button>'
+        + (cleanOrig ? '<button class="mini-btn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'" title="TTS 朗讀這句'+LANG_FULL+'">🔊</button>' : '')
+        + '</div></div>'
+      );
+    });
+    list.innerHTML = parts.length
+      ? parts.join("")
+      : '<div style="padding:18px;text-align:center;color:#64748b;font-size:.88rem;">找不到符合關鍵字的字幕台詞</div>';
+  };
+
+  let mSubRendered = false;
+  function renderMSubList(){
+    const mList = document.getElementById("mSubList");
+    if (!mList || mSubRendered) return;
+    const parts = [];
+    SUBS.forEach(function(c, idx){
+      const zh = c[4] || "";
+      const cleanOrig = c[2].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      parts.push(
+        '<div class="msub-item" data-mcue="'+idx+'">'
+        + '<div class="msub-item-head">'
+        + '<span class="msub-time">#'+(idx+1)+' · '+_fmtT(c[0])+'</span>'
+        + '<div class="msub-row-acts">'
+        + '<button class="msub-rbtn" type="button" data-mloop="'+idx+'">🔁 循環</button>'
+        + (cleanOrig ? '<button class="msub-rbtn" type="button" data-sub-tts="'+TTS_CODE+'" data-sub-text="'+_esc(cleanOrig)+'">🔊</button>' : '')
+        + '</div></div>'
+        + '<div class="msub-orig">'+_esc(c[2])+'</div>'
+        + (zh ? '<div class="msub-zh">'+_esc(zh)+'</div>' : '')
+        + '</div>'
+      );
+    });
+    mList.innerHTML = parts.join("");
+    mSubRendered = true;
+  }
+
+  function updateSubListHighlights(forceCenter){
+    const modalOpen = document.body.classList.contains("msub-open");
+    const cntEl = document.getElementById("mSubCounter");
+    if (cntEl) {
+      if (loopCueIdx >= 0) cntEl.textContent = "🔒 循環 #" + (loopCueIdx + 1) + " / " + SUBS.length;
+      else if (activeCueIdx >= 0) cntEl.textContent = "#" + (activeCueIdx + 1) + " / " + SUBS.length + " · " + _fmtT(SUBS[activeCueIdx][0]);
+      else cntEl.textContent = "📱 全版字幕（共 " + SUBS.length + " 句）";
+    }
+
+    const list = document.getElementById("subList");
+    if (list) {
+      list.querySelectorAll(".sub-item.active, .sub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      list.querySelectorAll("[data-loop-cue].active").forEach(function(b){ b.classList.remove("active"); });
+      if (loopCueIdx >= 0) {
+        const lEl = list.querySelector('.sub-item[data-cue="'+loopCueIdx+'"]');
+        if (lEl) { lEl.classList.add("looping"); const lb = lEl.querySelector("[data-loop-cue]"); if (lb) lb.classList.add("active"); }
+      }
+      if (activeCueIdx >= 0) {
+        const el = list.querySelector('.sub-item[data-cue="'+activeCueIdx+'"]');
+        if (el) {
+          el.classList.add("active");
+          if (!modalOpen && autoFollow && !list.classList.contains("collapsed") && !list.classList.contains("expanded")) {
+            const top = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+            list.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    const mList = document.getElementById("mSubList");
+    if (mList && mSubRendered) {
+      mList.querySelectorAll(".msub-item.active, .msub-item.looping").forEach(function(el){ el.classList.remove("active", "looping"); });
+      mList.querySelectorAll("[data-mloop].active").forEach(function(b){ b.classList.remove("active"); b.textContent = "🔁 循環"; });
+      if (loopCueIdx >= 0) {
+        const ml = mList.querySelector('.msub-item[data-mcue="'+loopCueIdx+'"]');
+        if (ml) {
+          ml.classList.add("looping");
+          const lb = ml.querySelector("[data-mloop]");
+          if (lb) { lb.classList.add("active"); lb.textContent = "▶ 繼續播"; }
+        }
+      }
+      const targetIdx = activeCueIdx >= 0 ? activeCueIdx : (loopCueIdx >= 0 ? loopCueIdx : -1);
+      if (targetIdx >= 0) {
+        const mel = mList.querySelector('.msub-item[data-mcue="'+targetIdx+'"]');
+        if (mel) {
+          mel.classList.add("active");
+          if (modalOpen && (autoFollow || forceCenter)) {
+            const top = mel.offsetTop - mList.offsetTop - mList.clientHeight * 0.34 + mel.clientHeight / 2;
+            mList.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? "auto" : "smooth" });
+          }
+        }
+      }
+    }
+  }
+
+  const subListEl = document.getElementById("subList");
+  if (subListEl) {
+    subListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-loop-cue]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-loop-cue"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const subRow = e.target.closest(".sub-item[data-cue]");
+      if (subRow) {
+        const idx = Number(subRow.getAttribute("data-cue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) window.toggleCueLoop(-1);
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  const mSubListEl = document.getElementById("mSubList");
+  if (mSubListEl) {
+    mSubListEl.addEventListener("click", function(e){
+      const loopBtn = e.target.closest("[data-mloop]");
+      if (loopBtn) { e.stopPropagation(); window.toggleCueLoop(Number(loopBtn.getAttribute("data-mloop"))); return; }
+      const ttsBtn = e.target.closest("[data-sub-tts]");
+      if (ttsBtn) {
+        e.stopPropagation();
+        if (typeof speakText === "function") speakText(ttsBtn.getAttribute("data-sub-text"), ttsBtn.getAttribute("data-sub-tts"), null, ttsBtn);
+        return;
+      }
+      const row = e.target.closest(".msub-item[data-mcue]");
+      if (row) {
+        const idx = Number(row.getAttribute("data-mcue"));
+        if (loopCueIdx >= 0 && loopCueIdx !== idx) { loopCueIdx = -1; syncLoopButtons(); }
+        window.seekVideo(SUBS[idx][0], true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "ArrowLeft") { e.preventDefault(); window.stepVideo(-3); }
+    else if (e.code === "ArrowRight") { e.preventDefault(); window.stepVideo(3); }
+    else if (e.key === "r" || e.key === "R") { e.preventDefault(); window.replayCurrentCue(); }
+    else if (e.key === "Escape") {
+      if (document.body.classList.contains("msub-open")) window.closeSubOnlyMode();
+      else if (videoFrameWrap && videoFrameWrap.classList.contains("web-fs")) videoFrameWrap.classList.remove("web-fs");
+    }
+  });
+
+  loadSubPrefs();
+  window.renderSubList();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="../album-nav.js?v=202612260115"></script>
+</body>
+</html>
