@@ -145,6 +145,24 @@
           a.remove();
         }
       });
+
+      // Wrap bare text in .toolbar-title & add full-title tooltip for ellipsis truncation
+      const titleBox = bar.querySelector('.toolbar-title');
+      if (titleBox) {
+        Array.from(titleBox.childNodes).forEach(function (n) {
+          if (n.nodeType === 3 && n.textContent && n.textContent.trim()) {
+            const sp = document.createElement('span');
+            sp.className = 'toolbar-title-text';
+            sp.textContent = n.textContent.trim();
+            sp.title = sp.textContent;
+            titleBox.replaceChild(sp, n);
+          }
+        });
+        const titleSpan = titleBox.querySelector('span:not(.level-pill)');
+        if (titleSpan && !titleSpan.title && titleSpan.textContent) {
+          titleSpan.title = titleSpan.textContent.trim();
+        }
+      }
     }
 
     if (document.getElementById('lessonThemeSel')) return;

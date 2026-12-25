@@ -10,23 +10,49 @@
   gap: 3px 8px !important;
   min-height: 0 !important;
   box-shadow: none !important;
+  display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: space-between !important;
 }
 .toolbar-title {
-  flex: 1 1 220px !important;
+  flex: 1 1 200px !important;
   min-width: 0 !important;
-  font-size: 0.8rem !important;
-  line-height: 1.25 !important;
-  gap: 5px !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
   flex-wrap: nowrap !important;
   overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  font-size: 0.8rem !important;
+  line-height: 1.25 !important;
+  gap: 6px !important;
 }
-.toolbar-title > span:first-child {
+.toolbar-title > span:not(.level-pill),
+.toolbar-title > .toolbar-title-text,
+.toolbar-title > h1,
+.toolbar-title > strong {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
-  min-width: 0 !important;
+  display: block !important;
+}
+.toolbar-title .tts-home-link {
+  height: 24px !important;
+  line-height: 24px !important;
+  padding: 0 6px !important;
+  margin-right: 0 !important;
+  font-size: 0.71rem !important;
+  font-weight: 600 !important;
+  border: none !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
 }
 /* Hide verbose creation-date pill to save space & keep toolbar <= 2 rows */
 .toolbar-title .level-pill[style*="background"] {
@@ -45,16 +71,66 @@
   flex-wrap: wrap !important;
   align-items: center !important;
   flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 .toolbar-controls .ctrl-btn,
-.toolbar-controls .album-nav-step {
+.toolbar-controls .album-nav-step,
+.toolbar-controls .tts-select,
+.toolbar-controls .tts-stop-btn {
   height: 24px !important;
   padding: 0 6px !important;
   font-size: 0.71rem !important;
   line-height: 24px !important;
   border: none !important;
+  border-radius: 2px !important;
   box-shadow: none !important;
   white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.toolbar-controls .tts-ctrl-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.toolbar-controls .tts-select {
+  background: transparent !important;
+  padding: 0 4px !important;
+  line-height: 22px !important;
+}
+.toolbar-controls #ttsEngineSelect {
+  max-width: 142px !important;
+  text-overflow: ellipsis !important;
+}
+.toolbar-controls #ttsRateSelect {
+  max-width: 84px !important;
+}
+.toolbar-controls .tts-stop-btn {
+  background: transparent !important;
+  color: #b91c1c !important;
+}
+.toolbar-controls .tts-stop-btn:hover {
+  background: rgba(220, 38, 38, 0.1) !important;
+}
+.toolbar-controls .voice-badge,
+.toolbar-controls #voiceStatus {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  line-height: 24px !important;
+  padding: 0 6px !important;
+  font-size: 0.68rem !important;
+  border-radius: 3px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.toolbar-controls .album-nav-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  flex-shrink: 0 !important;
 }
 .toolbar-controls .album-nav-step {
   min-width: 22px !important;
@@ -66,12 +142,16 @@
   width: 112px !important;
   padding: 0 5px !important;
   font-size: 0.72rem !important;
+  flex-shrink: 0 !important;
 }
 .toolbar-controls .album-nav-select {
   height: 24px !important;
   max-width: 165px !important;
-  padding: 0 4px !important;
+  padding: 0 18px 0 4px !important;
   font-size: 0.71rem !important;
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
 }
 .theme-switcher-sel {
   height: 24px !important;
@@ -83,6 +163,25 @@
   border-radius: 2px !important;
   background: transparent !important;
   outline: none !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 821px) {
+  .video-pane {
+    top: 66px !important;
+    max-height: calc(100vh - 76px) !important;
+  }
+}
+
+@media (max-width: 1150px) {
+  .toolbar-title { flex: 1 1 100% !important; }
+  .toolbar-controls {
+    flex: 1 1 100% !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  .toolbar-controls::-webkit-scrollbar { display: none; }
 }
 
 @media (max-width: 680px) {
@@ -92,6 +191,7 @@
   .toolbar-controls::-webkit-scrollbar { display: none; }
   .toolbar-controls .search-input { width: 82px !important; flex-shrink: 0; }
   .toolbar-controls .album-nav-select { max-width: 115px !important; }
+  .toolbar-controls #ttsEngineSelect { max-width: 115px !important; }
 }
 
 /* Strip 4-sided borders across ALL themes (including Classic!) */
@@ -177,10 +277,14 @@ html[data-theme="classic"] .level-pill { color: #c2410c !important; }
 html[data-theme="classic"] .ctrl-btn,
 html[data-theme="classic"] .lv-btn,
 html[data-theme="classic"] .sub-tab,
+html[data-theme="classic"] .tts-home-link,
+html[data-theme="classic"] .tts-select,
 html[data-theme="classic"] .theme-switcher-sel { background: transparent !important; color: #7c2d12 !important; }
 html[data-theme="classic"] .ctrl-btn:hover,
 html[data-theme="classic"] .lv-btn:hover,
-html[data-theme="classic"] .sub-tab:hover { background: #ffedd5 !important; }
+html[data-theme="classic"] .sub-tab:hover,
+html[data-theme="classic"] .tts-home-link:hover,
+html[data-theme="classic"] .tts-select:hover { background: #ffedd5 !important; }
 html[data-theme="classic"] .ctrl-btn.active,
 html[data-theme="classic"] .lv-btn.active,
 html[data-theme="classic"] .sub-tab.active { background: #c2410c !important; color: #fff !important; }
@@ -225,11 +329,15 @@ html[data-theme="hermes"] .ctrl-btn,
 html[data-theme="hermes"] .lv-btn,
 html[data-theme="hermes"] .sub-tab,
 html[data-theme="hermes"] .album-nav-step,
+html[data-theme="hermes"] .tts-home-link,
+html[data-theme="hermes"] .tts-select,
 html[data-theme="hermes"] .theme-switcher-sel { color: #54473c !important; background: transparent !important; border-radius: 2px !important; }
 html[data-theme="hermes"] .ctrl-btn:hover,
 html[data-theme="hermes"] .lv-btn:hover,
 html[data-theme="hermes"] .sub-tab:hover,
 html[data-theme="hermes"] .album-nav-step:hover:not(:disabled),
+html[data-theme="hermes"] .tts-home-link:hover,
+html[data-theme="hermes"] .tts-select:hover,
 html[data-theme="hermes"] .theme-switcher-sel:hover { background: var(--surface-tint) !important; color: #2a211b !important; }
 html[data-theme="hermes"] .ctrl-btn.active,
 html[data-theme="hermes"] .lv-btn.active,
@@ -312,11 +420,15 @@ html[data-theme="issey"] .ctrl-btn,
 html[data-theme="issey"] .lv-btn,
 html[data-theme="issey"] .sub-tab,
 html[data-theme="issey"] .album-nav-step,
+html[data-theme="issey"] .tts-home-link,
+html[data-theme="issey"] .tts-select,
 html[data-theme="issey"] .theme-switcher-sel { background: transparent !important; color: #2b2b27 !important; }
 html[data-theme="issey"] .ctrl-btn:hover,
 html[data-theme="issey"] .lv-btn:hover,
 html[data-theme="issey"] .sub-tab:hover,
-html[data-theme="issey"] .album-nav-step:hover:not(:disabled) { background: #efefe9 !important; }
+html[data-theme="issey"] .album-nav-step:hover:not(:disabled),
+html[data-theme="issey"] .tts-home-link:hover,
+html[data-theme="issey"] .tts-select:hover { background: #efefe9 !important; }
 html[data-theme="issey"] .ctrl-btn.active,
 html[data-theme="issey"] .lv-btn.active,
 html[data-theme="issey"] .sub-tab.active { background: #161614 !important; color: #f8f8f5 !important; }
@@ -383,6 +495,8 @@ html[data-theme="robot"] .ctrl-btn,
 html[data-theme="robot"] .lv-btn,
 html[data-theme="robot"] .sub-tab,
 html[data-theme="robot"] .album-nav-step,
+html[data-theme="robot"] .tts-home-link,
+html[data-theme="robot"] .tts-select,
 html[data-theme="robot"] .theme-switcher-sel {
   background: transparent !important;
   color: #365063 !important;
@@ -392,6 +506,8 @@ html[data-theme="robot"] .ctrl-btn:hover,
 html[data-theme="robot"] .lv-btn:hover,
 html[data-theme="robot"] .sub-tab:hover,
 html[data-theme="robot"] .album-nav-step:hover:not(:disabled),
+html[data-theme="robot"] .tts-home-link:hover,
+html[data-theme="robot"] .tts-select:hover,
 html[data-theme="robot"] .theme-switcher-sel:hover {
   background: var(--surface-tint) !important;
   color: #16242f !important;
@@ -667,7 +783,11 @@ html, body {
   }
   /* Give toolbar titles slight breathing room on phones */
   .toolbar-controls .ctrl-btn,
-  .toolbar-controls .album-nav-step {
+  .toolbar-controls .album-nav-step,
+  .toolbar-controls .tts-select,
+  .toolbar-controls .tts-stop-btn,
+  .toolbar-controls .voice-badge,
+  .toolbar-controls #voiceStatus {
     height: 27px !important;
     line-height: 27px !important;
     font-size: 0.73rem !important;
