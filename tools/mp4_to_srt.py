@@ -140,8 +140,8 @@ def transcribe_to_srt(
                 continue
             start = float(seg.start)
             raw_end = float(seg.end)
-            # 避免 Whisper 在沉默／音樂段拉長結束時間，依字數動態限制單句最長停留秒數（4～8 秒）
-            max_dur = max(4.0, min(8.0, 2.0 + len(txt) * 0.16))
+            # 避免 Whisper 在沉默／音樂段拉長結束時間，單句最長停留 10 秒後強制關閉字幕
+            max_dur = 10.0
             end = min(raw_end, start + max_dur)
             if end <= start:
                 end = start + 0.8
