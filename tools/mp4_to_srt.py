@@ -17,11 +17,14 @@ r"""
 from __future__ import annotations
 
 import argparse
+import gc
 import os
 import pathlib
 import re
 import sys
 import time
+
+import numpy as np
 
 for _stream in (sys.stdout, sys.stdin):
     if hasattr(_stream, "reconfigure"):
@@ -98,6 +101,79 @@ def find_existing_src_srt(media_path: pathlib.Path, lang: str) -> tuple[pathlib.
     return None, lang
 
 
+def decode_audio_pts_aligned(media_path: pathlib.Path, sr: int = 16000) -> tuple[np.ndarray, float, int]:
+    """
+    以 PyAV 依每幀 PTS（相對於影片視訊起點）精準對齊解碼為 16kHz mono float32 陣列：
+    - 保留音軌與視訊軌的起始偏移，避免整部固定早／晚。
+    - 遇到掉幀、壞幀或時間軸跳躍時自動補靜音／裁切重疊，避免後半段越跑越飄。
+    回傳：(audio_float32, total_duration_sec, corrected_events)
+    """
+    import av
+
+    resampler = av.audio.resampler.AudioResampler(format="s16", layout="mono", rate=sr)
+    chunks: list[np.ndarray] = []
+    written_samples = 0
+    corrected = 0
+    drift_thresh = int(0.05 * sr)  # 超過 50ms 的偏移或掉幀即自動校正
+
+    with open(media_path, "rb") as f_in:
+        with av.open(f_in, mode="r") as container:
+            audio_streams = container.streams.audio
+            if not audio_streams:
+                raise RuntimeError("找不到音軌")
+            v_streams = container.streams.video
+            if v_streams and v_streams[0].start_time is not None and v_streams[0].time_base:
+                origin_sec = float(v_streams[0].start_time * v_streams[0].time_base)
+            elif container.start_time is not None:
+                origin_sec = float(container.start_time) / float(av.time_base)
+            else:
+                origin_sec = 0.0
+
+            def _push(rf, fallback_time: float | None) -> None:
+                nonlocal written_samples, corrected
+                arr = rf.to_ndarray().reshape(-1).astype(np.float32) / 32768.0
+                if arr.size == 0:
+                    return
+                t_abs = rf.time if rf.time is not None else fallback_time
+                if t_abs is not None:
+                    target = int(round((float(t_abs) - origin_sec) * sr))
+                    drift = target - written_samples
+                    if drift > drift_thresh:
+                        chunks.append(np.zeros(drift, dtype=np.float32))
+                        written_samples += drift
+                        corrected += 1
+                    elif drift < -drift_thresh:
+                        skip = -drift
+                        corrected += 1
+                        if skip >= arr.size:
+                            return
+                        arr = arr[skip:]
+                chunks.append(arr)
+                written_samples += arr.size
+
+            demux_iter = container.decode(audio=0)
+            while True:
+                try:
+                    frame = next(demux_iter)
+                except StopIteration:
+                    break
+                except Exception:
+                    corrected += 1
+                    continue
+                f_time = frame.time
+                for rf in resampler.resample(frame):
+                    _push(rf, f_time)
+
+            for rf in resampler.resample(None):
+                _push(rf, None)
+
+    del resampler
+    gc.collect()
+
+    audio = np.concatenate(chunks) if chunks else np.zeros(0, dtype=np.float32)
+    return audio, float(audio.size) / float(sr), corrected
+
+
 def transcribe_to_srt(
     media_path: pathlib.Path,
     model: WhisperModel,
@@ -107,12 +183,17 @@ def transcribe_to_srt(
 ) -> tuple[int, str, pathlib.Path]:
     t0 = time.time()
     print(f"🎙️ 開始辨識：{media_path.name}", flush=True)
+    audio, aligned_dur, corrected = decode_audio_pts_aligned(media_path, sr=16000)
+    if corrected > 0:
+        print(f"   🔧 時間軸對齊解碼完成（自動校正 {corrected} 處偏移／掉幀）", flush=True)
+
     kwargs = {
         "vad_filter": True,
         "vad_parameters": {
-            "min_silence_duration_ms": 500,
-            "speech_pad_ms": 200,
+            "min_silence_duration_ms": 400,
+            "speech_pad_ms": 100,
         },
+        "word_timestamps": True,
         "beam_size": beam_size,
         "condition_on_previous_text": False,
         "no_speech_threshold": 0.6,
@@ -124,39 +205,47 @@ def transcribe_to_srt(
         kwargs["initial_prompt"] = initial_prompt
 
     detected = lang if (lang and lang != "auto") else "auto"
-    with open(media_path, "rb") as f_in:
-        segments, info = model.transcribe(f_in, **kwargs)
-        detected = info.language or detected
-        total_dur = float(getattr(info, "duration", 0.0) or 0.0)
-        dur_str = fmt_mmss(total_dur) if total_dur > 0 else "未知"
-        print(f"   偵測語種：{detected}（信心度 {info.language_probability:.2f}｜片長：{dur_str}）", flush=True)
+    segments, info = model.transcribe(audio, **kwargs)
+    detected = info.language or detected
+    total_dur = aligned_dur if aligned_dur > 0 else float(getattr(info, "duration", 0.0) or 0.0)
+    dur_str = fmt_mmss(total_dur) if total_dur > 0 else "未知"
+    print(f"   偵測語種：{detected}（信心度 {info.language_probability:.2f}｜片長：{dur_str}｜逐字時間軸對齊）", flush=True)
 
-        blocks: list[str] = []
-        idx = 0
-        last_report = time.time()
-        for seg in segments:
-            txt = re.sub(r"\s+", " ", (seg.text or "")).strip()
-            if not txt:
-                continue
+    blocks: list[str] = []
+    idx = 0
+    prev_end = 0.0
+    last_report = time.time()
+    for seg in segments:
+        txt = re.sub(r"\s+", " ", (seg.text or "")).strip()
+        if not txt:
+            continue
+        words = getattr(seg, "words", None) or []
+        if words:
+            start = float(words[0].start)
+            raw_end = float(words[-1].end)
+        else:
             start = float(seg.start)
             raw_end = float(seg.end)
-            # 避免 Whisper 在沉默／音樂段拉長結束時間，單句最長停留 10 秒後強制關閉字幕
-            max_dur = 10.0
-            end = min(raw_end, start + max_dur)
-            if end <= start:
-                end = start + 0.8
-            idx += 1
-            blocks.append(f"{idx}\n{fmt_srt_time(start)} --> {fmt_srt_time(end)}\n{txt}\n")
-            now = time.time()
-            if now - last_report >= 3.0 or idx == 1:
-                if total_dur > 0:
-                    pct = min(100.0, (seg.end / total_dur) * 100.0)
-                    print(f"\r   ⏳ 辨識進度：{pct:5.1f}%（{fmt_mmss(seg.end)} / {dur_str}）｜已產出 {idx} 句", end="", flush=True)
-                else:
-                    print(f"\r   ⏳ 辨識中：已產出 {idx} 句（時間軸 {fmt_mmss(seg.end)}）", end="", flush=True)
-                last_report = now
-        if idx > 0:
-            print("", flush=True)
+        if start < prev_end:
+            start = prev_end
+        # 避免 Whisper 在沉默／音樂段拉長結束時間，單句最長停留 10 秒後強制關閉字幕
+        max_dur = 10.0
+        end = min(raw_end, start + max_dur)
+        if end <= start:
+            end = start + 0.8
+        prev_end = end
+        idx += 1
+        blocks.append(f"{idx}\n{fmt_srt_time(start)} --> {fmt_srt_time(end)}\n{txt}\n")
+        now = time.time()
+        if now - last_report >= 3.0 or idx == 1:
+            if total_dur > 0:
+                pct = min(100.0, (end / total_dur) * 100.0)
+                print(f"\r   ⏳ 辨識進度：{pct:5.1f}%（{fmt_mmss(end)} / {dur_str}）｜已產出 {idx} 句", end="", flush=True)
+            else:
+                print(f"\r   ⏳ 辨識中：已產出 {idx} 句（時間軸 {fmt_mmss(end)}）", end="", flush=True)
+            last_report = now
+    if idx > 0:
+        print("", flush=True)
 
     out_path = src_srt_path(media_path, detected)
     out_path.write_text("\n".join(blocks), encoding="utf-8")
