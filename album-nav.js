@@ -175,7 +175,7 @@
     });
     tb.appendChild(sel);
 
-    // Mount cute retro robot buddy mascot (shown only in robot theme via CSS)
+    // Mount cute retro robot buddy mascot — dynamically positioned right below sticky toolbar so never clipped!
     if (!document.getElementById('robotBuddy')) {
       const ROBOT_IMGS = ['3.jpg', '4.jpg', '7.jpg', '10.jpg', '13.jpg'];
       const p = String(window.location.pathname || '');
@@ -188,6 +188,16 @@
       img.alt = 'Robot companion';
       img.loading = 'lazy';
       document.body.appendChild(img);
+
+      function placeRobot() {
+        const tbBar = document.querySelector('.toolbar');
+        const bottom = tbBar ? Math.ceil(tbBar.getBoundingClientRect().bottom) : 48;
+        img.style.top = Math.max(44, bottom + 6) + 'px';
+      }
+      placeRobot();
+      window.addEventListener('resize', placeRobot);
+      window.addEventListener('load', placeRobot);
+      setTimeout(placeRobot, 300);
     }
   }
 
