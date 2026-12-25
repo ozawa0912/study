@@ -276,6 +276,38 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
                 zh_line = sub_zh_map.get(str(idx), "") or (auto_zh_list[idx] if idx < len(auto_zh_list) else "")
                 subs.append([cue[0], cue[1], cue[2], part, zh_line])
 
+    # 自動補齊 sents[i][4]（中文翻譯）：若 spec 留空則從對應 SUBS 帶入，並清掉重複樣板提示
+    if sents and subs:
+        def _clean_m(t: str) -> str:
+            return re.sub(r"\s+", " ", re.sub(r">>\s*", "", str(t or ""))).strip()
+        for s in sents:
+            if not isinstance(s, list) or len(s) < 5:
+                continue
+            if not str(s[4]).strip():
+                orig_raw = str(s[2] or "").strip()
+                orig_c = _clean_m(orig_raw).lower()
+                ts = s[8] if len(s) > 8 and s[8] is not None else None
+                zh_found = ""
+                for c in subs:
+                    if len(c) >= 5 and str(c[2]).strip() == orig_raw and str(c[4]).strip():
+                        zh_found = _clean_m(c[4]); break
+                if not zh_found:
+                    for c in subs:
+                        if len(c) >= 5 and str(c[4]).strip():
+                            cc = _clean_m(c[2]).lower()
+                            if cc == orig_c or (len(orig_c) >= 15 and (orig_c in cc or cc in orig_c)):
+                                zh_found = _clean_m(c[4]); break
+                if not zh_found and ts is not None:
+                    best = min((c for c in subs if len(c) >= 5 and str(c[4]).strip()), key=lambda c: abs(float(c[0]) - float(ts)), default=None)
+                    if best and abs(float(best[0]) - float(ts)) <= 8.0:
+                        zh_found = _clean_m(best[4])
+                if zh_found:
+                    s[4] = zh_found
+            if ">>" in str(s[2]):
+                s[2] = _clean_m(s[2])
+            if len(s) >= 6 and str(s[5]).strip() == "點擊時間戳即可跳轉至影片原聲跟讀。":
+                s[5] = ""
+
     lang_short = "日" if is_jp else "英"
     lang_full = "日文" if is_jp else "英文"
     tts_code = "ja-JP" if is_jp else "en-US"
