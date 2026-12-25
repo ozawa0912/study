@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Speak Japanese Naturally｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Speak Japanese Naturally｜專輯閃卡</h1><small>正面日文單字／片語（附振假名） · 反面附中英對照與雙語例句 · 🗓️ 製作：2026-12-25 16:03</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"sugar","pos":"n.","lv":"A1-N5","jp":"{砂糖|さとう}","zh":"砂糖","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-0"},{"t":"v","en":"dough / batter","pos":"n.","lv":"B1-N3","jp":"{生地|きじ}","zh":"麵糰、麵糊","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-1"},{"t":"v","en":"hot water","pos":"n.","lv":"A1-N5","jp":"お{湯|ゆ}","zh":"熱水","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-2"},{"t":"v","en":"study","pos":"n./v.","lv":"N5","jp":"{勉強|べんきょう}","zh":"學習","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-3"},{"t":"v","en":"Japanese","pos":"n.","lv":"N5","jp":"{日本語|にほんご}","zh":"日語","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-4"},{"t":"v","en":"friend","pos":"n.","lv":"N5","jp":"{友達|ともだち}","zh":"朋友","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-5"},{"t":"v","en":"meaning","pos":"n.","lv":"N4","jp":"{意味|いみ}","zh":"意思","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-6"},{"t":"v","en":"ticket gate","pos":"n.","lv":"N3","jp":"{改札|かいさつ}","zh":"驗票閘門","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-7"},{"t":"v","en":"popular","pos":"n.","lv":"N4","jp":"{人気|にんき}","zh":"受歡迎","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-8"},{"t":"v","en":"recently","pos":"n./adv.","lv":"N4","jp":"{最近|さいきん}","zh":"最近","g":"🗣️ 本集精選詞彙","v":0,"id":"speak_japanese_naturally-9"},{"t":"p","en":"whipped cream","lv":"A2-N4","jp":"{生|なま}クリーム","zh":"鮮奶油","note":"本集出現的高頻日語表達「生クリーム」。","v":0,"id":"speak_japanese_naturally-10"},{"t":"p","en":"maybe; might","lv":"N4","jp":"かもしれません","zh":"說不定","note":"","v":0,"id":"speak_japanese_naturally-11"},{"t":"p","en":"for; to someone","lv":"N3","jp":"にとって","zh":"對……而言","note":"","v":0,"id":"speak_japanese_naturally-12"},{"t":"p","en":"I think that...","lv":"N4","jp":"と{思|おも}います","zh":"我覺得……","note":"","v":0,"id":"speak_japanese_naturally-13"},{"t":"v","en":"vegetable","pos":"n.","lv":"A1-N5","jp":"{野菜|やさい}","zh":"蔬菜","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-14"},{"t":"v","en":"onion","pos":"n.","lv":"A2-N4","jp":"{玉|たま}ねぎ","zh":"洋蔥","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-15"},{"t":"v","en":"pork","pos":"n.","lv":"A1-N5","jp":"{豚肉|ぶたにく}","zh":"豬肉","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-16"},{"t":"v","en":"tough","pos":"adj.","lv":"N4","jp":"{大変|たいへん}","zh":"辛苦；不容易","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-17"},{"t":"v","en":"surprised","pos":"adv./v.","lv":"N4","jp":"びっくり","zh":"嚇一跳","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-18"},{"t":"v","en":"sour","pos":"i-adj.","lv":"A2-N4","jp":"{酸|す}っぱい","zh":"酸的","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-19"},{"t":"v","en":"not enough / lacking","pos":"v.","lv":"A2-N4","jp":"{足|た}りない","zh":"不夠、不足","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-20"},{"t":"v","en":"fun","pos":"adj.","lv":"N5","jp":"{楽|たの}しい","zh":"開心；好玩","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-21"},{"t":"v","en":"hot spring","pos":"n.","lv":"A1-N5","jp":"{温泉|おんせん}","zh":"溫泉","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-22"},{"t":"v","en":"introduction / showing","pos":"n./v.","lv":"A2-N4","jp":"{紹介|しょうかい}","zh":"介紹","g":"🗣️ 本集精選詞彙","v":1,"id":"speak_japanese_naturally-23"},{"t":"p","en":"try doing","lv":"N4","jp":"てみます","zh":"試著做看看","note":"","v":1,"id":"speak_japanese_naturally-24"},{"t":"p","en":"introduce","lv":"N4","jp":"{紹介|しょうかい}します","zh":"為大家介紹","note":"","v":1,"id":"speak_japanese_naturally-25"},{"t":"v","en":"residential area","pos":"n.","lv":"A2-N4","jp":"{住宅街|じゅうたくがい}","zh":"住宅區","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-26"},{"t":"v","en":"bath","pos":"n.","lv":"N4","jp":"お{風呂|ふろ}","zh":"洗澡；泡澡","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-27"},{"t":"v","en":"stone wall","pos":"n.","lv":"B1-N3","jp":"{石垣|いしがき}","zh":"石垣／石牆","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-28"},{"t":"v","en":"tourist spot","pos":"n.","lv":"A2-N4","jp":"{観光地|かんこうち}","zh":"觀光景點","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-29"},{"t":"v","en":"unintentionally / ended up","pos":"adv.","lv":"B1-N3","jp":"つい","zh":"忍不住、不小心就","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-30"},{"t":"v","en":"Buddhist temple","pos":"n.","lv":"A1-N5","jp":"お{寺|てら}","zh":"寺廟","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-31"},{"t":"v","en":"Buddhism","pos":"n.","lv":"B1-N3","jp":"{仏教|ぶっきょう}","zh":"佛教","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-32"},{"t":"v","en":"room","pos":"n.","lv":"N5","jp":"{部屋|へや}","zh":"房間","g":"🗣️ 本集精選詞彙","v":2,"id":"speak_japanese_naturally-33"},{"t":"p","en":"can do...","lv":"N5","jp":"ことができます","zh":"能夠……","note":"","v":2,"id":"speak_japanese_naturally-34"},{"t":"p","en":"in other words","lv":"N3","jp":"つまり","zh":"也就是說","note":"","v":2,"id":"speak_japanese_naturally-35"},{"t":"v","en":"Shinto shrine","pos":"n.","lv":"A1-N5","jp":"{神社|じんじゃ}","zh":"神社","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-36"},{"t":"v","en":"free of charge","pos":"n.","lv":"A2-N4","jp":"{無料|むりょう}","zh":"免費","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-37"},{"t":"v","en":"time","pos":"n.","lv":"N5","jp":"{時間|じかん}","zh":"時間","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-38"},{"t":"v","en":"female / women","pos":"n.","lv":"A2-N4","jp":"{女性|じょせい}","zh":"女性","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-39"},{"t":"v","en":"art museum","pos":"n.","lv":"A1-N5","jp":"{美術館|びじゅつかん}","zh":"美術館","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-40"},{"t":"v","en":"pretty; clean","pos":"adj.","lv":"N5","jp":"きれい","zh":"漂亮；乾淨","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-41"},{"t":"v","en":"famous","pos":"adj.","lv":"N4","jp":"{有名|ゆうめい}","zh":"有名","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-42"},{"t":"v","en":"of course","pos":"adv.","lv":"N4","jp":"もちろん","zh":"當然","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-43"},{"t":"v","en":"pine tree","pos":"n.","lv":"A2-N4","jp":"{松|まつ}の{木|き}","zh":"松樹","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-44"},{"t":"v","en":"park","pos":"n.","lv":"A1-N5","jp":"{公園|こうえん}","zh":"公園","g":"🗣️ 本集精選詞彙","v":3,"id":"speak_japanese_naturally-45"},{"t":"p","en":"thank you for the meal","lv":"A1-N5","jp":"ごちそうさまでした","zh":"謝謝款待、我吃飽了","note":"本集出現的高頻日語表達「ごちそうさまでした」。","v":3,"id":"speak_japanese_naturally-46"},{"t":"p","en":"please","lv":"N5","jp":"お{願|ねが}いします","zh":"麻煩您／請給我","note":"","v":3,"id":"speak_japanese_naturally-47"},{"t":"v","en":"machine","pos":"n.","lv":"A2-N4","jp":"{機械|きかい}","zh":"機器","g":"🗣️ 本集精選詞彙","v":4,"id":"speak_japanese_naturally-48"},{"t":"v","en":"old","pos":"adj.","lv":"N5","jp":"{古|ふる}い","zh":"舊的；古老的","g":"🗣️ 本集精選詞彙","v":4,"id":"speak_japanese_naturally-49"},{"t":"v","en":"souvenir","pos":"n.","lv":"A1-N5","jp":"お{土産|みやげ}","zh":"伴手禮","g":"🗣️ 本集精選詞彙","v":4,"id":"speak_japanese_naturally-50"},{"t":"v","en":"food","pos":"n.","lv":"N5","jp":"{食|た}べ{物|もの}","zh":"食物","g":"🗣️ 本集精選詞彙","v":4,"id":"speak_japanese_naturally-51"},{"t":"v","en":"flow / how things went","pos":"n.","lv":"B1-N3","jp":"{流|なが}れ","zh":"流程、經過","g":"🗣️ 本集精選詞彙","v":4,"id":"speak_japanese_naturally-52"},{"t":"v","en":"airport","pos":"n.","lv":"A1-N5","jp":"{空港|くうこう}","zh":"機場","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-53"},{"t":"v","en":"ferry","pos":"n.","lv":"A1-N5","jp":"フェリー","zh":"渡輪","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-54"},{"t":"v","en":"memory","pos":"n.","lv":"N4","jp":"{思|おも}い{出|で}","zh":"回憶","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-55"},{"t":"v","en":"watermelon splitting game","pos":"n.","lv":"B1-N3","jp":"スイカ{割|わ}り","zh":"劈西瓜遊戲","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-56"},{"t":"v","en":"cafe","pos":"n.","lv":"N5","jp":"カフェ","zh":"咖啡館","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-57"},{"t":"v","en":"signboard","pos":"n.","lv":"B1-N3","jp":"{看板|かんばん}","zh":"招牌、標誌","g":"🗣️ 本集精選詞彙","v":5,"id":"speak_japanese_naturally-58"},{"t":"p","en":"payment method","lv":"A2-N4","jp":"お{支払|しはら}い{方法|ほうほう}","zh":"付款方式","note":"日本結帳必看提示字。","v":5,"id":"speak_japanese_naturally-59"},{"t":"p","en":"about; regarding","lv":"N3","jp":"について","zh":"關於……","note":"","v":5,"id":"speak_japanese_naturally-60"},{"t":"v","en":"driving","pos":"n./v.","lv":"A2-N4","jp":"{運転|うんてん}","zh":"開車","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-61"},{"t":"v","en":"nature; natural","pos":"n./adj.","lv":"N3","jp":"{自然|しぜん}","zh":"自然","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-62"},{"t":"v","en":"parking lot","pos":"n.","lv":"A2-N4","jp":"{駐車場|ちゅうしゃじょう}","zh":"停車場","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-63"},{"t":"v","en":"narrow street / alley","pos":"n.","lv":"A1-N5","jp":"{細|ほそ}い{道|みち}","zh":"窄巷、小路","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-64"},{"t":"v","en":"scenery / view","pos":"n.","lv":"A2-N4","jp":"{景色|けしき}","zh":"景色、風景","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-65"},{"t":"v","en":"reason","pos":"n.","lv":"N4","jp":"{理由|りゆう}","zh":"理由","g":"🗣️ 本集精選詞彙","v":6,"id":"speak_japanese_naturally-66"},{"t":"v","en":"guide / tour guide","pos":"n.","lv":"A2-N4","jp":"ガイド","zh":"導覽、嚮導","g":"🗣️ 本集精選詞彙","v":7,"id":"speak_japanese_naturally-67"},{"t":"v","en":"departure","pos":"n./v.","lv":"A2-N4","jp":"{出発|しゅっぱつ}","zh":"出發","g":"🗣️ 本集精選詞彙","v":7,"id":"speak_japanese_naturally-68"},{"t":"v","en":"feeling","pos":"n.","lv":"N4","jp":"{気持|きも}ち","zh":"心情","g":"🗣️ 本集精選詞彙","v":7,"id":"speak_japanese_naturally-69"},{"t":"v","en":"direction","pos":"n.","lv":"A2-N4","jp":"{方向|ほうこう}","zh":"方向","g":"🗣️ 本集精選詞彙","v":7,"id":"speak_japanese_naturally-70"},{"t":"v","en":"stairs / staircase","pos":"n.","lv":"A1-N5","jp":"{階段|かいだん}","zh":"樓梯、階梯","g":"🗣️ 本集精選詞彙","v":7,"id":"speak_japanese_naturally-71"},{"t":"v","en":"check; bill","pos":"n.","lv":"N3","jp":"{会計|かいけい}","zh":"結帳","g":"🗣️ 本集精選詞彙","v":8,"id":"speak_japanese_naturally-72"},{"t":"v","en":"bus stop","pos":"n.","lv":"A2-N4","jp":"バス{停|てい}","zh":"公車站牌","g":"🗣️ 本集精選詞彙","v":8,"id":"speak_japanese_naturally-73"},{"t":"v","en":"bill / checkout total","pos":"n.","lv":"A2-N4","jp":"お{会計|かいけい}","zh":"結帳、帳單","g":"🗣️ 本集精選詞彙","v":8,"id":"speak_japanese_naturally-74"},{"t":"v","en":"train","pos":"n.","lv":"N5","jp":"{電車|でんしゃ}","zh":"電車","g":"🗣️ 本集精選詞彙","v":8,"id":"speak_japanese_naturally-75"},{"t":"p","en":"out of the ordinary / tremendous","lv":"B1-N3","jp":"とんでもない","zh":"不得了的、驚人的","note":"本集出現的高頻日語表達「とんでもない」。","v":8,"id":"speak_japanese_naturally-76"},{"t":"v","en":"culture","pos":"n.","lv":"N3","jp":"{文化|ぶんか}","zh":"文化","g":"🗣️ 本集精選詞彙","v":9,"id":"speak_japanese_naturally-77"},{"t":"v","en":"sightseeing","pos":"n./v.","lv":"N4","jp":"{観光|かんこう}","zh":"觀光","g":"🗣️ 本集精選詞彙","v":9,"id":"speak_japanese_naturally-78"},{"t":"v","en":"job; work","pos":"n.","lv":"N5","jp":"{仕事|しごと}","zh":"工作","g":"🗣️ 本集精選詞彙","v":9,"id":"speak_japanese_naturally-79"},{"t":"v","en":"bad","pos":"adj.","lv":"N5","jp":"{悪|わる}い","zh":"壞的；不好","g":"🗣️ 本集精選詞彙","v":9,"id":"speak_japanese_naturally-80"},{"t":"v","en":"natto (fermented soybeans)","pos":"n.","lv":"A2-N4","jp":"{納豆|なっとう}","zh":"納豆","g":"🗣️ 本集精選詞彙","v":10,"id":"speak_japanese_naturally-81"},{"t":"v","en":"moisture / water content","pos":"n.","lv":"B1-N3","jp":"{水分|すいぶん}","zh":"水分","g":"🗣️ 本集精選詞彙","v":10,"id":"speak_japanese_naturally-82"},{"t":"p","en":"living alone","lv":"A2-N4","jp":"{一人暮|ひとりぐ}らし","zh":"獨居、一個人住","note":"本集出現的高頻日語表達「一人暮らし」。","v":10,"id":"speak_japanese_naturally-83"},{"t":"v","en":"bookstore","pos":"n.","lv":"N5","jp":"{本屋|ほんや}","zh":"書店","g":"🗣️ 本集精選詞彙","v":11,"id":"speak_japanese_naturally-84"},{"t":"v","en":"language learning","pos":"n.","lv":"B1-N3","jp":"{語学|ごがく}","zh":"語言學習","g":"🗣️ 本集精選詞彙","v":11,"id":"speak_japanese_naturally-85"},{"t":"v","en":"ramen","pos":"n.","lv":"A1-N5","jp":"ラーメン","zh":"拉麵","g":"🗣️ 本集精選詞彙","v":11,"id":"speak_japanese_naturally-86"},{"t":"p","en":"meeting up","lv":"A2-N4","jp":"{待|ま}ち{合|あ}わせ","zh":"相約會合","note":"本集出現的高頻日語表達「待ち合わせ」。","v":11,"id":"speak_japanese_naturally-87"},{"t":"p","en":"in the blink of an eye / in no time","lv":"A2-N4","jp":"あっという{間|ま}","zh":"一轉眼、一下子","note":"本集出現的高頻日語表達「あっという間」。","v":11,"id":"speak_japanese_naturally-88"},{"t":"p","en":"try going","lv":"N4","jp":"{行|い}ってみます","zh":"去看看","note":"","v":11,"id":"speak_japanese_naturally-89"},{"t":"v","en":"halfway / midway","pos":"n.","lv":"B1-N3","jp":"{途中|とちゅう}","zh":"中途、半路上","g":"🗣️ 本集精選詞彙","v":12,"id":"speak_japanese_naturally-90"},{"t":"v","en":"conversation","pos":"n./v.","lv":"N4","jp":"{会話|かいわ}","zh":"對話","g":"🗣️ 本集精選詞彙","v":13,"id":"speak_japanese_naturally-91"},{"t":"v","en":"order","pos":"n./v.","lv":"N4","jp":"{注文|ちゅうもん}","zh":"點餐；訂單","g":"🗣️ 本集精選詞彙","v":13,"id":"speak_japanese_naturally-92"},{"t":"v","en":"deep / profound","pos":"phr.","lv":"B1-N3","jp":"{奥|おく}が{深|ふか}い","zh":"深奧、耐人尋味","g":"🗣️ 本集精選詞彙","v":14,"id":"speak_japanese_naturally-93"},{"t":"p","en":"by the way","lv":"N3","jp":"ちなみに","zh":"順帶一提","note":"","v":14,"id":"speak_japanese_naturally-94"},{"t":"v","en":"fireworks","pos":"n.","lv":"A1-N5","jp":"{花火|はなび}","zh":"煙火","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-95"},{"t":"v","en":"matcha (green tea)","pos":"n.","lv":"A1-N5","jp":"{抹茶|まっちゃ}","zh":"抹茶","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-96"},{"t":"v","en":"strong","pos":"adj.","lv":"A1-N5","jp":"{強|つよ}い","zh":"強烈的（風）","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-97"},{"t":"v","en":"as expected","pos":"adv.","lv":"N3","jp":"やっぱり","zh":"果然","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-98"},{"t":"v","en":"festival","pos":"n.","lv":"A2-N4","jp":"お{祭|まつ}り","zh":"祭典","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-99"},{"t":"v","en":"leaf","pos":"n.","lv":"A1-N5","jp":"{葉|は}っぱ","zh":"葉子","g":"🗣️ 本集精選詞彙","v":15,"id":"speak_japanese_naturally-100"},{"t":"p","en":"looking forward to","lv":"N4","jp":"{楽|たの}しみ","zh":"期待","note":"","v":15,"id":"speak_japanese_naturally-101"},{"t":"v","en":"Tokyo","pos":"n.","lv":"N5","jp":"{東京|とうきょう}","zh":"東京","g":"🗣️ 本集精選詞彙","v":16,"id":"speak_japanese_naturally-102"},{"t":"v","en":"toothbrush","pos":"n.","lv":"A2-N4","jp":"{歯|は}ブラシ","zh":"牙刷","g":"🗣️ 本集精選詞彙","v":16,"id":"speak_japanese_naturally-103"},{"t":"v","en":"greeting","pos":"n.","lv":"A2-N4","jp":"{挨拶|あいさつ}","zh":"打招呼、問候","g":"🗣️ 本集精選詞彙","v":17,"id":"speak_japanese_naturally-104"},{"t":"v","en":"menu","pos":"n.","lv":"N5","jp":"メニュー","zh":"菜單","g":"🗣️ 本集精選詞彙","v":18,"id":"speak_japanese_naturally-105"},{"t":"v","en":"exit","pos":"n.","lv":"N5","jp":"{出口|でぐち}","zh":"出口","g":"🗣️ 本集精選詞彙","v":18,"id":"speak_japanese_naturally-106"},{"t":"v","en":"reservation","pos":"n./v.","lv":"N4","jp":"{予約|よやく}","zh":"預約","g":"🗣️ 本集精選詞彙","v":18,"id":"speak_japanese_naturally-107"},{"t":"v","en":"tea room","pos":"n.","lv":"B1-N3","jp":"{茶室|ちゃしつ}","zh":"茶室","g":"🗣️ 本集精選詞彙","v":18,"id":"speak_japanese_naturally-108"},{"t":"p","en":"feels good / refreshing","lv":"A1-N5","jp":"{気持|きも}ちがいい","zh":"很舒服、很暢快","note":"本集出現的高頻日語表達「気持ちがいい」。","v":18,"id":"speak_japanese_naturally-109"},{"t":"v","en":"I see","pos":"int.","lv":"N3","jp":"なるほど","zh":"原來如此","g":"🗣️ 本集精選詞彙","v":19,"id":"speak_japanese_naturally-110"},{"t":"v","en":"evacuation / taking shelter","pos":"n./v.","lv":"B1-N3","jp":"{避難|ひなん}","zh":"避難","g":"🗣️ 本集精選詞彙","v":20,"id":"speak_japanese_naturally-111"},{"t":"v","en":"shinkansen (bullet train)","pos":"n.","lv":"A1-N5","jp":"{新幹線|しんかんせん}","zh":"新幹線","g":"🗣️ 本集精選詞彙","v":20,"id":"speak_japanese_naturally-112"},{"t":"v","en":"Japanese inn","pos":"n.","lv":"A2-N4","jp":"{旅館|りょかん}","zh":"日式旅館","g":"🗣️ 本集精選詞彙","v":20,"id":"speak_japanese_naturally-113"},{"t":"p","en":"announcement","lv":"A2-N4","jp":"アナウンス","zh":"廣播通知","note":"本集出現的高頻日語表達「アナウンス」。","v":20,"id":"speak_japanese_naturally-114"},{"t":"v","en":"Seto Inland Sea","pos":"n.","lv":"B1-N3","jp":"{瀬戸内海|せとないかい}","zh":"瀨戶內海","g":"🗣️ 本集精選詞彙","v":21,"id":"speak_japanese_naturally-115"},{"t":"v","en":"sashimi (sliced raw fish)","pos":"n.","lv":"A1-N5","jp":"お{刺身|さしみ}","zh":"生魚片","g":"🗣️ 本集精選詞彙","v":21,"id":"speak_japanese_naturally-116"},{"t":"v","en":"shopping street / arcade","pos":"n.","lv":"A2-N4","jp":"{商店街|しょうてんがい}","zh":"商店街","g":"🗣️ 本集精選詞彙","v":21,"id":"speak_japanese_naturally-117"},{"t":"v","en":"recommendation","pos":"n.","lv":"N4","jp":"おすすめ","zh":"推薦","g":"🗣️ 本集精選詞彙","v":21,"id":"speak_japanese_naturally-118"},{"t":"p","en":"ropeway / cable car","lv":"A2-N4","jp":"ロープウェイ","zh":"空中纜車","note":"本集出現的高頻日語表達「ロープウェイ」。","v":21,"id":"speak_japanese_naturally-119"},{"t":"v","en":"participation","pos":"n./v.","lv":"A2-N4","jp":"{参加|さんか}","zh":"參加","g":"🗣️ 本集精選詞彙","v":23,"id":"speak_japanese_naturally-120"},{"t":"v","en":"Kyoto","pos":"n.","lv":"N5","jp":"{京都|きょうと}","zh":"京都","g":"🗣️ 本集精選詞彙","v":23,"id":"speak_japanese_naturally-121"},{"t":"v","en":"vending machine","pos":"n.","lv":"A2-N4","jp":"{自動販売機|じどうはんばいき}","zh":"自動販賣機","g":"🗣️ 本集精選詞彙","v":24,"id":"speak_japanese_naturally-122"},{"t":"v","en":"dangerous","pos":"i-adj.","lv":"A1-N5","jp":"{危|あぶ}ない","zh":"危險的","g":"🗣️ 本集精選詞彙","v":24,"id":"speak_japanese_naturally-123"},{"t":"p","en":"the doors are closing","lv":"A1-N5","jp":"{ドアが閉まります|ドアがしまります}","zh":"車門要關了","note":"日本電車月台每天必聽廣播！","v":24,"id":"speak_japanese_naturally-124"},{"t":"v","en":"embarrassed / shy","pos":"adj.","lv":"A2-N4","jp":"{恥|は}ずかしい","zh":"害羞、不好意思","g":"🗣️ 本集精選詞彙","v":25,"id":"speak_japanese_naturally-125"},{"t":"p","en":"not necessarily","lv":"N2","jp":"わけではない","zh":"並不是……","note":"","v":25,"id":"speak_japanese_naturally-126"},{"t":"v","en":"transport","pos":"n.","lv":"N4","jp":"{交通|こうつう}","zh":"交通","g":"🗣️ 本集精選詞彙","v":26,"id":"speak_japanese_naturally-127"},{"t":"v","en":"plan / schedule","pos":"n.","lv":"A2-N4","jp":"{予定|よてい}","zh":"計畫、預定","g":"🗣️ 本集精選詞彙","v":26,"id":"speak_japanese_naturally-128"},{"t":"v","en":"things being sold","pos":"phr.","lv":"A2-N4","jp":"{売|う}っているもの","zh":"賣的商品","g":"🗣️ 本集精選詞彙","v":26,"id":"speak_japanese_naturally-129"},{"t":"v","en":"weak at / not fond of","pos":"na-adj.","lv":"A2-N4","jp":"{苦手|にがて}","zh":"不太喜歡、不擅長","g":"🗣️ 本集精選詞彙","v":27,"id":"speak_japanese_naturally-130"},{"t":"v","en":"price","pos":"n.","lv":"A2-N4","jp":"{値段|ねだん}","zh":"價格","g":"🗣️ 本集精選詞彙","v":27,"id":"speak_japanese_naturally-131"},{"t":"p","en":"combination","lv":"B1-N3","jp":"{組|く}み{合|あ}わせ","zh":"組合、搭配","note":"本集出現的高頻日語表達「組み合わせ」。","v":27,"id":"speak_japanese_naturally-132"},{"t":"p","en":"easy to eat","lv":"A2-N4","jp":"{食|た}べやすい","zh":"好入口、方便吃的","note":"本集出現的高頻日語表達「食べやすい」。","v":27,"id":"speak_japanese_naturally-133"},{"t":"v","en":"national holiday","pos":"n.","lv":"A2-N4","jp":"{祝日|しゅくじつ}","zh":"國定假日","g":"🗣️ 本集精選詞彙","v":28,"id":"speak_japanese_naturally-134"},{"t":"v","en":"important","pos":"adj.","lv":"N4","jp":"{大事|だいじ}","zh":"重要","g":"🗣️ 本集精選詞彙","v":28,"id":"speak_japanese_naturally-135"},{"t":"v","en":"Shinto shrine gate","pos":"n.","lv":"A2-N4","jp":"{鳥居|とりい}","zh":"鳥居","g":"🗣️ 本集精選詞彙","v":29,"id":"speak_japanese_naturally-136"},{"t":"v","en":"fortune slip","pos":"n.","lv":"A2-N4","jp":"おみくじ","zh":"籤詩","g":"🗣️ 本集精選詞彙","v":29,"id":"speak_japanese_naturally-137"},{"t":"v","en":"visiting a shrine/temple","pos":"n./v.","lv":"A2-N4","jp":"お{参|まい}り","zh":"參拜","g":"🗣️ 本集精選詞彙","v":29,"id":"speak_japanese_naturally-138"},{"t":"v","en":"tourist / visitor","pos":"n.","lv":"A2-N4","jp":"{観光客|かんこうきゃく}","zh":"觀光客","g":"🗣️ 本集精選詞彙","v":30,"id":"speak_japanese_naturally-139"},{"t":"v","en":"flower petal","pos":"n.","lv":"A2-N4","jp":"{花|はな}びら","zh":"花瓣","g":"🗣️ 本集精選詞彙","v":31,"id":"speak_japanese_naturally-140"},{"t":"v","en":"sunlight / rays of sun","pos":"n.","lv":"B1-N3","jp":"{日差|ひざ}し","zh":"陽光、日照","g":"🗣️ 本集精選詞彙","v":32,"id":"speak_japanese_naturally-141"},{"t":"v","en":"traffic light","pos":"n.","lv":"A1-N5","jp":"{信号|しんごう}","zh":"紅綠燈、交通號誌","g":"🗣️ 本集精選詞彙","v":32,"id":"speak_japanese_naturally-142"},{"t":"v","en":"moving house","pos":"n./v.","lv":"N4","jp":"{引|ひ}っ{越|こ}し","zh":"搬家","g":"🗣️ 本集精選詞彙","v":32,"id":"speak_japanese_naturally-143"},{"t":"v","en":"takoyaki (octopus balls)","pos":"n.","lv":"A1-N5","jp":"たこ{焼|や}き","zh":"章魚燒","g":"🗣️ 本集精選詞彙","v":33,"id":"speak_japanese_naturally-144"},{"t":"v","en":"elderly person","pos":"n.","lv":"A2-N4","jp":"お{年寄|としよ}り","zh":"長輩、老年人","g":"🗣️ 本集精選詞彙","v":33,"id":"speak_japanese_naturally-145"},{"t":"v","en":"smartphone","pos":"n.","lv":"A1-N5","jp":"スマホ","zh":"智慧型手機","g":"🗣️ 本集精選詞彙","v":34,"id":"speak_japanese_naturally-146"},{"t":"v","en":"relaxedly / leisurely","pos":"adv.","lv":"B1-N3","jp":"まったり","zh":"悠閒愜意地","g":"🗣️ 本集精選詞彙","v":35,"id":"speak_japanese_naturally-147"},{"t":"p","en":"because of","lv":"N3","jp":"せいで","zh":"都怪……；因為……","note":"","v":35,"id":"speak_japanese_naturally-148"},{"t":"v","en":"mysterious; strange","pos":"adj.","lv":"N3","jp":"{不思議|ふしぎ}","zh":"不可思議","g":"🗣️ 本集精選詞彙","v":36,"id":"speak_japanese_naturally-149"},{"t":"v","en":"fallen leaves","pos":"n.","lv":"A2-N4","jp":"{落|お}ち{葉|ば}","zh":"落葉","g":"🗣️ 本集精選詞彙","v":37,"id":"speak_japanese_naturally-150"},{"t":"p","en":"embarrassed / shy","lv":"A2-N4","jp":"{恥|は}ずかしい","zh":"害羞、不好意思","note":"本集出現的高頻日語表達「恥ずかしい」。","v":37,"id":"speak_japanese_naturally-151"},{"t":"v","en":"all-you-can-eat","pos":"n.","lv":"A2-N4","jp":"{食|た}べ{放題|ほうだい}","zh":"吃到飽","g":"🗣️ 本集精選詞彙","v":38,"id":"speak_japanese_naturally-152"},{"t":"p","en":"I feel like...","lv":"N3","jp":"{気|き}がします","zh":"有種……的感覺","note":"","v":38,"id":"speak_japanese_naturally-153"},{"t":"v","en":"elementary school","pos":"n.","lv":"A1-N5","jp":"{小学校|しょうがっこう}","zh":"小學","g":"🗣️ 本集精選詞彙","v":39,"id":"speak_japanese_naturally-154"},{"t":"v","en":"protective charm / amulet","pos":"n.","lv":"A2-N4","jp":"お{守|まも}り","zh":"御守、護身符","g":"🗣️ 本集精選詞彙","v":41,"id":"speak_japanese_naturally-155"},{"t":"v","en":"countryside / rural area","pos":"n.","lv":"A2-N4","jp":"{田舎|いなか}","zh":"鄉下","g":"🗣️ 本集精選詞彙","v":41,"id":"speak_japanese_naturally-156"},{"t":"p","en":"volunteer","lv":"A2-N4","jp":"ボランティア","zh":"志工","note":"本集出現的高頻日語表達「ボランティア」。","v":41,"id":"speak_japanese_naturally-157"},{"t":"v","en":"family","pos":"n.","lv":"A1-N5","jp":"{家族|かぞく}","zh":"家人、家庭","g":"🗣️ 本集精選詞彙","v":42,"id":"speak_japanese_naturally-158"},{"t":"v","en":"relax","pos":"n./v.","lv":"N3","jp":"リラックス","zh":"放鬆","g":"🗣️ 本集精選詞彙","v":42,"id":"speak_japanese_naturally-159"},{"t":"v","en":"New Year's","pos":"n.","lv":"A1-N5","jp":"お{正月|しょうがつ}","zh":"日本新年","g":"🗣️ 本集精選詞彙","v":42,"id":"speak_japanese_naturally-160"},{"t":"v","en":"origami","pos":"n.","lv":"A2-N4","jp":"{折|お}り{紙|がみ}","zh":"摺紙","g":"🗣️ 本集精選詞彙","v":42,"id":"speak_japanese_naturally-161"},{"t":"p","en":"had better...","lv":"N4","jp":"ほうがいい","zh":"最好……","note":"","v":42,"id":"speak_japanese_naturally-162"},{"t":"v","en":"common / shared","pos":"adj./n.","lv":"B1-N3","jp":"{共通|きょうつう}","zh":"共通的、共同的","g":"🗣️ 本集精選詞彙","v":44,"id":"speak_japanese_naturally-163"},{"t":"v","en":"walk","pos":"v.","lv":"N5","jp":"{歩|ある}く","zh":"走路","g":"🗣️ 本集精選詞彙","v":45,"id":"speak_japanese_naturally-164"},{"t":"v","en":"Japanese pub","pos":"n.","lv":"A2-N4","jp":"{居酒屋|いざかや}","zh":"居酒屋","g":"🗣️ 本集精選詞彙","v":45,"id":"speak_japanese_naturally-165"},{"t":"v","en":"stroll","pos":"n./v.","lv":"N5","jp":"{散歩|さんぽ}","zh":"散步","g":"🗣️ 本集精選詞彙","v":45,"id":"speak_japanese_naturally-166"},{"t":"v","en":"necessary","pos":"na-adj.","lv":"A2-N4","jp":"{必要|ひつよう}","zh":"必要的","g":"🗣️ 本集精選詞彙","v":46,"id":"speak_japanese_naturally-167"},{"t":"v","en":"charging","pos":"n./v.","lv":"A2-N4","jp":"{充電|じゅうでん}","zh":"充電","g":"🗣️ 本集精選詞彙","v":46,"id":"speak_japanese_naturally-168"},{"t":"v","en":"possibility","pos":"n.","lv":"B1-N3","jp":"{可能性|かのうせい}","zh":"可能性","g":"🗣️ 本集精選詞彙","v":46,"id":"speak_japanese_naturally-169"},{"t":"v","en":"battery","pos":"n.","lv":"A2-N4","jp":"{電池|でんち}","zh":"電池","g":"🗣️ 本集精選詞彙","v":46,"id":"speak_japanese_naturally-170"},{"t":"v","en":"for example","pos":"adv.","lv":"N4","jp":"{例|たと}えば","zh":"例如","g":"🗣️ 本集精選詞彙","v":46,"id":"speak_japanese_naturally-171"},{"t":"v","en":"challenge","pos":"n./v.","lv":"N3","jp":"{挑戦|ちょうせん}","zh":"挑戰","g":"🗣️ 本集精選詞彙","v":47,"id":"speak_japanese_naturally-172"},{"t":"v","en":"failure; mistake","pos":"n./v.","lv":"N4","jp":"{失敗|しっぱい}","zh":"失敗","g":"🗣️ 本集精選詞彙","v":47,"id":"speak_japanese_naturally-173"},{"t":"p","en":"it turns out","lv":"N3","jp":"ことになります","zh":"結果變成……","note":"","v":47,"id":"speak_japanese_naturally-174"},{"t":"v","en":"consumption tax","pos":"n.","lv":"B1-N3","jp":"{消費税|しょうひぜい}","zh":"消費稅","g":"🗣️ 本集精選詞彙","v":48,"id":"speak_japanese_naturally-175"},{"t":"v","en":"consumption / burning (calories)","pos":"n./v.","lv":"B1-N3","jp":"{消費|しょうひ}","zh":"消耗、消費","g":"🗣️ 本集精選詞彙","v":48,"id":"speak_japanese_naturally-176"},{"t":"v","en":"cleaning","pos":"n./v.","lv":"A1-N5","jp":"{掃除|そうじ}","zh":"打掃","g":"🗣️ 本集精選詞彙","v":48,"id":"speak_japanese_naturally-177"}];
+const VIDEOS=[{"name":"EP 1 · Making a Japanese Christmas Cake | Japanese Listening Practi…（22 分）","file":"../speak_japanese_naturally/SJN_01_VP9wGOuYfak.html"},{"name":"EP 2 · Shopping at Japanese Costco and Making a Bento the Next Day…（20 分）","file":"../speak_japanese_naturally/SJN_02_CRw0dMJpHsw.html"},{"name":"EP 3 · Exploring a Neighborhood in Kanazawa | Japanese Listening Pr…（19 分）","file":"../speak_japanese_naturally/SJN_03_HEObH8ex5Lw.html"},{"name":"EP 4 · Early Morning Walk in Kenrokuen, Kanazawa | Japanese Listeni…（21 分）","file":"../speak_japanese_naturally/SJN_04_Y5W5dYBlb_M.html"},{"name":"EP 5 · Why Are Seeded Grapes Sweeter? | Japanese Listening Practice（17 分）","file":"../speak_japanese_naturally/SJN_05_7nHp9xcmHsI.html"},{"name":"EP 6 · Visiting Japanese Pottery Studios| Japanese Listening Practi…（19 分）","file":"../speak_japanese_naturally/SJN_06_S4xz1Nrxgzw.html"},{"name":"EP 7 · A Day Driving Around Yakushima Island | Japanese Listening P…（29 分）","file":"../speak_japanese_naturally/SJN_07_BMqqIz7H8Bg.html"},{"name":"EP 8 · A Tough 10-Hour Trek on Japan's Yakushima Island | Japanese…（37 分）","file":"../speak_japanese_naturally/SJN_08_edlrMnE1s_Y.html"},{"name":"EP 9 · A Day Traveling to a Remote Island in Japan | Japanese Liste…（24 分）","file":"../speak_japanese_naturally/SJN_09_Tt_9_BVXdwk.html"},{"name":"EP 10 · A Day in Ginza in Kimono | Japanese Listening Practice（23 分）","file":"../speak_japanese_naturally/SJN_10_hPvXSjQwIho.html"},{"name":"EP 11 · Going to a Supermarket and Making Dinner | Japanese Listenin…（21 分）","file":"../speak_japanese_naturally/SJN_11_ZuqUdAkYcuk.html"},{"name":"EP 12 · A Day in Tokyo | Japanese Listening Practice（19 分）","file":"../speak_japanese_naturally/SJN_12_yei2QQaArzk.html"},{"name":"EP 13 · An Afternoon in Shirakawa-go | Japanese Listening Practice（22 分）","file":"../speak_japanese_naturally/SJN_13_qy1sWsqmD18.html"},{"name":"EP 14 · A Day and Night in Kanazawa | Japanese Listening Practice（19 分）","file":"../speak_japanese_naturally/SJN_14_6dxbsPYp654.html"},{"name":"EP 15 · Experiencing Japanese Craftsmanship | Japanese Listening Pra…（22 分）","file":"../speak_japanese_naturally/SJN_15_YILzlWgtMLE.html"},{"name":"EP 16 · What a Summer Night in Japan Feels Like | Japanese Listening…（18 分）","file":"../speak_japanese_naturally/SJN_16_OVInNRLd5sA.html"},{"name":"EP 17 · A Hot Summer Day | Japanese Listening Practice（24 分）","file":"../speak_japanese_naturally/SJN_17_JN3GJ6z24hE.html"},{"name":"EP 18 · What Happens Before an Old Japanese Home Is Demolished | Jap…（41 分）","file":"../speak_japanese_naturally/SJN_18_RVk1vnqnaxQ.html"},{"name":"EP 19 · A Work Day in Tokyo | Japanese Listening Practice（24 分）","file":"../speak_japanese_naturally/SJN_19_GDXbI4AYYRI.html"},{"name":"EP 20 · An Inaka Day in a Vineyard | Japanese Listening Practice（24 分）","file":"../speak_japanese_naturally/SJN_20_6URuecMTWxU.html"},{"name":"EP 21 · Escaping From Typhoons | Japanese Listening Practice（34 分）","file":"../speak_japanese_naturally/SJN_21_M8PYheAsWNs.html"},{"name":"EP 22 · Night Out in Onomichi | Real Japanese Conversation Listening…（17 分）","file":"../speak_japanese_naturally/SJN_22_eKidHPh3wYw.html"},{"name":"EP 23 · Rainy Days in Onomichi | Japanese Listening Practice（20 分）","file":"../speak_japanese_naturally/SJN_23_Wle0_gwKnac.html"},{"name":"EP 24 · Taking the First Train | Japanese Listening Practice（22 分）","file":"../speak_japanese_naturally/SJN_24_3HIj-qgG1zs.html"},{"name":"EP 25 · Riding the Fujikyu Railway | Japanese Listening Practice（17 分）","file":"../speak_japanese_naturally/SJN_25_ev4Xcp57Vx0.html"},{"name":"EP 26 · Why is Shinjuku Called Shinjuku? | Japanese Listening Practi…（17 分）","file":"../speak_japanese_naturally/SJN_26_RPWi0Ie9pdw.html"},{"name":"EP 27 · Exploring Takanawa Gateway City | Japanese Listening Practic…（22 分）","file":"../speak_japanese_naturally/SJN_27_7-vM6_2GNDw.html"},{"name":"EP 28 · Eating at a Sushi Counter in Japan | Japanese Listening Prac…（21 分）","file":"../speak_japanese_naturally/SJN_28_qHnHy3E8_Vw.html"},{"name":"EP 29 · Practicing Katakana pronunciation in a Rose Garden | Japanes…（19 分）","file":"../speak_japanese_naturally/SJN_29_yWbtimb5fQE.html"},{"name":"EP 30 · A Day in Kamakura by Enoden | Japanese Listening Practice（24 分）","file":"../speak_japanese_naturally/SJN_30_ADAUdLD53Xs.html"},{"name":"EP 31 · Walking from Nezu Station to Yanaka Ginza, Retro Tokyo Stree…（20 分）","file":"../speak_japanese_naturally/SJN_31_lJVaNOxEuKM.html"},{"name":"EP 32 · Fallen cherry blossoms at a Japanese Castle | Japanese Liste…（21 分）","file":"../speak_japanese_naturally/SJN_32_0BkNd8E1SZo.html"},{"name":"EP 33 · A Walk to Pick Up My Car | Japanese Listening Practice（20 分）","file":"../speak_japanese_naturally/SJN_33_l__W2P7jXRU.html"},{"name":"EP 34 · A Train Day in Osaka | Japanese listening practice（22 分）","file":"../speak_japanese_naturally/SJN_34_UUmudKhd6OI.html"},{"name":"EP 35 · A Shinkansen Journey from Tokyo to Osaka | Japanese Listenin…（25 分）","file":"../speak_japanese_naturally/SJN_35_Gj7_fbZ8MmQ.html"},{"name":"EP 36 · An Evening Walk in Shinjuku | Japanese Listening Practice（20 分）","file":"../speak_japanese_naturally/SJN_36_xRyylxtftzM.html"},{"name":"EP 37 · A Snowy Exam Day in Tokyo | Japanese Listening Practice（29 分）","file":"../speak_japanese_naturally/SJN_37_m0CUgbddEn4.html"},{"name":"EP 38 · The Day I Had to Say Goodbye to My Car | Japanese Listening…（25 分）","file":"../speak_japanese_naturally/SJN_38_4exK20-PcUg.html"},{"name":"EP 39 · A Cold Wave Winter Walk in Japan | Japanese Listening Practi…（21 分）","file":"../speak_japanese_naturally/SJN_39_H1c_oPe6dC4.html"},{"name":"EP 40 · A Day of Little Mistakes on the Way to Tokyo | Japanese List…（20 分）","file":"../speak_japanese_naturally/SJN_40_aBVk0AflwzI.html"},{"name":"EP 41 · How Japanese People Learn Kanji | Japanese Listening Practic…（25 分）","file":"../speak_japanese_naturally/SJN_41_BjBdwoMjmb0.html"},{"name":"EP 42 · Shrine Visit, Firefighters & Takoyaki | Japanese Listening P…（20 分）","file":"../speak_japanese_naturally/SJN_42_PWttjuWNXl0.html"},{"name":"EP 43 · A New Year Drive on a Scary Snowy Road | Japanese Listening…（17 分）","file":"../speak_japanese_naturally/SJN_43_DaqBxA9lBaY.html"},{"name":"EP 44 · A Christmas Week in Japan: Shopping, Wine, and Christmas Cak…（20 分）","file":"../speak_japanese_naturally/SJN_44_TF2N5r_guZU.html"},{"name":"EP 45 · Morning Study at a Cafe with My Son | Japanese Listening Pra…（17 分）","file":"../speak_japanese_naturally/SJN_45_ev7Z1jsCCQs.html"},{"name":"EP 46 · A Winter Walk & a Warm Drink | Japanese Listening Pracitce（17 分）","file":"../speak_japanese_naturally/SJN_46_N8-x2kyYYBU.html"},{"name":"EP 47 · Earthquake Warning Was Issued and How to Prepare | Japanese…（15 分）","file":"../speak_japanese_naturally/SJN_47_quAO4KZn0WQ.html"},{"name":"EP 48 · Learn Japanese Through Owarai(Japanese Comedy) | Japanese Li…（21 分）","file":"../speak_japanese_naturally/SJN_48_wLFtar2wTM4.html"},{"name":"EP 49 · A Two-Year Change in a Neighborhood & How to Sort Trash in J…（22 分）","file":"../speak_japanese_naturally/SJN_49_2H074mebhHY.html"},{"name":"EP 50 · Japanese Road Signs & Driving Vocabulary | Japanese Listenin…（21 分）","file":"../speak_japanese_naturally/SJN_50_Cr6CgMDmvQs.html"}];
+const DECK_ID="speak_japanese_naturally";
+const PRIMARY_LANG="ja";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
