@@ -12737,15 +12737,18 @@
     const regular = [];
     visibleSecs.forEach(function (sb) {
       const t = sb.dataset.topic || "";
-      if (sb.id === "favSection" || t === "flashcards") pinned.push(sb);
+      if (sb.id === "favSection" || t === "album-slow-english" || t === "flashcards") pinned.push(sb);
       else regular.push(sb);
     });
 
-    // Keep favorites above flashcards
+    // Keep favorites -> Slow English -> flashcards pinned at top of col 0
     pinned.sort(function (a, b) {
-      const aw = a.id === "favSection" ? 0 : 1;
-      const bw = b.id === "favSection" ? 0 : 1;
-      return aw - bw;
+      function rank(x) {
+        if (x.id === "favSection") return 0;
+        if (x.dataset.topic === "album-slow-english") return 1;
+        return 2;
+      }
+      return rank(a) - rank(b);
     });
 
     // Sort albums descending by lesson count (albums first, then general topics, each descending)
@@ -12786,10 +12789,18 @@
     for (let i = 0; i < activeCols; i++) {
       const col = cols[i];
       const pinInCol = buckets[i].filter(function (sb) {
-        return sb.id === "favSection" || sb.dataset.topic === "flashcards";
+        return sb.id === "favSection" || sb.dataset.topic === "album-slow-english" || sb.dataset.topic === "flashcards";
+      });
+      pinInCol.sort(function (a, b) {
+        function rank(x) {
+          if (x.id === "favSection") return 0;
+          if (x.dataset.topic === "album-slow-english") return 1;
+          return 2;
+        }
+        return rank(a) - rank(b);
       });
       const restInCol = buckets[i].filter(function (sb) {
-        return sb.id !== "favSection" && sb.dataset.topic !== "flashcards";
+        return sb.id !== "favSection" && sb.dataset.topic !== "album-slow-english" && sb.dataset.topic !== "flashcards";
       });
       restInCol.sort(function (a, b) {
         const aAlb = (a.dataset.topic || "").indexOf("album-") === 0 ? 0 : 1;
