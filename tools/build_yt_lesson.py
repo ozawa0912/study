@@ -305,8 +305,10 @@ def render_from_template(spec: dict, timed_data: dict | None, auto_zh: bool = Fa
                     s[4] = zh_found
             if ">>" in str(s[2]):
                 s[2] = _clean_m(s[2])
-            if len(s) >= 6 and str(s[5]).strip() == "點擊時間戳即可跳轉至影片原聲跟讀。":
-                s[5] = ""
+            if len(s) >= 6:
+                note = str(s[5]).strip()
+                if note == "點擊時間戳即可跳轉至影片原聲跟讀。" or note.startswith(("純假名讀音", "純假名：", "純假名:")):
+                    s[5] = ""
 
     lang_short = "日" if is_jp else "英"
     lang_full = "日文" if is_jp else "英文"
