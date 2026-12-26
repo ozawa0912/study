@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Slow English 慢速英語｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Slow English 慢速英語｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-27 01:40</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"living room","pos":"n.","lv":"A2-N5","jp":"{居間|いま}・リビング","zh":"客廳","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-0"},{"t":"v","en":"background","pos":"n.","lv":"A2-N4","jp":"{背景|はいけい}","zh":"背景","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-1"},{"t":"v","en":"comment","pos":"n.","lv":"A2-N4","jp":"コメント","zh":"留言","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-2"},{"t":"v","en":"bracelet","pos":"n.","lv":"B1-N4","jp":"ブレスレット","zh":"手鍊","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-3"},{"t":"v","en":"personalized","pos":"adj.","lv":"B1-N3","jp":"{個別|こべつ}の・{自分専用|じぶんせんよう}の","zh":"個人化的","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-4"},{"t":"v","en":"confidently","pos":"adv.","lv":"B1-N3","jp":"{自信|じしん}をもって","zh":"自信地","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-5"},{"t":"v","en":"pronunciation","pos":"n.","lv":"B1-N3","jp":"{発音|はつおん}","zh":"發音","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-6"},{"t":"v","en":"exclusive","pos":"adj.","lv":"B1-N3","jp":"{限定|げんてい}の","zh":"獨家的","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-7"},{"t":"v","en":"order","pos":"v.","lv":"A2-N5","jp":"{注文|ちゅうもん}する","zh":"點餐／訂購","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-8"},{"t":"v","en":"guess","pos":"n.","lv":"A2-N4","jp":"{推測|すいそく}・{予想|よそう}","zh":"猜測","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-9"},{"t":"v","en":"relatively","pos":"adv.","lv":"B1-N3","jp":"{比較的|ひかくてき}","zh":"相對地","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-10"},{"t":"v","en":"meal","pos":"n.","lv":"A2-N5","jp":"{食事|しょくじ}","zh":"一餐","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-11"},{"t":"v","en":"description","pos":"n.","lv":"A2-N4","jp":"{説明欄|せつめいらん}","zh":"說明欄","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-12"},{"t":"v","en":"submit","pos":"v.","lv":"B1-N3","jp":"{提出|ていしゅつ}する・{送|おく}る","zh":"提交","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-13"},{"t":"v","en":"progress","pos":"n.","lv":"A2-N4","jp":"{進歩|しんぽ}・{上達|じょうたつ}","zh":"進步","g":"📚 精選核心詞彙（#01–#15）","v":0,"id":"slow_english-14"},{"t":"p","en":"my alarm went off at 8 am","lv":"A2-N4","jp":"8{時|じ}にアラームが{鳴|な}った","zh":"鬧鐘在早上八點響了","note":"鬧鐘響固定動詞片語「go off」。","v":0,"id":"slow_english-15"},{"t":"p","en":"scrolling through social media","lv":"A2-N4","jp":"SNSをダラダラ{見|み}る","zh":"滑社群媒體","note":"「scroll through」精準形容手指滑動螢幕。","v":0,"id":"slow_english-16"},{"t":"p","en":"watch it over and over again","lv":"A2-N4","jp":"{何度|なんど}も{繰|く}り返し{見|み}る","zh":"反覆看了一遍又一遍","note":"形容超喜歡的影片或電影。","v":0,"id":"slow_english-17"},{"t":"p","en":"I'm debating whether to","lv":"B2-N2","jp":"〜しようかどうか{迷|まよ}っている","zh":"我在猶豫要不要……","note":"比 I'm thinking 更高級的口語表達。","v":0,"id":"slow_english-18"},{"t":"p","en":"let's not get into that","lv":"B2-N2","jp":"その{話|はなし}は{やめておこう}","zh":"這段就先別提了","note":"輕鬆轉移話題的超自然口語。","v":0,"id":"slow_english-19"},{"t":"v","en":"similar","pos":"adj.","lv":"A2-N4","jp":"{似|に}ている","zh":"相似的","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-20"},{"t":"v","en":"describe","pos":"v.","lv":"A2-N4","jp":"{説明|せつめい}する・{描写|びょうしゃ}する","zh":"描述","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-21"},{"t":"v","en":"segment","pos":"n.","lv":"B1-N3","jp":"{部分|ぶぶん}・コーナー","zh":"段落／單元","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-22"},{"t":"v","en":"accent","pos":"n.","lv":"B1-N3","jp":"なまり・アクセント","zh":"口音","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-23"},{"t":"v","en":"image","pos":"n.","lv":"A2-N4","jp":"{画像|がぞう}","zh":"圖片","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-24"},{"t":"v","en":"flavor","pos":"n.","lv":"A2-N4","jp":"{味|あじ}・フレーバー","zh":"口味","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-25"},{"t":"v","en":"vanilla","pos":"n.","lv":"A2-N5","jp":"バニラ","zh":"香草","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-26"},{"t":"v","en":"thousand","pos":"n.","lv":"A2-N5","jp":"{千|せん}","zh":"一千","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-27"},{"t":"v","en":"scale","pos":"n.","lv":"B1-N3","jp":"{規模|きぼ}・スケール","zh":"規模","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-28"},{"t":"v","en":"in person","pos":"phr.","lv":"B1-N3","jp":"{直接|ちょくせつ}・{自分|じぶん}の{目|め}で","zh":"親自／現場","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-29"},{"t":"v","en":"courtyard","pos":"n.","lv":"B1-N3","jp":"{中庭|なかにわ}","zh":"庭院","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-30"},{"t":"v","en":"palace","pos":"n.","lv":"A2-N4","jp":"{宮殿|きゅうでん}","zh":"宮殿","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-31"},{"t":"v","en":"decision","pos":"n.","lv":"A2-N4","jp":"{決断|けつだん}・{決定|けってい}","zh":"決定","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-32"},{"t":"v","en":"deposit","pos":"n.","lv":"B1-N3","jp":"{預|あず}かり{金|きん}・{保証金|ほしょうきん}","zh":"押金","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-33"},{"t":"v","en":"souvenir","pos":"n.","lv":"A2-N4","jp":"お{土産|みやげ}","zh":"紀念品","g":"📚 精選核心詞彙（#01–#15）","v":1,"id":"slow_english-34"},{"t":"p","en":"on top of that","lv":"B1-N3","jp":"その{上|うえ}さらに","zh":"除此之外、更糟的是","note":"用來疊加好處或壞處的高頻連接詞。","v":1,"id":"slow_english-35"},{"t":"p","en":"does not do it justice","lv":"C1-N1","jp":"{実際|じっさい}の{良|よ}さを{伝|つた}えきれない","zh":"無法完全呈現它的壯觀","note":"說親眼看比照片／影片震撼得多！","v":1,"id":"slow_english-36"},{"t":"p","en":"own it","lv":"B2-N2","jp":"{堂々|どうどう}と{認|みと}める","zh":"坦然面對、大方承認","note":"承認尷尬小失誤的成熟口語。","v":1,"id":"slow_english-37"},{"t":"p","en":"I have been living in","lv":"B1-N3","jp":"ずっと〜に{住|す}んでいます","zh":"我一直住在……","note":"現在完成進行式強調從過去持續到現在。","v":1,"id":"slow_english-38"},{"t":"p","en":"cost almost as much as","lv":"B1-N3","jp":"〜とほとんど{同|おな}じくらいかかる","zh":"花費幾乎跟……一樣多","note":"比較兩種交通或餐點價格超實用。","v":1,"id":"slow_english-39"},{"t":"v","en":"pack up","pos":"phr.","lv":"A2-N4","jp":"{荷造|にづく}りする","zh":"打包收拾","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-40"},{"t":"v","en":"suitcase","pos":"n.","lv":"A2-N5","jp":"スーツケース","zh":"行李箱","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-41"},{"t":"v","en":"organized","pos":"adj.","lv":"B1-N4","jp":"{整理|せいり}された","zh":"有條理的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-42"},{"t":"v","en":"routine","pos":"n.","lv":"A2-N4","jp":"{習慣|しゅうかん}・{日課|にっか}","zh":"日常習慣","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-43"},{"t":"v","en":"pile","pos":"n.","lv":"A2-N4","jp":"{山|やま}・{束|たば}","zh":"一堆","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-44"},{"t":"v","en":"fold","pos":"v.","lv":"A2-N4","jp":"たたむ","zh":"摺疊","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-45"},{"t":"v","en":"baggy","pos":"adj.","lv":"B1-N4","jp":"だぼだぼの","zh":"寬鬆的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-46"},{"t":"v","en":"popular","pos":"adj.","lv":"A2-N5","jp":"{人気|にんき}がある","zh":"受歡迎的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-47"},{"t":"v","en":"foreign","pos":"adj.","lv":"A2-N4","jp":"{外国|がいこく}の","zh":"外國的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-48"},{"t":"v","en":"prefer","pos":"v.","lv":"A2-N4","jp":"{好|この}む","zh":"較喜歡","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-49"},{"t":"v","en":"preference","pos":"n.","lv":"B1-N3","jp":"{好|この}み","zh":"偏好","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-50"},{"t":"v","en":"strategy","pos":"n.","lv":"B1-N3","jp":"{戦略|せんりゃく}・{作戦|さくせん}","zh":"策略","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-51"},{"t":"v","en":"wardrobe","pos":"n.","lv":"B1-N3","jp":"{衣装|いしょう}・{洋服|ようふく}の{中身|なかみ}","zh":"衣櫥／行頭","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-52"},{"t":"v","en":"affordable","pos":"adj.","lv":"B1-N3","jp":"{手頃|てごろ}な","zh":"負擔得起的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-53"},{"t":"v","en":"reasonable","pos":"adj.","lv":"B1-N3","jp":"{妥当|だとう}な・{納得|なっとく}できる","zh":"合理的","g":"📚 精選核心詞彙（#01–#15）","v":2,"id":"slow_english-54"},{"t":"p","en":"tick every box","lv":"B2-N2","jp":"{条件|じょうけん}をすべて{満|み}たす","zh":"符合每一個條件","note":"整理清單確認完畢或稱讚理想人選／商品超好用！","v":2,"id":"slow_english-55"},{"t":"p","en":"it's absolutely pouring","lv":"B1-N3","jp":"{本当|ほんとう}に{土砂降|どしゃぶ}りだよ","zh":"外面真的下爆大雨","note":"「pouring」本身就能單獨表達傾盆大雨。","v":2,"id":"slow_english-56"},{"t":"p","en":"four or five times a week","lv":"A2-N4","jp":"{週|しゅう}に4〜5{回|かい}","zh":"一週四到五次","note":"聊運動、學習頻率必背句型。","v":2,"id":"slow_english-57"},{"t":"p","en":"create routines that suit this new place","lv":"B2-N2","jp":"この{新|あたら}しい{場所|ばしょ}に{合|あ}った{習慣|しゅうかん}を{作|つく}る","zh":"建立適合新生活的日常習慣","note":"非常勵志又優雅的表達！","v":2,"id":"slow_english-58"},{"t":"p","en":"go through each item","lv":"B1-N3","jp":"{1つずつ|ひとつずつ}{確認|かくにん}する","zh":"逐一檢查每一件物品","note":"收行李、對帳或複習筆記常用。","v":2,"id":"slow_english-59"},{"t":"v","en":"conversation","pos":"n.","lv":"A2-N4","jp":"{会話|かいわ}","zh":"對話","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-60"},{"t":"v","en":"shadowing","pos":"n.","lv":"B1-N4","jp":"シャドーイング","zh":"影子跟讀","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-61"},{"t":"v","en":"receive","pos":"v.","lv":"A2-N4","jp":"{受|う}け{取|と}る","zh":"收到","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-62"},{"t":"v","en":"takeout","pos":"n.","lv":"A2-N4","jp":"{持|も}ち{帰|かえ}り・テイクアウト","zh":"外帶餐點","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-63"},{"t":"v","en":"roast","pos":"v.","lv":"A2-N4","jp":"{焼|や}く・ローストする","zh":"烘烤","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-64"},{"t":"v","en":"explore","pos":"v.","lv":"A2-N4","jp":"{探検|たんけん}する・{探索|たんさく}する","zh":"探索","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-65"},{"t":"v","en":"massive","pos":"adj.","lv":"B1-N3","jp":"{巨大|きょだい}な","zh":"巨大的","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-66"},{"t":"v","en":"technology","pos":"n.","lv":"A2-N4","jp":"{技術|ぎじゅつ}・テクノロジー","zh":"科技","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-67"},{"t":"v","en":"goal","pos":"n.","lv":"A2-N5","jp":"{目標|もくひょう}","zh":"目標","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-68"},{"t":"v","en":"construction","pos":"n.","lv":"B1-N3","jp":"{工事|こうじ}・{建設|けんせつ}","zh":"施工／建築","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-69"},{"t":"v","en":"loud","pos":"adj.","lv":"A2-N5","jp":"{音|おと}が{大|おお}きい","zh":"吵雜的／大聲的","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-70"},{"t":"v","en":"balcony","pos":"n.","lv":"A2-N4","jp":"バルコニー・ベランダ","zh":"陽台","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-71"},{"t":"v","en":"opinion","pos":"n.","lv":"A2-N4","jp":"{意見|いけん}","zh":"意見","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-72"},{"t":"v","en":"festive","pos":"adj.","lv":"B1-N3","jp":"お{祭|まつ}り{気分|きぶん}の","zh":"有節慶氣氛的","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-73"},{"t":"v","en":"enjoyable","pos":"adj.","lv":"B1-N4","jp":"{楽|たの}しい","zh":"愉快的","g":"📚 精選核心詞彙（#01–#15）","v":3,"id":"slow_english-74"},{"t":"p","en":"I'll definitely stop by those","lv":"B1-N3","jp":"そこには{絶対|ぜったい}{立|たち}{寄|よ}るよ","zh":"我一定會順道去那些地方看看","note":"stop by 後可直接加地點名詞或人。","v":3,"id":"slow_english-75"},{"t":"p","en":"just keep trying","lv":"A2-N4","jp":"とにかく{挑戦|ちょうぜん}し{続|つづ}けて","zh":"就繼續努力試吧","note":"keep + V-ing 表示持續進行某動作。","v":3,"id":"slow_english-76"},{"t":"p","en":"wipe my computer clean","lv":"B2-N2","jp":"パソコンを{完全|かんぜん}に{初期化|しょきか}する","zh":"把我的電腦徹底清除重灌","note":"電腦太卡或換機前的常見說法。","v":3,"id":"slow_english-77"},{"t":"p","en":"couple that with","lv":"B2-N2","jp":"それに〜を{組|く}み{合|あ}わせると","zh":"再把那個搭配上……","note":"分析優點或論點時非常進階的連接法。","v":3,"id":"slow_english-78"},{"t":"p","en":"I don't know if I like it yet","lv":"A2-N4","jp":"まだ{好|す}きかどうかわからない","zh":"我還不確定自己喜不喜歡","note":"yet 放句尾表達「到目前為止還……」。","v":3,"id":"slow_english-79"},{"t":"v","en":"relax","pos":"v.","lv":"A2-N5","jp":"リラックスする・{休|やす}む","zh":"放鬆","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-80"},{"t":"v","en":"natural","pos":"adj.","lv":"A2-N4","jp":"{自然|しぜん}な","zh":"自然的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-81"},{"t":"v","en":"common","pos":"adj.","lv":"A2-N4","jp":"よくある・{一般的|いっぱんてき}な","zh":"常見的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-82"},{"t":"v","en":"translate","pos":"v.","lv":"B1-N4","jp":"{翻訳|ほんやく}する","zh":"翻譯","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-83"},{"t":"v","en":"elevator","pos":"n.","lv":"A2-N4","jp":"エレベーター","zh":"電梯","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-84"},{"t":"v","en":"narrow","pos":"adj.","lv":"A2-N4","jp":"{狭|せま}い","zh":"狹窄的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-85"},{"t":"v","en":"slippery","pos":"adj.","lv":"B1-N4","jp":"{滑|すべ}りやすい","zh":"濕滑的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-86"},{"t":"v","en":"inconvenience","pos":"n.","lv":"B1-N3","jp":"{不便|ふべん}・{迷惑|めいわく}","zh":"不便","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-87"},{"t":"v","en":"crunchy","pos":"adj.","lv":"B1-N4","jp":"サクサクした","zh":"酥脆的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-88"},{"t":"v","en":"syrup","pos":"n.","lv":"A2-N4","jp":"シロップ","zh":"糖漿","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-89"},{"t":"v","en":"dessert","pos":"n.","lv":"A2-N5","jp":"デザート","zh":"甜點","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-90"},{"t":"v","en":"famous","pos":"adj.","lv":"A2-N5","jp":"{有名|ゆうめい}な","zh":"有名的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-91"},{"t":"v","en":"temple","pos":"n.","lv":"A2-N4","jp":"{寺|てら}・{寺院|じいん}","zh":"寺廟","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-92"},{"t":"v","en":"venomous","pos":"adj.","lv":"B1-N3","jp":"{毒|どく}のある","zh":"有毒的","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-93"},{"t":"v","en":"pain","pos":"n.","lv":"A2-N4","jp":"{痛|いた}み","zh":"疼痛","g":"📚 精選核心詞彙（#01–#15）","v":4,"id":"slow_english-94"},{"t":"p","en":"dropped off our bags","lv":"A2-N4","jp":"{荷物|にもつ}を{預|あず}けた","zh":"先把行李寄放好了","note":"check-in 前把行李放櫃台必說。","v":4,"id":"slow_english-95"},{"t":"p","en":"not used to this heat","lv":"B1-N3","jp":"この{暑|あつ}さに{慣|な}れていない","zh":"不習慣這種炎熱天氣","note":"be not used to + 名詞／V-ing。","v":4,"id":"slow_english-96"},{"t":"p","en":"available at all times","lv":"B1-N3","jp":"{常|つね}に{利用可能|りようかのう}","zh":"隨時都有提供／在場","note":"介紹飯店服務、客服或醫護支援。","v":4,"id":"slow_english-97"},{"t":"p","en":"dozens of miles","lv":"B1-N3","jp":"{何十|なんじゅう}マイルも","zh":"好幾十英里","note":"dozens of＋複數名詞表示「數十個」。","v":4,"id":"slow_english-98"},{"t":"p","en":"boarded a high-speed train","lv":"B1-N3","jp":"{高速鉄道|こうそくてつどう}に{乗|の}った","zh":"登上了高鐵","note":"比 got on 更正式清晰的動詞 board。","v":4,"id":"slow_english-99"},{"t":"v","en":"dish","pos":"n.","lv":"A2-N5","jp":"{料理|りょうり}","zh":"菜餚","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-100"},{"t":"v","en":"rate","pos":"v.","lv":"A2-N4","jp":"{評価|ひょうか}する・{点数|てんすう}をつける","zh":"評分","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-101"},{"t":"v","en":"series","pos":"n.","lv":"B1-N4","jp":"シリーズ","zh":"系列","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-102"},{"t":"v","en":"plastic","pos":"adj.","lv":"A2-N5","jp":"プラスチックの","zh":"塑膠的","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-103"},{"t":"v","en":"coated","pos":"adj.","lv":"B1-N3","jp":"{覆|おお}われた・からめた","zh":"裹滿的","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-104"},{"t":"v","en":"bite","pos":"n.","lv":"A2-N4","jp":"{一口|ひとくち}","zh":"一口","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-105"},{"t":"v","en":"rating","pos":"n.","lv":"B1-N4","jp":"{評価|ひょうか}・{星|ほし}の{数|かず}","zh":"評價／星級","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-106"},{"t":"v","en":"container","pos":"n.","lv":"B1-N4","jp":"{容器|ようき}","zh":"容器／餐盒","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-107"},{"t":"v","en":"cracker","pos":"n.","lv":"A2-N4","jp":"クラッカー・せんべい","zh":"脆餅","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-108"},{"t":"v","en":"aftertaste","pos":"n.","lv":"B1-N3","jp":"{後味|あとあじ}","zh":"餘味","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-109"},{"t":"v","en":"bitter","pos":"adj.","lv":"A2-N4","jp":"{苦|にが}い","zh":"苦的","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-110"},{"t":"v","en":"colorful","pos":"adj.","lv":"A2-N4","jp":"カラフルな","zh":"色彩繽紛的","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-111"},{"t":"v","en":"brim","pos":"n.","lv":"B1-N3","jp":"ふち・ギリギリまで","zh":"杯緣／碗口","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-112"},{"t":"v","en":"calorie","pos":"n.","lv":"A2-N4","jp":"カロリー","zh":"卡路里","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-113"},{"t":"v","en":"intermission","pos":"n.","lv":"B1-N3","jp":"{休憩|きゅうけい}{時間|じかん}","zh":"中場休息","g":"📚 精選核心詞彙（#01–#15）","v":5,"id":"slow_english-114"},{"t":"p","en":"kind of","lv":"A2-N4","jp":"ちょっと／まあ","zh":"有點","note":"本集出現的實用英文片語「kind of」。","v":5,"id":"slow_english-115"},{"t":"p","en":"let me know in the comments","lv":"A2-N4","jp":"コメント{欄|らん}で{教|おし}えてね","zh":"在留言區告訴我","note":"本集出現的實用英文片語「let me know in the comments」。","v":5,"id":"slow_english-116"},{"t":"p","en":"comprehensible input","lv":"B1-N3","jp":"{理解可能|りかいかのう}なインプット","zh":"可理解的輸入","note":"本集出現的實用英文片語「comprehensible input」。","v":5,"id":"slow_english-117"},{"t":"p","en":"all that's left","lv":"B1-N3","jp":"{残|のこ}りはこれだけ","zh":"剩下這些了","note":"本集出現的實用英文片語「all that's left」。","v":5,"id":"slow_english-118"},{"t":"v","en":"convenience store","pos":"n.","lv":"A2-N5","jp":"コンビニ","zh":"便利商店","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-119"},{"t":"v","en":"packet","pos":"n.","lv":"A2-N4","jp":"{小袋|こぶくろ}・パック","zh":"小包裝","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-120"},{"t":"v","en":"spice","pos":"n.","lv":"A2-N4","jp":"{辛|から}さ・スパイス","zh":"辣味／香料","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-121"},{"t":"v","en":"tiniest","pos":"adj.","lv":"B1-N4","jp":"ほんの{少|すこ}しの","zh":"最微小的","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-122"},{"t":"v","en":"sip","pos":"n.","lv":"A2-N4","jp":"{一口|ひとくち}","zh":"小口啜飲","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-123"},{"t":"v","en":"gulp","pos":"n.","lv":"B1-N3","jp":"ゴクッと{一気|いっき}に{飲|の}むこと","zh":"大口吞嚥","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-124"},{"t":"v","en":"boil","pos":"v.","lv":"A2-N5","jp":"{沸|わ}かす・{茹|ゆ}でる","zh":"煮沸／水煮","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-125"},{"t":"v","en":"curious","pos":"adj.","lv":"A2-N4","jp":"{興味津々|きょうみしんしん}な","zh":"好奇的","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-126"},{"t":"v","en":"crushed","pos":"adj.","lv":"B1-N3","jp":"{砕|くだ}けた","zh":"碎掉的","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-127"},{"t":"v","en":"chopsticks","pos":"n.","lv":"A2-N5","jp":"{箸|はし}","zh":"筷子","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-128"},{"t":"v","en":"accidentally","pos":"adv.","lv":"B1-N3","jp":"うっかり・{誤|あやま}って","zh":"不小心","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-129"},{"t":"v","en":"stir","pos":"v.","lv":"A2-N4","jp":"かき{混|ま}ぜる","zh":"攪拌","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-130"},{"t":"v","en":"appetizing","pos":"adj.","lv":"B1-N3","jp":"{食欲|しょくよく}をそそる","zh":"令人開胃的","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-131"},{"t":"v","en":"powder","pos":"n.","lv":"A2-N4","jp":"{粉|こな}・パウダー","zh":"粉末","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-132"},{"t":"v","en":"creamy","pos":"adj.","lv":"A2-N4","jp":"クリーミーな","zh":"濃郁滑順的","g":"📚 精選核心詞彙（#01–#15）","v":6,"id":"slow_english-133"},{"t":"v","en":"confidence","pos":"n.","lv":"A2-N4","jp":"{自信|じしん}","zh":"自信","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-134"},{"t":"v","en":"further","pos":"adv.","lv":"B1-N4","jp":"これ{以上|いじょう}・さらに","zh":"進一步","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-135"},{"t":"v","en":"especially","pos":"adv.","lv":"A2-N4","jp":"{特|とく}に","zh":"特別是","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-136"},{"t":"v","en":"boundary","pos":"n.","lv":"B1-N3","jp":"{境界線|きょうかいせん}・{線引|せんび}き","zh":"界線","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-137"},{"t":"v","en":"sober","pos":"adj.","lv":"B1-N3","jp":"{酔|よ}っていない・しらふの","zh":"清醒的","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-138"},{"t":"v","en":"apply","pos":"v.","lv":"A2-N4","jp":"{当|あ}てはまる","zh":"適用","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-139"},{"t":"v","en":"bother","pos":"v.","lv":"A2-N4","jp":"{悩|なや}ませる・{困|こま}らせる","zh":"打擾／煩惱","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-140"},{"t":"v","en":"harsh","pos":"adj.","lv":"B1-N3","jp":"{厳|きび}しい・きつい","zh":"嚴苛的","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-141"},{"t":"v","en":"public","pos":"adj.","lv":"A2-N5","jp":"{公開|こうかい}の・{公|おおやけ}の","zh":"公開的","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-142"},{"t":"v","en":"mock","pos":"v.","lv":"B1-N3","jp":"からかう・{馬鹿|ばか}にする","zh":"嘲笑","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-143"},{"t":"v","en":"deserve","pos":"v.","lv":"A2-N4","jp":"{受|う}けるに{値|あたい}する","zh":"值得","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-144"},{"t":"v","en":"relationship","pos":"n.","lv":"A2-N4","jp":"{関係|かんけい}","zh":"關係","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-145"},{"t":"v","en":"blame","pos":"v.","lv":"A2-N4","jp":"{責|せ}める","zh":"責怪","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-146"},{"t":"v","en":"insult","pos":"v.","lv":"B1-N3","jp":"{侮辱|ぶじょく}する・{傷|きず}つける","zh":"侮辱","g":"📚 精選核心詞彙（#01–#15）","v":7,"id":"slow_english-147"}];
+const VIDEOS=[{"name":"Slow English #01｜慢速英語 Podcast：健身腿日、大學生活與西瓜皮","file":"../slow_english/SE_01_mgfBmnD04Q8.html"},{"name":"Slow English #02｜慢速英語 Podcast #3：中國行、景福宮與尷尬趣事","file":"../slow_english/SE_02_8fFqTwJq3f4.html"},{"name":"Slow English #03｜近況更新 Podcast：收拾行李、仿品與新生活","file":"../slow_english/SE_03_64B9rgGBEq4.html"},{"name":"Slow English #04｜慢速英語播客 #2：匹克球、攝影器材與電腦重灌","file":"../slow_english/SE_04_Z2CZ8mkECpU.html"},{"name":"Slow English #05｜慢速英語播客：馬來西亞之旅、手機方案與高鐵機場","file":"../slow_english/SE_05_8wCOUqByLm0.html"},{"name":"Slow English #06｜Speak English With Us While Trying Indonesian Food","file":"../slow_english/SE_06_X5pi6OSwsEM.html"},{"name":"Slow English #07｜Learn English Naturally While Cooking (Daily Life English)","file":"../slow_english/SE_07_3F1oQQhtqJ8.html"},{"name":"Slow English #08｜Slow English Podcast #2 | Clear, slow, natural English (Shadowing)","file":"../slow_english/SE_08_HQTRtjyWyPY.html"}];
+const DECK_ID="slow_english";
+const PRIMARY_LANG="en";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
