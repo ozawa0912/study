@@ -1020,17 +1020,44 @@
     .inline-feature { grid-template-columns: 72px 1fr; }
     .inline-thumb-wrap, .inline-feature img { width: 72px; height: 42px; }
   }
-  /* 置頂兩專欄（我的最愛、Slow English）使用淺灰色背景 */
+  /* 置頂兩專欄（我的最愛、Slow English）與 Slow English 專輯閃卡底色 */
   #favSection,
   .sec-block[data-topic="album-slow-english"] {
-    background: #eef0f2;
+    background: rgb(162, 222, 236);
     padding: 8px 10px 10px;
-    border-radius: 4px;
-    border: 1px solid #d9dee3;
+    border-radius: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+  }
+  .sec-block[data-topic="album-slow-english"] .album-card-link {
+    background: rgb(162, 222, 236);
+    border-color: rgba(15, 23, 42, 0.25);
   }
   #favSection .sec-head,
   .sec-block[data-topic="album-slow-english"] .sec-head {
     padding-top: 2px;
+  }
+  /* 多影集連播模式底色 */
+  .sec-block[data-topic="album-mimi-n3"],
+  #sayuriPodcastGroup {
+    background: rgb(201, 130, 159);
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    border-radius: 8px;
+    padding: 8px 12px 12px;
+  }
+  .sec-block[data-topic="album-mimi-n3"] .sec-head {
+    border-top-color: #701a3c;
+    border-bottom-color: rgba(15, 23, 42, 0.2);
+  }
+  .sec-block[data-topic="album-mimi-n3"] .sec-head h2,
+  .sec-block[data-topic="album-mimi-n3"] .unit-label,
+  #sayuriPodcastGroup .unit-label {
+    color: #4c0f28;
+  }
+  .sec-block[data-topic="album-mimi-n3"] .inline-feature,
+  #sayuriPodcastGroup .inline-feature {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 6px;
+    padding: 4px 6px;
   }
 </style>
 </head>
@@ -11879,7 +11906,7 @@
           <button type="button" class="fold-toggle-btn" data-fold-target="sayuriList" onclick="toggleFoldList('sayuriList')" style="display:none;"></button>
         </div>
 
-        <div class="unit-group" style="margin-top:14px;padding-top:12px;border-top:1px dashed #94a3b8;">
+        <div class="unit-group" id="sayuriPodcastGroup" style="margin-top:14px;">
           <div class="unit-label">🎙️ 獨立子專輯：Everyday Japanese Podcast｜多影集連播模式・最新 30 集（#344–#315・自動日文字幕・無閃卡）</div>
           <select class="album-mini-select" aria-label="快速跳轉 Everyday Japanese Podcast 集數" onchange="if(this.value){window.location.href=this.value;}">
             <option value="">🎙️ 下拉直達指定影集（最新 30 集・#344 → #315）...</option>
