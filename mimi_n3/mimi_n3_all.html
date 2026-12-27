@@ -144,6 +144,7 @@
     padding-bottom: 10px;
   }
   .video-card {
+    flex-shrink: 0;
     background: #0f172a;
     color: #f8fafc;
     border-radius: 12px;
@@ -156,6 +157,7 @@
   .video-frame-wrap {
     width: 100%;
     aspect-ratio: 16 / 9;
+    max-height: 46vh;
     background: #000;
     border-radius: 8px;
     overflow: hidden;
@@ -229,6 +231,7 @@
 
   /* Unit selector card */
   .unit-panel {
+    flex-shrink: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -238,37 +241,38 @@
   .unit-panel-head {
     background: var(--navy);
     color: #fff;
-    padding: 8px 12px;
+    padding: 7px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: .82rem;
+    font-size: .8rem;
     font-weight: 800;
   }
   .unit-list {
     list-style: none;
     margin: 0;
     padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-height: 360px;
-    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    max-height: none;
+    overflow-y: visible;
   }
   .unit-item {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
     width: 100%;
     text-align: left;
-    padding: 7px 10px;
+    padding: 6px 8px;
     border: 1px solid var(--border-soft);
     border-radius: 8px;
     background: #fff;
     color: var(--text);
     cursor: pointer;
-    font-size: .82rem;
+    font-size: .78rem;
     font-weight: 600;
     transition: all .12s;
   }
@@ -361,7 +365,7 @@
   }
   .cue-row {
     display: grid;
-    grid-template-columns: 58px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) auto;
     gap: 10px;
     align-items: start;
     padding: 9px 11px;
@@ -378,6 +382,48 @@
     border-left: 4px solid var(--active-border);
     box-shadow: 0 2px 6px rgba(245, 158, 11, .16);
   }
+  .cue-row.looping {
+    background: #ecfdf5;
+    border-color: #10b981;
+    border-left: 4px solid #059669;
+  }
+  .cue-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .cue-act-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: .72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cue-act-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+  .cue-act-btn.active { background: #059669; border-color: #047857; color: #fff; }
+  .live-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .live-act-btn {
+    background: rgba(255, 255, 255, .14);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, .26);
+    border-radius: 5px;
+    padding: 1px 7px;
+    font-size: .7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .live-act-btn:hover { background: rgba(255, 255, 255, .26); }
+  .live-act-btn.active { background: #059669; border-color: #34d399; color: #fff; }
   .cue-row.hidden { display: none; }
   .cue-time {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -468,7 +514,11 @@
       <div class="live-sub-box" aria-live="polite">
         <div class="live-meta">
           <span id="liveUnitLabel">Unit 1 · 準備中</span>
-          <span id="liveTime">00:00</span>
+          <div class="live-actions">
+            <button type="button" class="live-act-btn" id="btnLiveSpeak" onclick="speakActiveCue()">🔊 發音</button>
+            <button type="button" class="live-act-btn" id="btnLiveLoop" onclick="toggleActiveCueLoop()">🔁 單句循環</button>
+            <span id="liveTime">00:00</span>
+          </div>
         </div>
         <div class="live-ja" id="liveJa">點擊播放或右側任一字幕列，立即同步跳轉播放。</div>
         <div class="live-zh" id="liveZh"></div>
@@ -526,6 +576,7 @@ let state = {
 let ytPlayer = null;
 let playerReady = false;
 let activeCueIdx = -1;
+let loopCueIdx = -1;
 let syncTimer = null;
 let targetVideoId = UNITS[0].id;
 let pendingAutoPlay = false;
@@ -649,7 +700,7 @@ function renderUnitList() {
     btn.innerHTML =
       `<span class="unit-item-left">` +
       `<span class="unit-badge">U${String(u.unit).padStart(2, "0")}</span>` +
-      `<span class="unit-name">Unit ${u.unit} · 耳から覚える語彙 N3</span>` +
+      `<span class="unit-name">Unit ${u.unit}</span>` +
       `</span>` +
       `<span class="unit-meta">${fmtTime(u.duration)} · ${u.cues.length}句</span>`;
     li.appendChild(btn);
@@ -701,8 +752,26 @@ function renderTranscript() {
     zhDiv.textContent = c[3] || "";
     txtDiv.appendChild(jaDiv);
     txtDiv.appendChild(zhDiv);
+    const actDiv = document.createElement("div");
+    actDiv.className = "cue-actions";
+    const spkBtn = document.createElement("button");
+    spkBtn.type = "button";
+    spkBtn.className = "cue-act-btn";
+    spkBtn.title = "朗讀此句日文發音";
+    spkBtn.textContent = "🔊";
+    spkBtn.onclick = (e) => { e.stopPropagation(); speakJa(c[2]); };
+    const lpBtn = document.createElement("button");
+    lpBtn.type = "button";
+    lpBtn.id = `cue-lp-${i}`;
+    lpBtn.className = "cue-act-btn" + (loopCueIdx === i ? " active" : "");
+    lpBtn.title = "單句循環播放";
+    lpBtn.textContent = loopCueIdx === i ? "🔁 循環中" : "🔁";
+    lpBtn.onclick = (e) => { e.stopPropagation(); toggleCueLoop(i); };
+    actDiv.appendChild(spkBtn);
+    actDiv.appendChild(lpBtn);
     row.appendChild(tDiv);
     row.appendChild(txtDiv);
+    row.appendChild(actDiv);
     frag.appendChild(row);
   });
   list.appendChild(frag);
@@ -729,6 +798,8 @@ function selectUnit(idx, autoPlay) {
   const u = UNITS[idx];
   targetVideoId = u.id;
   activeCueIdx = -1;
+  loopCueIdx = -1;
+  updateLoopCueUI();
 
   // Update URL query cleanly without reload
   try {
@@ -831,6 +902,61 @@ function setActiveCue(idx, shouldScroll) {
   }
 }
 
+function speakJa(text) {
+  if (!text || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "ja-JP";
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const jpVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("ja"));
+    if (jpVoice) utter.voice = jpVoice;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function speakActiveCue() {
+  const u = UNITS[state.unitIdx];
+  const idx = activeCueIdx >= 0 ? activeCueIdx : 0;
+  if (u && u.cues[idx]) speakJa(u.cues[idx][2]);
+}
+
+function updateLoopCueUI() {
+  document.querySelectorAll("#cueList .cue-row.looping").forEach(el => el.classList.remove("looping"));
+  document.querySelectorAll("#cueList .cue-act-btn.active").forEach(el => {
+    el.classList.remove("active");
+    el.textContent = "🔁";
+  });
+  if (loopCueIdx >= 0) {
+    const row = document.getElementById(`cue-${loopCueIdx}`);
+    const btn = document.getElementById(`cue-lp-${loopCueIdx}`);
+    if (row) row.classList.add("looping");
+    if (btn) { btn.classList.add("active"); btn.textContent = "🔁 循環中"; }
+  }
+  const liveBtn = document.getElementById("btnLiveLoop");
+  if (liveBtn) {
+    liveBtn.classList.toggle("active", loopCueIdx >= 0);
+    liveBtn.textContent = loopCueIdx >= 0 ? "🔁 循環中" : "🔁 單句循環";
+  }
+}
+
+function toggleCueLoop(i) {
+  if (loopCueIdx === i) {
+    loopCueIdx = -1;
+    updateLoopCueUI();
+    return;
+  }
+  loopCueIdx = i;
+  updateLoopCueUI();
+  seekToCue(i);
+}
+
+function toggleActiveCueLoop() {
+  const idx = activeCueIdx >= 0 ? activeCueIdx : 0;
+  toggleCueLoop(idx);
+}
+
 function syncLoop() {
   if (!playerReady || !ytPlayer || !ytPlayer.getCurrentTime) return;
   // Strict unit-video match guard to prevent subtitle bleed during transitions
@@ -840,6 +966,20 @@ function syncLoop() {
   const t = ytPlayer.getCurrentTime() || 0;
   document.getElementById("liveTime").textContent = fmtTime(t);
   const u = UNITS[state.unitIdx];
+
+  // Single-sentence loop enforcement
+  if (loopCueIdx >= 0 && u.cues[loopCueIdx]) {
+    const lc = u.cues[loopCueIdx];
+    setActiveCue(loopCueIdx, true);
+    if (t >= lc[1] + 0.05 || t < lc[0] - 0.5) {
+      ytPlayer.seekTo(lc[0], true);
+      if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+        ytPlayer.playVideo();
+      }
+    }
+    return;
+  }
+
   const idx = findCueIndex(u.cues, t);
   if (idx >= 0) {
     setActiveCue(idx, true);
