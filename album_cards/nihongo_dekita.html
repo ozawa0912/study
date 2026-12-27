@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 NihongoDekita with Sayaka｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 NihongoDekita with Sayaka｜專輯閃卡</h1><small>正面日文單字／片語（附振假名） · 反面附中英對照與雙語例句 · 🗓️ 製作：2026-12-27 22:56</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"popularity / popular","pos":"n.","lv":"A2-N4","jp":"{人気|にんき}","zh":"受歡迎／人氣","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-0"},{"t":"v","en":"sweet","pos":"i-adj.","lv":"A2-N5","jp":"{甘|あま}い","zh":"甜的","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-1"},{"t":"v","en":"to order","pos":"v.","lv":"A2-N4","jp":"{注文|ちゅうもん}する","zh":"點餐／訂購","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-2"},{"t":"v","en":"payment","pos":"n.","lv":"B1-N4","jp":"{支払|しはら}い","zh":"付款方式","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-3"},{"t":"v","en":"farm","pos":"n.","lv":"B1-N4","jp":"{農園|のうえん}","zh":"農園／農場","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-4"},{"t":"v","en":"to dry","pos":"v.","lv":"B1-N4","jp":"{乾燥|かんそう}させる","zh":"乾燥／曬乾","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-5"},{"t":"v","en":"kind / variety","pos":"n.","lv":"A2-N4","jp":"{種類|しゅるい}","zh":"種類","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-6"},{"t":"v","en":"not good at / dislike","pos":"na-adj.","lv":"B1-N4","jp":"{苦手|にがて}","zh":"不擅長／不喜歡","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-7"},{"t":"v","en":"to mix","pos":"v.","lv":"B1-N4","jp":"{混|ま}ぜる","zh":"攪拌／混合","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-8"},{"t":"v","en":"bitterness","pos":"n.","lv":"B1-N4","jp":"{苦味|にがみ}","zh":"苦味","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-9"},{"t":"v","en":"to help","pos":"v.","lv":"A2-N4","jp":"{手伝|てつだ}う","zh":"幫忙","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-10"},{"t":"v","en":"addition / extra","pos":"n.","lv":"B1-N4","jp":"{追加|ついか}","zh":"追加／加點","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-11"},{"t":"v","en":"free of charge","pos":"n.","lv":"A2-N4","jp":"{無料|むりょう}","zh":"免費","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-12"},{"t":"v","en":"aroma / scent","pos":"n.","lv":"B1-N4","jp":"{香|かお}り","zh":"香氣","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-13"},{"t":"v","en":"to forget","pos":"v.","lv":"A2-N5","jp":"{忘|わす}れる","zh":"忘記","g":"🗣️ 本集精選詞彙","v":0,"id":"nihongo_dekita-14"},{"t":"v","en":"scenery / view","pos":"n.","lv":"A2-N4","jp":"{景色|けしき}","zh":"景色／風景","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-15"},{"t":"v","en":"historical","pos":"na-adj.","lv":"B1-N4","jp":"{歴史的|れきしてき}","zh":"歷史的","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-16"},{"t":"v","en":"to protect","pos":"v.","lv":"B1-N4","jp":"{守|まも}る","zh":"守護／保護","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-17"},{"t":"v","en":"to melt","pos":"v.","lv":"B1-N4","jp":"{溶|と}ける","zh":"融化","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-18"},{"t":"v","en":"companion / friend","pos":"n.","lv":"B1-N4","jp":"{仲間|なかま}","zh":"夥伴","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-19"},{"t":"v","en":"shopping street","pos":"n.","lv":"B1-N4","jp":"{商店街|しょうてんがい}","zh":"商店街","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-20"},{"t":"v","en":"to display / decorate","pos":"v.","lv":"B1-N4","jp":"{飾|かざ}る","zh":"裝飾／擺設","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-21"},{"t":"v","en":"fortune / luck","pos":"n.","lv":"B1-N4","jp":"{運気|うんき}","zh":"運氣／運勢","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-22"},{"t":"v","en":"to tie","pos":"v.","lv":"B1-N4","jp":"{結|むす}ぶ","zh":"綁／結","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-23"},{"t":"v","en":"secret","pos":"n.","lv":"B1-N4","jp":"{秘密|ひみつ}","zh":"秘密","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-24"},{"t":"v","en":"to line up","pos":"v.","lv":"A2-N4","jp":"{並|なら}ぶ","zh":"排隊","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-25"},{"t":"v","en":"takeout","pos":"n.","lv":"A2-N4","jp":"{持|も}ち{帰|かえ}り","zh":"外帶","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-26"},{"t":"v","en":"rare / unusual","pos":"i-adj.","lv":"A2-N4","jp":"{珍|めずら}しい","zh":"少見的／稀奇的","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-27"},{"t":"v","en":"atmosphere","pos":"n.","lv":"B1-N4","jp":"{雰囲気|ふんいき}","zh":"氣氛／氛圍","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-28"},{"t":"v","en":"cheers / toast","pos":"n.","lv":"A2-N5","jp":"{乾杯|かんぱい}","zh":"乾杯","g":"🗣️ 本集精選詞彙","v":1,"id":"nihongo_dekita-29"},{"t":"v","en":"to finish a race/course","pos":"v.","lv":"B1-N4","jp":"{完走|かんそう}する","zh":"完賽／騎完","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-30"},{"t":"v","en":"to bloom","pos":"v.","lv":"A2-N4","jp":"{咲|さ}く","zh":"開花","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-31"},{"t":"v","en":"to appreciate / thank","pos":"v.","lv":"B1-N4","jp":"{感謝|かんしゃ}する","zh":"感謝","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-32"},{"t":"v","en":"cloudy weather","pos":"n.","lv":"A2-N5","jp":"{曇|くも}り","zh":"陰天","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-33"},{"t":"v","en":"to cross (a bridge)","pos":"v.","lv":"A2-N5","jp":"{渡|わた}る","zh":"過橋／渡過","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-34"},{"t":"v","en":"worry / concern","pos":"n.","lv":"A2-N4","jp":"{心配|しんぱい}","zh":"擔心","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-35"},{"t":"v","en":"to take a rest","pos":"v.","lv":"A2-N4","jp":"{休憩|きゅうけい}する","zh":"休息","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-36"},{"t":"v","en":"to remain / be left","pos":"v.","lv":"A2-N4","jp":"{残|のこ}る","zh":"剩下／殘留","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-37"},{"t":"v","en":"to run away","pos":"v.","lv":"A2-N4","jp":"{逃|に}げる","zh":"逃跑","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-38"},{"t":"v","en":"to stay overnight","pos":"v.","lv":"A2-N4","jp":"{泊|と}まる","zh":"住宿","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-39"},{"t":"v","en":"kind / gentle","pos":"i-adj.","lv":"A2-N5","jp":"{優|やさ}しい","zh":"溫柔／親切","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-40"},{"t":"v","en":"to be left over","pos":"v.","lv":"B1-N4","jp":"{余|あま}る","zh":"剩餘","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-41"},{"t":"v","en":"to compare","pos":"v.","lv":"A2-N4","jp":"{比|くら}べる","zh":"比較","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-42"},{"t":"v","en":"sunset","pos":"n.","lv":"B1-N4","jp":"{夕日|ゆうひ}","zh":"夕陽","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-43"},{"t":"v","en":"hope","pos":"n.","lv":"B1-N4","jp":"{希望|きぼう}","zh":"希望","g":"🗣️ 本集精選詞彙","v":2,"id":"nihongo_dekita-44"},{"t":"v","en":"to turn","pos":"v.","lv":"A2-N5","jp":"{曲|ま}がる","zh":"轉彎","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-45"},{"t":"v","en":"luggage / baggage","pos":"n.","lv":"A2-N4","jp":"{荷物|にもつ}","zh":"行李","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-46"},{"t":"v","en":"to confirm / check","pos":"v.","lv":"B1-N4","jp":"{確認|かくにん}する","zh":"確認","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-47"},{"t":"v","en":"to reserve / book","pos":"v.","lv":"A2-N4","jp":"{予約|よやく}する","zh":"預約","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-48"},{"t":"v","en":"shortcut","pos":"n.","lv":"B1-N4","jp":"{近道|ちかみち}","zh":"捷徑","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-49"},{"t":"v","en":"rainy season","pos":"n.","lv":"B1-N4","jp":"{梅雨|つゆ}","zh":"梅雨季","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-50"},{"t":"v","en":"set meal","pos":"n.","lv":"A2-N4","jp":"{定食|ていしょく}","zh":"定食／套餐","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-51"},{"t":"v","en":"change","pos":"n.","lv":"B1-N4","jp":"{変更|へんこう}","zh":"變更／更換","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-52"},{"t":"v","en":"soft / tender","pos":"i-adj.","lv":"A2-N4","jp":"{柔|やわ}らかい","zh":"柔軟／軟嫩","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-53"},{"t":"v","en":"round trip","pos":"n.","lv":"B1-N4","jp":"{往復|おうふく}","zh":"往返／來回","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-54"},{"t":"v","en":"rent","pos":"n.","lv":"B1-N4","jp":"{家賃|やちん}","zh":"房租","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-55"},{"t":"v","en":"to hesitate / get lost","pos":"v.","lv":"A2-N4","jp":"{迷|まよ}う","zh":"猶豫／迷路","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-56"},{"t":"v","en":"to save / conserve","pos":"v.","lv":"B1-N4","jp":"{温存|おんぞん}する","zh":"保存／保留","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-57"},{"t":"v","en":"explanation","pos":"n.","lv":"A2-N4","jp":"{説明|せつめい}","zh":"說明","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-58"},{"t":"v","en":"to get wet","pos":"v.","lv":"B1-N4","jp":"{濡|ぬ}れる","zh":"弄濕","g":"🗣️ 本集精選詞彙","v":3,"id":"nihongo_dekita-59"},{"t":"v","en":"famous","pos":"na-adj.","lv":"A2-N5","jp":"{有名|ゆうめい}","zh":"有名的","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-60"},{"t":"v","en":"filming / shooting","pos":"n.","lv":"B1-N4","jp":"{撮影|さつえい}","zh":"拍攝","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-61"},{"t":"v","en":"local specialty","pos":"n.","lv":"B1-N4","jp":"{名物|めいぶつ}","zh":"名產／特色","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-62"},{"t":"v","en":"to take off (shoes)","pos":"v.","lv":"A2-N5","jp":"{脱|ぬ}ぐ","zh":"脫掉","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-63"},{"t":"v","en":"negotiation","pos":"n.","lv":"B1-N4","jp":"{交渉|こうしょう}","zh":"談判／協商","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-64"},{"t":"v","en":"seasoning","pos":"n.","lv":"B1-N4","jp":"{調味料|ちょうみりょう}","zh":"調味料","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-65"},{"t":"v","en":"season","pos":"n.","lv":"A2-N4","jp":"{季節|きせつ}","zh":"季節","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-66"},{"t":"v","en":"uninhabited island","pos":"n.","lv":"B1-N4","jp":"{無人島|むじんとう}","zh":"無人島","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-67"},{"t":"v","en":"to prepare","pos":"v.","lv":"A2-N4","jp":"{用意|ようい}する","zh":"準備","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-68"},{"t":"v","en":"appetizer","pos":"n.","lv":"B1-N4","jp":"{前菜|ぜんさい}","zh":"前菜／開胃菜","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-69"},{"t":"v","en":"wish","pos":"n.","lv":"B1-N4","jp":"{願|ねが}い{事|ごと}","zh":"願望","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-70"},{"t":"v","en":"proof / evidence","pos":"n.","lv":"B1-N4","jp":"{証拠|しょうこ}","zh":"證據","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-71"},{"t":"v","en":"one-way","pos":"n.","lv":"B1-N4","jp":"{片道|かたみち}","zh":"單程","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-72"},{"t":"v","en":"to move house","pos":"v.","lv":"A2-N4","jp":"{引|ひ}っ{越|こ}す","zh":"搬家","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-73"},{"t":"v","en":"to be fulfilling","pos":"v.","lv":"B1-N4","jp":"{充実|じゅうじつ}する","zh":"充實","g":"🗣️ 本集精選詞彙","v":4,"id":"nihongo_dekita-74"},{"t":"v","en":"to experience","pos":"v.","lv":"A2-N4","jp":"{体験|たいけん}する","zh":"體驗","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-75"},{"t":"v","en":"to line up neatly","pos":"v.","lv":"B1-N4","jp":"{揃|そろ}える","zh":"排整齊／備齊","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-76"},{"t":"v","en":"custom / habit","pos":"n.","lv":"A2-N4","jp":"{習慣|しゅうかん}","zh":"習慣／習俗","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-77"},{"t":"v","en":"relatives","pos":"n.","lv":"B1-N4","jp":"{親戚|しんせき}","zh":"親戚","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-78"},{"t":"v","en":"mysterious / surprising","pos":"na-adj.","lv":"B1-N4","jp":"{不思議|ふしぎ}","zh":"不可思議／奇妙","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-79"},{"t":"v","en":"blindfold","pos":"n.","lv":"B1-N4","jp":"{目隠|めかく}し","zh":"矇眼","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-80"},{"t":"v","en":"nostalgic","pos":"i-adj.","lv":"B1-N4","jp":"{懐|なつ}かしい","zh":"懷念的","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-81"},{"t":"v","en":"good at","pos":"na-adj.","lv":"A2-N4","jp":"{得意|とくい}","zh":"擅長","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-82"},{"t":"v","en":"dangerous","pos":"i-adj.","lv":"A2-N5","jp":"{危|あぶ}ない","zh":"危險的","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-83"},{"t":"v","en":"greeting","pos":"n.","lv":"A2-N4","jp":"{挨拶|あいさつ}","zh":"打招呼","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-84"},{"t":"v","en":"ideal / perfect","pos":"n.","lv":"B1-N4","jp":"{絶好|ぜっこう}","zh":"絕佳","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-85"},{"t":"v","en":"heatstroke","pos":"n.","lv":"B1-N4","jp":"{熱中症|ねっちゅうしょう}","zh":"中暑","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-86"},{"t":"v","en":"water / hydration","pos":"n.","lv":"B1-N4","jp":"{水分|すいぶん}","zh":"水分","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-87"},{"t":"v","en":"to hold (an event)","pos":"v.","lv":"B1-N4","jp":"{開催|かいさい}する","zh":"舉辦","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-88"},{"t":"v","en":"to participate","pos":"v.","lv":"A2-N4","jp":"{参加|さんか}する","zh":"參加","g":"🗣️ 本集精選詞彙","v":5,"id":"nihongo_dekita-89"},{"t":"v","en":"stay / lodging","pos":"n.","lv":"B1-N4","jp":"{宿泊|しゅくはく}","zh":"住宿","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-90"},{"t":"v","en":"non-smoking","pos":"n.","lv":"A2-N4","jp":"{禁煙|きんえん}","zh":"禁菸","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-91"},{"t":"v","en":"arrival","pos":"n.","lv":"A2-N4","jp":"{到着|とうちゃく}","zh":"抵達","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-92"},{"t":"v","en":"address","pos":"n.","lv":"A2-N5","jp":"{住所|じゅうしょ}","zh":"地址","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-93"},{"t":"v","en":"to fill in","pos":"v.","lv":"B1-N4","jp":"{記入|きにゅう}する","zh":"填寫","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-94"},{"t":"v","en":"in advance","pos":"n.","lv":"B1-N4","jp":"{事前|じぜん}","zh":"事前／事先","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-95"},{"t":"v","en":"to return (an item)","pos":"v.","lv":"B1-N4","jp":"{返却|へんきゃく}する","zh":"歸還","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-96"},{"t":"v","en":"breakfast","pos":"n.","lv":"A2-N4","jp":"{朝食|ちょうしょく}","zh":"早餐","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-97"},{"t":"v","en":"venue / hall","pos":"n.","lv":"B1-N4","jp":"{会場|かいじょう}","zh":"會場／場所","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-98"},{"t":"v","en":"necessary","pos":"na-adj.","lv":"A2-N4","jp":"{必要|ひつよう}","zh":"必要的","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-99"},{"t":"v","en":"to guide / show around","pos":"v.","lv":"A2-N4","jp":"{案内|あんない}する","zh":"引導／介紹","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-100"},{"t":"v","en":"hallway / corridor","pos":"n.","lv":"A2-N4","jp":"{廊下|ろうか}","zh":"走廊","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-101"},{"t":"v","en":"to be deeply moved","pos":"v.","lv":"B1-N4","jp":"{感動|かんどう}する","zh":"感動","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-102"},{"t":"v","en":"mirror","pos":"n.","lv":"A2-N4","jp":"{鏡|かがみ}","zh":"鏡子","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-103"},{"t":"v","en":"bedroom","pos":"n.","lv":"A2-N4","jp":"{寝室|しんしつ}","zh":"臥室","g":"🗣️ 本集精選詞彙","v":6,"id":"nihongo_dekita-104"},{"t":"v","en":"long vacation","pos":"n.","lv":"A2-N4","jp":"{長期|ちょうき}{休|やす}み","zh":"長假","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-105"},{"t":"v","en":"constitution","pos":"n.","lv":"B1-N4","jp":"{憲法|けんぽう}","zh":"憲法","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-106"},{"t":"v","en":"anniversary / memorial day","pos":"n.","lv":"B1-N4","jp":"{記念日|きねんび}","zh":"紀念日","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-107"},{"t":"v","en":"substitute","pos":"n.","lv":"B1-N4","jp":"{振替|ふりかえ}","zh":"補假／替代","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-108"},{"t":"v","en":"national holiday","pos":"n.","lv":"A2-N4","jp":"{祝日|しゅくじつ}","zh":"國定假日","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-109"},{"t":"v","en":"to be crowded","pos":"v.","lv":"B1-N4","jp":"{混雑|こんざつ}する","zh":"擁擠","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-110"},{"t":"v","en":"business / trade","pos":"n.","lv":"B1-N4","jp":"{商売|しょうばい}","zh":"生意／商業","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-111"},{"t":"v","en":"emperor","pos":"n.","lv":"B1-N4","jp":"{天皇|てんのう}","zh":"天皇","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-112"},{"t":"v","en":"economy","pos":"n.","lv":"B1-N4","jp":"{経済|けいざい}","zh":"經濟","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-113"},{"t":"v","en":"to recover / rebuild","pos":"v.","lv":"B1-N4","jp":"{復興|ふっこう}する","zh":"復興／復甦","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-114"},{"t":"v","en":"abundant / rich","pos":"na-adj.","lv":"B1-N4","jp":"{豊富|ほうふ}","zh":"豐富","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-115"},{"t":"v","en":"to enrich","pos":"v.","lv":"B1-N4","jp":"{豊|ゆた}かにする","zh":"使豐富","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-116"},{"t":"v","en":"to respect","pos":"v.","lv":"B1-N4","jp":"{尊重|そんちょう}する","zh":"尊重","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-117"},{"t":"v","en":"happiness","pos":"n.","lv":"B1-N4","jp":"{幸福|こうふく}","zh":"幸福","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-118"},{"t":"v","en":"theory / explanation","pos":"n.","lv":"B1-N4","jp":"{説|せつ}","zh":"說法／理論","g":"🗣️ 本集精選詞彙","v":7,"id":"nihongo_dekita-119"}];
+const VIDEOS=[{"name":"EP 1 · 東京でリアル日本語🇯🇵 抹茶カフェで注文＆会話🍵日本語聴解（11 分）","file":"../nihongo_dekita/ND_01_UceTlQ4tNck.html"},{"name":"EP 2 · 浅草で日本語、聞き取れる？🇯🇵食べ歩きウォーキングツアー【日本語・英語字幕】（18 分）","file":"../nihongo_dekita/ND_02_X27fcLUuH_0.html"},{"name":"EP 3 · 76km Shimanami Kaido Cycling 🇯🇵 Friendly Locals & Japanese Listening Practice 【Day 2】（26 分）","file":"../nihongo_dekita/ND_03_MKb8gK4q0ZI.html"},{"name":"EP 4 · しまなみ海道サイクリング🚴‍♀️ ローカルと話すリアルな日本語の旅【Day 1】（27 分）","file":"../nihongo_dekita/ND_04_DJcI6nut8o8.html"},{"name":"EP 5 · 尾道・鞆の浦VLOG｜猫とカフェとお寺の町、ノスタルジックな5日間の旅【日本語・英語字幕】（30 分）","file":"../nihongo_dekita/ND_05_NE9bwipGcnM.html"},{"name":"EP 6 · 日本の田舎でホームステイ体験 | 日本人の家族とリアルな会話と文化体験🇯🇵（29 分）","file":"../nihongo_dekita/ND_06_Yn1Z0pB5QHg.html"},{"name":"EP 7 · 日本語でホテルのチェックイン🇯🇵 会話＋解説 [日本語会話]（17 分）","file":"../nihongo_dekita/ND_07_wDL5u7K7wOA.html"},{"name":"EP 8 · [🎧] ゴールデンウィークって何？🇯🇵 どんな祝日があるの？(日本語 N4/N5)（15 分）","file":"../nihongo_dekita/ND_08_u00ptFR0Wos.html"}];
+const DECK_ID="nihongo_dekita";
+const PRIMARY_LANG="ja";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
