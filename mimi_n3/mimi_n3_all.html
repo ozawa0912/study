@@ -22,7 +22,7 @@
     --accent: #f59e0b;
     --active-bg: #fef3c7;
     --active-border: #f59e0b;
-    --pane-w: 440px;
+    --pane-w: 25vw;
     --sub-scale: 1;
   }
   * { box-sizing: border-box; }
@@ -128,7 +128,7 @@
     margin: 0 auto;
     padding: 14px 18px 64px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: clamp(270px, var(--pane-w), 68vw) minmax(0, 1fr);
     gap: 20px;
     align-items: start;
   }
@@ -254,7 +254,7 @@
     margin: 0;
     padding: 6px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 5px;
     max-height: none;
     overflow-y: visible;
@@ -656,6 +656,12 @@
           <option value="1.1">1.1×</option>
           <option value="1.2">1.2×</option>
         </select>
+        <span style="display:inline-flex;gap:3px;align-items:center;" aria-label="調整影片大小">
+          <button type="button" class="dock-btn size-btn" data-size="25" onclick="setPaneSize(25)">1/4</button>
+          <button type="button" class="dock-btn size-btn" data-size="33" onclick="setPaneSize(33)">1/3</button>
+          <button type="button" class="dock-btn size-btn" data-size="50" onclick="setPaneSize(50)">1/2</button>
+          <button type="button" class="dock-btn size-btn" data-size="60" onclick="setPaneSize(60)">2/3</button>
+        </span>
         <a id="ytExtLink" class="dock-btn yt-ext" href="https://www.youtube.com/playlist?list=PLHOGNMNxgSrrhqQ2GrNbnDbsyjQKBiZkh" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </section>
@@ -740,6 +746,7 @@ let state = {
   showZh: true,
   showRt: true,
   fontScale: 1.0,
+  paneSize: 25,
   rate: 1.0,
 };
 
@@ -760,6 +767,7 @@ function loadState() {
     if (typeof saved.showZh === "boolean") state.showZh = saved.showZh;
     if (typeof saved.showRt === "boolean") state.showRt = saved.showRt;
     if (typeof saved.fontScale === "number" && saved.fontScale >= 0.7 && saved.fontScale <= 2.0) state.fontScale = saved.fontScale;
+    if (saved.paneSize === 25 || saved.paneSize === 33 || saved.paneSize === 50 || saved.paneSize === 60) state.paneSize = saved.paneSize;
     if (typeof saved.rate === "number") state.rate = saved.rate;
     if (typeof saved.unitIdx === "number" && saved.unitIdx >= 0 && saved.unitIdx < UNITS.length) {
       state.unitIdx = saved.unitIdx;
@@ -827,10 +835,20 @@ function applyToggleUI() {
   }
 
   document.documentElement.style.setProperty("--sub-scale", String(state.fontScale));
+  document.documentElement.style.setProperty("--pane-w", state.paneSize + "vw");
+  document.querySelectorAll(".size-btn").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.size) === state.paneSize);
+  });
   const bFr = document.getElementById("btnFontReset");
   if (bFr) bFr.textContent = Math.round(state.fontScale * 100) + "%";
 
   document.getElementById("speedSelect").value = String(state.rate);
+}
+
+function setPaneSize(pct) {
+  state.paneSize = pct;
+  applyToggleUI();
+  saveState();
 }
 
 function adjustFontScale(delta) {
