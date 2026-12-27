@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>耳から覚える語彙 N3｜Unit 1–12 單頁連播教材</title>
+<title>耳から覚える語彙｜Unit 1–12 單頁連播教材</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -603,7 +603,7 @@
   <div class="toolbar-left">
     <a class="back-link" href="../index.html">← 返回全站索引</a>
     <div class="toolbar-title">
-      <span>耳から覚える語彙 N3</span>
+      <span>耳から覚える語彙</span>
       <span class="level-pill">JLPT N3 · Unit 1–12</span>
     </div>
     <select id="topUnitSelect" class="unit-select" aria-label="切換單元目錄" onchange="selectUnit(Number(this.value), true)"></select>
@@ -649,10 +649,12 @@
         <button type="button" class="dock-btn" id="btnPlayPause" onclick="togglePlayPause()">▶ 播放</button>
         <button type="button" class="dock-btn" onclick="stepUnit(1)">下一單元 ⏭</button>
         <select id="speedSelect" class="speed-select" aria-label="播放速度" onchange="setSpeed(this.value)">
+          <option value="0.7">0.7×</option>
           <option value="0.8">0.8×</option>
           <option value="0.9">0.9×</option>
           <option value="1" selected>1.0×</option>
           <option value="1.1">1.1×</option>
+          <option value="1.2">1.2×</option>
         </select>
         <a id="ytExtLink" class="dock-btn yt-ext" href="https://www.youtube.com/playlist?list=PLHOGNMNxgSrrhqQ2GrNbnDbsyjQKBiZkh" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
@@ -927,7 +929,7 @@ function renderTranscript() {
   const u = UNITS[state.unitIdx];
   const uLabel = getUnitLabel(u.unit);
   const uTag = uLabel ? `Unit ${String(u.unit).padStart(2, "0")}：${uLabel}` : `Unit ${u.unit}`;
-  document.getElementById("txTitle").textContent = `${uTag}｜耳から覚える語彙 N3`;
+  document.getElementById("txTitle").textContent = `${uTag}｜耳から覚える語彙`;
   document.getElementById("txMeta").textContent = `${u.title}（${fmtTime(u.duration)} · 共 ${u.cues.length} 句時間軸字幕）`;
   const srcTag = document.getElementById("txSource");
   if (u.source === "youtube_auto_cc") {
@@ -943,7 +945,7 @@ function renderTranscript() {
   document.getElementById("liveJa").innerHTML = u.cues.length ? (u.cues[0][4] || u.cues[0][2]) : "（本單元無字幕）";
   document.getElementById("liveZh").textContent = u.cues.length ? (u.cues[0][3] || "") : "";
   const fsUnit = document.getElementById("fsUnitLabel");
-  if (fsUnit) fsUnit.textContent = `${uTag}｜耳から覚える語彙 N3`;
+  if (fsUnit) fsUnit.textContent = `${uTag}｜耳から覚える語彙`;
   const fsJa = document.getElementById("fsJa");
   if (fsJa) fsJa.innerHTML = u.cues.length ? (u.cues[0][4] || u.cues[0][2]) : "（本單元無字幕）";
   const fsZh = document.getElementById("fsZh");
@@ -1424,7 +1426,7 @@ renderTranscript();
     if (idx >= 0) {
       list.splice(idx, 1);
     } else {
-      list.unshift({ href: href, title: "耳から覚える語彙 N3｜Unit 1–12 單頁連播教材" });
+      list.unshift({ href: href, title: "耳から覚える語彙｜Unit 1–12 單頁連播教材" });
     }
     saveFavs(list);
     syncBtn();
