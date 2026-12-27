@@ -23,6 +23,7 @@
     --active-bg: #fef3c7;
     --active-border: #f59e0b;
     --pane-w: 440px;
+    --sub-scale: 1;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -187,13 +188,13 @@
     font-weight: 700;
   }
   .live-ja {
-    font-size: 1.12rem;
+    font-size: calc(1.12rem * var(--sub-scale));
     font-weight: 700;
     color: #ffffff;
     line-height: 1.95;
   }
   .live-zh {
-    font-size: .84rem;
+    font-size: calc(.84rem * var(--sub-scale));
     color: #cbd5e1;
     line-height: 1.4;
   }
@@ -443,13 +444,13 @@
     border-color: #d97706;
   }
   .cue-ja {
-    font-size: 1.02rem;
+    font-size: calc(1.02rem * var(--sub-scale));
     font-weight: 600;
     color: #0f172a;
     line-height: 1.95;
   }
   .cue-zh {
-    font-size: .84rem;
+    font-size: calc(.84rem * var(--sub-scale));
     color: #475569;
     margin-top: 2px;
     line-height: 1.45;
@@ -505,7 +506,7 @@
     margin: 0 auto;
   }
   .fs-ja {
-    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-size: calc(clamp(2rem, 5vw, 3.8rem) * var(--sub-scale));
     font-weight: 800;
     line-height: 2.05;
     color: #ffffff;
@@ -517,7 +518,7 @@
   }
   body.hide-rt .fs-ja rt { display: none; }
   .fs-zh {
-    font-size: clamp(1.15rem, 2.4vw, 1.95rem);
+    font-size: calc(clamp(1.15rem, 2.4vw, 1.95rem) * var(--sub-scale));
     color: #cbd5e1;
     line-height: 1.5;
   }
@@ -600,6 +601,9 @@
     <input type="search" id="searchInput" class="search-input" placeholder="搜尋目前單元日文／中文…" oninput="filterCues()">
     <button type="button" id="btnRt" class="ctrl-btn active" onclick="toggleRt()">假名：開</button>
     <button type="button" id="btnZh" class="ctrl-btn active" onclick="toggleZh()">中譯：開</button>
+    <button type="button" class="ctrl-btn" title="縮小字幕字體" onclick="adjustFontScale(-0.1)">A−</button>
+    <button type="button" id="btnFontReset" class="ctrl-btn" title="重設字幕字體大小" onclick="adjustFontScale(0)">100%</button>
+    <button type="button" class="ctrl-btn" title="放大字幕字體" onclick="adjustFontScale(0.1)">A＋</button>
     <button type="button" id="btnAutoScroll" class="ctrl-btn active" onclick="toggleAutoScroll()">自動捲動：開</button>
     <button type="button" id="btnAutoNext" class="ctrl-btn active" onclick="toggleAutoNext()">自動連播：開</button>
     <button type="button" id="btnLoop" class="ctrl-btn active" onclick="cycleLoopMode()">循環：全集</button>
@@ -670,7 +674,9 @@
       <span id="fsUnitLabel">Unit 1</span>
       <span id="fsTime">00:00</span>
     </div>
-    <div style="display:flex;gap:8px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="fs-btn" onclick="adjustFontScale(-0.1)">A−</button>
+      <button type="button" class="fs-btn" onclick="adjustFontScale(0.1)">A＋</button>
       <button type="button" class="fs-btn" id="fsBtnRt" onclick="toggleRt()">假名：開</button>
       <button type="button" class="fs-btn" id="fsBtnZh" onclick="toggleZh()">中譯：開</button>
       <button type="button" class="fs-btn close" onclick="toggleFullscreenSub(false)">✕ 退出 (Esc)</button>
@@ -719,6 +725,7 @@ let state = {
   autoScroll: true,
   showZh: true,
   showRt: true,
+  fontScale: 1.0,
   rate: 1.0,
 };
 
@@ -738,6 +745,7 @@ function loadState() {
     if (typeof saved.autoScroll === "boolean") state.autoScroll = saved.autoScroll;
     if (typeof saved.showZh === "boolean") state.showZh = saved.showZh;
     if (typeof saved.showRt === "boolean") state.showRt = saved.showRt;
+    if (typeof saved.fontScale === "number" && saved.fontScale >= 0.7 && saved.fontScale <= 2.0) state.fontScale = saved.fontScale;
     if (typeof saved.rate === "number") state.rate = saved.rate;
     if (typeof saved.unitIdx === "number" && saved.unitIdx >= 0 && saved.unitIdx < UNITS.length) {
       state.unitIdx = saved.unitIdx;
@@ -804,7 +812,21 @@ function applyToggleUI() {
     bLp.textContent = "循環：" + (labelMap[state.loopMode] || "關");
   }
 
+  document.documentElement.style.setProperty("--sub-scale", String(state.fontScale));
+  const bFr = document.getElementById("btnFontReset");
+  if (bFr) bFr.textContent = Math.round(state.fontScale * 100) + "%";
+
   document.getElementById("speedSelect").value = String(state.rate);
+}
+
+function adjustFontScale(delta) {
+  if (delta === 0) {
+    state.fontScale = 1.0;
+  } else {
+    state.fontScale = Math.max(0.75, Math.min(1.8, Math.round((state.fontScale + delta) * 10) / 10));
+  }
+  applyToggleUI();
+  saveState();
 }
 
 function toggleRt() {
