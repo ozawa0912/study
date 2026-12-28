@@ -1,4 +1,4 @@
-name: Auto Generate RSS & Flashcards
+name: Auto Generate Flashcards
 
 on:
   push:
@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - "**/*.html"
-      - "tools/generate_rss.py"
       - "tools/build_cards.py"
       - ".github/workflows/generate-rss.yml"
   workflow_dispatch:
@@ -15,8 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: generate-rss-cards-${{ github.ref }}
-  cancel-in-progress: false
+  group: generate-cards-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-assets:
@@ -32,19 +31,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate rss.xml and cards.json
-        run: |
-          python tools/generate_rss.py
-          python tools/build_cards.py
+      - name: Generate cards.json
+        run: python tools/build_cards.py
 
-      - name: Commit and push generated files if changed
+      - name: Commit and push cards.json if changed
         run: |
-          if git diff --quiet rss.xml cards.json && [ -z "$(git ls-files --others --exclude-standard rss.xml cards.json)" ]; then
-            echo "rss.xml and cards.json are already up to date."
+          if git diff --quiet cards.json && [ -z "$(git ls-files --others --exclude-standard cards.json)" ]; then
+            echo "cards.json is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rss.xml cards.json
-          git commit -m "chore: auto-update rss.xml and cards.json [skip ci]"
-          git push
+          git add cards.json
+          git commit -m "chore: auto-update cards.json [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "Push conflict on attempt $i, retrying..."
+            sleep 3
+          done
+          exit 1
