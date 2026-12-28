@@ -297,11 +297,77 @@
       window.addEventListener('load', placeRobot);
       setTimeout(placeRobot, 300);
     }
+    // Ensure inline interactive subtitle panel (#subList) always has A- / A+ font size buttons
+  }
+
+  function mountSubListFontControls() {
+    const subList = document.getElementById('subList');
+    const toolsRight = document.querySelector('.sub-panel .sub-tools-right');
+    if (!subList || !toolsRight) return;
+
+    if (!document.getElementById('subListFontStyle')) {
+      const st = document.createElement('style');
+      st.id = 'subListFontStyle';
+      st.textContent = [
+        '#subList .sub-orig{font-size:var(--sub-list-fs,16px) !important;}',
+        '#subList .sub-zh{font-size:calc(var(--sub-list-fs,16px) * 0.9) !important;}',
+        '.sub-font-btn{min-width:34px;padding-left:7px;padding-right:7px;}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+
+    const KEY = 'yt_sublist_fs';
+    let fs = 16;
+    try {
+      const saved = Number(localStorage.getItem(KEY));
+      if (saved >= 12 && saved <= 32) fs = saved;
+    } catch (_) {}
+    subList.style.setProperty('--sub-list-fs', fs + 'px');
+
+    if (typeof window.adjustSubListFont !== 'function') {
+      window.adjustSubListFont = function (delta) {
+        fs = Math.max(12, Math.min(32, fs + delta));
+        subList.style.setProperty('--sub-list-fs', fs + 'px');
+        try { localStorage.setItem(KEY, String(fs)); } catch (_) {}
+      };
+    }
+
+    if (!document.getElementById('subFontDecBtn')) {
+      const dec = document.createElement('button');
+      dec.type = 'button';
+      dec.id = 'subFontDecBtn';
+      dec.className = 'ctrl-btn sub-font-btn';
+      dec.textContent = 'A-';
+      dec.title = '縮小字幕清單字體';
+      dec.addEventListener('click', function () { window.adjustSubListFont(-2); });
+
+      const inc = document.createElement('button');
+      inc.type = 'button';
+      inc.id = 'subFontIncBtn';
+      inc.className = 'ctrl-btn sub-font-btn';
+      inc.textContent = 'A+';
+      inc.title = '放大字幕清單字體';
+      inc.addEventListener('click', function () { window.adjustSubListFont(2); });
+
+      const langBtn = document.getElementById('subLangBtn');
+      if (langBtn && langBtn.parentNode === toolsRight) {
+        langBtn.insertAdjacentElement('afterend', inc);
+        langBtn.insertAdjacentElement('afterend', dec);
+      } else {
+        toolsRight.insertBefore(inc, toolsRight.firstChild);
+        toolsRight.insertBefore(dec, toolsRight.firstChild);
+      }
+    }
+  }
+
+  function initThemeAndSubFont() {
+    mountSwitcher();
+    mountSubListFontControls();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountSwitcher);
+    document.addEventListener('DOMContentLoaded', initThemeAndSubFont);
   } else {
-    mountSwitcher();
+    initThemeAndSubFont();
   }
 })();

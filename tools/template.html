@@ -225,8 +225,8 @@
   .sub-time { font-size: 0.76rem; font-weight: 800; color: var(--primary, #1d4ed8); font-variant-numeric: tabular-nums; background: var(--primary-soft, #eff6ff); border: 1px solid var(--border, #cbd5e1); border-radius: 5px; padding: 2px 6px; text-align: center; }
   .sub-item.active .sub-time { background: var(--primary, #1d4ed8); color: #fff; border-color: var(--primary, #1d4ed8); }
   .sub-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .sub-orig { font-size: 1.02rem; color: #0f172a; font-weight: 700; line-height: 1.52; }
-  .sub-zh { font-size: 0.92rem; color: #475569; font-weight: 500; line-height: 1.45; }
+  .sub-orig { font-size: var(--sub-list-fs, 1.02rem); color: #0f172a; font-weight: 700; line-height: 1.52; }
+  .sub-zh { font-size: calc(var(--sub-list-fs, 1.02rem) * 0.9); color: #475569; font-weight: 500; line-height: 1.45; }
   .sub-list.lang-orig .sub-zh { display: none; }
   .sub-list.lang-zh .sub-orig { display: none; }
   .sub-actions { display: flex; gap: 4px; flex-shrink: 0; }
@@ -474,6 +474,8 @@
           <div class="sub-tools-right">
             <input id="subSearchInput" class="sub-search" type="search" placeholder="搜尋{{LANG_FULL}}或中文台詞..." oninput="renderSubList()">
             <button class="ctrl-btn active" type="button" id="subLangBtn" onclick="cycleSubListLang(this)" title="切換字幕清單顯示語言">{{LANG_SHORT}}＋中</button>
+            <button class="ctrl-btn" type="button" id="subFontDecBtn" onclick="adjustSubListFont(-2)" title="縮小字幕清單字體">A-</button>
+            <button class="ctrl-btn" type="button" id="subFontIncBtn" onclick="adjustSubListFont(2)" title="放大字幕清單字體">A+</button>
             <button class="ctrl-btn" type="button" onclick="openSubOnlyMode()" title="開啟手機全版純字幕互動模式">📱 全版字幕</button>
             <button class="ctrl-btn active" type="button" id="autoFollowBtn" onclick="toggleAutoFollow(this)">📍 跟隨捲動</button>
             <button class="ctrl-btn active" type="button" id="skipGapsBtn" onclick="toggleSkipGaps(this)" title="播放時若字幕間停頓超過 8 秒，停頓 2 秒後自動跳到下一段字幕並繼續播放">⏭ 跳&gt;8秒空白</button>
@@ -1078,6 +1080,21 @@ document.addEventListener("click", function(e){
     const modal = document.getElementById("subOnlyModal");
     if (modal) modal.style.setProperty("--m-sub-fs", mSubFontPx + "px");
     try { localStorage.setItem("yt_msub_fs", String(mSubFontPx)); } catch (_) {}
+  };
+  let subListFontPx = 16;
+  try {
+    const savedSubFs = Number(localStorage.getItem("yt_sublist_fs"));
+    if (savedSubFs >= 12 && savedSubFs <= 32) subListFontPx = savedSubFs;
+  } catch (_) {}
+  (function applyInitSubListFont(){
+    const sl = document.getElementById("subList");
+    if (sl) sl.style.setProperty("--sub-list-fs", subListFontPx + "px");
+  })();
+  window.adjustSubListFont = function(delta){
+    subListFontPx = Math.max(12, Math.min(32, subListFontPx + delta));
+    const sl = document.getElementById("subList");
+    if (sl) sl.style.setProperty("--sub-list-fs", subListFontPx + "px");
+    try { localStorage.setItem("yt_sublist_fs", String(subListFontPx)); } catch (_) {}
   };
 
   window.setPaneWidth = function(size, btn){
