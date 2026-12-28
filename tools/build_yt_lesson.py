@@ -57,8 +57,11 @@ SOUND_TAG_RE = re.compile(
 def strip_sound_tags(text: str) -> str:
     """移除字幕中的 (music)、[Music]、(laughter)、[音楽]、[拍手]、♪ 等非語音標示。"""
     t = SOUND_TAG_RE.sub("", text)
+    t = re.sub(r"\[\s*[^\]]*?(?:music|song|singing|applause|cheering|laughter|laugh|giggle|chuckle|sigh|bell|chime|sfx|sound|audio|inaudible|beep|buzz|click|piano|guitar|beat|ambient|background)[^\]]*?\]", " ", t, flags=re.I)
+    t = re.sub(r"\(\s*[^)]*?(?:music|song|singing|applause|cheering|laughter|laugh|giggle|chuckle|sigh|bell|chime|sfx|sound|audio|inaudible|beep|buzz|click|piano|guitar|beat|ambient|background)[^)]*?\)", " ", t, flags=re.I)
+    t = re.sub(r"(?:>>+|<<+)", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
-    if re.fullmatch(r"[\s\-–—_.,!?;:。、！？・「」『』]+", t):
+    if not t or not re.search(r"[A-Za-z0-9\u3040-\u30ff\u4e00-\u9fff]", t):
         return ""
     return t
 
