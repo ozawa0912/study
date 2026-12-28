@@ -38,7 +38,14 @@
       '.album-nav-select:focus{outline:2px solid rgba(37,99,235,.25);border-color:#2563eb;}',
       '.album-nav-step{height:29px;min-width:27px;padding:0 6px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#0f172a;font-size:15px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}',
       '.album-nav-step:disabled{opacity:.35;cursor:not-allowed;}',
-      '@media (max-width:640px){.album-nav-select{max-width:165px;font-size:12px;}}'
+      '@media (max-width:640px){.album-nav-select{max-width:165px;font-size:12px;}}',
+      '.msub-album-nav{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,0.22);flex-shrink:0;}',
+      '.msub-album-select{flex:1;min-width:0;height:34px;padding:0 10px;border:1px solid rgba(253,230,138,0.38);border-radius:8px;background:#1e293b;color:#fde68a;font-size:13px;font-weight:700;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;}',
+      '.msub-album-select:focus{outline:2px solid rgba(253,230,138,0.4);border-color:#fde68a;}',
+      '.msub-album-step{height:34px;min-width:34px;padding:0 8px;border:1px solid rgba(148,163,184,0.35);border-radius:8px;background:#1e293b;color:#e2e8f0;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}',
+      '.msub-album-step:hover:not(:disabled){border-color:#fde68a;color:#fde68a;}',
+      '.msub-album-step:disabled{opacity:.3;cursor:not-allowed;}',
+      '@media (max-width:640px){.msub-album-nav{padding:6px 8px;gap:5px;}.msub-album-select{height:36px;font-size:13px;}.msub-album-step{height:36px;min-width:36px;}}'
     ].join('');
     document.head.appendChild(style);
 
@@ -92,6 +99,79 @@
       tb.appendChild(wrap);
     } else {
       tb.insertBefore(wrap, tb.firstChild);
+    }
+
+    // Mount quick-switch dropdown inside mobile fullscreen subtitle overlay (#subOnlyModal)
+    const modal = document.getElementById('subOnlyModal');
+    if (modal && !document.getElementById('mSubAlbumNav')) {
+      const mNav = document.createElement('div');
+      mNav.id = 'mSubAlbumNav';
+      mNav.className = 'msub-album-nav';
+      mNav.title = matched.label + '（共 ' + matched.items.length + ' 篇）';
+
+      function goFromModal(url) {
+        try { sessionStorage.setItem('bilingual_open_msub_once', '1'); } catch (e) {}
+        window.location.href = url;
+      }
+
+      const mPrev = document.createElement('button');
+      mPrev.type = 'button';
+      mPrev.className = 'msub-album-step';
+      mPrev.textContent = '‹';
+      mPrev.setAttribute('aria-label', '上一篇教材');
+      mPrev.title = curIdx > 0 ? '上一篇：' + matched.items[curIdx - 1][1] : '已是第一篇';
+      mPrev.disabled = curIdx <= 0;
+      mPrev.addEventListener('click', function () {
+        if (curIdx > 0) goFromModal('../' + matched.items[curIdx - 1][0]);
+      });
+
+      const mSel = document.createElement('select');
+      mSel.id = 'mSubAlbumSelect';
+      mSel.className = 'msub-album-select';
+      mSel.setAttribute('aria-label', '在全版字幕模式切換 ' + matched.label + ' 教材');
+      for (let i = 0; i < matched.items.length; i++) {
+        const opt = document.createElement('option');
+        opt.value = '../' + matched.items[i][0];
+        opt.textContent = matched.items[i][1];
+        if (i === curIdx) opt.selected = true;
+        mSel.appendChild(opt);
+      }
+      mSel.addEventListener('change', function () {
+        if (this.value) goFromModal(this.value);
+      });
+
+      const mNext = document.createElement('button');
+      mNext.type = 'button';
+      mNext.className = 'msub-album-step';
+      mNext.textContent = '›';
+      mNext.setAttribute('aria-label', '下一篇教材');
+      mNext.title = curIdx < matched.items.length - 1 ? '下一篇：' + matched.items[curIdx + 1][1] : '已是最後一篇';
+      mNext.disabled = curIdx >= matched.items.length - 1;
+      mNext.addEventListener('click', function () {
+        if (curIdx < matched.items.length - 1) goFromModal('../' + matched.items[curIdx + 1][0]);
+      });
+
+      mNav.appendChild(mPrev);
+      mNav.appendChild(mSel);
+      mNav.appendChild(mNext);
+
+      const mTop = modal.querySelector('.msub-top');
+      if (mTop && mTop.nextSibling) {
+        modal.insertBefore(mNav, mTop.nextSibling);
+      } else {
+        modal.insertBefore(mNav, modal.firstChild);
+      }
+
+      try {
+        if (sessionStorage.getItem('bilingual_open_msub_once') === '1') {
+          sessionStorage.removeItem('bilingual_open_msub_once');
+          setTimeout(function () {
+            if (typeof window.openSubOnlyMode === 'function') {
+              window.openSubOnlyMode();
+            }
+          }, 180);
+        }
+      } catch (e) {}
     }
   }
 
