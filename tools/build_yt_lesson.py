@@ -101,40 +101,183 @@ def dedup_auto_cues(raw_cues: list[list]) -> list[list]:
     return cleaned
 
 
-def merge_short_cues(raw_cues: list[list], max_chars: int = 85, max_dur: float = 8.0) -> list[list]:
-    """將 YouTube 自動字幕常見的 1–2 秒碎裂片段去重並合併為自然完整句子。"""
+_ABBREV_RE = re.compile(r"^(?:Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|etc|e\.g|i\.e|U\.S|U\.K|No|Fig|Jan|Feb|Mar|Apr|Aug|Sep|Sept|Oct|Nov|Dec)\.$", re.I)
+_CLAUSE_CONJ_RE = re.compile(
+    r"^(?:and|but|so|or|because|although|though|while|when|where|which|that|however|therefore|meanwhile|instead|unless|until|since|before|after|if)$",
+    re.I,
+)
+
+
+def _split_long_sentence_en(words: list[tuple[float, float, str]], max_chars: int = 115, min_chars: int = 32) -> list[list[tuple[float, float, str]]]:
+    """若單句過長，優先在句中逗號／分號／破折號處切分，次之在連接詞前切分，絕不隨意切斷詞組。"""
+    text = " ".join(w[2] for w in words).strip()
+    if len(text) <= max_chars or len(words) < 6:
+        return [words]
+
+    # 計算每個詞尾累積字元數，尋找最靠近中點的天然斷句點
+    total = len(text)
+    mid = total / 2.0
+    cum = 0
+    best_idx = None
+    best_score = float("inf")
+
+    for i in range(len(words) - 1):
+        w = words[i][2]
+        next_w = words[i + 1][2]
+        cum += len(w) + (1 if i > 0 else 0)
+        if cum < min_chars or (total - cum) < min_chars:
+            continue
+        dist = abs(cum - mid)
+        # 優先級：標點（, ; : —） > 連接詞前
+        if re.search(r"[,;:—–]$", w):
+            score = dist * 0.45
+        elif _CLAUSE_CONJ_RE.match(re.sub(r"[^\w']", "", next_w)):
+            score = dist * 0.85
+        else:
+            continue
+        if score < best_score:
+            best_score = score
+            best_idx = i + 1
+
+    if best_idx is None:
+        # 備援：若完全沒有逗號或連接詞，於最接近中點的詞界切分
+        cum = 0
+        for i in range(len(words) - 1):
+            cum += len(words[i][2]) + (1 if i > 0 else 0)
+            if cum >= min_chars and (total - cum) >= min_chars:
+                dist = abs(cum - mid)
+                if dist < best_score:
+                    best_score = dist
+                    best_idx = i + 1
+
+    if best_idx is None or best_idx <= 0 or best_idx >= len(words):
+        return [words]
+
+    return (
+        _split_long_sentence_en(words[:best_idx], max_chars=max_chars, min_chars=min_chars)
+        + _split_long_sentence_en(words[best_idx:], max_chars=max_chars, min_chars=min_chars)
+    )
+
+
+def _split_long_sentence_ja(text: str, s: float, e: float, max_chars: int = 48) -> list[list]:
+    """若日文單句過長，優先在讀點（、）處切分並按字數比例內插時間戳。"""
+    if len(text) <= max_chars:
+        return [[round(s, 2), round(e, 2), text]]
+    parts = [p.strip() for p in re.split(r"(?<=、)", text) if p.strip()]
+    if len(parts) <= 1:
+        return [[round(s, 2), round(e, 2), text]]
+    chunks: list[str] = []
+    cur = ""
+    for p in parts:
+        if cur and len(cur) + len(p) > max_chars:
+            chunks.append(cur)
+            cur = p
+        else:
+            cur += p
+    if cur:
+        chunks.append(cur)
+    total_len = max(1, sum(len(c) for c in chunks))
+    dur = max(0.4, e - s)
+    out: list[list] = []
+    t = s
+    for c in chunks:
+        d = dur * (len(c) / total_len)
+        out.append([round(t, 2), round(t + d, 2), c])
+        t += d
+    return out
+
+
+def merge_short_cues(raw_cues: list[list], max_chars: int = 115, max_dur: float = 12.0) -> list[list]:
+    """將 YouTube 自動字幕依「完整句子」重新斷句並保留精準時間軸；過長句子才於逗號／連接詞處切分。"""
     if not raw_cues:
         return []
     raw_cues = dedup_auto_cues(raw_cues)
     if not raw_cues:
         return []
-    avg_len = sum(len(str(c[2])) for c in raw_cues) / max(1, len(raw_cues))
-    if len(raw_cues) <= 320 and avg_len >= 18:
-        return raw_cues
 
-    merged: list[list] = []
-    cur_s, cur_e, cur_txt = float(raw_cues[0][0]), float(raw_cues[0][1]), str(raw_cues[0][2]).strip()
-    is_cjk = bool(re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", cur_txt))
-    sep = "" if is_cjk else " "
+    sample_text = " ".join(str(c[2]) for c in raw_cues[:20])
+    is_cjk = bool(re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", sample_text))
 
-    for cue in raw_cues[1:]:
-        s, e, t = float(cue[0]), float(cue[1]), str(cue[2]).strip()
-        if not t:
+    if is_cjk:
+        # 日文／中文：依句號（。？！）合併為完整句，避免切在半句
+        merged: list[list] = []
+        cur_s, cur_e, cur_txt = float(raw_cues[0][0]), float(raw_cues[0][1]), str(raw_cues[0][2]).strip()
+        for cue in raw_cues[1:]:
+            s, e, t = float(cue[0]), float(cue[1]), str(cue[2]).strip()
+            if not t:
+                continue
+            ends_sent = bool(re.search(r"[。？！?!]$", cur_txt))
+            gap_big = (s - cur_e) > 2.0
+            too_long = (len(cur_txt) + len(t) > 58) or ((e - cur_s) > max_dur)
+            if ends_sent or gap_big or too_long:
+                merged.extend(_split_long_sentence_ja(cur_txt, cur_s, cur_e, max_chars=48))
+                cur_s, cur_e, cur_txt = s, e, t
+            else:
+                cur_e = max(cur_e, e)
+                cur_txt = f"{cur_txt}{t}".strip()
+        if cur_txt:
+            merged.extend(_split_long_sentence_ja(cur_txt, cur_s, cur_e, max_chars=48))
+        return merged
+
+    # 英文：建立「單詞 → 比例時間戳」串流，先切出完整句子，再僅針對過長句於逗號／連接詞處切分
+    word_stream: list[tuple[float, float, str]] = []
+    for cue in raw_cues:
+        cs, ce = float(cue[0]), float(cue[1])
+        words = str(cue[2]).split()
+        if not words:
             continue
-        ends_sent = bool(re.search(r"[.?!。？！]$", cur_txt))
-        too_long = (len(cur_txt) + len(t) > max_chars) or ((e - cur_s) > max_dur)
-        gap_big = (s - cur_e) > 1.8
+        dur = max(0.25, ce - cs)
+        total_w = max(1, sum(len(w) for w in words))
+        t = cs
+        for w in words:
+            wd = dur * (len(w) / total_w)
+            word_stream.append((t, t + wd, w))
+            t += wd
 
-        if ends_sent or too_long or gap_big:
-            merged.append([round(cur_s, 2), round(cur_e, 2), cur_txt])
-            cur_s, cur_e, cur_txt = s, e, t
+    sentences: list[list[tuple[float, float, str]]] = []
+    buf: list[tuple[float, float, str]] = []
+    for idx, tok in enumerate(word_stream):
+        ts, te, w = tok
+        if buf and (ts - buf[-1][1]) > 2.2:
+            sentences.append(buf)
+            buf = []
+        buf.append(tok)
+        is_end = bool(re.search(r"[.?!][\"')\]]*$", w))
+        if is_end and not _ABBREV_RE.search(w):
+            # 若下一個字是小寫開頭且很短，通常是縮寫或數字誤判，不硬切
+            nxt = word_stream[idx + 1][2] if idx + 1 < len(word_stream) else ""
+            if not (nxt and nxt[0].islower() and len(w) <= 3):
+                sentences.append(buf)
+                buf = []
+    if buf:
+        sentences.append(buf)
+
+    final_groups: list[list[tuple[float, float, str]]] = []
+    for sent in sentences:
+        # 過短的獨立感嘆／單詞若與上一句間隔很近且合併不超長，併回上一句避免碎片
+        sent_txt = " ".join(x[2] for x in sent).strip()
+        if (
+            final_groups
+            and len(sent_txt) < 16
+            and (sent[0][0] - final_groups[-1][-1][1]) < 0.8
+            and (len(" ".join(x[2] for x in final_groups[-1])) + len(sent_txt) + 1) <= max_chars
+        ):
+            final_groups[-1].extend(sent)
         else:
-            cur_e = max(cur_e, e)
-            cur_txt = f"{cur_txt}{sep}{t}".strip()
+            final_groups.extend(_split_long_sentence_en(sent, max_chars=max_chars, min_chars=30))
 
-    if cur_txt:
-        merged.append([round(cur_s, 2), round(cur_e, 2), cur_txt])
-    return merged
+    out: list[list] = []
+    for grp in final_groups:
+        txt = re.sub(r"\s+", " ", " ".join(x[2] for x in grp)).strip()
+        if not txt:
+            continue
+        st = round(max(0.0, grp[0][0]), 2)
+        en = round(max(st + 0.5, grp[-1][1]), 2)
+        if out and st < out[-1][1]:
+            st = out[-1][1]
+            en = max(en, round(st + 0.4, 2))
+        out.append([st, en, txt])
+    return out
 
 
 def translate_cues_to_zh_tw(cues: list[list], src_lang: str) -> list[str]:
