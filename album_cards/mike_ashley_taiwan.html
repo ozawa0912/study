@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Mike and Ashley · Taiwan Travel｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Mike and Ashley · Taiwan Travel｜專輯閃卡</h1><small>正面英日單字／片語 · 反面附雙語例句 · 🗓️ 製作：2026-12-29 12:44</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"weather","pos":"n.","lv":"A2-N5","jp":"{天気|てんき}","zh":"天氣","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-0","ex":["The rainy weather changed our afternoon plans in the city.","{雨|あめ}の{天気|てんき}のせいで、{午後|ごご}の{予定|よてい}が{変|か}わりました。","下雨的天氣改變了我們下午在市區的行程。"]},{"t":"v","en":"fresh","pos":"adj.","lv":"A2-N4","jp":"{新鮮|しんせん}な","zh":"新鮮的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-1","ex":["The small shop serves fresh dumplings straight from the kitchen.","その{小|ちい}さなお{店|みせ}は、{作|つく}りたての{新鮮|しんせん}な{餃子|ぎょうざ}を{出|だ}します。","這間小店提供剛從廚房端出來的新鮮餃子。"]},{"t":"v","en":"umbrella","pos":"n.","lv":"A2-N5","jp":"{傘|かさ}","zh":"雨傘","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-2","ex":["We borrowed a large umbrella from the hotel front desk.","ホテルのフロントで{大|おお}きな{傘|かさ}を{借|か}りました。","我們跟飯店櫃檯借了一把大雨傘。"]},{"t":"v","en":"temple","pos":"n.","lv":"A2-N5","jp":"お{寺|てら}","zh":"寺廟","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-3","ex":["Many visitors still come to this old temple every morning.","{毎朝|まいあさ}、たくさんの{人|ひと}がこの{古|ふる}いお{寺|てら}を{訪|おとず}れます。","每天早上仍有許多遊客來到這座古老的寺廟。"]},{"t":"v","en":"souvenir","pos":"n.","lv":"B1-N4","jp":"お{土産|みやげ}","zh":"紀念品；伴手禮","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-4","ex":["She bought a handmade souvenir for her younger sister.","{彼女|かのじょ}は{妹|いもうと}のために{手作|てづく}りのお{土産|みやげ}を{買|か}いました。","她為妹妹買了一個手工紀念品。"]},{"t":"v","en":"bottle","pos":"n.","lv":"A2-N5","jp":"ボトル／{瓶|びん}","zh":"瓶子","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-5","ex":["He carried a small bottle of water in his backpack.","{彼|かれ}はリュックに{小|ちい}さな{水|みず}のボトルを{入|い}れていました。","他在背包裡帶著一小瓶水。"]},{"t":"v","en":"lantern","pos":"n.","lv":"B1-N4","jp":"{提灯|ちょうちん}","zh":"燈籠","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-6","ex":["Bright red lanterns hung along the historic shopping street.","{古|ふる}い{商店街|しょうてんがい}に{赤|あか}い{提灯|ちょうちん}がたくさん{並|なら}んでいました。","明亮的紅燈籠掛滿了這條歷史悠久的商店街。"]},{"t":"v","en":"exhausted","pos":"adj.","lv":"B1-N4","jp":"{疲|つか}れきった","zh":"筋疲力盡的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-7","ex":["After walking twenty thousand steps, both travelers felt exhausted.","{二万歩|にまんぽ}{歩|ある}いたあと、{二人|ふたり}ともすっかり{疲|つか}れきってしまいました。","走了兩萬步之後，兩位旅人都覺得筋疲力盡。"]},{"t":"v","en":"comfortable","pos":"adj.","lv":"A2-N4","jp":"{快適|かいてき}な","zh":"舒適的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-8","ex":["Our quiet hotel room had very soft and comfortable pillows.","{静|しず}かなホテルの{部屋|へや}には、とても{快適|かいてき}な{枕|まくら}がありました。","我們安靜的飯店房間裡有非常柔軟舒適的枕頭。"]},{"t":"v","en":"discount","pos":"n.","lv":"B1-N4","jp":"{割引|わりびき}","zh":"折扣","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-9","ex":["The kind shop owner gave us a fifteen percent discount.","{親切|しんせつ}な{店員|てんいん}さんが{十五|じゅうご}パーセントの{割引|わりびき}をしてくれました。","親切的店員給了我們八五折優惠。"]},{"t":"v","en":"peaceful","pos":"adj.","lv":"B1-N4","jp":"{静|しず}かな","zh":"寧靜的；和平的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-10","ex":["Local residents enjoy reading inside this peaceful public park.","{近所|きんじょ}の{人|ひと}たちは、この{静|しず}かな{公園|こうえん}で{読書|どくしょ}を{楽|たの}しみます。","當地居民喜歡在這座寧靜的公園裡看書。"]},{"t":"v","en":"reservation","pos":"n.","lv":"B1-N4","jp":"{予約|よやく}","zh":"預約；訂位","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-11","ex":["Do you need a dinner reservation on Friday evening?","{金曜日|きんようび}の{夜|よる}は、{夕食|ゆうしょく}の{予約|よやく}が{必要|ひつよう}ですか。","星期五晚上吃晚餐需要事先訂位嗎？"]},{"t":"v","en":"texture","pos":"n.","lv":"B1-N4","jp":"{食感|しょっかん}","zh":"口感；質地","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-12","ex":["The fried snack has a light and chewy texture.","その{揚|あ}げ{物|もの}は、{軽|かる}くてもちもちした{食感|しょっかん}があります。","這份炸物點心有著輕盈又帶點彈性的口感。"]},{"t":"v","en":"portion","pos":"n.","lv":"B1-N4","jp":"{量|りょう}／{一人前|いちにんまえ}","zh":"份量","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-13","ex":["We shared one huge portion of shaved ice for dessert.","デザートに{大|おお}きな{一人前|いちにんまえ}のかき{氷|ごおり}を{二人|ふたり}で{分|わ}けました。","我們點了一大份刨冰當甜點一起分著吃。"]},{"t":"v","en":"curious","pos":"adj.","lv":"A2-N4","jp":"{興味|きょうみ}がある","zh":"好奇的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":0,"id":"mike_ashley_taiwan-14","ex":["Staying curious makes every rainy travel day more fun.","{興味|きょうみ}を{持|も}ち{続|つづ}けると、{雨|あめ}の{旅行|りょこう}ももっと{楽|たの}しくなります。","保持好奇心會讓每個下雨的旅行日都更有趣。"]},{"t":"p","en":"make the best of","lv":"B1-N4","jp":"{楽|たの}しむ／{活|い}かす","zh":"充分利用；苦中作樂","note":"常用於計畫被打亂時仍保持好心情","v":0,"id":"mike_ashley_taiwan-15"},{"t":"p","en":"worth the wait","lv":"A2-N4","jp":"{待|ま}ったかいがある","zh":"值得等待","note":"排隊吃到美食或看到美景時很好用","v":0,"id":"mike_ashley_taiwan-16"},{"t":"p","en":"call it a night","lv":"B1-N4","jp":"{今日|きょう}は{休|やす}む","zh":"今天就到此為止去休息","note":"旅遊一天結束回飯店前常用","v":0,"id":"mike_ashley_taiwan-17"},{"t":"v","en":"narrow","pos":"adj.","lv":"A2-N4","jp":"{狭|せま}い","zh":"狹窄的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-18","ex":["Red lamps shine brightly above the narrow mountain alley.","{狭|せま}い{山道|やまみち}の{上|うえ}で、{赤|あか}いランプが{明|あか}るく{光|ひか}っています。","紅色的燈光在狹窄的山城小巷上方明亮地照耀著。"]},{"t":"v","en":"affordable","pos":"adj.","lv":"B1-N4","jp":"{手頃|てごろ}な","zh":"價格實惠的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-19","ex":["Taking the local train is fast and very affordable.","{普通|ふつう}{列車|れっしゃ}に{乗|の}るのは{速|はや}くて、とても{手頃|てごろ}です。","搭區間火車又快又非常實惠。"]},{"t":"v","en":"crowded","pos":"adj.","lv":"A2-N4","jp":"{混|こ}んでいる","zh":"擁擠的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-20","ex":["The old shopping street is less crowded on rainy weekdays.","{雨|あめ}の{平日|へいじつ}は、{古|ふる}い{商店街|しょうてんがい}はあまり{混|こ}んでいません。","下雨的平日，這條老街沒那麼擁擠。"]},{"t":"v","en":"sticky","pos":"adj.","lv":"B1-N4","jp":"もちもちした／べたべたする","zh":"黏的；有黏性的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-21","ex":["This sweet rice cake feels warm, soft, and sticky.","この{甘|あま}いお{餅|もち}は{温|あたた}かくて、{柔|やわ}らかくてもちもちしています。","這個甜米糕吃起來溫熱、柔軟又帶點黏性。"]},{"t":"v","en":"atmosphere","pos":"n.","lv":"B1-N4","jp":"{雰囲気|ふんいき}","zh":"氣氛；氛圍","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-22","ex":["The little teahouse creates a calm and nostalgic atmosphere.","その{小|ちい}さな{茶屋|ちゃや}には、{落|お}ち{着|つ}いた{懐|なつ}かしい{雰囲気|ふんいき}があります。","這間小茶館營造出平靜又懷舊的氛圍。"]},{"t":"v","en":"balcony","pos":"n.","lv":"A2-N4","jp":"バルコニー","zh":"陽台","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-23","ex":["On clear days, guests enjoy tea on the balcony.","{晴|は}れた{日|ひ}には、バルコニーでお{茶|ちゃ}を{楽|たの}しめます。","晴天時，客人可以在陽台上享用茶點。"]},{"t":"v","en":"aroma","pos":"n.","lv":"B1-N4","jp":"{香|かお}り","zh":"香氣；香味","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-24","ex":["The rich aroma of soup pulled us into the shop.","スープのいい{香|かお}りにさそわれて、お{店|みせ}に{入|はい}りました。","濃郁的湯頭香氣把我們吸引進了店裡。"]},{"t":"v","en":"cozy","pos":"adj.","lv":"B1-N4","jp":"{居心地|いごこち}がいい","zh":"溫馨舒適的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-25","ex":["We hurried back to our cozy guesthouse before midnight.","{夜中|よなか}になる{前|まえ}に、{居心地|いごこち}のいい{宿|やど}へ{急|いそ}いで{戻|もど}りました。","我們在半夜前趕回溫馨舒適的民宿。"]},{"t":"v","en":"menu","pos":"n.","lv":"A2-N5","jp":"メニュー","zh":"菜單","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-26","ex":["The waitress brought us a simple menu in English.","{店員|てんいん}さんが{英語|えいご}のわかりやすいメニューを{持|も}ってきました。","服務生拿給我們一份簡單的英文菜單。"]},{"t":"v","en":"cherish","pos":"v.","lv":"B1-N4","jp":"{大切|たいせつ}にする","zh":"珍惜","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-27","ex":["Travelers often cherish quiet meals with friendly local people.","{旅行者|りょこうしゃ}は、{地元|じもと}の{人|ひと}と{過|す}ごす{静|しず}かな{食事|しょくじ}を{大切|たいせつ}にします。","旅人們常常珍惜與友善當地人一起度過的安靜餐點時光。"]},{"t":"v","en":"abandoned","pos":"adj.","lv":"B1-N4","jp":"{使|つか}われていない","zh":"廢棄的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-28","ex":["Green vines slowly covered the old abandoned stone houses.","{緑|みどり}の{植物|しょくぶつ}が、{古|ふる}い{使|つか}われていない{石造|いしづく}りの{家|いえ}を{覆|おお}っています。","綠色植物慢慢覆蓋了這些老舊廢棄的石頭屋。"]},{"t":"v","en":"waterfall","pos":"n.","lv":"A2-N4","jp":"{滝|たき}","zh":"瀑布","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-29","ex":["We walked twenty minutes uphill to see the waterfall.","{滝|たき}を{見|み}るために、{坂道|さかみち}を{二十分|にじゅっぷん}{歩|ある}きました。","我們往坡上走了二十分鐘去看那座瀑布。"]},{"t":"v","en":"grateful","pos":"adj.","lv":"B1-N4","jp":"{感謝|かんしゃ}している","zh":"感激的；感謝的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-30","ex":["She felt grateful for the cool breeze during the hike.","{彼女|かのじょ}は、ハイキングの{間|あいだ}の{涼|すず}しい{風|かぜ}に{感謝|かんしゃ}しました。","她很感激健行途中吹來的涼爽微風。"]},{"t":"v","en":"tunnel","pos":"n.","lv":"A2-N4","jp":"トンネル","zh":"隧道；礦坑","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-31","ex":["Our audio guide explained life inside the dark tunnel.","{音声|おんせい}ガイドが、{暗|くら}いトンネルの{中|なか}での{仕事|しごと}を{説明|せつめい}しました。","語音導覽解說了黑暗礦坑裡的生活與工作。"]},{"t":"v","en":"regret","pos":"v.","lv":"B1-N4","jp":"{後悔|こうかい}する","zh":"後悔；遺憾","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":1,"id":"mike_ashley_taiwan-32","ex":["We only regret not booking one extra night there.","そこにもう{一泊|いっぱく}{予約|よやく}しなかったことだけを{後悔|こうかい}しています。","我們唯一遺憾的就是沒有在那裡多訂一晚。"]},{"t":"p","en":"in advance","lv":"B1-N4","jp":"{事前|じぜん}に","zh":"事先；提前","note":"買車票或訂住宿時非常實用","v":1,"id":"mike_ashley_taiwan-33"},{"t":"p","en":"run out of time","lv":"B1-N4","jp":"{時間|じかん}がなくなる","zh":"時間不夠；沒時間了","note":"趕末班車或行程緊湊時常用","v":1,"id":"mike_ashley_taiwan-34"},{"t":"p","en":"scratch the surface","lv":"B1-N4","jp":"ほんの{一部|いちぶ}だけ{知|し}る","zh":"只接觸到皮毛","note":"表示時間太短還沒深入逛完","v":1,"id":"mike_ashley_taiwan-35"},{"t":"v","en":"itinerary","pos":"n.","lv":"B1-N4","jp":"{旅行|りょこう}の{予定|よてい}","zh":"行程表","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-36","ex":["We planned a relaxed itinerary for our second city visit.","{二回目|にかいめ}の{訪問|ほうもん}なので、ゆったりした{予定|よてい}を{立|た}てました。","我們為第二次造訪這座城市安排了輕鬆的行程表。"]},{"t":"v","en":"assortment","pos":"n.","lv":"B1-N4","jp":"{盛|も}り{合|あ}わせ","zh":"各式各樣的組合","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-37","ex":["The hotel buffet offered a bright assortment of local dishes.","ホテルの{朝食|ちょうしょく}には、{地元|じもと}{料理|りょうり}の{盛|も}り{合|あ}わせがありました。","飯店自助吧提供了豐富的在地料理組合。"]},{"t":"v","en":"nostalgic","pos":"adj.","lv":"B1-N4","jp":"{懐|なつ}かしい","zh":"懷舊的；令人懷念的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-38","ex":["That sweet fruit drink felt surprisingly nostalgic to him.","その{甘|あま}い{飲|の}み{物|もの}は、{彼|かれ}にとってとても{懐|なつ}かしい{味|あじ}でした。","那杯甜果茶對他來說竟意外地充滿懷舊感。"]},{"t":"v","en":"detail","pos":"n.","lv":"A2-N4","jp":"{細|こま}かいこと","zh":"細節","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-39","ex":["I forgot one important detail before leaving the station.","{駅|えき}を{出|で}る{前|まえ}に、{大切|たいせつ}な{細|こま}かいことを{一|ひと}つ{忘|わ}れました。","離開車站前我忘了一個重要的細節。"]},{"t":"v","en":"workspace","pos":"n.","lv":"B1-N4","jp":"{仕事|しごと}をする{場所|ばしょ}","zh":"工作空間","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-40","ex":["Young artists share a bright workspace inside the old factory.","{若|わか}いアーティストたちが、{古|ふる}い{工場|こうじょう}で{明|あか}るい{場所|ばしょ}を{使|つか}っています。","年輕藝術家們在舊工廠裡共用明亮的工作空間。"]},{"t":"v","en":"talent","pos":"n.","lv":"B1-N4","jp":"{才能|さいのう}","zh":"才能；才華","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-41","ex":["This weekend market gives students a place to share talent.","この{市場|いちば}で、{学生|がくせい}たちは{自分|じぶん}の{才能|さいのう}を{見|み}せることができます。","這個週末市集讓學生有地方展現自己的才華。"]},{"t":"v","en":"essential","pos":"adj.","lv":"B1-N4","jp":"なくてはならない","zh":"不可或缺的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-42","ex":["Mobile data is essential when translating menus at small shops.","{小|ちい}さなお{店|みせ}でメニューを{読|よ}むとき、ネットはなくてはならないものです。","在小店翻譯菜單時，行動上網是不可或缺的。"]},{"t":"v","en":"beverage","pos":"n.","lv":"B1-N4","jp":"{飲|の}み{物|もの}","zh":"飲料","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-43","ex":["Ordering the right beverage took longer than we expected.","{正|ただ}しい{飲|の}み{物|もの}を{注文|ちゅうもん}するのに、{思|おも}ったより{時間|じかん}がかかりました。","點到正確的飲料比我們想像的還要花時間。"]},{"t":"v","en":"chewy","pos":"adj.","lv":"A2-N4","jp":"もちもちした","zh":"有嚼勁的；Q彈的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-44","ex":["The small tapioca pearls inside the tea felt very chewy.","お{茶|ちゃ}の{中|なか}の{小|ちい}さなタピオカは、とてももちもちしていました。","茶裡的小珍珠吃起來非常有嚼勁。"]},{"t":"v","en":"library","pos":"n.","lv":"A2-N5","jp":"{図書館|としょかん}","zh":"圖書館","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-45","ex":["The tall wooden shelves reminded me of a quiet library.","{高|たか}い{木|き}の{棚|たな}を{見|み}て、{静|しず}かな{図書館|としょかん}を{思|おも}い{出|だ}しました。","高高的木架讓我聯想到安靜的圖書館。"]},{"t":"v","en":"topping","pos":"n.","lv":"A2-N4","jp":"トッピング","zh":"配料","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-46","ex":["We chose two cookies as a free ice cream topping.","アイスクリームの{無料|むりょう}のトッピングに、クッキーを{二枚|にまい}{選|えら}びました。","我們選了兩片餅乾當作冰淇淋的免費配料。"]},{"t":"v","en":"melt","pos":"v.","lv":"A2-N4","jp":"{溶|と}ける","zh":"融化","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-47","ex":["Our ice cream started to melt under the afternoon sun.","{午後|ごご}の{太陽|たいよう}の{下|した}で、アイスが{溶|と}け{始|はじ}めました。","我們的冰淇淋在午後陽光下開始融化了。"]},{"t":"v","en":"crispy","pos":"adj.","lv":"A2-N4","jp":"サクサクした","zh":"酥脆的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-48","ex":["The fresh waffle cone stayed light, sweet, and crispy.","焼きたてのコーンは{軽|かる}くて{甘|あま}く、サクサクしていました。","新鮮的甜筒餅乾保持著輕盈、香甜又酥脆的口感。"]},{"t":"v","en":"share","pos":"v.","lv":"A2-N4","jp":"{分|わ}け{合|あ}う","zh":"分享；分著吃","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-49","ex":["We agreed to share both cakes by the river.","{川|かわ}の{近|ちか}くで、{二|ふた}つのケーキを{二人|ふたり}で{分|わ}け{合|あ}いました。","我們說好在河邊一起分著吃兩塊蛋糕。"]},{"t":"v","en":"discover","pos":"v.","lv":"A2-N4","jp":"{見|み}つける","zh":"發現","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":2,"id":"mike_ashley_taiwan-50","ex":["Slow walks help travelers discover quiet corners of every city.","ゆっくり{歩|ある}くと、どの{町|まち}でも{静|しず}かな{場所|ばしょ}を{見|み}つけられます。","慢慢散步能幫助旅人發現每座城市安靜的角落。"]},{"t":"p","en":"pass out","lv":"B1-N4","jp":"ぐっすり{眠|ねむ}る","zh":"累到睡著；昏睡","note":"長途搭車抵達飯店時常會用","v":2,"id":"mike_ashley_taiwan-51"},{"t":"p","en":"pick up","lv":"A2-N4","jp":"{買|か}う／{取|と}りに{行|い}く","zh":"順路買；拿取","note":"像買悠遊卡（pick up EasyCards）超常見","v":2,"id":"mike_ashley_taiwan-52"},{"t":"p","en":"take one for the team","lv":"B1-N4","jp":"みんなのために{引|ひ}き{受|う}ける","zh":"為了團隊犧牲自己","note":"輕鬆幽默地表示自己來試吃或扛下麻煩","v":2,"id":"mike_ashley_taiwan-53"},{"t":"v","en":"bustling","pos":"adj.","lv":"B1-N4","jp":"にぎやかな","zh":"熱鬧繁華的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-54","ex":["This quiet town feels very different from bustling cities.","この{静|しず}かな{町|まち}は、にぎやかな{大都会|だいとかい}とは{全然|ぜんぜん}{違|ちが}います。","這座安靜的小鎮和熱鬧繁華的大城市感覺非常不同。"]},{"t":"v","en":"generosity","pos":"n.","lv":"B1-N4","jp":"{優|やさ}しさ／{気前|きまえ}のよさ","zh":"慷慨；樂於分享","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-55","ex":["The old well shows the generosity of local families.","{古|ふる}い{井戸|いど}からは、{地元|じもと}の{家族|かぞく}の{優|やさ}しさが{伝|つた}わります。","這口老井展現了當地家庭樂於分享的慷慨精神。"]},{"t":"v","en":"neighborhood","pos":"n.","lv":"A2-N4","jp":"{近所|きんじょ}","zh":"街區；鄰里","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-56","ex":["Everyone in this friendly neighborhood greets visitors with smiles.","この{親切|しんせつ}な{近所|きんじょ}では、みんなが{笑顔|えがお}で{あいさつ}します。","這個友善的街區裡每個人都會笑著向訪客打招呼。"]},{"t":"v","en":"flavor","pos":"n.","lv":"A2-N4","jp":"{味|あじ}","zh":"口味；風味","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-57","ex":["The bakery sells five different flavors of thin biscuits.","そのパン{屋|や}は、{五|いつ}つの{味|あじ}の{薄|うす}いお{菓子|かし}を{売|う}っています。","這間餅店賣五種不同口味的薄餅。"]},{"t":"v","en":"honey","pos":"n.","lv":"A2-N5","jp":"はちみつ","zh":"蜂蜜","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-58","ex":["Fresh fruit balls tasted even sweeter with warm honey.","{新鮮|しんせん}な{果物|くだもの}ボールに、はちみつがかかっていて{甘|あま}かったです。","新鮮的水果球淋上蜂蜜後吃起來更甜了。"]},{"t":"v","en":"delicate","pos":"adj.","lv":"B1-N4","jp":"{繊細|せんさい}な／{優|やさ}しい","zh":"細緻的；易碎的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-59","ex":["These traditional cakes have a soft and delicate texture.","この{伝統的|でんとうてき}なお{菓子|かし}は、{柔|やわ}らかくて{繊細|せんさい}な{口当|くちあ}たりです。","這些傳統糕點有著柔軟又細緻的口感。"]},{"t":"v","en":"wind","pos":"n.","lv":"A2-N5","jp":"{風|かぜ}","zh":"風","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-60","ex":["Local builders designed curved lanes to block strong wind.","{強|つよ}い{風|かぜ}を{防|ふせ}ぐために、{曲|ま}がった{細|ほそ}い{道|みち}が{作|つく}られました。","當地的匠人設計了彎曲的巷弄來擋住強風。"]},{"t":"v","en":"history","pos":"n.","lv":"A2-N5","jp":"{歴史|れきし}","zh":"歷史","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-61","ex":["A friendly shopkeeper explained the town's long port history.","{親切|しんせつ}なお{店|みせ}の{人|ひと}が、この{港町|みなとまち}の{長|なが}い{歴史|れきし}を{教|おし}えてくれました。","親切的店主為我們解說這座港鎮悠久的歷史。"]},{"t":"v","en":"recommend","pos":"v.","lv":"B1-N4","jp":"おすすめする","zh":"推薦","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-62","ex":["She can recommend the best noodle shop nearby.","{彼女|かのじょ}は{近|ちか}くで{一番|いちばん}おいしいラーメン{屋|や}をおすすめできます。","她可以推薦附近最好吃的麵店。"]},{"t":"v","en":"tradition","pos":"n.","lv":"B1-N4","jp":"{伝統|でんとう}","zh":"傳統","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-63","ex":["Sharing home recipes keeps a family tradition alive.","{家族|かぞく}の{料理|りょうり}を{分|わ}け{合|あ}うと、{大切|たいせつ}な{伝統|でんとう}が{続|つづ}きます。","分享家傳食譜能讓家庭傳統延續下去。"]},{"t":"v","en":"thoughtful","pos":"adj.","lv":"B1-N4","jp":"{親切|しんせつ}な／{気配|きくば}りのある","zh":"體貼的；周到的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-64","ex":["The server left a thoughtful note beside our dessert.","{店員|てんいん}さんは、デザートの{横|よこ}に{親切|しんせつ}なメモを{置|お}いてくれました。","店員在我們的甜點旁留了一張體貼的小紙條。"]},{"t":"v","en":"worship","pos":"n.","lv":"B1-N4","jp":"お{参|まい}り／{礼拝|れいはい}","zh":"參拜；敬拜","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-65","ex":["The historic wooden temple remains an active place of worship.","その{古|ふる}い{木造|もくぞう}のお{寺|てら}は、{今|いま}でもお{参|まい}りの{場所|ばしょ}として{使|つか}われています。","這座古老的木造寺廟至今仍是香火鼎盛的參拜場所。"]},{"t":"v","en":"kindness","pos":"n.","lv":"A2-N4","jp":"{親切|しんせつ}","zh":"親切；善意","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-66","ex":["The kindness of strangers made our trip unforgettable.","{地元|じもと}の{人|ひと}たちの{親切|しんせつ}のおかげで、{忘|わす}れられない{旅|たび}になりました。","陌生人的善意讓我們這趟旅程難以忘懷。"]},{"t":"v","en":"gift","pos":"n.","lv":"A2-N5","jp":"プレゼント","zh":"禮物","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-67","ex":["We searched the old street for a cute thank-you gift.","お{礼|れい}のかわいいプレゼントを{探|さが}して、{古|ふる}い{道|みち}を{歩|ある}きました。","我們走遍老街想找一份可愛的謝禮。"]},{"t":"v","en":"luggage","pos":"n.","lv":"A2-N4","jp":"{荷物|にもつ}","zh":"行李","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":3,"id":"mike_ashley_taiwan-68","ex":["After picking up our luggage, we headed to the station.","{荷物|にもつ}を{受|う}け{取|と}ったあと、{駅|えき}へ{向|む}かいました。","拿完行李之後，我們就前往火車站了。"]},{"t":"p","en":"off the beaten path","lv":"B1-N4","jp":"{観光地|かんこうち}ではない{場所|ばしょ}","zh":"非主流景點；冷門秘境","note":"形容很少外國觀光客造訪的小鎮","v":3,"id":"mike_ashley_taiwan-69"},{"t":"p","en":"pass on","lv":"B1-N4","jp":"{伝|つた}える／{渡|わた}す","zh":"傳承下去；轉交","note":"適合描述家傳食譜或文化","v":3,"id":"mike_ashley_taiwan-70"},{"t":"p","en":"hit me up","lv":"B1-N4","jp":"{連絡|れんらく}してね","zh":"跟我聯絡（口語）","note":"朋友道別時常用，表示再訪時記得聯繫","v":3,"id":"mike_ashley_taiwan-71"},{"t":"v","en":"magical","pos":"adj.","lv":"A2-N4","jp":"{魔法|まほう}のような","zh":"神奇的；如夢似幻的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-72","ex":["Walking among tall green trees felt quiet and magical.","{高|たか}い{木|き}の{間|あいだ}を{歩|ある}くと、{静|しず}かで{魔法|まほう}のようでした。","走在高大的綠樹間，感覺安靜又如夢似幻。"]},{"t":"v","en":"mist","pos":"n.","lv":"B1-N4","jp":"{霧|きり}","zh":"薄霧；雲霧","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-73","ex":["Soft morning mist drifted slowly past our train window.","{朝|あさ}の{薄|うす}い{霧|きり}が、{電車|でんしゃ}の{窓|まど}の外をゆっくり{流|なが}れました。","柔和的晨霧緩緩飄過我們的火車車窗外。"]},{"t":"v","en":"fortunate","pos":"adj.","lv":"B1-N4","jp":"{運|うん}がいい","zh":"幸運的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-74","ex":["We felt fortunate to find an open table quickly.","すぐに{空|あ}いた{席|せき}が{見|み}つかって、とても{運|うん}がよかったです。","我們很快找到空位，覺得自己非常幸運。"]},{"t":"v","en":"donut","pos":"n.","lv":"A2-N5","jp":"ドーナツ","zh":"甜甜圈","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-75","ex":["Fresh golden donuts sold quickly on the rainy street.","{焼|や}きたてのドーナツは、{雨|あめ}の{道|みち}でもすぐに{売|う}れました。","剛出爐的金黃甜甜圈在下雨的街上很快就賣光了。"]},{"t":"v","en":"inventory","pos":"n.","lv":"B1-N4","jp":"{在庫|ざいこ}","zh":"庫存；存貨","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-76","ex":["Large weekend orders quickly emptied the bakery's afternoon inventory.","{週末|しゅうまつ}の{大|おお}きな{注文|ちゅうもん}で、パン{屋|や}の{在庫|ざいこ}がすぐになくなりました。","週末的大筆訂單很快就清空了烘焙坊下午的庫存。"]},{"t":"v","en":"flaky","pos":"adj.","lv":"B1-N4","jp":"サクサクした","zh":"酥鬆分層的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-77","ex":["The warm pastry tasted sweet, buttery, and flaky.","{温|あたた}かいお{菓子|かし}は{甘|あま}く、バターの{香|かお}りでサクサクでした。","溫熱的酥皮點心吃起來香甜、充滿奶油味又酥鬆。"]},{"t":"v","en":"bathtub","pos":"n.","lv":"A2-N4","jp":"お{風呂|ふろ}／{浴槽|よくそう}","zh":"浴缸","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-78","ex":["The quiet wooden bathtub helped us warm up quickly.","{木|き}のお{風呂|ふろ}のおかげで、{体|からだ}がすぐに{温|あたた}まりました。","安靜的木頭浴缸幫助我們很快暖起身子。"]},{"t":"v","en":"deal","pos":"n.","lv":"A2-N4","jp":"お得な{買|か}い{物|もの}","zh":"划算的交易","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-79","ex":["Staying right beside the station was a good deal.","{駅|えき}のすぐ{隣|となり}に{泊|と}まれて、とてもお得な{買|か}い{物|もの}でした。","住在車站旁邊其實非常划算。"]},{"t":"v","en":"vintage","pos":"adj.","lv":"B1-N4","jp":"{昔|むかし}の／レトロな","zh":"復古的；老式的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-80","ex":["Visitors stopped to photograph the old vintage train engine.","{観光客|かんこうきゃく}たちは{古|ふる}いレトロな{機関車|きかんしゃ}の{写真|しゃしん}を{撮|と}りました。","遊客們停下腳步拍下古老復古的火車頭。"]},{"t":"v","en":"voucher","pos":"n.","lv":"B1-N4","jp":"{割引券|わりびきけん}","zh":"折價券；餐券","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-81","ex":["The hotel gave us two vouchers for morning coffee.","ホテルが{朝|あさ}のコーヒーに{使|つか}える{割引券|わりびきけん}を{二枚|にまい}くれました。","飯店給了我們兩張可以用來買早咖啡的餐券。"]},{"t":"v","en":"cherry blossom","pos":"n.","lv":"A2-N5","jp":"{桜|さくら}","zh":"櫻花","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-82","ex":["Pink cherry blossoms stood out against the dark forest.","{暗|くら}い{森|もり}の{中|なか}で、ピンクの{桜|さくら}がきれいに{見|み}えました。","粉紅色的櫻花在深綠色的森林中顯得格外亮眼。"]},{"t":"v","en":"moss","pos":"n.","lv":"B1-N4","jp":"{苔|こけ}","zh":"青苔","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-83","ex":["Soft green moss covered the wet stone steps.","{濡|ぬ}れた{石|いし}の{階段|かいだん}が、{柔|やわ}らかい{緑|みどり}の{苔|こけ}に{覆|おお}われていました。","潮濕的石階上長滿了柔軟的綠色青苔。"]},{"t":"v","en":"detour","pos":"n.","lv":"B1-N4","jp":"{寄|よ}り{道|みち}","zh":"繞路；順道去","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-84","ex":["We made a quick detour to buy bus snacks.","バスで{食|た}べるお{菓子|かし}を{買|か}うために、{少|すこ}し{寄|よ}り{道|みち}しました。","我們順道繞去買了一些要在公車上吃的零食。"]},{"t":"v","en":"private","pos":"adj.","lv":"A2-N4","jp":"{貸切|かしきり}の／{専用|せんよう}の","zh":"私人的；包車的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-85","ex":["A private driver took us straight back to town.","{専用|せんよう}の{運転手|うんてんしゅ}さんが、{私|わたし}たちをまっすぐ{町|まち}へ{送|おく}りました。","一位包車司機直接載我們回到了市區。"]},{"t":"v","en":"effort","pos":"n.","lv":"B1-N4","jp":"{努力|どりょく}／{手間|てま}","zh":"努力；費心","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":4,"id":"mike_ashley_taiwan-86","ex":["The stunning mountain view rewarded all our early effort.","{美|うつく}しい{山|やま}の{景色|けしき}が、{早起|はやお}きの{努力|どりょく}に{報|むく}いてくれました。","壯麗的山景回報了我們早起搶票的所有費心。"]},{"t":"p","en":"sell out","lv":"A2-N4","jp":"{売|う}り{切|き}れる","zh":"賣完；售罄","note":"買熱門車票或住宿時常會用到","v":4,"id":"mike_ashley_taiwan-87"},{"t":"p","en":"sleep in","lv":"B1-N4","jp":"{朝遅|あさおそ}くまで{寝|ね}る","zh":"睡晚一點；睡過頭","note":"旅遊中途好好補眠非常貼切","v":4,"id":"mike_ashley_taiwan-88"},{"t":"p","en":"hustle and bustle","lv":"B1-N4","jp":"{都会|とかい}のにぎやかさ","zh":"喧囂忙碌","note":"形容逃離城市擁擠、享受山林寧靜","v":4,"id":"mike_ashley_taiwan-89"},{"t":"v","en":"sculpture","pos":"n.","lv":"B1-N4","jp":"{彫刻|ちょうこく}","zh":"雕塑；雕像","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-90","ex":["Each corner of the alley holds a cute stone sculpture.","{細|ほそ}い{道|みち}の{角|かど}に、かわいい{石|いし}の{彫刻|ちょうこく}があります。","這條巷弄的每個轉角都有可愛的石雕。"]},{"t":"v","en":"refreshing","pos":"adj.","lv":"B1-N4","jp":"さわやかな","zh":"清爽的；提神的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-91","ex":["Cold lemon soda coffee tastes bright and very refreshing.","{冷|つめ}たいレモンソーダコーヒーは、とてもさわやかです。","冰的檸檬氣泡咖啡喝起來明亮又非常清爽。"]},{"t":"v","en":"broth","pos":"n.","lv":"B1-N4","jp":"スープ／だし","zh":"高湯；湯頭","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-92","ex":["Hot ginger broth cooked the thin beef slices quickly.","{熱|あつ}いしょうがのスープが、{薄|うす}い{牛肉|ぎゅうにく}にすぐ{火|ひ}を{通|とお}しました。","滾燙的薑絲高湯很快就把薄切牛肉燙熟了。"]},{"t":"v","en":"tender","pos":"adj.","lv":"B1-N4","jp":"{柔|やわ}らかい","zh":"鮮嫩的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-93","ex":["The simple breakfast dish featured sweet greens and tender beef.","そのシンプルな{朝|あさ}ごはんは、{柔|やわ}らかい{牛肉|ぎゅうにく}が{本当|ほんとう}においしかったです。","這道簡單的早餐特色是清甜青菜與鮮嫩的牛肉。"]},{"t":"v","en":"warehouse","pos":"n.","lv":"B1-N4","jp":"{倉庫|そうこ}","zh":"倉庫","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-94","ex":["Huge tree roots wrapped around the brick salt warehouse.","{大|おお}きな{木|き}の{根|ね}が、{古|ふる}いレンガの{倉庫|そうこ}を{包|つつ}んでいました。","巨大的樹根纏繞著這座老舊的紅磚鹽倉庫。"]},{"t":"v","en":"crumble","pos":"v.","lv":"B1-N4","jp":"{崩|くず}れる","zh":"崩塌；碎裂","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-95","ex":["Steel supports keep the historic walls from starting to crumble.","{鉄|てつ}の{柱|はしら}が、{古|ふる}い{壁|かべ}が{崩|くず}れるのを{防|ふせ}いでいます。","鋼樑支撐著老牆，避免它開始崩塌。"]},{"t":"v","en":"bloom","pos":"n.","lv":"B1-N4","jp":"{満開|まんかい}","zh":"盛開；開花","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-96","ex":["Pink park trees stood in full bloom during March.","{三月|さんがつ}には、{公園|こうえん}のピンクの{花|はな}が{満開|まんかい}でした。","三月的公園裡，粉紅色的花樹正盛開著。"]},{"t":"v","en":"horizon","pos":"n.","lv":"B1-N4","jp":"{水平線|すいへいせん}","zh":"地平線；海平線","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-97","ex":["Orange sunlight rested just above the calm harbor horizon.","{穏|おだ}やかな{港|みなと}の{水平線|すいへいせん}に、オレンジ{色|いろ}の{夕日|ゆうひ}が{沈|しず}みました。","橘紅色的夕陽停留在平靜港口的海平線上。"]},{"t":"v","en":"welcoming","pos":"adj.","lv":"B1-N4","jp":"{温|あたた}かく{迎|むか}えてくれる","zh":"熱情好客的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-98","ex":["The welcoming owner surprised us with an extra dumpling.","{温|あたた}かく{迎|むか}えてくれた{店主|てんしゅ}が、{餃子|ぎょうざ}を{一|ひと}つ{多|おお}くくれました。","熱情好客的老闆驚喜地多送了我們一顆煎餃。"]},{"t":"v","en":"renovate","pos":"v.","lv":"B1-N4","jp":"{改装|かいそう}する","zh":"翻修；整修","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-99","ex":["Local workers helped renovate the historic downtown department store.","{地元|じもと}の{人|ひと}たちが、{町|まち}の{古|ふる}いデパートを{改装|かいそう}しました。","當地的匠人幫忙翻修了市中心這座歷史悠久的百貨公司。"]},{"t":"v","en":"fortune","pos":"n.","lv":"B1-N4","jp":"{幸運|こううん}","zh":"好運；福氣","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-100","ex":["Visitors climb to the roof to pray for good fortune.","{人|ひと}々は{幸運|こううん}を{祈|いの}るために、{屋上|おくじょう}まで{登|のぼ}ります。","遊客們會爬上頂樓，祈求平安與好運。"]},{"t":"v","en":"academy","pos":"n.","lv":"B1-N4","jp":"{学校|がっこう}","zh":"學院；書院","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-101","ex":["That old wooden building once served as an academy.","その{古|ふる}い{木|き}の{建物|たてもの}は、{昔|むかし}{学校|がっこう}として{使|つか}われていました。","那座古老的木造建築以前曾是一間書院。"]},{"t":"v","en":"shade","pos":"n.","lv":"A2-N4","jp":"{日陰|ひかげ}","zh":"陰涼處；樹蔭","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-102","ex":["We rested on a quiet bench in the shade.","{日陰|ひかげ}にある{静|しず}かなベンチで、{少|すこ}し{休|やす}みました。","我們在樹蔭下安靜的長椅上休息了一下。"]},{"t":"v","en":"overwhelmed","pos":"adj.","lv":"B1-N4","jp":"{圧倒|あっとう}された／{困|こま}った","zh":"不知所措的；受寵若驚的","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-103","ex":["They felt slightly overwhelmed by the long menu board.","{長|なが}いメニューを{見|み}て、{二人|ふたり}は{少|すこ}し{困|こま}っていました。","看著長長的菜單看板，兩人覺得有點不知所措。"]},{"t":"v","en":"budget","pos":"v.","lv":"B1-N4","jp":"{予算|よさん}・{時間|じかん}を{配分|はいぶん}する","zh":"妥善安排（預算或時間）","g":"🧳 本集實用旅遊與日常詞彙（A2–B1 × N5–N4）","v":5,"id":"mike_ashley_taiwan-104","ex":["Next time we should budget more days for southern cities.","{次|つぎ}は{南|みなみ}の{町|まち}のために、もっと{日数|にっすう}を{増|ふ}やしたいです。","下次我們應該為南部的城市多安排幾天時間。"]},{"t":"p","en":"grow on me","lv":"B1-N4","jp":"だんだん{好|す}きになる","zh":"越喝／看越喜歡","note":"形容一開始不習慣但後來愛上的美食","v":5,"id":"mike_ashley_taiwan-105"},{"t":"p","en":"work up an appetite","lv":"B1-N4","jp":"おなかがすいてくる","zh":"逛到肚子餓了","note":"走了很多景點準備吃大餐前超實用","v":5,"id":"mike_ashley_taiwan-106"},{"t":"p","en":"back and forth","lv":"A2-N4","jp":"{迷|まよ}ったり{考|かんが}えたり","zh":"猶豫不決；來回討論","note":"規劃旅行決定要不要去某座城市時常用","v":5,"id":"mike_ashley_taiwan-107"}];
+const VIDEOS=[{"name":"EP 1 · 初次造訪台北兩天：雨中美食、廟宇與夜市（50 分）","file":"../mike_and_ashley/MA_01_vou6nhuPNjk.html"},{"name":"EP 2 · 九份與金瓜石：山城夜色、黃金瀑布與礦坑（28 分）","file":"../mike_and_ashley/MA_02_qMiXgDVdU2w.html"},{"name":"EP 3 · 台中一日遊：動漫彩繪巷、春水堂與宮原眼科（20 分）","file":"../mike_and_ashley/MA_03_PbQdKxE3hDI.html"},{"name":"EP 4 · 鹿港小鎮半日遊：老街、麵茶與超暖台灣人情味（25 分）","file":"../mike_and_ashley/MA_04_mrcHRLK-7s4.html"},{"name":"EP 5 · 奮起湖與阿里山：森林鐵路、便當與櫻花雲霧步道（26 分）","file":"../mike_and_ashley/MA_05_YpQtjxz40kM.html"},{"name":"EP 6 · 台南兩天慢旅：蝸牛巷、安平古堡、花園夜市與林百貨（24 分）","file":"../mike_and_ashley/MA_06_xXVBiBp-m1c.html"}];
+const DECK_ID="mike_ashley_taiwan";
+const PRIMARY_LANG="en";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
