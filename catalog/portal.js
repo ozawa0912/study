@@ -143,12 +143,65 @@
       }).join("");
   }
 
+  function getColCount() {
+    const w = window.innerWidth || 1400;
+    if (w <= 680) return 1;
+    if (w <= 1180) return 2;
+    return 4;
+  }
+
+  function layoutBalancedColumns(onlyTopic) {
+    const main = document.getElementById("portalMain");
+    if (!main || !manifest) return;
+    const secs = (manifest.sections && manifest.sections[TAB]) || [];
+    const filtered = onlyTopic && onlyTopic !== "all"
+      ? secs.filter(function (s) { return s.topic === onlyTopic; })
+      : secs;
+
+    const nCols = getColCount();
+    main.innerHTML = "";
+    const cols = [];
+    for (let i = 0; i < nCols; i++) {
+      const col = document.createElement("div");
+      col.className = "portal-col";
+      main.appendChild(col);
+      cols.push(col);
+    }
+
+    // 1. Always place Favorites at Column 1, Row 1 (top-left!)
+    const favTmp = document.createElement("div");
+    favTmp.innerHTML = renderFavCard();
+    const favEl = favTmp.firstElementChild;
+    if (favEl) cols[0].appendChild(favEl);
+
+    // 2. Balance every section into the currently shortest column (zero whitespace!)
+    filtered.forEach(function (sec) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = renderSection(sec);
+      const el = tmp.firstElementChild;
+      if (!el) return;
+      let best = 0;
+      let bestH = cols[0].offsetHeight;
+      for (let i = 1; i < cols.length; i++) {
+        const h = cols[i].offsetHeight;
+        if (h < bestH) { bestH = h; best = i; }
+      }
+      cols[best].appendChild(el);
+    });
+
+    // Re-bind accordion headers
+    main.querySelectorAll(".sec-block .sec-head").forEach(function (head) {
+      head.addEventListener("click", function () {
+        if (!document.body.classList.contains("accordion-mode")) return;
+        head.closest(".sec-block").classList.toggle("collapsed");
+      });
+    });
+  }
+
   window.applyTopicFilter = function () {
     const sel = document.getElementById("topicSelect");
     const val = sel ? sel.value : "all";
-    document.querySelectorAll("#portalMain > .sec-block").forEach(function (sb) {
-      sb.style.display = (val === "all" || sb.dataset.topic === val) ? "" : "none";
-    });
+    layoutBalancedColumns(val);
   };
 
   function loadSearchIndex() {
@@ -275,8 +328,8 @@
   };
 
   window.toggleAllAccordions = function () {
-    const blocks = document.querySelectorAll("#portalMain > .sec-block");
-    const anyCol = document.querySelectorAll("#portalMain > .sec-block.collapsed").length > 0;
+    const blocks = document.querySelectorAll("#portalMain .sec-block");
+    const anyCol = document.querySelectorAll("#portalMain .sec-block.collapsed").length > 0;
     blocks.forEach(function (sb) { sb.classList.toggle("collapsed", !anyCol); });
     const btn = document.getElementById("accToggleAllBtn");
     if (btn) btn.textContent = anyCol ? "全部收合" : "全部展開";
@@ -288,7 +341,7 @@
     document.body.classList.toggle("accordion-mode", isAcc);
     document.getElementById("viewExpandedBtn").classList.toggle("active", !isAcc);
     document.getElementById("viewAccordionBtn").classList.toggle("active", isAcc);
-    document.querySelectorAll("#portalMain > .sec-block").forEach(function (sb) {
+    document.querySelectorAll("#portalMain .sec-block").forEach(function (sb) {
       sb.classList.toggle("collapsed", isAcc);
     });
   };
@@ -309,8 +362,17 @@
       const res = await fetch("catalog/manifest.json?v=" + VER);
       manifest = await res.json();
       const secs = (manifest.sections && manifest.sections[TAB]) || [];
-      main.innerHTML = renderFavCard() + secs.map(renderSection).join("");
+      layoutBalancedColumns("all");
       populateTopicSelect(secs);
+      let lastCols = getColCount();
+      window.addEventListener("resize", function () {
+        const nextCols = getColCount();
+        if (nextCols !== lastCols) {
+          lastCols = nextCols;
+          const sel = document.getElementById("topicSelect");
+          layoutBalancedColumns(sel ? sel.value : "all");
+        }
+      });
 
       // Update header & tab badges
       const meta = document.getElementById("brandMetaCount");
