@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🃏 Haruna | 40歲大人系ひとり旅｜專輯閃卡</title>
+<style>
+:root{--navy:#002f6c;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft JhengHei","Noto Sans TC","Hiragino Kaku Gothic ProN",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px}header small{opacity:.85}
+header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:6px;font-size:13px}
+.tts-top-wrap{max-width:760px;margin:10px auto 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sync-bar{max-width:760px;margin:8px auto 0;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.sync-bar label{font-weight:600;color:var(--navy)}
+.sync-bar input{font:inherit;padding:4px 8px;border:1px solid var(--border);border-radius:6px;width:150px}
+.sync-bar button{font:inherit;padding:4px 10px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+.sync-status{margin-left:auto;color:var(--muted);font-size:12px}
+.sync-status.ok{color:var(--green)}.sync-status.error{color:var(--red)}
+.bar{max-width:760px;margin:10px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{max-width:760px;margin:10px auto;padding:0 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{perspective:1200px;height:480px;cursor:pointer;margin-top:6px;touch-action:pan-y}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;touch-action:pan-y}
+.card:not(.flip) .back,.card.flip .front{pointer-events:none}
+.back{transform:rotateY(180deg);justify-content:flex-start;padding-top:42px;gap:6px;overflow-y:auto;touch-action:pan-y}
+.no-flip{cursor:text;user-select:text}
+.tag{position:absolute;top:12px;left:14px;font-size:12px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:var(--blue)}
+.tag.p{background:#fef3c7;color:#b45309}
+.tag.c{background:#f3e8ff;color:#7e22ce}
+.lv{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted)}
+.en{font-size:36px;font-weight:700;color:var(--navy);word-break:break-word;padding:2px 8px}
+.jp-front{font-size:22px;color:#334155;margin-top:8px;line-height:1.6;padding:2px 8px}
+.jp-front rt,.jp rt,.ex-jp rt{font-size:10px}
+body.hide-ruby rt{display:none}
+.en-back{font-size:22px;font-weight:700;color:var(--navy);word-break:break-word;padding:1px 6px}
+.card.is-phrase .en,.card.is-phrase .en-back{color:#FF6B6B}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;pointer-events:none}
+.zh{font-size:24px;font-weight:700;padding:1px 6px}
+.jp{font-size:19px;color:#334155;padding:1px 6px}
+.note{font-size:13px;color:#92400e;background:#fffbeb;border-radius:8px;padding:5px 10px}
+.ex-box{width:100%;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.ex-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ex-en{font-size:18px;font-weight:600;color:#0f172a;line-height:1.45}
+.ex-jp{font-size:18px;color:#334155;line-height:1.7}
+.ex-zh{font-size:16px;color:#475569;line-height:1.45}
+.ex-spk{flex-shrink:0;border:1px solid var(--border);background:#fff;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.src{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.src a{color:var(--blue)}
+.del-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer}
+.spk{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer}
+.act{display:flex;gap:10px;margin-top:14px}
+.act button{flex:1;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.act .no{color:var(--red);border-color:#fecaca;background:#fef2f2}.act .ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.nav{display:flex;gap:10px;margin-top:10px}.nav button{flex:1;font:inherit;padding:9px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+@media(max-width:560px){.en{font-size:28px}.jp-front{font-size:19px}.card{height:510px}.sync-bar,.tts-top-wrap{margin:8px 14px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🃏 Haruna | 40歲大人系ひとり旅｜專輯閃卡</h1><small>正面日文單字／片語（附振假名） · 反面附中英對照與雙語例句 · 🗓️ 製作：2026-12-29 22:26</small></div>
+  <a href="../index.html">← 回手札首頁</a>
+</header>
+<div class="tts-top-wrap"><div class="toolbar-controls"></div></div>
+<div class="sync-bar">
+  <label for="uIdInput">👤 使用者 ID：</label>
+  <input id="uIdInput" type="text" placeholder="輸入跨裝置同步 ID" maxlength="40">
+  <button id="bSyncUser" type="button">同步</button>
+  <span id="syncStatus" class="sync-status">本機儲存</span>
+</div>
+<div class="bar">
+  <select id="fVideo"></select>
+  <button data-ty="all" class="on">全部</button><button data-ty="v">單字</button><button data-ty="p">片語</button><button data-ty="custom" id="bCustomTab">⭐ 自訂 (0)</button>
+  <button id="bShuf">🔀 洗牌</button><button id="bUnk">只看不熟</button><button id="bRuby" type="button" title="切換顯示或隱藏日文振假名">🙈 隱藏假名</button><button id="bReset">重置進度</button>
+</div>
+<div class="stat"><span id="pos"></span><span id="prog"></span></div>
+<div class="wrap">
+  <div class="card" id="card"><div class="inner">
+    <div class="face front"><span class="tag no-flip" id="tagF"></span><span class="lv no-flip" id="lvF"></span>
+      <div class="en no-flip" id="enF"></div>
+      <div class="jp-front no-flip" id="jpF"></div>
+      <div class="btn-row"><button class="spk" id="spkFEn" type="button">🔊 英語</button><button class="spk" id="spkFJp" type="button">🔊 日語</button></div>
+      <div class="hint">點空白處翻面 · 左右滑動換張</div></div>
+    <div class="face back"><span class="tag no-flip" id="tagB"></span><span class="lv no-flip" id="lvB"></span>
+      <div class="en-back no-flip" id="enB"></div><div class="zh no-flip" id="zhB"></div><div class="jp no-flip" id="jpB"></div><div class="note no-flip" id="noteB" hidden></div>
+      <div class="btn-row" style="margin-top:4px"><button class="spk" id="spkBEn" type="button">🔊 英語</button><button class="spk" id="spkBJp" type="button">🔊 日語</button></div>
+      <div class="ex-box no-flip" id="exBox" hidden>
+        <div class="ex-label">📝 雙語例句</div>
+        <div class="ex-row"><div class="ex-en" id="exEn"></div><button class="ex-spk" id="spkExEn" type="button">🔊 EN</button></div>
+        <div class="ex-row"><div class="ex-jp" id="exJp"></div><button class="ex-spk" id="spkExJp" type="button">🔊 JP</button></div>
+        <div class="ex-zh" id="exZh"></div>
+      </div>
+      <div class="src no-flip" id="srcB"></div></div>
+  </div></div>
+  <div class="act"><button class="no" id="bNo">😵 不熟 (←)</button><button class="ok" id="bOk">✅ 記得 (→)</button></div>
+  <div class="nav"><button id="bPrev">◀ 上一張</button><button id="bNext">下一張 ▶</button></div>
+</div>
+<script src="../tts-engine.js?v=1.7" charset="utf-8"></script>
+<script src="../cloud-sync.js?v=1.2" charset="utf-8"></script>
+<script>
+const BASE_CARDS=[{"t":"v","en":"morning","pos":"n.","lv":"N5","jp":"{朝|あさ}","zh":"早晨","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-0","ex":["A quiet morning is a precious time to start the day comfortably.","{静|しず}かな{朝|あさ}は、{一日|いちにち}を{気持|きも}ちよく{始|はじ}める{大切|たいせつ}な{時間|じかん}です。","安靜的早晨是開啟愉快一天的重要時光。"]},{"t":"v","en":"sunlight","pos":"n.","lv":"N4","jp":"{日光|にっこう}","zh":"陽光","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-1","ex":["Getting morning sunlight helps keep your daily rhythm balanced and steady.","{朝|あさ}の{日光|にっこう}を{浴|あ}びると、{生活|せいかつ}のリズムが{整|ととの}います。","沐浴在早晨陽光下能幫助調整生活節奏。"]},{"t":"v","en":"warm water","pos":"n.","lv":"N5","jp":"お{湯|ゆ}","zh":"溫水；熱水","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-2","ex":["When hot water is poured, the tea opens like flowers.","お{湯|ゆ}を{注|そそ}ぐと、{茶葉|ちゃば}が{花|はな}のように{開|ひら}きます。","沖入熱水後，茶葉會像花朵一樣綻放。"]},{"t":"v","en":"relieved; peace of mind","pos":"n./v.","lv":"N4","jp":"{安心|あんしん}","zh":"放心；安心","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-3","ex":["My cat shows a relieved expression after drinking warm water slowly.","{猫|ねこ}がゆっくり{水|みず}を{飲|の}むと、{安心|あんしん}した{顔|かお}になります。","貓咪慢慢喝完水後，露出安心的表情。"]},{"t":"v","en":"preparation","pos":"n./v.","lv":"N4","jp":"{準備|じゅんび}","zh":"準備","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-4","ex":["Since I have time before class, I get ready slowly today.","{午後|ごご}のレッスンまで{時間|じかん}があるので、ゆっくり{準備|じゅんび}をします。","距離下午的課還有時間，所以我今天慢慢準備。"]},{"t":"v","en":"sunscreen","pos":"n.","lv":"N4","jp":"{日焼|ひや}け{止|ど}め","zh":"防曬乳","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-5","ex":["I always apply sunscreen to my face and hands before leaving.","{出|で}かける{前|まえ}に、{顔|かお}と{手|て}に{日焼|ひや}け{止|ど}めを{塗|ぬ}ります。","出門前我會在臉部和雙手塗上防曬乳。"]},{"t":"v","en":"skin","pos":"n.","lv":"N4","jp":"{肌|はだ}","zh":"肌膚；皮膚","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-6","ex":["This cream suits sensitive skin well and feels safe every day.","このクリームは{肌|はだ}に{優|やさ}しくて、{毎日|まいにち}{安心|あんしん}して{使|つか}えます。","這款乳液對肌膚很溫和，每天都能安心使用。"]},{"t":"v","en":"exercise","pos":"n./v.","lv":"N5","jp":"{運動|うんどう}","zh":"運動","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-7","ex":["Light exercise in the morning makes your body feel energetic again.","{朝|あさ}の{軽|かる}い{運動|うんどう}は、{体|からだ}を{元気|げんき}にしてくれます。","早上的輕度運動能讓身體恢復活力。"]},{"t":"v","en":"habit","pos":"n.","lv":"N4","jp":"{習慣|しゅうかん}","zh":"習慣","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-8","ex":["Drinking warm herbal tea every morning is my favorite daily habit.","{毎日|まいにち}{温|あたた}かいお{茶|ちゃ}を{飲|の}むのが、{私|わたし}の{朝|あさ}の{習慣|しゅうかん}です。","每天喝溫熱的茶是我最喜歡的晨間習慣。"]},{"t":"v","en":"hair","pos":"n.","lv":"N5","jp":"{髪|かみ}","zh":"頭髮","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-9","ex":["On warm summer days, I always tie my hair back neatly.","{暑|あつ}い{日|ひ}は、いつも{髪|かみ}を{後|うし}ろで{結|むす}びます。","炎熱的日子裡，我總是把頭髮往後綁起來。"]},{"t":"v","en":"vegetables","pos":"n.","lv":"N5","jp":"{野菜|やさい}","zh":"蔬菜","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-10","ex":["I kept breakfast simple with steamed vegetables and two sausages today.","{今日|きょう}の{朝|あさ}ごはんは、{蒸|む}した{野菜|やさい}とソーセージにしました。","今天的早餐簡單吃了蒸蔬菜和香腸。"]},{"t":"v","en":"courage","pos":"n.","lv":"N4","jp":"{勇気|ゆうき}","zh":"勇氣","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-11","ex":["Wearing a bold dress you love still takes a little courage.","{好|す}きな{服|ふく}を{着|き}るのにも、{少|すこ}し{勇気|ゆうき}がいります。","穿上自己喜歡的衣服有時也需要一點勇氣。"]},{"t":"v","en":"jewelry","pos":"n.","lv":"N4","jp":"{宝石|ほうせき}","zh":"珠寶；飾品","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-12","ex":["I neatly display my favorite jewelry and rings inside a box.","{小|ちい}さな{箱|はこ}に、{大切|たいせつ}な{宝石|ほうせき}や{指輪|ゆびわ}を{並|なら}べています。","我把珍愛的飾品與戒指整齊排在一個小盒子裡。"]},{"t":"v","en":"feeling; mood","pos":"n.","lv":"N4","jp":"{気持|きも}ち","zh":"心情；感覺","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-13","ex":["Seeing a soft sparkle on my hands lifts my mood right away.","{手元|てもと}が{少|すこ}しきらめくと、{気持|きも}ちがとても{軽|かる}くなります。","看到手邊微微閃耀的光澤，心情也變得輕盈許多。"]},{"t":"v","en":"oneself","pos":"n.","lv":"N4","jp":"{自分|じぶん}","zh":"自己","g":"🗾 本集生活精選詞彙（N5–N4 × A2–B1）","v":0,"id":"byharuna-14","ex":["I want to start choosing what I truly love once again.","{自分|じぶん}が{本当|ほんとう}に{好|す}きなものを、もう{一度|いちど}{選|えら}びたいです。","我想再次選擇自己真正喜歡的事物。"]},{"t":"p","en":"take one's time","lv":"N4","jp":"{時間|じかん}をかける","zh":"慢慢花時間","note":"形容悠閒不趕時間地準備","v":0,"id":"byharuna-15"},{"t":"p","en":"little by little","lv":"N4","jp":"{少|すこ}しずつ","zh":"一點一點地","note":"描寫習慣或心境的緩慢改變","v":0,"id":"byharuna-16"},{"t":"p","en":"lift one's mood","lv":"N4","jp":"{気分|きぶん}が{上|あ}がる","zh":"心情變好","note":"看到喜歡的飾品或喝熱茶時常用","v":0,"id":"byharuna-17"},{"t":"v","en":"stroll; walk","pos":"n./v.","lv":"N5","jp":"{散歩|さんぽ}","zh":"散步","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-18","ex":["On a summer afternoon, I enjoy a calm stroll along the hill.","{夏|なつ}の{午後|ごご}は、{静|しず}かな{坂道|さかみち}をのんびり{散歩|さんぽ}します。","夏日的午後，我在安靜的坡道上悠閒散步。"]},{"t":"v","en":"reservation","pos":"n./v.","lv":"N4","jp":"{予約|よやく}","zh":"預約","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-19","ex":["Popular Cantonese restaurants are sometimes hard to book without planning.","{人気|にんき}の{広東|かんとん}{料理店|りょうりてん}は、{予約|よやく}が{取|と}れないこともあります。","人氣廣東料理店有時會很難訂到位。"]},{"t":"v","en":"souvenir; gift","pos":"n.","lv":"N4","jp":"お{土産|みやげ}","zh":"伴手禮；禮物","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-20","ex":["Small bags of premium rice make lovely gifts for close friends.","{小|ちい}さな{袋|ふくろ}の{日本米|にほんまい}は、すてきなお{土産|みやげ}になります。","小包裝的日本米是非常雅緻的伴手禮。"]},{"t":"v","en":"fragrance; scent","pos":"n.","lv":"N4","jp":"{香|かお}り","zh":"香氣；香味","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-21","ex":["As soon as the door opens, a gentle traditional scent surrounds me.","{ドア}を{開|あ}けると、{優|やさ}しい{和|わ}の{香|かお}りに{包|つつ}まれます。","一打開門，柔和的和風香氣立刻包圍著我。"]},{"t":"v","en":"instructor; teacher","pos":"n.","lv":"N5","jp":"{先生|せんせい}","zh":"老師；講師","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-22","ex":["I carefully blend the natural ingredients while following the instructor.","{先生|せんせい}の説明を{聞|き}きながら、{素材|そざい}を{少|すこ}しずつ{混|ま}ぜます。","一邊聽老師的解說，一邊慢慢混合天然香料。"]},{"t":"v","en":"shape","pos":"n.","lv":"N4","jp":"{形|かたち}","zh":"形狀","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-23","ex":["I pick my favorite mold and cut the incense into neat shapes.","{好|す}きな{型|かた}を{選|えら}んで、きれいな{形|かたち}に{整|ととの}えます。","選好喜歡的模具，再整理成漂亮的形狀。"]},{"t":"v","en":"dry","pos":"v.","lv":"N4","jp":"{乾|かわ}く","zh":"乾燥；風乾","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-24","ex":["The handmade incense pieces need about three days to dry completely.","{作|つく}ったお{香|こう}は、{三日|みっか}ほどかけてゆっくり{乾|かわ}きます。","做好的和香需要花大約三天慢慢風乾。"]},{"t":"v","en":"torii gate","pos":"n.","lv":"N4","jp":"{鳥居|とりい}","zh":"鳥居","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-25","ex":["An impressive wooden gate stood right beside a tall green tree.","{大|おお}きな{木|き}の{隣|となり}に、{立派|りっぱ}な{鳥居|とりい}が{立|た}っていました。","高大的樹木旁矗立著一座莊嚴的鳥居。"]},{"t":"v","en":"lighting","pos":"n.","lv":"N4","jp":"{照明|しょうめい}","zh":"照明；燈具","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-26","ex":["Shoppers can freely mix lamp stands and shades in that store.","その{店|みせ}では、{好|す}きな{照明|しょうめい}の{組|く}み{合|あ}わせを{選|えら}べます。","在這間店裡可以自由搭配自己喜歡的燈具。"]},{"t":"v","en":"vacation; closed day","pos":"n.","lv":"N5","jp":"{休|やす}み","zh":"休假；公休","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-27","ex":["The bakery I hoped to visit was closed for summer vacation.","{行|い}きたかったパン{屋|や}さんは、{夏休|なつやす}みの{休|やす}みでした。","原本想去的麵包店剛好遇上暑假公休。"]},{"t":"v","en":"sold out","pos":"n.","lv":"N4","jp":"{売|う}り{切|き}れ","zh":"售完；賣光","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-28","ex":["By late afternoon, most popular pastries are already completely sold out.","{夕方|ゆうがた}になると、{人気|にんき}のパンはほとんど{売|う}り{切|き}れです。","一到傍晚，人氣烘焙點心大多都已經售完。"]},{"t":"v","en":"black tea","pos":"n.","lv":"N5","jp":"{紅茶|こうちゃ}","zh":"紅茶","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-29","ex":["I tried a small tasting of two regional black teas together.","{日本|にほん}の{各地|かくち}から{集|あつ}めた{紅茶|こうちゃ}を{飲|の}み{比|くら}べました。","我試飲並比較了兩款來自日本各地的和紅茶。"]},{"t":"v","en":"Japanese sweets","pos":"n.","lv":"N4","jp":"{和菓子|わがし}","zh":"和菓子","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-30","ex":["Guests may choose one traditional sweet to pair with the tea.","お{茶|ちゃ}と{一緒|いっしょ}に、{好|す}きな{和菓子|わがし}を{一|ひと}つ{選|えら}べます。","客人可以挑選一款喜歡的和菓子來配茶。"]},{"t":"v","en":"sweet","pos":"adj.","lv":"N5","jp":"{甘|あま}い","zh":"甜的","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-31","ex":["This chilled tea offers a soft peach aroma and gentle sweetness.","このお{茶|ちゃ}は{桃|もも}のような{香|かお}りと、{優|やさ}しい{甘|あま}さがあります。","這款紅茶帶著水蜜桃般的香氣與溫柔甜味。"]},{"t":"v","en":"plate; dish","pos":"n.","lv":"N5","jp":"{皿|さら}","zh":"盤子","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":1,"id":"byharuna-32","ex":["I place the finished incense on a vintage market plate.","{骨董|こっとう}{市|いち}で{買|か}ったお{皿|さら}に、{完成|かんせい}したお{香|こう}を{置|お}きます。","我把風乾完成的和香放在骨董市集買的小盤子上。"]},{"t":"p","en":"catch one's eye; be curious about","lv":"N4","jp":"{気|き}になる","zh":"很在意；令人好奇","note":"看到特別的店或點心時常用","v":1,"id":"byharuna-33"},{"t":"p","en":"relax; take it easy","lv":"N4","jp":"ゆっくりする","zh":"放輕鬆慢慢享受","note":"適合描述咖啡廳或茶館時光","v":1,"id":"byharuna-34"},{"t":"p","en":"in no time","lv":"N4","jp":"あっという{間|ま}","zh":"一轉眼之間","note":"好吃的點心一下就吃光了","v":1,"id":"byharuna-35"},{"t":"v","en":"cool","pos":"adj.","lv":"N5","jp":"{涼|すず}しい","zh":"涼爽的","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-36","ex":["The weather feels wonderfully cool and perfect for walking today.","{今日|きょう}はとても{涼|すず}しくて、{散歩|さんぽ}するのにぴったりです。","今天天氣非常涼爽，非常適合散步。"]},{"t":"v","en":"staircase; stairs","pos":"n.","lv":"N5","jp":"{階段|かいだん}","zh":"樓梯","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-37","ex":["Be extra careful climbing steep stone stairs on rainy days.","{雨|あめ}の{日|ひ}は、{急|きゅう}な{階段|かいだん}を{歩|ある}くのに{気|き}をつけます。","下雨天走陡峭石階時要特別小心。"]},{"t":"v","en":"shopping street","pos":"n.","lv":"N4","jp":"{商店街|しょうてんがい}","zh":"商店街","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-38","ex":["Around sixty small independent shops line this cozy shopping street.","{長|なが}い{商店街|しょうてんがい}には、{六十軒|ろくじっけん}ほどの{小|ちい}さなお{店|みせ}があります。","這條商店街上有大約六十間獨立小店。"]},{"t":"v","en":"kimono","pos":"n.","lv":"N5","jp":"{着物|きもの}","zh":"和服","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-39","ex":["While strolling along, I spotted a lovely secondhand kimono shop.","{歩|ある}いていると、{古着|ふるぎ}の{着物|きもの}を{売|う}るお{店|みせ}を{見|み}つけました。","散步途中，我發現了一間二手和服店。"]},{"t":"v","en":"refrigerator","pos":"n.","lv":"N5","jp":"{冷蔵庫|れいぞうこ}","zh":"冰箱","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-40","ex":["This fresh handmade cake keeps nicely in the refrigerator.","このケーキは{冷蔵庫|れいぞうこ}で{三日|みっか}ほど{日持|ひも}ちします。","這個手工蛋糕放在冰箱裡可以保存三天。"]},{"t":"v","en":"limited","pos":"n.","lv":"N4","jp":"{限定|げんてい}","zh":"限定；限量","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-41","ex":["Since everything is handmade, only a limited number are sold.","{毎日|まいにち}{手作|てづく}りなので、{売|う}る{数|かず}は{限定|げんてい}されています。","因為每天都是手工製作，販售數量有限。"]},{"t":"v","en":"ruins; remains","pos":"n.","lv":"N4","jp":"{跡|あと}","zh":"遺跡；痕跡","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-42","ex":["Only the stone remains of an old pagoda stay here.","{静|しず}かな{公園|こうえん}に、{古|ふる}い{五重塔|ごじゅうのとう}の{跡|あと}が{残|のこ}っています。","安靜的公園裡保留著古老五重塔的遺跡。"]},{"t":"v","en":"cherry blossom","pos":"n.","lv":"N5","jp":"{桜|さくら}","zh":"櫻花","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-43","ex":["In spring, pale pink cherry blossoms cover the whole avenue.","{春|はる}になると、{道|みち}の{両側|りょうがわ}に{桜|さくら}がきれいに{咲|さ}きます。","到了春天，道路兩旁會開滿粉紅色的櫻花。"]},{"t":"v","en":"tableware; vessel","pos":"n.","lv":"N4","jp":"{器|うつわ}","zh":"器皿","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-44","ex":["Delicate handmade tableware by local artists fills the quiet room.","{作家|さっか}さんが{作|つく}った{温|あたた}かい{器|うつわ}が、たくさん{並|なら}んでいます。","店裡整齊陳列著許多充滿溫度的作家器皿。"]},{"t":"v","en":"break; crack","pos":"v.","lv":"N4","jp":"{割|わ}れる","zh":"破掉；裂開","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-45","ex":["My favorite mug broke, so I am looking for another.","{大切|たいせつ}なマグカップが{割|わ}れたので、{新|あたら}しいのを{探|さが}しています。","我心愛的馬克杯破掉了，所以正在找新的。"]},{"t":"v","en":"building","pos":"n.","lv":"N5","jp":"{建物|たてもの}","zh":"建築物","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-46","ex":["A renovated historic house now welcomes guests as a bakery.","{築|ちく}百六十年になる{建物|たてもの}が、ケーキ{屋|や}になっています。","一棟有 160 年歷史的建築被改造成法式甜點店。"]},{"t":"v","en":"flower shop","pos":"n.","lv":"N5","jp":"{花屋|はなや}","zh":"花店","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-47","ex":["A tiny flower shop covered in green vines stands out.","{緑|みどり}がいっぱいの{小|ちい}さな{花屋|はなや}さんが、とても{印象的|いんしょうてき}です。","一間幾乎被綠植覆蓋的小花店令人印象深刻。"]},{"t":"v","en":"closing time","pos":"n.","lv":"N4","jp":"{閉店|へいてん}","zh":"打烊","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-48","ex":["Everything had already sold out close to the shop's closing time.","{閉店|へいてん}の{時間|じかん}に{近|ちか}かったので、パンはもうありませんでした。","因為接近打烊時間了，麵包已經全數賣光。"]},{"t":"v","en":"flavor; taste","pos":"n.","lv":"N5","jp":"{味|あじ}","zh":"味道","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-49","ex":["The cake tastes rich yet clean, never tiring to eat.","{濃|こ}くてやさしい{味|あじ}で、{何度|なんど}{食|た}べても{飽|あ}きません。","味道濃郁又溫和，吃幾次都不會膩。"]},{"t":"v","en":"afterglow; lingering feeling","pos":"n.","lv":"N4","jp":"{余韻|よいん}","zh":"餘韻","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":2,"id":"byharuna-50","ex":["The gentle afterglow of the quiet town lingers in memory.","{谷中|やなか}の{静|しず}かな{余韻|よいん}が、{心|こころ}に{優|やさ}しく{残|のこ}ります。","谷中老街寧靜的餘韻溫柔地留在心裡。"]},{"t":"p","en":"can't help but","lv":"N4","jp":"{思|おも}わず","zh":"忍不住","note":"看到可愛小店忍不住走進去","v":2,"id":"byharuna-51"},{"t":"p","en":"never get tired of","lv":"N4","jp":"{飽|あ}きない","zh":"百吃不膩；百看不厭","note":"形容耐吃又有深度的甜點","v":2,"id":"byharuna-52"},{"t":"p","en":"want to come back again","lv":"N4","jp":"また{来|き}たい","zh":"還想再來","note":"結束美好散步時的經典結尾","v":2,"id":"byharuna-53"},{"t":"v","en":"townscape; street view","pos":"n.","lv":"N4","jp":"{町並|まちな}み","zh":"街景；老街風貌","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-54","ex":["Walking along the historic storehouse townscape feels deeply enjoyable.","{古|ふる}い{蔵造|くらづく}りの{町並|まちな}みは、{歩|ある}くだけで{楽|たの}しいです。","走在古老的藏造老街街景中，光是散步就很開心。"]},{"t":"v","en":"yukata","pos":"n.","lv":"N4","jp":"{浴衣|ゆかた}","zh":"浴衣","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-55","ex":["I wore a summer yukata out for the first time in years.","{夏|なつ}の{終|お}わりに、{数年|すうねん}ぶりに{浴衣|ゆかた}を{着|き}て{出|で}かけました。","夏末時節，我時隔多年穿上浴衣出門散步。"]},{"t":"v","en":"on foot","pos":"n.","lv":"N4","jp":"{徒歩|とほ}","zh":"步行；徒步","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-56","ex":["It takes about forty minutes on foot from the station.","{駅|えき}から{神社|じんじゃ}までは、{徒歩|とほ}で四十分ほどかかります。","從車站步行到神社大約需要四十分鐘。"]},{"t":"v","en":"garden","pos":"n.","lv":"N4","jp":"{庭園|ていえん}","zh":"庭園","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-57","ex":["Guests enjoy seasonal flowers across the restaurant's spacious garden.","レストランの{広|ひろ}い{庭園|ていえん}では、{四季|しき}の{花|はな}が{楽|たの}しめます。","餐廳寬敞的庭園裡可以欣賞四季花卉。"]},{"t":"v","en":"special","pos":"adj.","lv":"N4","jp":"{特別|とくべつ}","zh":"特別的","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-58","ex":["I reserved a special private room for lunch today.","{今日|きょう}は{特別|とくべつ}な{部屋|へや}を{予約|よやく}して、ランチを{食|た}べました。","今天預約了特別包廂享用午餐。"]},{"t":"v","en":"careful; polite","pos":"adj.","lv":"N4","jp":"{丁寧|ていねい}","zh":"細心；仔細","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-59","ex":["Every dish showed careful seasoning and tasted truly delicious.","どの{料理|りょうり}も{味付|あじつ}けが{丁寧|ていねい}で、とてもおいしかったです。","每一道料理的調味都很細心，非常美味。"]},{"t":"v","en":"scenery; view","pos":"n.","lv":"N4","jp":"{景色|けしき}","zh":"景色；風景","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-60","ex":["The courtyard scenery looks completely different from the second floor.","{二階|にかい}の{窓|まど}から{見|み}る{中庭|なかにわ}の{景色|けしき}は、また{違|ちが}います。","從二樓窗戶看下去的中庭景色又別有一番風味。"]},{"t":"v","en":"bell","pos":"n.","lv":"N4","jp":"{鐘|かね}","zh":"鐘","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-61","ex":["The historic bell still marks the time four times daily.","{古|ふる}い{鐘|かね}が、{今|いま}も{一日|いちにち}{四回|よんかい}{時|とき}を{知|し}らせています。","古老的鐘至今仍每天報時四次。"]},{"t":"v","en":"shaved ice","pos":"n.","lv":"N4","jp":"かき{氷|ごおり}","zh":"刨冰","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-62","ex":["Shaved ice tastes especially wonderful on a hot summer day.","{暑|あつ}い{夏|なつ}の{日|ひ}に{食|た}べるかき{氷|ごおり}は、{格別|かくべつ}においしいです。","在炎熱夏日吃的刨冰格外美味。"]},{"t":"v","en":"pickles","pos":"n.","lv":"N4","jp":"{漬物|つけもの}","zh":"漬物；醃菜","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-63","ex":["I saw many colorful vegetable pickles inside the traditional shop.","{伝統|でんとう}のあるお{店|みせ}で、いろいろな{野菜|やさい}の{漬物|つけもの}を{見|み}ました。","我在傳統老店裡看到各式各樣的蔬菜漬物。"]},{"t":"v","en":"signboard","pos":"n.","lv":"N4","jp":"{看板|かんばん}","zh":"招牌","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-64","ex":["Historic shops with bold signboards line the busy main street.","{大|おお}きな{看板|かんばん}が{目|め}を{引|ひ}く{古|ふる}い{建物|たてもの}が{並|なら}んでいます。","兩旁排列著有著醒目大招牌的古老建築。"]},{"t":"v","en":"narrow lane; side street","pos":"n.","lv":"N4","jp":"{小道|こみち}","zh":"小路；巷弄","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-65","ex":["I followed the map down a quiet, charming side lane.","{地図|ちず}を{見|み}ながら、{雰囲気|ふんいき}のある{静|しず}かな{小道|こみち}を{歩|ある}きました。","我一邊看地圖，一邊走進充滿氛圍的安靜小路。"]},{"t":"v","en":"shrine","pos":"n.","lv":"N4","jp":"{神社|じんじゃ}","zh":"神社","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-66","ex":["The shrine looks quieter and lovelier in the soft rain.","{雨|あめ}の{中|なか}の{神社|じんじゃ}は、いつもより{静|しず}かで{綺麗|きれい}です。","雨中的神社比平時更加安靜美麗。"]},{"t":"v","en":"wind chime","pos":"n.","lv":"N4","jp":"{風鈴|ふうりん}","zh":"風鈴","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-67","ex":["I wrote an important wish on the wind chime strip.","{風鈴|ふうりん}の{短冊|たんざく}に、{大切|たいせつ}な{願|ねが}いごとを{書|か}きました。","我在風鈴的許願紙條上寫下了重要的心願。"]},{"t":"v","en":"everyday life","pos":"n.","lv":"N4","jp":"{日常|にちじょう}","zh":"日常生活","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":3,"id":"byharuna-68","ex":["After this lovely day trip, I return to everyday life.","{楽|たの}しい{小旅行|しょうりょこう}から、そろそろいつもの{日常|にちじょう}へ{戻|もど}ります。","結束愉快的小旅行，差不多該回到日常了。"]},{"t":"p","en":"save one's energy","lv":"N4","jp":"{体力|たいりょく}を{温存|おんぞん}する","zh":"保存體力","note":"穿浴衣或木屐時建議搭車保存體力","v":3,"id":"byharuna-69"},{"t":"p","en":"extraordinary; especially good","lv":"N4","jp":"{格別|かくべつ}だ","zh":"格外美味／特別棒","note":"夏天吃刨冰時超道地","v":3,"id":"byharuna-70"},{"t":"p","en":"be encouraging","lv":"N4","jp":"{励|はげ}みになる","zh":"成為莫大的鼓勵","note":"YouTube 結尾感謝觀眾常用","v":3,"id":"byharuna-71"},{"t":"v","en":"history","pos":"n.","lv":"N4","jp":"{歴史|れきし}","zh":"歷史","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-72","ex":["Today I stroll slowly through a town with long history.","{百六十年|ひゃくろくじゅうねん}の{歴史|れきし}がある{町|まち}を、{今日|きょう}はゆっくり{歩|ある}きます。","今天慢慢走在這座擁有 160 年歷史的街區。"]},{"t":"v","en":"trade","pos":"n.","lv":"N4","jp":"{貿易|ぼうえき}","zh":"貿易","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-73","ex":["Overseas trade grew quickly after the city port opened.","{港|みなと}が{開|ひら}いてから、{海外|かいがい}との{貿易|ぼうえき}が{盛|さか}んになりました。","港口開放之後，與海外的貿易變得非常興盛。"]},{"t":"v","en":"furniture","pos":"n.","lv":"N4","jp":"{家具|かぐ}","zh":"家具","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-74","ex":["Stylish antique furniture decorates the calm interior of the restaurant.","{店内|てんない}には、{古|ふる}くておしゃれな{家具|かぐ}が{並|なら}んでいます。","店內擺設著充滿復古韻味的優雅家具。"]},{"t":"v","en":"order","pos":"n./v.","lv":"N4","jp":"{注文|ちゅうもん}","zh":"點餐；訂購","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-75","ex":["I felt happy being able to order the course solo.","{一人|ひとり}でも{特別|とくべつ}なランチコースを{注文|ちゅうもん}できて{嬉|うれ}しかったです。","一個人也能點特別午餐套餐，覺得非常開心。"]},{"t":"v","en":"fortune-telling","pos":"n.","lv":"N4","jp":"{占|うらな}い","zh":"占卜；算命","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-76","ex":["Many fortune-telling shops line the lively streets of Chinatown.","{中華街|ちゅうかがい}を{歩|ある}いていると、{占|うらな}いのお{店|みせ}がたくさんあります。","走在中華街上，會看到非常多占卜小店。"]},{"t":"v","en":"promise","pos":"n.","lv":"N4","jp":"{約束|やくそく}","zh":"約定；承諾","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-77","ex":["Trust and keeping every promise matter deeply in good business.","{商売|しょうばい}では、{信用|しんよう}と{約束|やくそく}を{大切|たいせつ}にします。","在經商時，信用與約定是非常重要的。"]},{"t":"v","en":"variety; type","pos":"n.","lv":"N4","jp":"{種類|しゅるい}","zh":"種類","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-78","ex":["The upstairs teahouse offers around forty different kinds of tea.","{二階|にかい}の{茶館|ちゃかん}では、{約|やく}{四十種類|よんじゅっしゅるい}のお{茶|ちゃ}が{飲|の}めます。","二樓的茶館可以喝到大約四十種中國茶。"]},{"t":"v","en":"music performance","pos":"n./v.","lv":"N4","jp":"{演奏|えんそう}","zh":"演奏","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-79","ex":["I enjoyed warm tea while listening to a live performance.","{優|やさ}しい{生|なま}の{演奏|えんそう}を{聴|き}きながら、お{茶|ちゃ}を{楽|たの}しみました。","一邊聆聽溫柔的現場演奏，一邊享用茶點。"]},{"t":"v","en":"discovery","pos":"n./v.","lv":"N4","jp":"{発見|はっけん}","zh":"發現","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-80","ex":["Exploring the area thoroughly brings lots of exciting new discoveries.","ゆっくり{巡|めぐ}ると、{新|あたら}しい{発見|はっけん}があって{楽|たの}しいです。","慢慢細逛會帶來許多有趣的新發現。"]},{"t":"v","en":"safety","pos":"adj./n.","lv":"N4","jp":"{安全|あんぜん}","zh":"安全","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-81","ex":["People have prayed here for safe sea voyages for centuries.","{昔|むかし}から、{海|うみ}の{旅|たび}の{安全|あんぜん}を{祈|いの}ってこられました。","自古以來人們就在這裡祈求航海平安。"]},{"t":"v","en":"skin; crust","pos":"n.","lv":"N4","jp":"{皮|かわ}","zh":"皮；外皮","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-82","ex":["Roast duck stands out for its thin, wonderfully crispy skin.","{北京|ぺきん}ダックは、パリッとした{薄|うす}い{皮|かわ}が{魅力|みりょく}です。","北京烤鴨的魅力就在於酥脆的薄皮。"]},{"t":"v","en":"shopping","pos":"n./v.","lv":"N5","jp":"{買|か}い{物|もの}","zh":"購物","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-83","ex":["This shop lets visitors enjoy casual shopping for lovely teaware.","{茶器|ちゃき}や{雑貨|ざっか}の{買|か}い{物|もの}を{気軽|きがる}に{楽|たの}しめるお{店|みせ}です。","這是一間能輕鬆採買茶器與雜貨的店。"]},{"t":"v","en":"flavor; taste","pos":"n.","lv":"N4","jp":"{味|あじ}わい","zh":"風味；口感","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":4,"id":"byharuna-84","ex":["I really love this simple flavor that never gets boring.","{素朴|そぼく}で{飽|あ}きのこない{味|あじ}わいが、とても{好|す}きです。","我非常喜歡這種樸實又百吃不膩的風味。"]},{"t":"p","en":"stop by","lv":"N4","jp":"{立|た}ち{寄|よ}る","zh":"順道造訪","note":"散步看到可愛雜貨店順便逛進去","v":4,"id":"byharuna-85"},{"t":"p","en":"fall in love at first sight","lv":"N4","jp":"{一目惚|ひとめぼ}れする","zh":"一見鍾情","note":"看到超喜歡的包包或茶器時常用","v":4,"id":"byharuna-86"},{"t":"p","en":"never get tired of","lv":"N4","jp":"{飽|あ}きがこない","zh":"百吃不膩；耐看","note":"形容樸實順口的點心","v":4,"id":"byharuna-87"},{"t":"v","en":"mist; fog","pos":"n.","lv":"N4","jp":"{霧|きり}","zh":"霧；薄霧","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-88","ex":["Mountains wrapped in soft morning mist look quiet and magical.","{朝|あさ}の{霧|きり}に{包|つつ}まれた{山|やま}は、とても{幻想的|げんそうてき}です。","被晨霧包圍的山巒顯得非常夢幻。"]},{"t":"v","en":"train","pos":"n.","lv":"N5","jp":"{電車|でんしゃ}","zh":"電車","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-89","ex":["Today I leave daily life behind on this local train.","{今日|きょう}は{日常|にちじょう}を{離|はな}れて、この{電車|でんしゃ}で{旅|たび}に{出|で}ます。","今天暫時遠離日常，搭這班電車出發旅行。"]},{"t":"v","en":"air","pos":"n.","lv":"N4","jp":"{空気|くうき}","zh":"空氣","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-90","ex":["The moment I left the train, the air felt fresh.","{駅|えき}に{降|お}りると、{空気|くうき}がとてもきれいに{感|かん}じました。","一下車就覺得空氣非常清新乾淨。"]},{"t":"v","en":"atmosphere","pos":"n.","lv":"N4","jp":"{雰囲気|ふんいき}","zh":"氣氛；氛圍","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-91","ex":["The renovated farmhouse cafe creates a warm and calm atmosphere.","{古|ふる}い{家|いえ}を{使|つか}ったカフェは、{落|お}ち{着|つ}いた{雰囲気|ふんいき}です。","古民家改建的咖啡廳有著沉穩放鬆的氣氛。"]},{"t":"v","en":"pick-up","pos":"n.","lv":"N4","jp":"{迎|むか}え","zh":"接送；迎接","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-92","ex":["The friendly inn staff came to pick me up directly.","{宿|やど}の{人|ひと}が、{駅|えき}のホームまで{迎|むか}えに{来|き}てくれました。","旅館的人員特別來車站月台迎接我。"]},{"t":"v","en":"guest room","pos":"n.","lv":"N4","jp":"{客室|きゃくしつ}","zh":"客房","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-93","ex":["This quiet mountain inn only has ten small guest rooms.","この{旅館|りょかん}の{客室|きゃくしつ}は、全部で{十部屋|じゅうへや}しかありません。","這間旅館總共只有十間客房。"]},{"t":"v","en":"hot spring","pos":"n.","lv":"N4","jp":"{温泉|おんせん}","zh":"溫泉","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-94","ex":["A quiet mountain hot spring warms both body and heart.","{静|しず}かな{山|やま}の{中|なか}の{温泉|おんせん}は、{心|こころ}まで{温|あたた}めます。","安靜山林中的溫泉連心靈都能溫暖起來。"]},{"t":"v","en":"open-air bath","pos":"n.","lv":"N4","jp":"{露天風呂|ろてんぶろ}","zh":"露天溫泉","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-95","ex":["Guests may use the private open-air bath whenever it opens.","{鍵|かぎ}が{空|あ}いていれば、いつでも{貸切|かしきり}{露天風呂|ろてんぶろ}に{入|はい}れます。","只要門沒鎖，隨時都可以享受包場露天溫泉。"]},{"t":"v","en":"dinner","pos":"n.","lv":"N4","jp":"{夕食|ゆうしょく}","zh":"晚餐","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-96","ex":["Local dinner served in a private room made wonderful memories.","{個室|こしつ}でいただく{地元|じもと}の{夕食|ゆうしょく}は、{最高|さいこう}の{思|おも}い{出|で}です。","在包廂裡享用的在地晚餐成了最棒的回憶。"]},{"t":"v","en":"breakfast","pos":"n.","lv":"N5","jp":"{朝|あさ}ごはん","zh":"早餐","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-97","ex":["I ate traditional breakfast while listening to the gentle river.","{川|かわ}の{音|おと}を{聞|き}きながら、{和食|わしょく}の{朝|あさ}ごはんを{食|た}べました。","一邊聽著溪水聲，一邊享用日式早餐。"]},{"t":"v","en":"temple visit","pos":"n./v.","lv":"N4","jp":"{参拝|さんぱい}","zh":"參拜","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-98","ex":["For centuries, countless travelers came here to visit the temple.","{昔|むかし}から、{多|おお}くの{人|ひと}がこのお{寺|てら}へ{参拝|さんぱい}に{来|き}ました。","自古以來許多人都會來到這座寺廟參拜。"]},{"t":"v","en":"rest; break","pos":"n./v.","lv":"N4","jp":"{休憩|きゅうけい}","zh":"休息","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-99","ex":["I rested at the summit shelter and ate rice balls.","{山頂|さんちょう}の{休憩|きゅうけい}{所|じょ}で、おにぎりを{食|た}べて{少|すこ}し{休|やす}みました。","我在山頂的休息站吃了飯糰並稍微休息。"]},{"t":"v","en":"observation deck","pos":"n.","lv":"N4","jp":"{展望台|てんぼうだい}","zh":"展望台","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-100","ex":["On clear sunny days, travelers see the mountain from here.","{晴|は}れた{日|ひ}なら、この{展望台|てんぼうだい}から{富士山|ふじさん}が{見|み}えます。","如果是晴天，從這個展望台就能看見富士山。"]},{"t":"v","en":"luggage; bag","pos":"n.","lv":"N4","jp":"{荷物|にもつ}","zh":"行李","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":5,"id":"byharuna-101","ex":["I carefully picked souvenirs so my bag stayed nice and light.","{荷物|にもつ}が{重|おも}くなるので、{買|か}うお{土産|みやげ}を{厳選|げんせん}しました。","因為怕行李太重，所以我精選了伴手禮。"]},{"t":"p","en":"make a detour; stop by","lv":"N4","jp":"{寄|よ}り{道|みち}する","zh":"順道繞去","note":"搭車去旅館前先在順路車站逛咖啡館","v":5,"id":"byharuna-102"},{"t":"p","en":"feel deeply healed","lv":"N4","jp":"{心|こころ}から{癒|いや}される","zh":"從心底被療癒","note":"泡溫泉或在安靜山林裡常用","v":5,"id":"byharuna-103"},{"t":"p","en":"legs freeze from fear","lv":"N4","jp":"{足|あし}がすくむ","zh":"嚇到腳軟","note":"爬又陡又高的石階時超傳神","v":5,"id":"byharuna-104"},{"t":"v","en":"Japanese inn","pos":"n.","lv":"N4","jp":"{旅館|りょかん}","zh":"日式旅館","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-105","ex":["This historic Japanese inn carries three hundred years of heritage.","この{古|ふる}い{旅館|りょかん}には、{三百年|さんびゃくねん}の{歴史|れきし}があります。","這間古老的日式旅館擁有三百年的歷史。"]},{"t":"v","en":"hallway; corridor","pos":"n.","lv":"N4","jp":"{廊下|ろうか}","zh":"走廊","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-106","ex":["The complex wooden hallways and stairs feel like a maze.","{木造|もくぞう}の{廊下|ろうか}や{階段|かいだん}は、まるで{迷路|めいろ}のようです。","木造的走廊與樓梯彷彿一座迷宮。"]},{"t":"v","en":"forecast","pos":"n.","lv":"N4","jp":"{予報|よほう}","zh":"預報","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-107","ex":["It is cold enough today for a winter snow forecast.","{今日|きょう}は{雪|ゆき}の{予報|よほう}が{出|で}るほど、とても{寒|さむ}いです。","今天冷到連天氣預報都出現了降雪通知。"]},{"t":"v","en":"fatigue; tiredness","pos":"n.","lv":"N4","jp":"{疲|つか}れ","zh":"疲勞","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-108"},{"t":"v","en":"sashimi","pos":"n.","lv":"N5","jp":"{刺身|さしみ}","zh":"生魚片","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-109","ex":["The fresh sashimi served at dinner tasted remarkably delicious.","{夕食|ゆうしょく}に{出|で}た{新鮮|しんせん}なお{刺身|さしみ}が、{本当|ほんとう}においしかったです。","晚餐端出的新鮮生魚片真的非常美味。"]},{"t":"v","en":"temperature","pos":"n.","lv":"N4","jp":"{温度|おんど}","zh":"溫度","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-110","ex":["Although hot at first, the water temperature soon feels ideal.","{最初|さいしょ}は{熱|あつ}くても、{慣|な}れるとちょうどいい{温度|おんど}です。","雖然一開始覺得燙，習慣後溫度剛剛好。"]},{"t":"v","en":"breakfast","pos":"n.","lv":"N4","jp":"{朝食|ちょうしょく}","zh":"早餐","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-111","ex":["Stepping into the hallway brought a delicious breakfast aroma.","{朝|あさ}の{廊下|ろうか}に{出|で}ると、{朝食|ちょうしょく}のいい{香|かお}りがしました。","早上走出走廊，就聞到早餐陣陣的香氣。"]},{"t":"v","en":"stroll; walk","pos":"n./v.","lv":"N4","jp":"{散策|さんさく}","zh":"散步；漫遊","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-112","ex":["I take a peaceful stroll around the nearby park first.","チェックアウトの{前|まえ}に、{近|ちか}くの{公園|こうえん}を{散策|さんさく}します。","退房前先到附近的公園散步一下。"]},{"t":"v","en":"weather","pos":"n.","lv":"N5","jp":"{天気|てんき}","zh":"天氣","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-113","ex":["The sky is bright and the weather feels lovely today.","{今日|きょう}はよく{晴|は}れて、とてもいい{天気|てんき}ですね。","今天晴空萬里，天氣真是太好了。"]},{"t":"v","en":"fishing port","pos":"n.","lv":"N4","jp":"{漁港|ぎょこう}","zh":"漁港","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-114","ex":["Fishing boats line the harbor in this lively seaside town.","{漁船|ぎょせん}が{並|なら}ぶ{漁港|ぎょこう}は、{港町|みなとまち}らしい{景色|けしき}です。","停滿漁船的漁港展現出充滿港町風情的景色。"]},{"t":"v","en":"dining hall; eatery","pos":"n.","lv":"N4","jp":"{食堂|しょくどう}","zh":"食堂","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-115","ex":["I ate fresh local fish inside the second-floor market diner.","{市場|いちば}の{二階|にかい}にある{食堂|しょくどう}で、{新鮮|しんせん}な{魚|さかな}を{食|た}べました。","我在市場二樓的食堂享用了新鮮魚料理。"]},{"t":"v","en":"tradition","pos":"n.","lv":"N4","jp":"{伝統|でんとう}","zh":"傳統","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-116","ex":["I tried a traditional craft that highlights natural wood colors.","{木|き}の{色|いろ}を生かす{伝統|でんとう}{工芸|こうげい}を{体験|たいけん}しました。","我體驗了善用木材天然色澤的傳統工藝。"]},{"t":"v","en":"wood; timber","pos":"n.","lv":"N4","jp":"{木材|もくざい}","zh":"木材","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-117","ex":["Artisans combine different woods to form delicate geometric patterns.","さまざまな{木材|もくざい}を{組|く}み{合|あ}わせて、きれいな{模様|もよう}を{作|つく}ります。","工匠將各式木材拼接出精緻的幾何圖案。"]},{"t":"v","en":"absorbed; focused","pos":"adj./n.","lv":"N4","jp":"{夢中|むちゅう}","zh":"投入；著迷","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-118","ex":["Working quietly makes me forget time and become fully absorbed.","{静|しず}かに{作業|さぎょう}していると、つい{時間|じかん}を{忘|わす}れて{夢中|むちゅう}になります。","安靜製作時，會不知不覺忘記時間而投入其中。"]},{"t":"v","en":"tour; visit","pos":"n./v.","lv":"N4","jp":"{見学|けんがく}","zh":"參觀","g":"🗾 本集旅遊精選詞彙（N5–N4 × A2–B1）","v":6,"id":"byharuna-119","ex":["If you ask the staff, you can tour the garden.","{従業員|じゅうぎょういん}に{声|こえ}をかければ、{二階|にかい}や{庭園|ていえん}も{見学|けんがく}できます。","只要跟員工打聲招呼，就能參觀二樓與庭園。"]},{"t":"p","en":"warm to the core","lv":"N4","jp":"{芯|しん}まで{温|あたた}まる","zh":"暖到身體最深處","note":"冬天泡湯或喝熱湯時超好用","v":6,"id":"byharuna-120"},{"t":"p","en":"unmistakably delicious","lv":"N4","jp":"{間違|まちが}いのないおいしさ","zh":"絕對不會錯的美味","note":"形容經典必吃組合","v":6,"id":"byharuna-121"},{"t":"p","en":"feel like a child again","lv":"N4","jp":"{童心|どうしん}に{帰|かえ}る","zh":"找回童心","note":"專注做手作體驗時非常貼切","v":6,"id":"byharuna-122"}];
+const VIDEOS=[{"name":"EP 1 · 40歲的早晨日常：重新選擇自己真正喜歡的事（11 分）","file":"../byharuna/HR_01_8k0elC4TreU.html"},{"name":"EP 2 · 神樂坂夏日一人散步：體驗和香製作與日本紅茶（20 分）","file":"../byharuna/HR_02_Oj_LtiJG5Y4.html"},{"name":"EP 3 · 東京谷中一人夏休：老街、古寺、器皿與兩間絕品甜點（16 分）","file":"../byharuna/HR_03_Xr2XPwcqLgY.html"},{"name":"EP 4 · 川越浴衣一日旅：小江戸藏造、抹茶刨冰與雨中冰川神社（17 分）","file":"../byharuna/HR_04_Qip8m391eLU.html"},{"name":"EP 5 · 橫濱中華街大人系散步：上海菜、二胡茶館與媽祖廟夜色（20 分）","file":"../byharuna/HR_05_BtKDVeRhx6k.html"},{"name":"EP 6 · 霧中秘境身延山：船山溫泉一軒宿、古民家咖啡與久遠寺（35 分）","file":"../byharuna/HR_06_DooryW2DFXA.html"},{"name":"EP 7 · 湯河原江戶溫泉宿與小田原：寄木細工、老宅茶點與夜城（19 分）","file":"../byharuna/HR_07_CLqUHVGlAZ8.html"}];
+const DECK_ID="byharuna";
+const PRIMARY_LANG="ja";
+let customCards=[];
+let CARDS=BASE_CARDS.slice();
+let prog={};
+let ty="all",vid="all",onlyUnk=false,list=[],idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$2"), main=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,"$1");
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}}
+function rebuildCardPool(keepOrder){
+  const prevIds=keepOrder?new Set(CARDS.map(c=>c.id)):null;
+  if(!keepOrder){
+    CARDS=BASE_CARDS.concat(customCards);
+    shuffleArray(CARDS);
+  } else {
+    const customMap=new Map(customCards.map(c=>[c.id,c]));
+    CARDS=CARDS.filter(c=>!c.custom||customMap.has(c.id)).map(c=>c.custom?customMap.get(c.id):c);
+    customCards.forEach(c=>{if(!prevIds.has(c.id))CARDS.unshift(c)});
+  }
+  $("bCustomTab").textContent="⭐ 自訂 ("+customCards.length+")";
+  $("fVideo").innerHTML='<option value="all">全部影片（'+CARDS.length+'）</option>'+VIDEOS.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+' ('+BASE_CARDS.filter(c=>c.v==i).length+')</option>').join("")+(customCards.length?'<option value="custom">⭐ 我的自訂卡片 ('+customCards.length+')</option>':'');
+  if(vid!=="all"&&vid!=="custom"&&Number(vid)>=VIDEOS.length)vid="all";
+  $("fVideo").value=vid;
+}
+rebuildCardPool(false);
+
+const syncCtrl = window.FlashcardCloudSync.create({
+  deckId: DECK_ID,
+  onCustomCardsLoaded: function(loadedCustom){
+    customCards = Array.isArray(loadedCustom) ? loadedCustom : [];
+    rebuildCardPool(true);
+  },
+  onProgressLoaded: function(loadedProg, uid){
+    prog = loadedProg || {};
+    $("uIdInput").value = uid;
+    build();
+  },
+  onStatusChange: function(state, text){
+    const el = $("syncStatus");
+    el.textContent = text;
+    el.className = "sync-status" + (state==="ok"?" ok":state==="error"?" error":"");
+  }
+});
+
+function build(){
+  list=CARDS.filter(c=>{
+    const matchTy = ty==="all" || (ty==="custom" ? Boolean(c.custom) : c.t===ty);
+    const matchVid = vid==="all" || (vid==="custom" ? Boolean(c.custom) : (!c.custom && c.v==vid));
+    return matchTy && matchVid && (!onlyUnk || prog[c.id]!=="ok");
+  });
+  idx=Math.min(idx,Math.max(0,list.length-1));show();
+}
+function show(){
+  const c=list[idx];$("card").classList.remove("flip");
+  const known=CARDS.filter(x=>prog[x.id]==="ok").length;
+  $("prog").textContent="已記得 "+known+" / "+CARDS.length;
+  if(!c){$("card").classList.remove("is-phrase");$("pos").textContent="沒有符合的卡片";$("enF").textContent="🎉";$("jpF").innerHTML="";$("enB").textContent="";$("zhB").textContent="";$("jpB").innerHTML="";$("exBox").hidden=true;$("srcB").innerHTML="";return}
+  $("card").classList.toggle("is-phrase",c.t==="p");
+  $("pos").textContent=(idx+1)+" / "+list.length;
+  const tagText = c.custom ? "⭐ 自訂" : (c.t=="v"?"單字"+(c.pos?" · "+c.pos:""):"片語");
+  $("tagF").textContent=$("tagB").textContent=tagText;
+  $("tagF").className=$("tagB").className="tag no-flip"+(c.custom?" c":(c.t=="p"?" p":""));
+  $("lvF").textContent=$("lvB").textContent=c.lv||"";
+  if(PRIMARY_LANG==="ja"){
+    $("enF").innerHTML=ruby(c.jp||"");$("jpF").textContent=c.en||"";
+    $("enB").innerHTML=ruby(c.jp||"");$("zhB").textContent=c.zh||"";$("jpB").textContent=c.en||"";
+  } else {
+    $("enF").textContent=c.en;$("jpF").innerHTML=ruby(c.jp||"");
+    $("enB").textContent=c.en;$("zhB").textContent=c.zh||"";$("jpB").innerHTML=ruby(c.jp||"");
+  }
+  const n=$("noteB");n.hidden=!c.note;n.textContent=c.note?"💡 "+c.note:"";
+  if(c.ex && c.ex.length>=1 && c.ex[0]){
+    $("exBox").hidden=false;
+    $("exEn").textContent=c.ex[0]||"";
+    $("exJp").innerHTML=ruby(c.ex[1]||"");
+    $("exZh").textContent=c.ex[2]||"";
+  } else {
+    $("exBox").hidden=true;
+  }
+  if(c.custom){
+    const srcHtml = c.src_url ? ('來源：<a href="'+esc(c.src_url)+'" target="_blank">'+esc(c.src_title||"教材自訂")+'</a>') : ('來源：'+esc(c.src_title||"教材自訂"));
+    $("srcB").innerHTML = srcHtml + ' <button type="button" class="del-btn" id="bDelCustom">🗑️ 刪除此自訂卡</button>';
+    const delBtn=$("bDelCustom");
+    if(delBtn) delBtn.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("確定刪除自訂卡片「"+c.en+"」？")) return;
+      customCards=customCards.filter(x=>x.id!==c.id);
+      delete prog[c.id];
+      rebuildCardPool(true);
+      build();
+      syncCtrl.removeCustomCard(c.id);
+    };
+  } else {
+    const v=VIDEOS[c.v];
+    $("srcB").innerHTML=v?('來源：<a href="'+v.file+'" target="_blank">'+esc(v.name)+'</a>'):"";
+  }
+}
+const flip=()=>$("card").classList.toggle("flip");
+function mark(v){const c=list[idx];if(!c)return;prog[c.id]=v;syncCtrl.pushToCloud(prog,false);next()}
+function next(){if(!list.length)return;idx=(idx+1)%list.length;show()}
+function prev(){if(!list.length)return;idx=(idx-1+list.length)%list.length;show()}
+let tStartX=0,tStartY=0,tLastX=0,tLastY=0,tStartT=0,tLock="",tStartSel="",swipedAt=0;
+const getSel=()=>window.getSelection?String(window.getSelection()):"";
+$("card").addEventListener("touchstart",e=>{
+  if(!e.touches||e.touches.length!==1)return;
+  tStartX=tLastX=e.touches[0].clientX;
+  tStartY=tLastY=e.touches[0].clientY;
+  tStartT=Date.now();
+  tLock="";
+  tStartSel=getSel();
+},{passive:true});
+$("card").addEventListener("touchmove",e=>{
+  if(!tStartT||!e.touches||!e.touches.length)return;
+  tLastX=e.touches[0].clientX;
+  tLastY=e.touches[0].clientY;
+  const dx=tLastX-tStartX,dy=tLastY-tStartY;
+  if(!tLock){
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.15)tLock="x";
+    else if(Math.abs(dy)>10)tLock="y";
+  }
+  if(tLock==="x"&&e.cancelable)e.preventDefault();
+},{passive:false});
+function finishSwipe(endX,endY){
+  if(!tStartT)return;
+  const dx=endX-tStartX,dy=endY-tStartY,dt=Date.now()-tStartT;
+  const lock=tLock;
+  tStartT=0;tLock="";
+  if(lock==="y")return;
+  if(dt>=650){
+    const curSel=getSel();
+    if(curSel&&curSel!==tStartSel)return;
+  }
+  if(dt<900&&Math.abs(dx)>=38&&Math.abs(dx)>Math.abs(dy)*1.15){
+    swipedAt=Date.now();
+    if(dx<0)next();else prev();
+  }
+}
+$("card").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches.length)return;
+  finishSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:true});
+$("card").addEventListener("touchcancel",()=>{
+  if(tLock==="x")finishSwipe(tLastX,tLastY);
+  else{tStartT=0;tLock=""}
+},{passive:true});
+$("card").addEventListener("click",e=>{
+  if(Date.now()-swipedAt<400){e.stopPropagation();e.preventDefault();return}
+  if(!e.target.closest("button,a,.no-flip"))flip();
+},true);
+$("spkFEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkFJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkBEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c)speakText(c.en,"en-US",e.currentTarget)};
+$("spkBJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.jp)speakText(main(c.jp),"ja-JP",kana(c.jp),e.currentTarget)};
+$("spkExEn").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[0])speakText(c.ex[0],"en-US",e.currentTarget)};
+$("spkExJp").onclick=e=>{e.stopPropagation();const c=list[idx];if(c&&c.ex&&c.ex[1])speakText(main(c.ex[1]),"ja-JP",kana(c.ex[1]),e.currentTarget)};
+if(PRIMARY_LANG==="ja"){
+  $("spkFJp").parentNode.insertBefore($("spkFJp"),$("spkFEn"));
+  $("spkBJp").parentNode.insertBefore($("spkBJp"),$("spkBEn"));
+  const rEn=$("exEn").parentNode, rJp=$("exJp").parentNode;
+  rJp.parentNode.insertBefore(rJp,rEn);
+}
+$("bOk").onclick=()=>mark("ok");$("bNo").onclick=()=>mark("no");$("bNext").onclick=next;$("bPrev").onclick=prev;
+$("fVideo").onchange=e=>{vid=e.target.value;idx=0;build()};
+document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ty]").forEach(x=>x.classList.remove("on"));b.classList.add("on");ty=b.dataset.ty;idx=0;build()});
+$("bShuf").onclick=()=>{shuffleArray(CARDS);idx=0;build()};
+$("bUnk").onclick=e=>{onlyUnk=!onlyUnk;e.currentTarget.classList.toggle("on",onlyUnk);idx=0;build()};
+const RUBY_KEY="album_cards_hide_ruby_v1";
+let hideRuby=false;try{hideRuby=localStorage.getItem(RUBY_KEY)==="1"}catch(_){}
+function applyRuby(){document.body.classList.toggle("hide-ruby",hideRuby);$("bRuby").classList.toggle("on",hideRuby);$("bRuby").textContent=hideRuby?"👁️ 顯示假名":"🙈 隱藏假名"}
+$("bRuby").onclick=()=>{hideRuby=!hideRuby;try{localStorage.setItem(RUBY_KEY,hideRuby?"1":"0")}catch(_){}applyRuby()};
+applyRuby();
+$("bReset").onclick=()=>{if(confirm("清除目前使用者在本專輯的記憶進度？")){prog={};syncCtrl.pushToCloud(prog,true);build()}};
+$("bSyncUser").onclick=()=>{const v=$("uIdInput").value.trim();if(v)syncCtrl.switchUser(v)};
+$("uIdInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();if(v)syncCtrl.switchUser(v)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")mark("ok");else if(e.key==="ArrowLeft")mark("no");
+  else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")prev()});
+syncCtrl.pullFromCloud();
+</script>
+</body>
+</html>
