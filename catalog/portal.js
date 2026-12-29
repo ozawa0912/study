@@ -284,14 +284,31 @@
     } catch (_) { return []; }
   }
 
+  window.removePortalFav = function (href) {
+    const list = loadFavs().filter(function (it) { return it && it.href !== href; });
+    try {
+      localStorage.setItem(favKey(currentUid), JSON.stringify(list));
+      localStorage.setItem("bilingual_favorites_ts_v1::" + currentUid, String(Date.now()));
+    } catch (_) {}
+    if (window.BilingualCloudSync && typeof window.BilingualCloudSync.pushFavorites === "function") {
+      try { window.BilingualCloudSync.pushFavorites(currentUid, list); } catch (_) {}
+    }
+    renderFavorites();
+  };
+
   function renderFavCard() {
     const list = loadFavs();
     const body = list.length
       ? '<ul class="headline-list">' + list.map(function (it) {
+          const href = String(it.href || "");
+          const safeHref = esc(href).replace(/'/g, "&#39;");
           return (
-            '<li class="headline-item dir-item"><a class="h-link" href="' + esc(it.href || "") + '">' +
-            '<span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + esc(it.title || it.href || "") + '</span></span>' +
-            '</a></li>'
+            '<li class="headline-item dir-item fav-item-row">' +
+            '<a class="h-link" href="' + esc(href) + '">' +
+            '<span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + esc(it.title || href) + '</span></span>' +
+            '</a>' +
+            '<button type="button" class="fav-del-btn" title="從我的最愛移除" aria-label="移除" onclick="window.removePortalFav(\'' + safeHref + '\')">×</button>' +
+            '</li>'
           );
         }).join("") + '</ul>'
       : '<div class="lazy-loading" style="padding:8px 4px;">尚未加入最愛教材。開啟教材後點「☆ 加入最愛」，就會顯示在這裡（跨分頁共用）。</div>';
