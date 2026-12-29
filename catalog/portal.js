@@ -219,10 +219,32 @@
     } catch (_) { return []; }
   }
 
+  function renderFavCard() {
+    const list = loadFavs();
+    const body = list.length
+      ? '<ul class="headline-list">' + list.map(function (it) {
+          return (
+            '<li class="headline-item dir-item"><a class="h-link" href="' + esc(it.href || "") + '">' +
+            '<span class="h-main"><span class="dot dot-2"></span><span class="h-title">' + esc(it.title || it.href || "") + '</span></span>' +
+            '</a></li>'
+          );
+        }).join("") + '</ul>'
+      : '<div class="lazy-loading" style="padding:8px 4px;">尚未加入最愛教材。開啟教材後點「☆ 加入最愛」，就會顯示在這裡（跨分頁共用）。</div>';
+    return (
+      '<section class="sec-block theme-fav" data-topic="favorites" id="favSection">' +
+      '<div class="sec-head"><h2>⭐ 我的最愛</h2><span class="sec-count">' + list.length + ' 篇</span></div>' +
+      '<div class="unit-group">' + body + '</div></section>'
+    );
+  }
+
   function renderFavorites() {
     const list = loadFavs();
     const badge = document.getElementById("favTabBadge");
     if (badge) badge.textContent = String(list.length);
+    const favSec = document.getElementById("favSection");
+    if (favSec) {
+      favSec.outerHTML = renderFavCard();
+    }
     const body = document.getElementById("favDrawerList");
     if (!body) return;
     if (!list.length) {
@@ -239,6 +261,11 @@
   }
 
   window.toggleFavDrawer = function () {
+    const favSec = document.getElementById("favSection");
+    if (favSec) {
+      favSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     const drawer = document.getElementById("favDrawer");
     const btn = document.getElementById("favTabBtn");
     if (!drawer) return;
@@ -282,7 +309,7 @@
       const res = await fetch("catalog/manifest.json?v=" + VER);
       manifest = await res.json();
       const secs = (manifest.sections && manifest.sections[TAB]) || [];
-      main.innerHTML = secs.map(renderSection).join("");
+      main.innerHTML = renderFavCard() + secs.map(renderSection).join("");
       populateTopicSelect(secs);
 
       // Update header & tab badges
