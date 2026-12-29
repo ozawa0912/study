@@ -67,7 +67,10 @@
 
   function renderSection(sec) {
     const groupsHtml = sec.groups.map(function (g) {
-      let h = '<div class="unit-group">';
+      const gid = g.listId === "sayuriPodcastList" ? ' id="sayuriPodcastGroup" style="margin-top:14px;"'
+        : (g.listId === "boSlowEnglishList" || g.listId === "paigeSlowEnglishList") ? ' style="margin-top:14px;padding-top:12px;border-top:1px dashed #64748b;"'
+        : "";
+      let h = '<div class="unit-group"' + gid + '>';
       if (g.label) h += '<div class="unit-label">' + esc(g.label) + '</div>';
       (g.cards || []).forEach(function (c) {
         h += '<a class="album-card-link" href="' + esc(c.h) + '" target="_blank" rel="noopener"><span>' + esc(c.t) + '</span><span>↗</span></a>';
