@@ -726,7 +726,6 @@ def write_tab_page(filename: str, tab_key: str, page_title: str, manifest: dict)
       <a class="tab-link{' active' if tab_key == 'en' else ''}" href="index.html">🇺🇸 英文教材 <span class="tab-badge" id="badge_en">{c['en']:,}</span></a>
       <a class="tab-link{' active' if tab_key == 'ja' else ''}" href="ja.html">🇯🇵 日文教材 <span class="tab-badge" id="badge_ja">{c['ja']:,}</span></a>
       <a class="tab-link{' active' if tab_key == 'mix' else ''}" href="mix.html">🌐 綜合・閃卡 <span class="tab-badge" id="badge_mix">{c['mix']:,}</span></a>
-      <button type="button" class="tab-link" id="favTabBtn" onclick="toggleFavDrawer()">⭐ 我的最愛 <span class="tab-badge" id="favTabBadge">0</span></button>
     </div>
     <div class="filter-right" style="padding:6px 0;">
       <select id="topicSelect" class="topic-select" onchange="applyTopicFilter()" aria-label="依專輯篩選">
