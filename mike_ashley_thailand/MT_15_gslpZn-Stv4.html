@@ -367,7 +367,7 @@
   <aside class="video-pane" id="videoPane">
     <div class="video-frame-wrap" id="videoFrameWrap">
       <div id="ytPlayerMount" style="width:100%;height:100%;">
-        <iframe id="ytPlayer" src="https://www.youtube.com/embed/gslpZn-Stv4?rel=0&modestbranding=1&enablejsapi=1&playsinline=1" title="EP 15 · 清萊夜市小吃大冒險：炸豬肉、紫花餃與烤水母（14 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe id="ytPlayer" src="https://www.youtube.com/embed/gslpZn-Stv4?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&cc_load_policy=0&iv_load_policy=3" title="EP 15 · 清萊夜市小吃大冒險：炸豬肉、紫花餃與烤水母（14 分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <button class="fs-exit-btn" type="button" onclick="toggleCustomFullscreen()">✕ 離開全螢幕</button>
       <div id="videoSubOverlay" class="video-sub-overlay is-empty" title="可按住上下拖曳調整字幕高度">
@@ -1182,9 +1182,23 @@ document.addEventListener("click", function(e){
     if (!window.YT || !YT.Player) return;
     ytPlayer = new YT.Player("ytPlayer", {
       events: {
-        onReady: function(){ ytReady = true; },
+        onReady: function(ev){
+          ytReady = true;
+          try {
+            const p = (ev && ev.target) ? ev.target : ytPlayer;
+            if (p && typeof p.unloadModule === "function") { p.unloadModule("captions"); p.unloadModule("cc"); }
+            if (p && typeof p.setOption === "function") { p.setOption("captions", "track", {}); }
+          } catch (_) {}
+        },
         onStateChange: function(ev){
           isPlayingState = (ev && ev.data === 1);
+          if (ev && (ev.data === 1 || ev.data === 3)) {
+            try {
+              const p = ev.target || ytPlayer;
+              if (p && typeof p.unloadModule === "function") { p.unloadModule("captions"); p.unloadModule("cc"); }
+              if (p && typeof p.setOption === "function") { p.setOption("captions", "track", {}); }
+            } catch (_) {}
+          }
           syncPlayBtnLabel();
           if (isPlayingState && autoPipOpened) {
             autoPipOpened = false;
