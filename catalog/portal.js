@@ -174,8 +174,20 @@
     const favEl = favTmp.firstElementChild;
     if (favEl) cols[0].appendChild(favEl);
 
-    // 2. Balance every section into the currently shortest column (zero whitespace!)
+    // 1b. Pin Slow English right below Favorites in Column 1, Row 2 (on English tab)
+    const remaining = [];
     filtered.forEach(function (sec) {
+      if (sec.topic === "album-slow-english") {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = renderSection(sec);
+        if (tmp.firstElementChild) cols[0].appendChild(tmp.firstElementChild);
+      } else {
+        remaining.push(sec);
+      }
+    });
+
+    // 2. Balance every other section into the currently shortest column (zero whitespace!)
+    remaining.forEach(function (sec) {
       const tmp = document.createElement("div");
       tmp.innerHTML = renderSection(sec);
       const el = tmp.firstElementChild;
