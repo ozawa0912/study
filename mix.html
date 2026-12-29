@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>綜合・閃卡｜雙語學習手札</title>
+<link rel="stylesheet" href="catalog/portal.css?v=202612300009">
+</head>
+<body data-tab="mix" data-ver="202612300009">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <h1>雙語學習手札</h1>
+      <span class="brand-meta"><span id="brandMetaCount">1,476 篇有聲教材</span> · <span id="lastUpdated">最後更新：2026-12-30 00:09</span></span>
+    </div>
+    <div class="masthead-tools">
+      <button type="button" class="uid-pill" id="uidPillBtn" onclick="switchPortalUid()" title="點擊切換使用者 ID（跨分頁共用我的最愛）">👤 ID: <span id="uidLabel">...</span></button>
+      <input id="searchInput" class="search-box" type="search" placeholder="搜尋全站 1,476 篇教材..." oninput="onPortalSearch()">
+    </div>
+  </div>
+</header>
+
+<nav class="tab-bar" aria-label="語言分類分頁">
+  <div class="tab-bar-inner">
+    <div class="tab-links">
+      <a class="tab-link" href="index.html">🇺🇸 英文教材 <span class="tab-badge" id="badge_en">858</span></a>
+      <a class="tab-link" href="ja.html">🇯🇵 日文教材 <span class="tab-badge" id="badge_ja">570</span></a>
+      <a class="tab-link active" href="mix.html">🌐 綜合・閃卡 <span class="tab-badge" id="badge_mix">48</span></a>
+      <button type="button" class="tab-link" id="favTabBtn" onclick="toggleFavDrawer()">⭐ 我的最愛 <span class="tab-badge" id="favTabBadge">0</span></button>
+    </div>
+    <div class="filter-right" style="padding:6px 0;">
+      <select id="topicSelect" class="topic-select" onchange="applyTopicFilter()" aria-label="依專輯篩選">
+        <option value="all">📑 本頁全部專輯</option>
+      </select>
+      <div class="view-switch" role="group" aria-label="目錄檢視方式">
+        <button id="viewExpandedBtn" class="view-btn active" type="button" onclick="setViewMode('expanded')">📋 全部展開</button>
+        <button id="viewAccordionBtn" class="view-btn" type="button" onclick="setViewMode('accordion')">📂 下拉折疊</button>
+      </div>
+      <button id="accToggleAllBtn" class="acc-all-btn" type="button" onclick="toggleAllAccordions()">全部展開</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="searchResultsWrap" class="search-results-wrap">
+    <div class="sr-head">
+      <span id="searchResultsCount">搜尋中…</span>
+      <button type="button" class="view-btn" onclick="clearPortalSearch()">✕ 清除搜尋</button>
+    </div>
+    <ul id="searchResultsList" class="sr-list"></ul>
+  </div>
+
+  <section id="favDrawer" class="sec-block theme-fav fav-drawer" data-topic="favorites">
+    <div class="sec-head">
+      <h2>⭐ 我的最愛（跨分頁共用）</h2>
+      <button type="button" class="view-btn" onclick="toggleFavDrawer()">收合</button>
+    </div>
+    <ul id="favDrawerList" class="sr-list" style="padding-top:6px;"></ul>
+  </section>
+
+  <div id="portalMain">
+    <div class="lazy-loading">⏳ 正在載入教材目錄…</div>
+  </div>
+</main>
+
+<button id="backTopBtn" class="back-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="回到頁面頂端">⬆ 頂端</button>
+
+<script src="cloud-sync.js?v=1.3" charset="utf-8"></script>
+<script src="catalog/portal.js?v=202612300009" charset="utf-8"></script>
+</body>
+</html>
