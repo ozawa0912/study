@@ -35,7 +35,8 @@
     line-height: 1.55;
     font-size: 15px;
   }
-  body.hide-zh .cue-zh, body.hide-zh .live-zh, body.hide-zh .fs-zh { display: none; }
+  body.mode-en .cue-zh, body.mode-en .live-zh, body.mode-en .fs-zh { display: none !important; }
+  body.mode-zh .cue-en, body.mode-zh .live-en, body.mode-zh .fs-en { display: none !important; }
 
   /* Sticky top toolbar */
   .toolbar {
@@ -239,29 +240,13 @@
     border: 1px solid rgba(255, 255, 255, .28) !important;
     border-left: 4px solid var(--accent) !important;
     text-align: center !important;
-    padding: 8px 18px 14px !important;
+    padding: 10px 18px 12px !important;
     z-index: 2010 !important;
     backdrop-filter: blur(6px);
     cursor: move;
     touch-action: none;
     user-select: none;
     box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
-  }
-  .sub-drag-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: .68rem;
-    color: #94a3b8;
-    margin-bottom: 3px;
-    cursor: grab;
-  }
-  .sub-drag-bar:active { cursor: grabbing; }
-  .video-card:fullscreen .sub-drag-bar,
-  .video-card:-webkit-full-screen .sub-drag-bar,
-  body.fs-video-sub .sub-drag-bar {
-    display: flex;
   }
   .sub-resize-handle {
     display: none;
@@ -285,17 +270,37 @@
   body.fs-video-sub .sub-resize-handle {
     display: flex;
   }
-  .sub-box-mini-btn {
-    background: rgba(255, 255, 255, .14);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: .66rem;
-    font-weight: 700;
-    cursor: pointer;
+  .fs-only-ctrl { display: none; }
+  .video-card:fullscreen .fs-only-ctrl,
+  .video-card:-webkit-full-screen .fs-only-ctrl,
+  body.fs-video-sub .fs-only-ctrl {
+    display: inline-block;
   }
-  .sub-box-mini-btn:hover { background: rgba(255, 255, 255, .28); }
+  .mode-group {
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .mode-group .dock-btn {
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 0;
+    padding: 4px 8px;
+  }
+  .mode-group .dock-btn:last-child { border-right: 0; }
+  .mode-group-light {
+    display: inline-flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .mode-group-light .ctrl-btn {
+    border: 0;
+    border-right: 1px solid #cbd5e1;
+    border-radius: 0;
+  }
+  .mode-group-light .ctrl-btn:last-child { border-right: 0; }
   .video-card:fullscreen .live-en,
   .video-card:-webkit-full-screen .live-en,
   body.fs-video-sub .live-en {
@@ -633,10 +638,14 @@
       <button type="button" class="size-btn" data-size="68" onclick="setPaneSize(68)">68%</button>
     </div>
     <span class="ctrl-label">字幕：</span>
+    <div class="mode-group-light" role="group" aria-label="字幕語言模式">
+      <button type="button" class="ctrl-btn submode-btn active" data-mode="bi" onclick="setSubMode('bi')">雙語</button>
+      <button type="button" class="ctrl-btn submode-btn" data-mode="en" onclick="setSubMode('en')">英文</button>
+      <button type="button" class="ctrl-btn submode-btn" data-mode="zh" onclick="setSubMode('zh')">中文</button>
+    </div>
     <button type="button" class="ctrl-btn" onclick="adjustFontScale(-0.1)">A-</button>
     <button type="button" class="ctrl-btn" id="btnFontReset" onclick="adjustFontScale(0)">100%</button>
     <button type="button" class="ctrl-btn" onclick="adjustFontScale(0.1)">A+</button>
-    <button type="button" class="ctrl-btn active" id="btnZh" onclick="toggleZh()">中文</button>
     <span class="ctrl-label">速度：</span>
     <select id="topSpeedSelect" class="ctrl-btn" onchange="setSpeed(this.value)" aria-label="播放速度">
       <option value="0.5">0.5x</option>
@@ -661,31 +670,24 @@
       <div class="video-frame-wrap">
         <div id="ytPlayer"></div>
       </div>
-      <div class="live-sub-box" id="liveSubBox">
-        <div class="sub-drag-bar" id="subDragBar">
-          <span>⠿ 按住拖曳移動位置・右下角調整寬高</span>
-          <span>
-            <button type="button" class="sub-box-mini-btn" onclick="event.stopPropagation(); setSubBoxPreset('wide')">寬扁</button>
-            <button type="button" class="sub-box-mini-btn" onclick="event.stopPropagation(); setSubBoxPreset('tall')">窄高</button>
-            <button type="button" class="sub-box-mini-btn" onclick="event.stopPropagation(); resetSubBox()">↺ 重置</button>
-          </span>
-        </div>
-        <div class="live-meta">
-          <span id="liveEpLabel">#1</span>
-          <div class="live-actions">
-            <span id="liveTime">00:00</span>
-            <button type="button" class="live-act-btn" onclick="speakActiveCue()">🔊</button>
-            <button type="button" class="live-act-btn" id="btnLiveLoop" onclick="toggleActiveCueLoop()">🔁 單句循環</button>
-          </div>
-        </div>
+      <div class="live-sub-box" id="liveSubBox" title="全螢幕時可按住拖曳移動，右下角調整大小">
         <div class="live-en" id="liveEn">載入字幕中…</div>
         <div class="live-zh" id="liveZh"></div>
         <div class="sub-resize-handle" id="subResizeHandle" title="拖曳調整大小">◢</div>
       </div>
       <div class="player-controls">
+        <span style="font-size:.7rem;color:#fbbf24;font-weight:700;margin-right:2px;" id="liveEpLabel">#1</span>
+        <span style="font-size:.7rem;color:#94a3b8;font-variant-numeric:tabular-nums;margin-right:4px;" id="liveTime">00:00</span>
         <button type="button" class="dock-btn" onclick="stepEpisode(-1)">◀ 上一集</button>
         <button type="button" class="dock-btn" id="btnPlayPause" onclick="togglePlayPause()">▶ 播放</button>
         <button type="button" class="dock-btn" onclick="stepEpisode(1)">下一集 ▶</button>
+        <div class="mode-group" role="group" aria-label="字幕語言模式">
+          <button type="button" class="dock-btn submode-btn active" data-mode="bi" onclick="setSubMode('bi')">雙語</button>
+          <button type="button" class="dock-btn submode-btn" data-mode="en" onclick="setSubMode('en')">英文</button>
+          <button type="button" class="dock-btn submode-btn" data-mode="zh" onclick="setSubMode('zh')">中文</button>
+        </div>
+        <button type="button" class="dock-btn" onclick="speakActiveCue()">🔊 朗讀</button>
+        <button type="button" class="dock-btn" id="btnLiveLoop" onclick="toggleActiveCueLoop()">🔁 單句循環</button>
         <button type="button" class="dock-btn active" id="btnAutoScroll" onclick="toggleAutoScroll()">自動捲動</button>
         <button type="button" class="dock-btn active" id="btnAutoNext" onclick="toggleAutoNext()">自動連播</button>
         <select id="speedSelect" class="speed-select" onchange="setSpeed(this.value)" aria-label="播放速度">
@@ -700,6 +702,9 @@
         </select>
         <button type="button" class="dock-btn" onclick="adjustFontScale(-0.1)">A-</button>
         <button type="button" class="dock-btn" onclick="adjustFontScale(0.1)">A+</button>
+        <button type="button" class="dock-btn fs-only-ctrl" onclick="setSubBoxPreset('wide')">寬扁</button>
+        <button type="button" class="dock-btn fs-only-ctrl" onclick="setSubBoxPreset('tall')">窄高</button>
+        <button type="button" class="dock-btn fs-only-ctrl" onclick="resetSubBox()">↺ 重置位置</button>
         <button type="button" class="dock-btn" id="dockFsBtn" onclick="toggleVideoFullscreenSub()">⛶ 全螢幕＋字幕</button>
         <a id="ytExtLink" class="dock-btn yt-ext" href="#" target="_blank" rel="noopener">↗ YT</a>
       </div>
@@ -754,7 +759,7 @@ const state = {
   epIdx: 0,
   paneSize: 44,
   fontScale: 1.0,
-  showZh: true,
+  subMode: "bi", // "bi" | "en" | "zh"
   autoScroll: true,
   autoNext: true,
   rate: 1.0,
@@ -794,8 +799,12 @@ function saveState() {
 function applyToggleUI() {
   document.documentElement.style.setProperty("--pane-w", state.paneSize + "vw");
   document.documentElement.style.setProperty("--sub-scale", String(state.fontScale));
-  document.body.classList.toggle("hide-zh", !state.showZh);
-  document.getElementById("btnZh").classList.toggle("active", state.showZh);
+  document.body.classList.remove("mode-en", "mode-zh");
+  if (state.subMode === "en") document.body.classList.add("mode-en");
+  else if (state.subMode === "zh") document.body.classList.add("mode-zh");
+  document.querySelectorAll(".submode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === state.subMode);
+  });
   document.getElementById("btnAutoScroll").classList.toggle("active", state.autoScroll);
   document.getElementById("btnAutoNext").classList.toggle("active", state.autoNext);
   document.getElementById("btnFontReset").textContent = Math.round(state.fontScale * 100) + "%";
@@ -806,12 +815,16 @@ function applyToggleUI() {
     b.classList.toggle("active", Number(b.dataset.size) === state.paneSize);
   });
 }
+function setSubMode(mode) {
+  state.subMode = (mode === "en" || mode === "zh") ? mode : "bi";
+  applyToggleUI();
+  saveState();
+}
 function setPaneSize(pct) { state.paneSize = pct; applyToggleUI(); saveState(); }
 function adjustFontScale(delta) {
   state.fontScale = delta === 0 ? 1.0 : Math.max(0.75, Math.min(1.8, Math.round((state.fontScale + delta) * 10) / 10));
   applyToggleUI(); saveState();
 }
-function toggleZh() { state.showZh = !state.showZh; applyToggleUI(); saveState(); }
 function toggleAutoScroll() { state.autoScroll = !state.autoScroll; applyToggleUI(); saveState(); }
 function toggleAutoNext() { state.autoNext = !state.autoNext; applyToggleUI(); saveState(); }
 function setSpeed(val) {
