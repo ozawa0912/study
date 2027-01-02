@@ -93,7 +93,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+  }
+  .ctrl-label {
+    font-size: .74rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-left: 2px;
   }
   .ctrl-btn {
     background: #fff;
@@ -184,10 +190,80 @@
     flex-direction: column;
     gap: 8px;
   }
+  .video-card:fullscreen,
+  .video-card:-webkit-full-screen,
+  body.fs-video-sub .video-card {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .video-card:fullscreen .video-frame-wrap,
+  .video-card:-webkit-full-screen .video-frame-wrap,
+  body.fs-video-sub .video-frame-wrap {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .video-card:fullscreen .live-sub-box,
+  .video-card:-webkit-full-screen .live-sub-box,
+  body.fs-video-sub .live-sub-box {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 58px !important;
+    transform: translateX(-50%) !important;
+    width: min(92vw, 1120px) !important;
+    background: rgba(2, 6, 23, .82) !important;
+    border: 1px solid rgba(255, 255, 255, .24) !important;
+    border-left: 4px solid var(--accent) !important;
+    text-align: center !important;
+    padding: 10px 18px !important;
+    z-index: 2010 !important;
+    backdrop-filter: blur(6px);
+  }
+  .video-card:fullscreen .live-en,
+  .video-card:-webkit-full-screen .live-en,
+  body.fs-video-sub .live-en {
+    font-size: calc(1.38rem * var(--sub-scale)) !important;
+    color: #fde68a !important;
+  }
+  .video-card:fullscreen .live-zh,
+  .video-card:-webkit-full-screen .live-zh,
+  body.fs-video-sub .live-zh {
+    font-size: calc(1.16rem * var(--sub-scale)) !important;
+    color: #ffffff !important;
+  }
+  .video-card:fullscreen .player-controls,
+  .video-card:-webkit-full-screen .player-controls,
+  body.fs-video-sub .player-controls {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 9px 14px !important;
+    background: rgba(15, 23, 42, .92) !important;
+    justify-content: center !important;
+    z-index: 2010 !important;
+  }
   .video-frame-wrap {
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 46vh;
+    max-height: 62vh;
     background: #000;
     border-radius: 8px;
     overflow: hidden;
@@ -488,25 +564,40 @@
   <div class="toolbar-controls">
     <button type="button" class="ctrl-btn" id="favLessonBtn" onclick="toggleLessonFav()">☆ 加入最愛</button>
     <select id="topEpSelect" class="top-ep-select" onchange="selectEpisode(Number(this.value), true)" aria-label="快速切換集數"></select>
+    <span class="ctrl-label">畫面：</span>
     <div class="size-group" role="group" aria-label="左欄影片寬度">
       <button type="button" class="size-btn" data-size="35" onclick="setPaneSize(35)">35%</button>
       <button type="button" class="size-btn active" data-size="44" onclick="setPaneSize(44)">44%</button>
       <button type="button" class="size-btn" data-size="50" onclick="setPaneSize(50)">50%</button>
       <button type="button" class="size-btn" data-size="58" onclick="setPaneSize(58)">58%</button>
+      <button type="button" class="size-btn" data-size="68" onclick="setPaneSize(68)">68%</button>
     </div>
-    <input id="searchInput" class="search-input" type="search" placeholder="搜尋字幕關鍵字..." oninput="filterCues()">
+    <span class="ctrl-label">字幕：</span>
     <button type="button" class="ctrl-btn" onclick="adjustFontScale(-0.1)">A-</button>
     <button type="button" class="ctrl-btn" id="btnFontReset" onclick="adjustFontScale(0)">100%</button>
     <button type="button" class="ctrl-btn" onclick="adjustFontScale(0.1)">A+</button>
     <button type="button" class="ctrl-btn active" id="btnZh" onclick="toggleZh()">中文</button>
-    <button type="button" class="ctrl-btn" id="btnFsSub" onclick="toggleFullscreenSub()">🖵 大字幕</button>
+    <span class="ctrl-label">速度：</span>
+    <select id="topSpeedSelect" class="ctrl-btn" onchange="setSpeed(this.value)" aria-label="播放速度">
+      <option value="0.5">0.5x</option>
+      <option value="0.75">0.75x</option>
+      <option value="0.85">0.85x</option>
+      <option value="1" selected>1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
+      <option value="2">2.0x</option>
+    </select>
+    <button type="button" class="ctrl-btn" id="btnFsVideo" onclick="toggleVideoFullscreenSub()">⛶ 全螢幕＋字幕</button>
+    <button type="button" class="ctrl-btn" id="btnFsSub" onclick="toggleFullscreenSub()">🖵 純大字幕</button>
+    <input id="searchInput" class="search-input" type="search" placeholder="搜尋字幕關鍵字..." oninput="filterCues()">
   </div>
 </header>
 
 <main class="split-layout">
   <!-- LEFT STICKY PANE: Video Player + Live Subtitle + Episode List -->
   <aside class="player-pane">
-    <section class="video-card">
+    <section class="video-card" id="videoCard">
       <div class="video-frame-wrap">
         <div id="ytPlayer"></div>
       </div>
@@ -529,12 +620,18 @@
         <button type="button" class="dock-btn active" id="btnAutoScroll" onclick="toggleAutoScroll()">自動捲動</button>
         <button type="button" class="dock-btn active" id="btnAutoNext" onclick="toggleAutoNext()">自動連播</button>
         <select id="speedSelect" class="speed-select" onchange="setSpeed(this.value)" aria-label="播放速度">
+          <option value="0.5">0.5x</option>
           <option value="0.75">0.75x</option>
           <option value="0.85">0.85x</option>
           <option value="1" selected>1.0x</option>
           <option value="1.25">1.25x</option>
           <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+          <option value="2">2.0x</option>
         </select>
+        <button type="button" class="dock-btn" onclick="adjustFontScale(-0.1)">A-</button>
+        <button type="button" class="dock-btn" onclick="adjustFontScale(0.1)">A+</button>
+        <button type="button" class="dock-btn" id="dockFsBtn" onclick="toggleVideoFullscreenSub()">⛶ 全螢幕＋字幕</button>
         <a id="ytExtLink" class="dock-btn yt-ext" href="#" target="_blank" rel="noopener">↗ YT</a>
       </div>
     </section>
@@ -634,6 +731,8 @@ function applyToggleUI() {
   document.getElementById("btnAutoNext").classList.toggle("active", state.autoNext);
   document.getElementById("btnFontReset").textContent = Math.round(state.fontScale * 100) + "%";
   document.getElementById("speedSelect").value = String(state.rate);
+  const topSp = document.getElementById("topSpeedSelect");
+  if (topSp) topSp.value = String(state.rate);
   document.querySelectorAll(".size-btn").forEach(b => {
     b.classList.toggle("active", Number(b.dataset.size) === state.paneSize);
   });
@@ -648,9 +747,47 @@ function toggleAutoScroll() { state.autoScroll = !state.autoScroll; applyToggleU
 function toggleAutoNext() { state.autoNext = !state.autoNext; applyToggleUI(); saveState(); }
 function setSpeed(val) {
   state.rate = parseFloat(val) || 1.0;
+  document.getElementById("speedSelect").value = String(state.rate);
+  const topSp = document.getElementById("topSpeedSelect");
+  if (topSp) topSp.value = String(state.rate);
   if (playerReady && ytPlayer && ytPlayer.setPlaybackRate) ytPlayer.setPlaybackRate(state.rate);
   saveState();
 }
+
+function toggleVideoFullscreenSub() {
+  const card = document.getElementById("videoCard");
+  const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const isCssFs = document.body.classList.contains("fs-video-sub");
+  if (isNativeFs || isCssFs) {
+    document.body.classList.remove("fs-video-sub");
+    if (isNativeFs) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+    updateFsVideoBtns(false);
+  } else {
+    document.body.classList.add("fs-video-sub");
+    if (card.requestFullscreen) {
+      card.requestFullscreen().catch(() => {});
+    } else if (card.webkitRequestFullscreen) {
+      card.webkitRequestFullscreen();
+    }
+    updateFsVideoBtns(true);
+  }
+}
+function updateFsVideoBtns(on) {
+  const b1 = document.getElementById("btnFsVideo");
+  const b2 = document.getElementById("dockFsBtn");
+  if (b1) { b1.classList.toggle("active", on); b1.textContent = on ? "✕ 退出全螢幕" : "⛶ 全螢幕＋字幕"; }
+  if (b2) { b2.classList.toggle("active", on); b2.textContent = on ? "✕ 退出全螢幕" : "⛶ 全螢幕＋字幕"; }
+}
+document.addEventListener("fullscreenchange", () => {
+  const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (!on && document.body.classList.contains("fs-video-sub")) {
+    document.body.classList.remove("fs-video-sub");
+    updateFsVideoBtns(false);
+  }
+});
 
 function renderEpisodeList() {
   const ul = document.getElementById("epList");
@@ -987,6 +1124,10 @@ function onYouTubeIframeAPIReady() {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("fs-video-sub")) {
+    toggleVideoFullscreenSub();
+    return;
+  }
   if (!document.body.classList.contains("sub-fullscreen")) return;
   if (e.key === "Escape") toggleFullscreenSub(false);
   else if (e.key === "ArrowLeft") { e.preventDefault(); stepCue(-1); }
